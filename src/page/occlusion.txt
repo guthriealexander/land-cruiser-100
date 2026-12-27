@@ -1,0 +1,86 @@
+// An exploded view needs a yes/no answer for each obstructing part.
+// Bound short runs of adjacent triangles without rewriting the GLB,
+// selection indices, drawing ranges or measurement raycaster.
+const obscures = (() => {
+  const cache=new WeakMap(), inverse=new THREE.Matrix4();
+  const a=new THREE.Vector3(), b=new THREE.Vector3(), c=new THREE.Vector3(), impact=new THREE.Vector3();
+  const localRay=new THREE.Ray(), segment=new THREE.Box3(), target=new THREE.Vector3();
+  const fallback=new THREE.Raycaster();
+  function bounds(g) {
+    const pos=g.attributes.position, index=g.index;
+    const version=pos.isInterleavedBufferAttribute?pos.data.version:pos.version;
+    const old=cache.get(g);
+    if(old && old.pos===pos && old.version===version &&
+       old.index===index && old.iv===index.version)return old.root;
+    function node(start,end) {
+      const box=new THREE.Box3();
+      if(end-start<=192) {
+        for(let i=start;i<end;++i)box.expandByPoint(a.fromBufferAttribute(pos,index.getX(i)));
+        return {box,start,end};
+      }
+      const mid=3*Math.floor((start+end)/6);
+      const l=node(start,mid), r=node(mid,end);
+      return {box:box.copy(l.box).union(r.box),l,r};
+    }
+    const root=node(0,index.count);
+    cache.set(g,{pos,version,index,iv:index.version,root});
+    return root;
+  }
+  function blocked(t,pos,index,dist2,side) {
+    if(!t.box.intersectsBox(segment) || !localRay.intersectsBox(t.box))return false;
+    if(t.l)return blocked(t.l,pos,index,dist2,side)||blocked(t.r,pos,index,dist2,side);
+    const j=side===THREE.BackSide?2:0;
+    for(let i=t.start;i<t.end;i+=3) {
+      a.fromBufferAttribute(pos,index.getX(i+j));
+      b.fromBufferAttribute(pos,index.getX(i+1));
+      c.fromBufferAttribute(pos,index.getX(i+2-j));
+      if(localRay.intersectTriangle(a,b,c,side!==THREE.DoubleSide,impact) &&
+         localRay.origin.distanceToSquared(impact)<=dist2)return true;
+    }
+    return false;
+  }
+  return (mesh,eye,samples,extent)=>{
+    const g=mesh.geometry, m=mesh.material;
+    // Broad phase in world coordinates also avoids constructing
+    // triangle bounds for meshes outside the swept viewing volume.
+    if(!g.boundingBox)g.computeBoundingBox();
+    if(!extent.intersectsBox(segment.copy(g.boundingBox).applyMatrix4(mesh.matrixWorld)))return false;
+    if(!g.index || Array.isArray(m) || mesh.isSkinnedMesh ||
+       mesh.morphTargetInfluences || g.drawRange.start || g.drawRange.count<g.index.count){
+      return samples.some(p=>{
+        fallback.far=eye.distanceTo(p);
+        fallback.set(eye,target.subVectors(p,eye).normalize());
+        return fallback.intersectObject(mesh,false).length>0;
+      });
+    }
+    inverse.copy(mesh.matrixWorld).invert();
+    localRay.origin.copy(eye).applyMatrix4(inverse);
+    let root;
+    for(const p of samples) {
+      target.copy(p).applyMatrix4(inverse);
+      localRay.direction.subVectors(target,localRay.origin);
+      const dist2=localRay.direction.lengthSq();
+      if(!dist2)continue;
+      localRay.direction.normalize();
+      segment.makeEmpty().expandByPoint(localRay.origin).expandByPoint(target);
+      if(!segment.intersectsBox(g.boundingBox) || !localRay.intersectsBox(g.boundingBox))continue;
+      root ||= bounds(g);
+      if(blocked(root,g.attributes.position,g.index,dist2,m.side))return true;
+    }
+    return false;
+  };
+})();
+
+function obstructionMask(q,list) {
+  const box=new THREE.Box3().setFromObject(q.o);
+  const size=box.getSize(new THREE.Vector3()), center=box.getCenter(new THREE.Vector3());
+  const travel=q.aim-q.pull, offsets=travel?[0,travel]:[0];
+  const samples=[], extent=new THREE.Box3().expandByPoint(cam.position);
+  for(const x of [-.45,0,.45]) for(const y of [-.45,0,.45]) for(const z of [-.45,0,.45]){
+    for(const d of offsets) {
+      const p=new THREE.Vector3(x*size.x,y*size.y,z*size.z).add(center).addScaledVector(q.out,d);
+      samples.push(p);extent.expandByPoint(p);
+    }
+  }
+  for(const p of list)p.dim=p.m.some(([mesh])=>obscures(mesh,cam.position,samples,extent));
+}

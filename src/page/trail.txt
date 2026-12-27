@@ -1,0 +1,115 @@
+
+// ---- where you are: Back and Forward, breadcrumbs, and Browse with every system and area
+// A place is what the page shows. The page looks at itself after each click, tap or key, so no control has to report a move.
+let viaS = '', jump = false, busy = false, pre = null, hi = -1, HS = [], mirror = true;
+const token = Math.random().toString(36).slice(2), whereV = () => SY || (SU ? 'sus' : ''), sysName = k => k === 'sus' ? 'Suspension' : VW[k].n;
+const here = () => ({
+  v: whereV(), a: inspection, via: inspection ? viaS : '', t: SY ? TB : '', c: SY && TB === 'wire' ? wc || '' : '',
+  j: job ? {n: jobN, w: $('jc').value, i: ji, trail: jobTrail} : null, x: steps ? pid(steps.at(-1)) : '', xi: si,
+  p: sel && !job && !steps ? pid(sel) : '', pd: document.body.classList.contains('part'),
+  co: SY && TB === 'find' ? $('co').value : '', sy: SY && TB === 'find' ? $$('#sy details').findIndex(d => d.open) : -1
+});
+const baseKey = h => [h.v, h.a, h.via, h.t, h.c, h.j ? h.j.n : '', h.x].join('|'), placeKey = h => baseKey(h)+'|'+h.p;
+const eyes = () => ({c: cam.position.clone(), t: ctl.target.clone(), s: $('panes').closest('aside').scrollTop, y: scrollY});
+// The browser's own Back button follows the same list, where the page is allowed to. The list here always decides.
+let own = 0, tries = 0, was3 = -1, last3 = 0;
+function mark3(add) { if (!mirror) return; HS[hi].id = ++last3; try { const s = {lc: token, id: last3}; add ? history.pushState(s, '') : history.replaceState(s, ''); if (history.state?.id !== last3) mirror = false; } catch { mirror = false; } }
+const spot3 = () => history.state?.lc === token ? HS.findIndex(e => e.id === history.state.id) : -1;
+function align() { if (!mirror || own) return; const at = spot3(); if (at !== was3) tries = 0; was3 = at; if (at < 0 || at === hi) return; if (++tries > 4) { mirror = false; return; } own = setTimeout(aligned, 900); history.go(hi-at); }
+function aligned() { clearTimeout(own); own = 0; align(); }
+function sync() {
+  if (busy || !HS) return; const h = here(), k = placeKey(h), cur = HS[hi], hop = jump; jump = false;
+  if (!cur) { HS = [{h, k}]; hi = 0; mark3(false); trailDraw(); return; }
+  if (cur.k === k) { cur.h = h; trailDraw(); return; }
+  cur.eye = pre || eyes();
+  if (!hop && HS[hi-1]?.k === k) { hi--; HS[hi].h = h; align(); }                      // closing something is the same as going back
+  else if (!hop && h.p && cur.h.p && baseKey(h) === baseKey(cur.h)) { cur.h = h; cur.k = k; }             // clicking from part to part keeps one entry
+  else { HS.splice(hi+1); HS.push({h, k}); hi++; mark3(true); }
+  trailDraw();
+}
+function travel(i, fromBrowser) {
+  if (i < 0 || i >= HS.length || i === hi || busy) return; HS[hi].h = here(); HS[hi].eye = eyes(); hi = i; busy = true;
+  try { restore(HS[i]); } catch (e) { console.error(e); } finally { busy = false; }
+  HS[i].k = placeKey(HS[i].h = here()); if (!fromBrowser) align(); trailDraw(); $('tsay').textContent = HS[i].n;
+}
+function restore({h, eye}, keep) {
+  if (!keep) for (const d of ['fuseDialog', 'pinDialog', 'browse']) if ($(d).open) $(d).close();
+  stopJob(); end(); unseek(); if (only) { only = null; show(); } pick(null); nav(h.v);
+  if (SY) {
+    openTab(h.t); if (h.t === 'wire' && (wc || '') !== h.c) wireSet(h.c);
+    if (h.t === 'find') { $$('#sy details').forEach((d, i) => { d.open = i === h.sy; }); if ($('co').value !== h.co) { $('co').value = h.co; $('co').onchange({target: $('co')}); } }
+  }
+  if (h.a) { inspectView(h.a); viaS = h.via; }
+  if (h.j) startJob(h.j.n, h.j.w, h.j.i, h.j.trail);
+  const p = (h.x || h.p) && find(h.x || h.p)[0];
+  if (p) { p.hid = p.hid0 = false; off.delete(p.sys); boxes(); show(); pick(p); if (h.x) { explode(); walk(Math.min(h.xi, steps.length-1)); } else document.body.classList.toggle('part', h.pd); }
+  if (eye) { cam.position.copy(eye.c); ctl.target.copy(eye.t); ctl.update(); $('panes').closest('aside').scrollTop = eye.s; if (innerWidth < 900) scrollTo(0, eye.y); }
+  if (steps) clear(); else if (p && !h.v && !h.a) { seek = p; clear(); }
+  draw();
+}
+addEventListener('popstate', () => { if (own) return aligned(); const at = spot3(); if (at >= 0) travel(at, true); });
+for (const t of ['click', 'change', 'keydown', 'pointerup']) { addEventListener(t, () => { if (parts.length) pre = eyes(); }, true); addEventListener(t, () => { if (HS.length) sync(); }); }
+// ---- breadcrumbs. Each entry is a name and what a click on it does. The last one is the place itself
+function wholeTruck() { stopJob(); end(); unseek(); only = null; pick(null); nav(''); home(); show(); }
+function sysHome(k, t = 'learn') { stopJob(); end(); if (sel) pick(null); if (whereV() !== k) nav(k); if (k !== 'sus') { openTab(t); if (t === 'wire' && wc) wireSet(''); overview(); } else lookAt('all'); }
+function crumbs(h) {
+  const l = [['Whole truck', wholeTruck]], v = h.v, T3 = {fix: 'Repair', find: 'Diagnose', wire: 'Wiring'};
+  if (v) l.push([sysName(v), () => sysHome(v)]);
+  if (T3[h.t]) l.push([T3[h.t], () => sysHome(v, h.t)]);
+  if (h.c) l.push([WIR[v][h.c].n, () => { stopJob(); end(); pick(null); }]);
+  if (h.a) {
+    const {a, g} = viewAt.get(h.a);
+    if (h.via) l.push([sysName(h.via), () => sysHome(h.via)]); else l.push([a.name, () => browse(a.id)], ...(g.n === inspectionViews[h.a][0] ? [] : [[g.n, () => browse(a.id, g.n)]]));
+    l.push([inspectionViews[h.a][0], () => { const via = h.via; closeUp(h.a, via); }]);
+  }
+  if (h.j) l.push([h.j.n]);
+  const p = (h.x || h.p) && find(h.x || h.p)[0]; if (p) l.push([h.x ? 'Explode to '+label(p) : label(p)]);
+  return l;
+}
+function trailDraw() {
+  seenPart();
+  const l = crumbs(HS[hi].h), n = l.length, sig = l.map(q => q[0]).join('\n'), prev = HS[hi-1], next = HS[hi+1]; HS[hi].n = l.at(-1)[0];
+  for (const [b, e, w] of [['bk', prev, 'Back'], ['fw', next, 'Forward']]) { const t = e ? `${w} to ${e.n}` : w; $(b).setAttribute('aria-disabled', !e); $(b).setAttribute('aria-label', t); $(b).title = t; }
+  if ($('crumbs').dataset.sig === sig) return; $('crumbs').dataset.sig = sig; if ($('midp').matches(':popover-open')) $('midp').hidePopover();
+  const btn = ([t, f]) => { const b = MK('button', t); b.type = 'button'; b.onclick = () => { if ($('midp').matches(':popover-open')) $('midp').hidePopover(); jump = true; f(); }; return b; };
+  const items = l.map((q, i) => { const e = MK('li', '', [n > 3 && i && i < n-2 && 'mid', n > 2 && i < n-1 && 'up'].filter(Boolean).join(' ')); if (i === n-1) { const s = MK('span', q[0]); s.setAttribute('aria-current', 'location'); e.append(s); } else e.append(btn(q)); return e; });
+  if (n > 2) { const m = MK('li', '', n > 3 ? 'more' : 'more few'), b = MK('button', '\u2026'); b.type = 'button'; b.setAttribute('aria-label', 'Show the levels above'); b.popoverTargetElement = $('midp'); m.append(b); items.splice(1, 0, m); $('midl').replaceChildren(...l.slice(0, -1).map(q => { const e = MK('li'); e.append(btn(q)); return e; })); }
+  $('crumbs').replaceChildren(...items);
+}
+// ---- one place to choose what to look at
+function closeUp(k, via = '') { if (!parts.length) { later = [k, via]; $('later').textContent = `Next: ${inspectionViews[k][0]}`; $('later').hidden = false; return; } stopJob(); end(); nav(''); inspectView(k); viaS = via; document.body.dataset.area = ''; show(); }
+function browse(area = '', group = '') {
+  const d = $('browse'); if (!d.open) { $('brslot').append($('br')); d.showModal(); }
+  if (area) { browseTab(true); $$('#ar > details').forEach(e => { e.open = e.dataset.id === area; }); const a = $$('#ar > details').find(e => e.open); $$('details', a).forEach(e => { e.open = group ? e.dataset.id === group : false; }); const at = group ? $$('details', a).find(e => e.open) : a; at.scrollIntoView({block: 'start'}); at.firstChild.focus({preventScroll: true}); }
+}
+function browseTab(areas) { $('bra').setAttribute('aria-pressed', areas); $('brs').setAttribute('aria-pressed', !areas); $('ar').hidden = !areas; $('go').hidden = areas; }
+const viewButton = (k, via) => { const b = MK('button', inspectionViews[k][0]); b.type = 'button'; b.dataset.view = k; b.onclick = () => { leaveBrowse(); jump = true; closeUp(k, via); if (innerWidth < 900) scrollTo(0, 0); }; return b; };
+const viewList = (l, via) => { const u = MK('ul', '', 'list'); u.append(...l.map(k => { const e = MK('li'); e.append(viewButton(k, via)); return e; })); return u; };
+const leaveBrowse = () => { if ($('browse').open) $('browse').close(); $('homeslot').append($('br')); };
+function areaPanel() {                                                   // beside a close-up: its neighbors and its system
+  const on = inspection; $('here').hidden = !on; $('homeslot').hidden = !!on; if (!on) return;
+  const {a, g, sys} = viewAt.get(on), l = viaS ? sysViews(viaS) : g.l.map(v => v.k), i = l.indexOf(on);
+  $('hereh').textContent = inspectionViews[on][0]; $('heres').textContent = viaS ? `Close-up ${i+1} of ${l.length} for ${sysName(viaS)}` : ''; $('heres').hidden = !viaS;
+  const k = viaS || sys; $('heregs').hidden = !k; if (k) { $('heregs').textContent = 'Open '+sysName(k); $('heregs').onclick = () => { jump = true; sysHome(k); }; }
+  $('heren').textContent = viaS ? 'All close-ups for this system' : 'More in '+g.n; $('heren').hidden = l.length < 2;
+  const u = viewList(l, viaS); $$('button', u).forEach(b => { if (b.dataset.view === on) b.setAttribute('aria-current', 'true'); }); $('herel').replaceChildren(...(l.length < 2 ? [] : [u]));
+}
+const sysViews = k => AREAS.flatMap(a => a.groups.flatMap(g => g.l.filter(v => v.sys === k).map(v => v.k)));
+function closeUps(k) {                                                   // the close-ups of one system, on its Learn tab
+  const box = $(k === 'sus' ? 'clsu' : 'cls'), n = sysViews(k); box.hidden = !n.length; box.open = false; box.replaceChildren(MK('summary', `Close-up views (${n.length})`));
+  for (const a of AREAS) for (const g of a.groups) { const l = g.l.filter(v => v.sys === k).map(v => v.k); if (l.length) box.append(MK('h3', g.n), viewList(l, k)); }
+}
+function wheelButtons(box) { box.replaceChildren(...[['fl', 'Front left'], ['fr', 'Front right'], ['rl', 'Rear left'], ['rr', 'Rear right']].map(([k, t]) => { const b = MK('button', t); b.type = 'button'; b.onclick = () => { stopJob(); lookAt(k); if (innerWidth < 900) scrollTo({top: 0}); }; return b; })); }
+function trailUI() {
+  $('bk').onclick = () => travel(hi-1); $('fw').onclick = () => travel(hi+1); $('brb').onclick = () => browse(); $('brx').onclick = leaveBrowse;
+  $('browse').addEventListener('close', () => { if (!$('browse').open) $('homeslot').append($('br')); }); $('brs').onclick = () => browseTab(false); $('bra').onclick = () => browseTab(true);
+  if (!('closedBy' in HTMLDialogElement.prototype)) { const out = e => { const r = $('browse').getBoundingClientRect(); return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom; }; let at = false; $('browse').addEventListener('pointerdown', e => { at = out(e); }); $('browse').addEventListener('pointerup', e => { if (at && out(e)) leaveBrowse(); }); }
+  $('midp').addEventListener('toggle', e => { if (e.newState !== 'open') return; const r = $('crumbs').querySelector('.more').getBoundingClientRect(); $('midp').style.top = r.bottom+4+'px'; $('midp').style.left = Math.max(8, Math.min(r.left, innerWidth-$('midp').offsetWidth-8))+'px'; });
+  $('go').append(...[['sus', 0], ...Object.entries(VW).map(([k, d]) => [k, Object.keys(d.J).length])].map(([k, c]) => { const l = MK('li'), b = MK('button', sysName(k)); b.type = 'button'; if (c) b.append(MK('span', c+' repairs')); b.onclick = () => { leaveBrowse(); jump = true; sysHome(k); }; l.append(b); return l; }));
+  $('ar').append(...AREAS.map(a => {
+    const d = MK('details'); d.name = 'area'; d.dataset.id = a.id; d.append(MK('summary', a.name));
+    d.append(...a.groups.map(g => { const e = MK('details'), s = MK('summary', g.n); e.name = 'g-'+a.id; e.dataset.id = g.n; s.append(MK('span', String(g.l.length))); e.append(s, viewList(g.l.map(v => v.k), '')); return e; })); return d;
+  }));
+  const maps = MK('div', '', 'row'); for (const [t, f] of [['Fuse map', () => fuseOpen()], ['Pin locator', () => pinOpen()]]) { const b = MK('button', t); b.type = 'button'; b.setAttribute('aria-haspopup', 'dialog'); b.onclick = () => { leaveBrowse(); f(); }; maps.append(b); }
+  $$('#ar > details').find(d => d.dataset.id === 'elec').firstChild.after(maps); wheelButtons($('lkw')); wheelButtons($('lksu')); closeUps('sus'); browseTab(false);
+}

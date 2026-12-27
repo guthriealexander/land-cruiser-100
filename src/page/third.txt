@@ -1,0 +1,81 @@
+// Inspection poses using the same selectable seat parts and world/local
+// measurement transforms. Back and base rotate separately. Hinge axes,
+// slide travel and strap length are estimated from OM60B63U pp. 44-48.
+// Poses are illustrative endpoints, not a simulation of latch operation.
+function loadOpening(p) {
+  return !/^(Hatch|Tail gate)$/.test(p.d.grp||p.d.on||'') &&
+         !/^(Hatch|Tail gate(?! scuff plate)|Upper back door striker|Back door (?!opening)|Rear spoiler|Rear wiper|High mounted stop|License plate light)/.test(p.d.part);
+}
+const rowThree = p => /^Rear No\.2 (seat (?!outer belt)|lap belt)/.test(p.d.part);
+function setThirdPose(k) {
+  const up=k==='stowed',down=k==='seatfold',stored=up || k==='emptycargo';
+  const M=()=>new THREE.Matrix4(),v=(x,y,z)=>V(x,y,z).multiplyScalar(.001);
+  const tr=(...p)=>M().makeTranslation(v(...p));
+  function hinge(axis,deg,...p) {
+    return tr(...p).multiply(M().makeRotationAxis(V(...axis),-deg*Math.PI/180))
+      .multiply(tr(...p.map(a=>-a)));
+  }
+  for(const p of parts) {
+    const two=/^Rear No\.1 seat (cushion|hook cover (inner|outer)|lock|inner belt|lower anchor(s| cover))$/.test(p.d.part);
+    const tumble=k==='row2up';
+    const arm=p.d.part==='Rear No.1 seat center armrest';
+    const lowerArm=k==='armdown' && arm;
+    if(!rowThree(p)&&!two&&!arm)continue;
+    if(!p.seatPose && !(lowerArm || down && !arm || stored && !arm || tumble&&two)) continue;
+    if(!p.seatPose){
+      p.seatPose=new THREE.Group();
+      p.seatPose.matrixAutoUpdate=false;
+      p.o.parent.add(p.seatPose);
+      p.seatPose.add(p.o);
+    }
+    const {part:name,side}=p.d,s=side==='left'?1:-1;
+    const pose=p.seatPose.matrix.identity();
+    p.seatPose.matrixWorldNeedsUpdate=true;
+    if(arm){
+      if(lowerArm)pose.copy(hinge([0,1,0],-109.79887635,2535.88,25,1048));
+      continue;
+    }
+    if(two){
+      if(!tumble)continue;
+      // Inspection cutaway, with the folded backs and front seats hidden.
+      // Each cushion rises around two pins. Each cap moves from its own
+      // storage clip to the corresponding floor loop, open side down.
+      if(name.includes('hook cover')){
+        const outer=name.endsWith('outer');
+        const from=s===1?(outer?315:230):-338;
+        const at=outer?519:(s===1?-44:-148);
+        pose.copy(tr(129,at-from,-33)).multiply(hinge([1,0,0],180,2291,from,762));
+      }else{
+        pose.copy(hinge([0,1,0],-90,2132,0,761));
+        if(name.endsWith('inner belt'))pose.multiply(tr(-20,0,-61));
+      }
+      continue;
+    }
+    if(!down && !stored) continue;
+    if(stored&&name.endsWith('hook covers')){
+      // Covers transfer from the underside to the exposed inboard hooks.
+      pose.copy(tr(0,-63*s,-26));
+      continue;
+    }
+    if(!down&&!up)continue;
+    if(name.endsWith('outer leg')) continue;
+    const slide=tr(up?187:157,0,up?43:0);
+    const carry=up ? slide.multiply(hinge([1,0,0],-105*s,0,350*s,960)) : slide;
+    pose.copy(carry);
+    if(/seat (back|headrest)$/.test(name)){
+      pose.multiply(hinge([0,1,0],-109.8,3179,0,1005));
+      if(name.endsWith('headrest'))pose.multiply(tr(-4,0,-11));
+    }else if(/inner belt|lap belt/.test(name)){
+      pose.multiply(tr(-5,0,-36));
+    }else if(up && name.endsWith('seat leg')){
+      pose.multiply(hinge([1,0,0],86*s,0,105*s,822));
+    }else if(up && name.endsWith('stopper strap')){
+      // Extend only the webbing between the seat and the assist grip.
+      const base=v(2901.5,129*s,815),at=base.clone().applyMatrix4(carry);
+      const end=v(2980,600*s,1704),u=V(0,-s,0),line=end.sub(at),l=line.length();
+      pose.makeTranslation(at).multiply(M().makeRotationFromQuaternion(
+        new THREE.Quaternion().setFromUnitVectors(u,line.normalize())))
+        .multiply(M().makeScale(l/.083,1,1)).multiply(M().makeTranslation(base.negate()));
+    }
+  }
+}

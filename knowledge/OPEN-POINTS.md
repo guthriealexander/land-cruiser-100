@@ -1,0 +1,359 @@
+# Open points
+
+**2006 U.S. UZJ100 · manufactured in 2005**
+
+The build month is unknown. Confirm the VIN, door label and installed equipment. Verify current Toyota information before work on a disputed joint or an option-dependent assembly. [Toyota TIS](https://techinfo.toyota.com/) · [Recall lookup](https://www.toyota.com/recall/)
+
+## Walkthroughs with evidence limits
+
+- **Fuel and vapor / Replace the fuel filter** (D) IH8MUD access · RM0010U fuel connection requirements. The bracket access comes from owner reports. Toyota gives the line nut torque and Type B connector method. Confirm the bracket torque and correct retainer by VIN before starting.
+- **Automatic transmission / Look at the fluid level** (B) RM0010U · A750F level and fill. B exception for final closure. With the truck secured and level, use Toyota Genuine ATF WS. Read the A/T OIL TEMP warning lamp in detection mode or confirm A/T OIL TEMP 1 with the Toyota tester in that mode. Check at idle in P, 36–46 °C. Verify the refill plug closure before starting.
+- **Air conditioning and heater / Clear the evaporator drain** (D) Drain outlet inspection · Toyota hose reference and owner photos. General guidance for the exposed hose only. Toyota identifies the hose in cooling unit disassembly and reassembly. The photos show the installed outlet. Toyota gives no in-place cleaning procedure here.
+
+Grades describe the main source. Read each repair’s scope notes for exceptions. The exploded view only separates objects in the illustration.
+
+## Withheld settings
+
+- **Drive plate and ring gear** · Hold for confirmation. Leave the eight crankshaft bolts in place. Engine installation step 28 and transmission inspection step 2 disagree. Confirm the current Toyota procedure by VIN before removal. The six converter bolts are a separate joint. RM000000W6T003X step 28 and RM0000013F2002X step 2 specify different methods and values. RM000000W6T003X · RM0000013F2002X
+- **Drive plate mounting bolts** · Leave the eight crank bolts in place. Engine installation step 28 and transmission inspection step 2 disagree. Confirm the current Toyota instruction by VIN before disturbing this joint. RM000000W6T003X step 28 and RM0000013F2002X step 2 specify different methods and values. RM000000W6T003X · RM0000013F2002X
+- **Hood hinge leaf** · Hold for confirmation. The hood chapter gives 18 N·m on the hood side. The engine installation procedure gives 13 for those four bolts. Support the hood.  RM0000018O8000X · RM000001F8Y000X · RM000000W6T003X · RM000001F96000X
+- **Lower arm pivot bolt, front** · Stop and verify by VIN. The drawing shows 167 N·m and step 7(a) and the table give 230 N·m. No pivot setting is selected here.  RM000001AE8000X · RM000001AE9000X · RM000001AE5000X · RM000001EH4000X
+- **Lower arm pivot bolt, rear** · Stop and verify by VIN. The drawing shows 167 N·m and step 7(a) and the table give 230 N·m. No pivot setting is selected here.  RM000001AE8000X · RM000001AE9000X · RM000001AE5000X · RM000001EH4000X
+- **No.1 vehicle speed sensor** · Hold for confirmation. The speedometer sensor bolt differs between RM0000013BV002X (16 N·m) and the transfer section RM0000018CZ000X (11 N·m).  RM0000013BV002X · RM0000018CZ000X
+- **Power steering return hose** · Rack to cooler section. Stop and confirm Toyota SST setup before installation. Gear plate lists 44 direct and 40 with SST. Installation step 4 lists 50 with SST.  RM0000018O4000X · RM0000018O2000X · RM000001F8X000X
+- **Purge valve (VSV for EVAP)** · One manifold bolt. Withheld pending confirmation of the mount and current Toyota data. Both component drawings and the emission table show 18 N·m. The intake table lists 7.5 N·m. Installation step 1(a) gives no torque.  RM0000018C4000X · RM0000018RA000X · RM0000019V4000X · RM0000019V6000X · RM0000017S7001X
+- **Rear No.1 seat inner belt R** · Hold for confirmation. RH seat plate and step 19 show 43 N·m. The general belt page lists 42 without identifying this RH seat fastener.  RM000001A8S000X · RM000001A8U000X · RM000001FDL000X · RM000001904001X
+- **Steering rack guide** · Bench preload procedure only. 25 is initial, then return 19° and adjust by measured turning preload. Plate says 70 direct, 51 with SST. Step 11 says 52 and disagrees on wrench length. Confirm setup with Toyota.  RM0000018O4000X · RM0000018O7000X · RM000001F8X000X
+- **Transfer shift lever rod** · Hold for confirmation. Nut to outer lever differs between RM0000018ZB000X (12 N·m) and the transfer chart (14 N·m).  RM000001EZC000X · RM0000018ZB000X
+- **Transmission refill plug** · Hold for confirmation. The 2006 fluid article stops before final closure. Verify by VIN before opening the plug. The seal and torque in the earlier U.S. procedure are for comparison only. RM1071U, AT-3, step 8 gives 39 N·m for the 2004 refill plug. The 2005 procedure calls for a new O-ring. Check the 2006 closure procedure by VIN. RM0000013BU004X · AT05-fill
+
+## Special cases and partial settings
+
+- **AHC line, accumulator to control valve** · Use the component views to identify the smaller accumulator line. The table reverses the port names. RM000001DU0000X · RM000001DU1000X · RM000001DTW000X · RM000001FX3000X
+- **AHC line, attenuator to accumulator** · Use the component views to identify the larger accumulator line. The table reverses the port names. RM000001DU4000X · RM000001DU5000X · RM000001DU0000X · RM000001DU1000X · RM000001FX3000X
+- **Automatic transmission (A750F)** · The A750F procedure and table agree on the larger bolts. The engine installation page rounds them to 72 N·m. RM0000018ZB000X · RM000001EUH000X · RM000000W6T003X
+- **Brake booster accumulator** · Use SI units. Toyota’s imperial conversion differs. RM0000019ZF000X · RM000001EZE000X
+- **Front lower suspension arm** · Ball joint only. The lower arm pivots are on hold. RM000001AE9000X · RM000001AE8000X · RM000001EH4000X · RM0000018RX000X
+- **Fuel filter** · The line joint is identified. The filter bracket setting has no direct backing here. RM0000018R6000X
+- **Rear No.1 seat inner belt** · Left section only. The right buckle uses a different installation and has a source conflict. RM000001A8U001X · RM000001904001X · RM000001FDL000X
+- **Steering turn pressure tubes** · Direct value from the drawing. Step 6 covers the control valve, not the tube unions. RM0000018O4000X · RM0000018O7000X
+- **Transfer case protector** · The transmission drawing gives 29 N·m. Both chapters print 21 ft·lbf. Verify the joint on the truck. RM0000018CW000X · RM000001EZC000X · RM0000018ZB000X
+- **Water pump** · Use SI units from the pump drawing. The alternate units in installation conflict. RM000000V25003X · RM000000V27003X
+
+Read the [torque notes](TORQUE.md) together with the [attachment references](torque_sources.csv). The setting at a joint and the reading on a wrench with an extension can differ. Follow the specified tool length and orientation.
+
+## Other limits
+
+- The [wiring guide](WIRING.md) describes electrical variants, connector views and inconsistencies between the circuit and inspection pages.
+- The [parts guide](PARTS.md) identifies equipment and catalog assumptions. A number can refer to the larger supplied assembly.
+- The [model notes](MODEL.md) explain which dimensions and movements are approximate. A model gap cannot certify real-world clearance or a lifting point.
+
+## Names without a unique Toyota number (305)
+
+See the reason in the number note column of [parts.csv](parts.csv).
+
+- A/C condenser center bracket
+- A/C condenser lower bracket
+- A/C condenser upper bracket
+- A/C discharge pipe clamps
+- A/C suction tube
+- ACIS VSV wire
+- ACIS vacuum hose, supply
+- ACIS vacuum hose, to the actuator
+- AHC bleeder cap, accumulator
+- AHC bleeder plug, accumulator
+- Accelerator heel guard
+- Air duct (vent)
+- Air pressure sensor hose
+- Air tube gaskets
+- Blower motor wire
+- Body ECU
+- Body mount seat 2
+- Body mount seat 3
+- Body mount seat 4
+- Body mount seat 5
+- Brake booster pump brackets
+- Brake booster pump hose and tube
+- Brake tube clamps
+- Brake tube, front left
+- Brake tube, front right
+- Brake tube, rear left
+- Brake tube, rear right
+- CAN junction connector
+- Camshaft bearing caps
+- Canister air hose
+- Canister pump module
+- Center differential lock indicator switch
+- Center room lamp lens
+- Check connector cover
+- Connector BA3
+- Connector BA4
+- Connector BB1
+- Connector BC3
+- Connector BC4
+- Connector BD2
+- Connector BD3
+- Connector BD4
+- Connector BF2
+- Connector BF3
+- Connector BF4
+- Connector BH1
+- Connector BH2
+- Connector BI1
+- Connector BL1
+- Connector BL3
+- Connector BL4
+- Connector BL5
+- Connector BM2
+- Connector BM3
+- Connector BN1
+- Connector BO2
+- Connector BO3
+- Connector BP3
+- Connector BP4
+- Connector BQ2
+- Connector BR1
+- Connector BW1
+- Connector BY1
+- Connector BZ1
+- Connector Ba1
+- Connector Bb1
+- Connector Bb2
+- Connector Bc1
+- Connector Bc2
+- Connector EA1
+- Connector EA2
+- Connector EB1
+- Connector EB2
+- Connector EB3
+- Connector EC1
+- Connector EC2
+- Connector ED2
+- Connector EE2
+- Connector EF1
+- Connector EG1
+- Connector EH1
+- Connector IA2
+- Connector IC2
+- Connector ID3
+- Connector ID4
+- Connector ID5
+- Connector IE2
+- Connector IF2
+- Connector IG1
+- Connector IG4
+- Connector IG5
+- Connector IH2
+- Connector II3
+- Connector II4
+- Connector II5
+- Connector IM2
+- Connector IN2
+- Connector IP3
+- Connector IQ2
+- Connector IU1
+- Connector IU2
+- Connector IU3
+- Connector IU4
+- Connector IV3
+- Connector IV4
+- Connector IW3
+- Connector IX1
+- Connector IX2
+- Connector IY2
+- Connector Ia3
+- Connector Ia4
+- Connector Ic2
+- Connector Id1
+- Connector Id3
+- Connector Id4
+- Connector If1
+- Connector Ig1
+- Connector Ii1
+- Connector Ij1
+- Connector J1
+- Connector J11
+- Connector J12
+- Connector J14
+- Connector J17
+- Connector J18
+- Connector J19
+- Connector J20
+- Connector J21
+- Connector J22
+- Connector J25
+- Connector J26
+- Connector J27
+- Connector J28
+- Connector J3
+- Connector J4
+- Connector J6
+- Connector J8
+- Console folding cup holder
+- Disc player brackets
+- Door opening frame
+- Driver heel pad
+- EVAP fresh air line
+- EVAP hose, purge valve to manifold
+- EVAP line, canister to purge valve
+- EVAP line, tank to canister
+- EVAP service port
+- EVAP vent hose, pump module to filter
+- Engine room R/B No.8 cover
+- Engine room R/B assembly wire
+- Evaporator tube clamps
+- Evaporator tube grommet
+- Evaporator tube seals
+- Exhaust heat insulator, front
+- Front cooling unit case
+- Front drive shaft balls
+- Front drive shaft cage
+- Front drive shaft inner race
+- Front drive shaft snap ring
+- Front expansion valve seals
+- Front license plate and holder
+- Front seat cushion
+- Front seat front lift motor
+- Front seat mounting bolts
+- Front seat power drive
+- Front seat rear lift motor
+- Front seat recline motor
+- Front seat slide motor
+- Front seat track covers
+- Fuel pressure regulator vacuum hose
+- Fuel pump O-ring
+- Fuel pump filter
+- Fuel pump housing
+- Fuel pump lead wire
+- Fuel return pipe clamp
+- Fuel tank band, aft
+- Fuel tank band, forward
+- Fuel tank protector
+- Fuel tank vent assembly
+- Fuse AIR PUMP 50 A
+- Fuses, engine room
+- GPS antenna cable
+- Glove compartment door
+- Ground point BJ
+- Ground point BK
+- Ground point BM
+- Ground point EA
+- Ground point EB
+- Ground point ED
+- Ground point EE
+- Ground point EN
+- Ground point EO
+- Ground point IF
+- Ground point IG
+- Ground point IH
+- Ground point II
+- Hatch wiring bellows
+- Headlight upper cover
+- Heater pipe bracket
+- Heater pipe clamp
+- Ignition noise filter
+- Ignition noise filter No.2
+- Inner side panel
+- Instrument panel No.3 wire
+- Instrument panel wire, to C28
+- Integration control knobs
+- Jack storage lining
+- Junction block No.4
+- Junction block No.5
+- Junction block No.6
+- Junction block No.7
+- Mode damper control link
+- Moon roof switch
+- Navigation ECU brackets
+- Navigation disc cover
+- Negative battery cable
+- Oil cooler plate washer
+- Overhead junction block
+- Parking brake cable bracket at fuel tank
+- Parking brake shoe springs
+- Passenger seat belt reminder sensor
+- Piston 1
+- Piston 2
+- Piston 3
+- Piston 4
+- Piston 5
+- Piston 6
+- Piston 7
+- Piston 8
+- Power steering flow control valve
+- Power steering port O-ring
+- Power steering pressure port union
+- Power steering pump shaft seal
+- Power steering return hose
+- Power steering tube clamp
+- Power steering valve spring
+- Radiator reservoir hose
+- Radiator wire brackets
+- Rear A/C duct and registers
+- Rear A/C pipe clamps
+- Rear No.1 seat armrest hinge covers
+- Rear No.1 seat back
+- Rear No.1 seat cushion
+- Rear No.1 seat floor striker
+- Rear No.1 seat lock
+- Rear No.1 seat lower anchor cover
+- Rear No.1 seat lower anchors
+- Rear No.2 seat back
+- Rear No.2 seat cushion
+- Rear No.2 seat outer belt
+- Rear No.2 seat reclining adjuster
+- Rear axle brake hose bracket
+- Rear axle hub
+- Rear brake flexible hose
+- Rear brake hose bracket
+- Rear bumper reinforcement
+- Rear caliper hose bracket
+- Rear cooler floor tube seals
+- Rear cooler inlet seal
+- Rear cooler intake grille
+- Rear cooler tube plate
+- Rear evaporator pipe seals
+- Rear expansion valve seals
+- Rear heater inlet cover
+- Rear heater pipe O-rings
+- Rear heater pipe grommet
+- Rear heater pipe supports
+- Rear heater radiator pipes
+- Rear heater wire
+- Rear license plate and holder
+- Rear seat lock striker
+- Rear washer hose, body
+- Rear window defogger terminal
+- Refueling valve (ORVR)
+- Rocker outer panel
+- Roof rack side rail
+- Side body outer panel
+- Side step
+- Sliding roof cable guide casing
+- Sliding roof drive cable
+- Sliding roof guide block
+- Sliding roof guide rail stopper
+- Sliding roof rear drip channel
+- Sliding roof wind deflector
+- Spark plug tubes
+- Starter drive housing
+- Starter end cover
+- Starter idler gear
+- Starter wire protector
+- Steering column
+- Steering wheel pad (airbag)
+- Tail gate wiring bellows
+- Timing belt cover No.3 gasket
+- Torque converter setting bolts
+- Tow hitch receiver
+- Transfer breather hose
+- Transfer ground cable
+- Transfer neutral position switch
+- Transfer rear output flange
+- Transmission pump drive gear
+- Transmission pump driven gear
+- Water inlet housing seal packing
+- Wheel house
+- Windshield washer hose, joint
+- Windshield washer hose, supply
+- Windshield wiper motor

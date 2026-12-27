@@ -1,0 +1,638 @@
+// ---- height control (AHC): diagram, 3D colors and flow, pressure figure, checks and repairs
+const AHCP = /shock absorber$/, A = 'Height control (AHC)', LINES = @@LINES@@;
+const WHAT = {
+  'AHC fluid reservoir': 'This low-pressure tank supplies the pump and receives returning fluid. Opening the cap does not release suspension pressure. The level rises at Lo and falls at Hi. Toyota’s service check uses N, unloaded on level ground with the engine running and fluid near 20 °C. For the owner’s check (OM60B63U p. 318), select Lo then N unloaded, wait about 30 seconds after the N light comes on, switch off and check MIN–MAX.',
+  'AHC main relay': 'A57 under the dash passes the AHC-B feed to the suspension ECU when the ECU commands MRLY. The pump has a separate relay under the hood.',
+  'AHC relay': 'The suspension ECU uses RC to control this engine room relay. It feeds the pump motor through the 50 A circuit. Keep clear of the suspension during any powered test.',
+  'Fuse AHC 50 A': 'The pump motor supply on factory AHC trucks. The owner’s fuse list on p. 345 says “No circuit”. Check EM0011U AHCS sheet 1 and the actual fuse box before service.',
+  'Fuse AHC-B 15 A': 'Supplies the AHC main relay contacts. A57 passes this feed to the B terminal of the suspension ECU.',
+  'Fuse AHC-IG 20 A': 'Supplies the IG terminal of the suspension ECU with the ignition on. AHC-B is a separate feed.',
+  'AHC pump and motor': 'An electric motor turns a gear pump. The return valve is inside this unit. A spring holds the valve open, and pump flow pushes it closed.',
+  'AHC pump bracket': 'Carries the pump and motor on rubber cushions.',
+  'AHC reservoir bracket': 'The upper bracket supports the tank on three cushions. Two bolts secure the bracket to the pump housing. The two horizontal reservoir bolts are a separate pair.',
+  'AHC reservoir cap and cover': 'Align the slot with the cap and engage both pieces to turn them together. The outer cover separates after the cap comes off.',
+  'AHC reservoir strainer': 'A removable screen under the cap catches debris at the filler neck. Keep the screen and open tank clean.',
+  'AHC reservoir grommet': 'Seals the reservoir outlet at the pump intake. Always fit a new grommet after separation. Verify the old seal has come out.',
+  'AHC fluid pressure sensor': 'Measures pump discharge pressure. The controller estimates cylinder pressure from it. Toyota supplies separate limits for scanner and direct gauge readings.',
+  'AHC fluid temperature sensor': 'Tells the control unit how warm the fluid is.',
+  'AHC pump attenuator': 'A 2 cc nitrogen bellows damps pulses from the pump. Check the pump mount and line clearances before suspecting the attenuator.',
+  'AHC height control accumulator': 'A nitrogen charge behind a free piston stores energy for about one height step. The normally closed valve opens to help raise the truck or refill the accumulator. The pump can raise the truck alone if the stored pressure is too low.',
+  'AHC control valve gasket': 'Seals the cover. Fit a new one after opening the unit.',
+  'AHC control valve cover': 'The C36 connection faces away from the valve block. Four bolts retain this cover over the solenoids.',
+  'AHC control valve assembly': 'Holds four valves. One leveling valve for each axle lets fluid in or out. One gate valve for each axle joins or separates the left and right sides.',
+  'AHC damping actuator': 'A small motor with 16 steps sets how easily fluid moves between the globe and the shock absorber. The step motor selects damping through a spool valve.',
+  'AHC globe O-ring': 'Hydraulic seal at the actuator. Replace it with its backup ring and lubricate this O-ring with suspension fluid AHC.',
+  'AHC globe backup ring': 'Supports the O-ring at the threaded gas chamber neck. Use a new one in the order shown on the component plate.',
+  'AHC globe': 'Toyota calls it a gas chamber. A membrane separates nitrogen gas from the fluid. The gas is the spring for the fluid.',
+  'AHC hose O-ring': 'The small seal at the shock end fits above the backup ring in the pressure fitting. Replace the pair every time that connection is opened.',
+  'AHC hose backup ring': 'Supports the O-ring in the shock fitting. Keep both new rings undamaged and in the order shown in the component plate.',
+  'Front shock lower bolt': 'Through-bolt with washer at the lower suspension arm. Counterhold its head when tightening the nut.',
+  'Front shock lower nut': 'Secures the front lower shock eye. The bolt and nut share a single torque specification.',
+  'Front shock lower bush': 'The bonded sleeve is pressed into the lower eye, separate from both stem cushions. Press in a new bush if servicing the eye.',
+  'Rear shock lower bolt': 'Short bolt and washer at the axle mounting pin. Fit a new bolt and tighten only after stabilizing the suspension.',
+  'Rear shock lower bush': 'Fits over the axle mounting pin. Press the bush out of the eye only when replacing the bush separately.',
+  'Front shock top nut': 'Hold the cushion while tightening the front stem nut. The hydraulic hose flange sits above this nut.',
+  'Rear shock top nut': 'Toyota marks this rear nut non-reusable. Hold the cushion while installing the new locknut.',
+  'Front shock upper cushion': 'Sits above the tower with its retainer and supports the two-bolt hose connection.',
+  'Front shock lower cushion': 'Fits on the stem below the shock tower. Keep the retainer oriented as illustrated.',
+  'Rear shock upper cushion': 'Above the frame mount. Align its retainer and keep the two hose bolt holes clear.',
+  'Rear shock lower cushion': 'The rear lower pad is between two retainers below the frame mount.',
+  'Front wheelhouse shield': 'Removable inner splash seal in the front wheel opening. The welded steel fender apron stays in place.',
+  'AHC pressure hose': 'Joins the damping actuator to the top of the shock absorber. It can hold high pressure after shutdown.',
+  'AHC height sensor': 'A linkage rotates a sensor as the suspension moves. Two front sensors and one rear sensor let the controller regulate height. A wrong setting can change neutral pressure.',
+  'AHC control unit (ECU)': 'Reads the sensors and switches, and operates the pump, the valves and the damping actuators.',
+  'AHC height and damping switches': 'Select Lo, N or Hi and set damping. Before jacking, stop the truck, switch height control OFF, confirm the steady OFF lamp and stop the engine. Let movement finish. Lowering can continue for 12 seconds. A blinking OFF lamp means a fault.',
+  'AHC bleeder plug, accumulator': 'Releases fluid from the central height control accumulator. The four corner circuits can still hold pressure. Secure the truck, follow the applicable pressure-release sequence and keep clear. Never loosen a pipe to release pressure.',
+  'AHC bleeder plug': 'The actuator bleeder vents fluid and air. The frame can drop abruptly. The central accumulator has a separate bleeder and can remain charged.',
+  'AHC bleeder cap': 'Keeps grit out of the bleed nipple. The exploded view separates the molded cap and tether together. Leave the tether attached when lifting the cap and refit the cap after removing the hose.',
+  'AHC actuator cover': 'Protects the damping actuator from stones.',
+  'Front shock absorber': 'With AHC, the shock absorber is also a hydraulic cylinder that carries part of the weight.', 'Rear shock absorber': 'With AHC, the shock absorber is also a hydraulic cylinder that carries part of the weight.',
+  'Torsion bar torque arm': 'The forward splined arm attaches to the front lower suspension arm. The two nuts have a torque specification. The rear adjusting bolt uses dimensions and a pressure check.',
+  'Torsion bar torque arm bolt': 'The long through-bolt comes out with the two nuts removed. Leave the short bolt captured in the lower arm.',
+  'Torsion bar anchor arm': 'Slides off the rear splines after the unloaded assembly is out. Preserve each end’s marks when reusing a bar.',
+  'Torsion bar adjusting bolt': 'Changing bolt position changes spring preload and therefore AHC pressure. Record dimension A before unloading and B when released. Keep clear of the anchor arm.',
+  'Torsion bar anchor swivel': 'The threaded swivel fits across the support. Check that both grooves are seated before loading.',
+  'Torsion bar adjusting seat': 'The curved seat bears against the anchor arm. Keep it in the original direction.',
+  'Torsion bar anchor bracket': 'One common transverse support for both adjusters. Unload both bars before support work.',
+  'Front lower arm bushing No.1': 'Presses into the front eye of the lower arm. Follow the illustrated press direction and use the specified tools.',
+  'Front lower arm bushing No.2': 'The rear bushing presses into the frame support. Keep track of the spacer and use the illustrated tools.',
+  'Torsion bar spring': 'Carries the rest of the weight at the front. Its adjusting bolt sets how much is left for the fluid.', 'Rear coil spring': 'Carries the rest of the weight at the rear. When it sags, the rear pressure rises.'
+};
+const what = n => { const w = [VW[SY], ...Object.values(VW)].map(d => d && d.what && d.what(n)).find(Boolean); if (w) return w; const k = Object.keys(WHAT).filter(q => n.startsWith(q)).sort((a, b) => b.length-a.length)[0]; return k ? WHAT[k] : n.startsWith('AHC line') ? 'Steel line for the AHC fluid.' : ''; };
+const STATES = {
+  straight: {n: 'Drive straight', h: 0, acc: 1, lv: 0, gate: 1, t: 'The leveling valves are closed, so the fluid stays in the globes and shock absorbers. The gate valves are open, so the left and right sides share pressure. The pump is off.'},
+  corner: {n: 'Turn', h: 0, acc: 1, lv: 0, gate: 0, t: 'The gate valves close. Fluid cannot move from the outer side to the inner side, so the body leans less. The leveling valves stay closed.'},
+  raise: {n: 'Raise to Hi', h: 1, acc: .12, lv: 1, gate: 1, sol: 1, pump: 1, t: 'Below about 25 km/h (16 mph), a charged accumulator can help the pump raise all four corners together. When stored fluid runs out, the axles rise in turn. Above that speed or with too little stored pressure, only the pump supplies fluid. In high range, select Hi below about 30 km/h (19 mph).',
+    f: {suA: 1, suB: 1, po: 1, at: 1, su: 1, ac: -1, sF: 1, sR: 1, L: 1, g: 1}},
+  refill: {n: 'Refill accumulator', h: 1, acc: 1, lv: 0, gate: 1, sol: 1, pump: 1, t: 'After a raise, the leveling valves close and hold the height. The pump keeps running and fills the accumulator for the next raise.', f: {suA: 1, suB: 1, po: 1, at: 1, ac: 1}},
+  hold: {n: '', hide: 1, h: 0, acc: 1, lv: 0, gate: 1, t: 'The leveling valves are closed and hold the truck at this height. The pump is off.'},
+  lower: {n: 'Lower to Lo', h: -1, acc: 1, lv: 1, gate: 1, t: 'The pump is off and the accumulator is closed. The leveling valves open, and the weight of the truck pushes fluid back to the reservoir. The level rises. Select Lo only when stopped. During lowering, the controller can pause the rear if it drops too quickly.', f: {suA: -1, at: -1, su: -1, rt: 1, r2: 1, sF: -1, sR: -1, L: -1, g: -1}}
+};
+let SY = '', AH = false, ST = 'straight', AC = 1, bead = 0; const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const CX = [84, 172, 264, 352], WH = ['front L','front R','rear L','rear R'], WN = ['front left','front right','rear left','rear right'];
+const PIPE = {suA: 'M68 132V162H172', suB: 'M172 162V120', po: 'M172 64V40H236', rt: 'M236 40V74', r2: 'M236 110V162H172', at: 'M236 40H340', su: 'M340 40V214H220V238', ac: 'M340 66H404V76', sF: 'M220 238H84V250', sR: 'M220 238H264V250', gF: 'M84 304H172', gR: 'M264 304H352'};
+CX.forEach((x, i) => { PIPE['c'+i] = i % 2 ? `M${x} 304V356` : `M${x} 274V356`; PIPE['h'+i] = `M${x+26} 367V400`; });
+const flowOf = id => id[0] === 'c' ? 'L' : id[0] === 'g' ? 'g' : id[0] === 'h' && id !== 'ht' ? 'L' : id;
+function dia() {
+  const el = (part, name, s) => `<g class="el" data-p="${part}" tabindex="0" role="button" aria-label="${name}">${s}</g>`, T = (x, y, s, c = '', a = 'start') => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+  const marks = Array.from({length: 16}, (_, k) => `<path d="M20 ${120-k*5.6}h${k % 5 ? 8 : 14}" stroke="var(--ink)"/>`).join('');
+  const valve = (id, x, y) => `<rect class="bx" x="${x-13}" y="${y-12}" width="26" height="24" rx="4"/><path id="${id}" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>`;
+  $('dia').innerHTML = `<svg viewBox="0 0 440 536" role="group" aria-label="AHC fluid circuit">` + Object.entries(PIPE).map(([k, d]) => `<path class="pi" id="p_${k}" d="${d}"/><path class="fl" id="f_${k}" d="${d}"/>`).join('') +
+    el('AHC fluid reservoir', 'Reservoir', `<rect class="fg" x="16" y="26" width="104" height="106" rx="8" style="fill:var(--panel)"/><rect id="lev" class="flo" x="17" width="102" y="60" height="71"/><rect class="nl" x="16" y="26" width="104" height="106" rx="8"/><rect class="bx" x="50" y="14" width="36" height="12" rx="3"/>${marks}`+T(68, 180, 'Reservoir', 'b', 'middle')) +
+    el('AHC pump and motor', 'Pump and motor', `<circle class="bx" cx="172" cy="92" r="28"/><g id="rot"><path d="M172 74v36M154 92h36" stroke="var(--ink)" stroke-width="3"/></g>`+T(172, 180, 'Pump', 'b', 'middle')) +
+    el('AHC fluid pressure sensor', 'Pressure sensor', `<circle class="bx" cx="172" cy="40" r="11"/>`+T(172, 44.5, 'P', 'b', 'middle')+T(172, 20, 'Pressure sensor', '', 'middle')) +
+    el('AHC pump and motor', 'Return valve, inside the pump unit', valve('v_rt', 236, 92)+T(254, 89, 'Return')+T(254, 104, 'valve')) +
+    el('AHC pump attenuator', 'Pump attenuator', `<path class="pi lo" id="p_atn" d="M288 40V52"/><rect class="fg" x="278" y="52" width="20" height="26" rx="5"/><rect class="nl" x="278" y="52" width="20" height="26" rx="5"/>`+T(288, 24, 'Attenuator', '', 'middle')) +
+    el('AHC height control accumulator', 'Height control accumulator', valve('v_sol', 404, 88)+`<rect class="fg" x="384" y="104" width="40" height="92"/><rect id="acf" class="fhi" x="384" y="104" width="40" height="40"/><rect id="acp" x="384" width="40" height="7" fill="var(--ink)"/><rect class="nl" x="384" y="100" width="40" height="96" rx="6"/>`+T(428, 212, 'Accumulator', 'b', 'end')+T(428, 56, 'Solenoid valve', '', 'end')) +
+    el('AHC control valve assembly', 'Control valve assembly', `<rect class="nl" x="52" y="226" width="334" height="112" rx="8" style="stroke-dasharray:5 4"/>`+T(196, 206, 'Control valve assembly', 'b', 'middle')+valve('v_l0', 84, 262)+valve('v_l1', 264, 262)+valve('v_g0', 128, 304)+valve('v_g1', 308, 304)+T(102, 259, 'Front leveling')+T(102, 274, 'valve')+T(282, 259, 'Rear leveling')+T(282, 274, 'valve')+T(128, 332, 'Gate valve', '', 'middle')+T(308, 332, 'Gate valve', '', 'middle')) +
+    CX.map((x, i) => el('AHC damping actuator, '+WH[i], 'Damping actuator, '+WN[i], `<rect class="bx" x="${x-36}" y="356" width="68" height="22" rx="4"/>`+T(x-2, 371.5, 'Damping', '', 'middle')) +
+      el('AHC globe, '+WH[i], 'Globe, '+WN[i], `<clipPath id="k${i}"><circle cx="${x-16}" cy="414" r="26"/></clipPath><rect x="${x-20}" y="376" width="8" height="14" class="fhi"/><g clip-path="url(#k${i})"><rect class="fg" x="${x-44}" y="386" width="58" height="56"/><rect class="fhi gl" x="${x-44}" y="386" width="58"/></g><circle class="nl" cx="${x-16}" cy="414" r="26"/>`) +
+      el((i < 2 ? 'Front' : 'Rear')+' shock absorber '+WH[i].slice(-1), 'Shock absorber, '+WN[i], `<rect class="rod" x="${x+23.5}" width="5" height="60" fill="var(--soft)"/><rect class="fhi cy" x="${x+17}" width="18" height="48"/><rect class="nl cz" x="${x+17}" width="18" height="48" rx="3"/><circle cx="${x+26}" cy="500" r="5" class="bx"/>`) +
+      T(x, 526, WN[i][0].toUpperCase()+WN[i].slice(1), 'b', 'middle')).join('') + T(2, 418, 'Globe')+T(436, 452, 'Shock', '', 'end')+T(436, 466, 'absorber', '', 'end') +
+    Object.keys(PIPE).map(k => `<path class="ar" id="a_${k}" d="M-6 -6L7 0L-6 6Z"/>`).join('') + '</svg>';
+  units();
+}
+const bar = (id, x, y, open, across) => $(id).setAttribute('d', (open !== !!across) ? `M${x} ${y-8}V${y+8}` : `M${x-8} ${y}H${x+8}`);      // line along the pipe = open, line across = closed
+function state(k) {
+  ST = k; if (!AH) return; const s = STATES[k], f = s.f || {}; $$('#st button').forEach(b => b.setAttribute('aria-pressed', b.value === k)); $('cap').textContent = s.t;
+  const hot2 = id => /^[chg]/.test(id) ? 1 : s.pump && ['po','at','su','ac','sF','sR','rt'].includes(id) ? 1 : 0;
+  for (const id in PIPE) {
+    const v = f[flowOf(id)] || 0; $('p_'+id).setAttribute('class', 'pi '+(hot2(id) ? 'hi' : 'lo')); $('f_'+id).classList.toggle('on', !!v); $('f_'+id).dataset.v = v;
+    const p = $('p_'+id), n = p.getTotalLength(), m = p.getPointAtLength(n*.5), q = p.getPointAtLength(n*.5+1), a = Math.atan2(q.y-m.y, q.x-m.x)*180/Math.PI+(v < 0 ? 180 : 0), r = $('a_'+id); r.classList.toggle('on', !!v && n > 20); r.setAttribute('transform', `translate(${m.x} ${m.y}) rotate(${a})`);
+  }
+  $('p_atn').setAttribute('class', 'pi '+(s.pump ? 'hi' : 'lo'));
+  bar('v_rt', 236, 92, !s.pump); bar('v_sol', 404, 88, !!s.sol); bar('v_l0', 84, 262, !!s.lv); bar('v_l1', 264, 262, !!s.lv); bar('v_g0', 128, 304, !!s.gate, true); bar('v_g1', 308, 304, !!s.gate, true); tints(); draw();
+}
+function levels() {
+  if (!AH) return;
+  const lv = 74-26*H+8*(1-AC), y = 131-lv; $('lev').setAttribute('y', y); $('lev').setAttribute('height', lv);
+  const a = 6+44*AC; $('acf').setAttribute('height', a); $('acp').setAttribute('y', 104+a);
+  $$('.gl').forEach((e, i) => { const q = (i < 2 ? .59 : .46)+.13*H; e.setAttribute('height', 2+52*q); }); const c = 408-9*H; $$('.cy').forEach(e => e.setAttribute('y', c)); $$('.cz').forEach(e => e.setAttribute('y', c)); $$('.rod').forEach(e => { e.setAttribute('y', c+42); e.setAttribute('height', 496-c-42); });
+  CX.forEach((x, i) => { $('p_h'+i).setAttribute('d', `M${x+26} 367V${c}`); $('f_h'+i).setAttribute('d', `M${x+26} 367V${c}`); });
+}
+// 3D view: other parts fade, the fluid parts take the color of their pressure, dots move along the lines
+const MAT = c => new THREE.MeshStandardMaterial({color: c, roughness: .45, metalness: .1, side: THREE.DoubleSide}), HI = MAT(0xc22b47), LO = MAT(0x2f86c9), FR = MAT(0x7d878d), SP = MAT(0x5f9e86);
+const MAP = {'AHC line, pump to attenuator': ['po','at'], 'AHC line, attenuator to accumulator': ['at','at'], 'AHC line, accumulator to control valve': ['su','su']}, KEEP = /^Frame side rail|crossmember|shock (absorber|top nut|lower (bolt|nut|bush|cushion)|upper cushion)|^Torsion bar|^Front lower arm bushing|^Lower arm pivot bolt|Rear (coil|follow) spring|spring (seat|insulator)|suspension arm|control (arm|rod)|link bracket|rod bracket|arm bracket|shock tower|stabilizer|bump stopper|Rear axle housing|Rear differential carrier|Steering knuckle|^Tie rod|^Steering gear$|^Front (drive shaft|differential)/;
+const GONE = ['Interior','Engine and engine bay'];
+function tints() { if (SY && !AH) return VW[SY].tints(); const s = STATES[ST]; parts.forEach(p => { if (p.d.asm !== A) { p.tint = (AH && wtint(p)) || (KEEP.test(p.d.part) ? colorOf(p.d.part) : null); if (AH) paint(p, p === sel); return; } if (!AH) { p.tint = null; return; } const n = p.d.part, h = /globe|pressure hose|line, (front|rear)|height control accumulator/.test(n) || (MAP[n] && s.pump); p.tint = MAP[n] || h ? (h ? HI : LO) : n === 'AHC fluid reservoir' ? LO : null; if (AH) paint(p, p === sel); }); }
+const beads = new THREE.InstancedMesh(new THREE.SphereGeometry(.011, 10, 8), new THREE.MeshBasicMaterial({color: 0xffffff}), 400); beads.frustumCulled = false; beads.count = 0; beads.visible = false; car.add(beads);
+const TR = Object.entries(LINES).map(([n, q]) => { const p = q.map(a => V(...a).multiplyScalar(.001)), d = [0]; for (let i = 1; i < p.length; i++) d.push(d[i-1]+p[i].distanceTo(p[i-1])); return {p, d, k: (MAP[n] || ['L'])[0] === 'po' ? 'at' : (MAP[n] || ['L'])[0]}; }), M4 = new THREE.Matrix4(), P3 = new THREE.Vector3();
+function run(dt) {
+  const f = STATES[ST].f; beads.visible = AH && !!f && !job; const s = STATES[ST], k = calm.matches ? 1 : 1-Math.exp(-dt/900); drive(dt);
+  if (Math.abs(AC-s.acc) > .002) { AC = ease(AC, s.acc, k); levels(); } if (SY && !AH) return VW[SY].run(dt); if (!AH) return;
+  if (!f) return; if (!calm.matches) bead += dt*.00032;
+  let c = 0; for (const t of TR) { const v = f[t.k]; if (!v) continue; const L = t.d.at(-1), g = .12; for (let u = ((bead*v) % g+g) % g; u < L && c < 400; u += g) { let i = 1; while (t.d[i] < u) i++; P3.lerpVectors(t.p[i-1], t.p[i], (u-t.d[i-1])/(t.d[i]-t.d[i-1])); beads.setMatrixAt(c++, M4.makeTranslation(P3)); } }
+  beads.count = c; beads.instanceMatrix.needsUpdate = true; draw();
+  $$('#dia .fl.on').forEach(e => { e.style.strokeDashoffset = -bead*120*e.dataset.v; }); if (s.pump && !calm.matches) $('rot').setAttribute('transform', `rotate(${bead*700 % 360} 172 92)`);
+}
+// pressure figure
+const P = {f: 5.7, r: 4.95}, GAS = {f: [400, 2.26], r: [500, 2.65]}, ATM = .101; let ht = 0;
+const gasOf = (k, left) => { const [v, p] = GAS[k]; return Math.min(v, v*left*(p+ATM)/(P[k]+ATM)); };
+function glo() {
+  const left = $('gas').value/100; $('gasv').textContent = Math.round(left*100)+'%'; const R = [['f', 92, 56, 'Front globe'], ['r', 236, 61, 'Rear globe']]; let s = '';
+  for (const [k, x, r, n] of R) {
+    const g = gasOf(k, left), V0 = GAS[k][0], fr = Math.max(.02, Math.min(.97, g/V0*(1-.22*ht))), a = h => (h*h*(3-2*h)); let lo = 0, hi = 1; for (let i = 0; i < 24; i++) { const m = (lo+hi)/2; a(m) < fr ? lo = m : hi = m; } const y = 88-r+2*r*lo;
+    s += `<clipPath id="q${k}"><circle cx="${x}" cy="88" r="${r}"/></clipPath><rect class="fhi" x="${x-7}" y="${84+r}" width="14" height="20"/><g clip-path="url(#q${k})"><rect class="fhi" x="${x-r}" y="${88-r}" width="${2*r}" height="${2*r}"/><path class="fg" d="M${x-r} ${88-r}H${x+r}V${y-5}Q${x} ${y+9} ${x-r} ${y-5}Z"/></g><circle class="nl" cx="${x}" cy="88" r="${r}"/><text x="${x}" y="16" text-anchor="middle" class="b">${n}</text>`;
+    const L = ht ? [ht > 0 ? 'Higher pressure' : 'Lower pressure', ht > 0 ? 'Gas space is smaller' : 'Gas space is larger'] : [`${P[k]} MPa (${Math.round(P[k]*145.038)} psi)`, `Gas ${Math.round(g)} cc, fluid ${Math.round(V0-g)} cc`]; L.forEach((t, i) => { s += `<text x="${x}" y="${186+i*16}" text-anchor="middle">${t}</text>`; });
+  }
+  const d = 12+22*left, mid = 86, yl = mid-(-ht)*d; s += `<rect class="flo" x="341" y="${yl}" width="78" height="${148-yl}"/><path d="M341 ${mid-d}h78M341 ${mid+d}h78" stroke="var(--ink)" stroke-dasharray="4 3"/><rect class="nl" x="340" y="28" width="80" height="121" rx="7"/><rect class="bx" x="366" y="19" width="28" height="9" rx="2"/><text x="380" y="12" text-anchor="middle" class="b">Reservoir</text><text x="334" y="${mid-d+4}" text-anchor="end">Lo</text><text x="334" y="${mid+d+4}" text-anchor="end">Hi</text><text x="380" y="186" text-anchor="middle">${['Highest level','Normal level','Lowest level'][ht+1]}</text><text x="380" y="202" text-anchor="middle">No high pressure</text>`;
+  $('glo').innerHTML = `<svg viewBox="0 0 440 210" role="img" aria-label="Gas and fluid in a front globe and a rear globe, and the reservoir level">${s}</svg>`;
+  $$('#ht button').forEach(b => b.setAttribute('aria-pressed', +b.value === ht));
+  $('gcap').textContent = left > .99 ? 'At fixed load, height and temperature, the full gas volume provides the most compliance. The displayed pressures illustrate normal height and are independent of the scan-tool check.' : `With ${Math.round(left*100)}% of the gas left, the pressure at N is the same, but the gas space is ${Math.round(left*100)}% as large. In this simplified model the gas spring is about ${(1/left).toFixed(1)} times as stiff, and the reservoir level changes less between Lo and Hi.`;
+}
+function initAhcChecks() {
+  const selector = $('cu');
+  let unit = +selector.value;
+  for (const id of ['cf','cr','ca','cb']) $(id).oninput = check;
+  selector.onchange = selector.oninput = () => {
+    const next = +selector.value;
+    if (next !== unit) for (const id of ['cf','cr']) {
+      const field = $(id);
+      if (!field.value.trim() || field.validity?.badInput) continue;
+      const value = +field.value * next / unit;
+      field.value = Number.isFinite(value) ? String(+value.toPrecision(12)) : '';
+    }
+    unit = next;
+    check();
+  };
+}
+// check with the readings of the owner
+function check() {
+  const u = +$('cu').value, out = [];
+  const read = id => {
+    const input = $(id);
+    if (input.validity?.badInput) return NaN;
+    return input.value.trim() === '' ? null : +input.value;
+  };
+  const f = read('cf'), r = read('cr'), a = read('ca'), b = read('cb');
+  const fmt = v => u === 1 ? v.toFixed(1)+' MPa' : (v*u).toFixed(1)+' psi';
+  const range = (lo, hi) => fmt(lo)+' to '+fmt(hi);
+  const valid = x => Number.isFinite(x) && x >= 0;
+  const between = (v, lo, hi) => valid(v) && v/u >= lo-1e-7 && v/u <= hi+1e-7;
+  const line = (ok, title, text) => {
+    const cls = ok === null ? '' : ok ? 'ok' : 'bad';
+    out.push('<li><b class="'+cls+'">'+title+'</b><br>'+text+'</li>');
+  };
+  const inFront = between(f, 6.4, 7.4), inRear = between(r, 5.6, 6.7);
+  if (f !== null) {
+    if (!valid(f) || f === 0) line(false, 'Check front reading', 'Verify the pressure unit, tester data and test conditions before continuing.');
+    else if (!inFront) line(false, 'Front outside inspection range', 'Expect '+range(6.4,7.4)+'. Confirm the units, load, sensor calibration and N to Lo to N cycle. Read the front pressure procedure before adjusting anything.');
+    else line(true, 'Front meets inspection range', 'Inspection range '+range(6.4,7.4)+'. '+(between(f,6.6,7.2) ? 'Also within the target after adjustment.' : 'The tighter range of '+range(6.6,7.2)+' applies after adjustment.'));
+  }
+  if (r !== null) {
+    if (!valid(r) || r === 0) line(false, 'Check rear reading', 'Use the rear test cycle with the fluid temperature sensor disconnected. Reconnect it afterward.');
+    else line(inRear, inRear ? 'Rear meets inspection range' : 'Rear outside inspection range', 'Expect '+range(5.6,6.7)+'. '+(inRear ? 'Confirm the sensor is reconnected and the four corners rise together.' : 'Verify the unit, test cycle, sensor and recent changes in load or equipment. Check the rear springs before considering replacement.'));
+  }
+  if (a !== null || b !== null) {
+    if ([a,b].some(v => v !== null && !valid(v))) line(false, 'Check reservoir readings', 'Enter two nonnegative graduations counted up from the same reference.');
+    else if (a === null || b === null) line(null, 'Second reading needed', 'Enter both Lo and Hi marks.');
+    else if (a < b) line(false, 'Recheck the reservoir', 'Lo normally gives the higher reading. Verify the sequence, counting direction and actual movement.');
+    else if (!inFront || !inRear) line(null, 'Globe result pending', 'Both neutral pressures must be checked and in range first. Repeat the Lo to Hi test after resolving any pressure fault.');
+    else {
+      const diff = Number((a-b).toFixed(10)), pass = diff >= 7;
+      line(pass, 'Lo minus Hi = '+diff+' marks', pass ? 'Meets the seven-mark minimum. This combined check cannot isolate a weak globe or predict remaining life.' : 'Below seven marks. Confirm actual travel, both neutral pressures and the 30-second delay. Toyota specifies replacing all four gas chambers after a valid failed test.');
+    }
+  }
+  $('cres').innerHTML = out.join('');
+}
+// repairs: s = parts to show, m = parts moved (back, outward, up in meters), o = parts that stay off after the step, b = all parts back on
+// Keep both seals on the neck as the actuator moves to the bench.
+const unit = (c, x, gap = 0) => {
+  const front = c.startsWith('front');
+  const moved = mm => [mm, .22 + mm*(front ? .2:.101), mm*(front ? .447:.439)];
+  return {
+    ['AHC damping actuator, '+c]: moved(0),
+    ['AHC bleeder plug, '+c]: moved(0),
+    ['AHC bleeder cap, '+c]: moved(0),
+    ['AHC globe O-ring, '+c]: moved(x-2*gap),
+    ['AHC globe backup ring, '+c]: moved(x-gap),
+    ['AHC globe, '+c]: moved(x)
+  };
+};
+// Separate the dust cover for visibility. The pressure screw stays in
+// the housing and the operating procedure never calls for removing it.
+const ahcBleeder = (corner, open=false) => {
+  const plug='AHC bleeder plug, '+corner, cap='AHC bleeder cap, '+corner;
+  return {s:[plug,cap],m:open?{[cap]:[0,0,-.022]}:{},eye:[.66,corner.endsWith(' R')?-.25:.25,-.59],close:.15};
+};
+const ahcShockJob = (front,c) => {
+  const axle=front?'Front':'Rear', side=c.slice(-1), corner=axle.toLowerCase()+' '+side,
+    shock=axle+' shock absorber '+side, upper=axle+' shock upper cushion '+side,
+    nut=axle+' shock top nut '+side, lower=axle+' shock lower cushion '+side,
+    eyeBush=axle+' shock lower bush '+side, bolt=axle+' shock lower bolt '+side,
+    armNut='Front shock lower nut '+side, handed=side==='L'?1:-1,
+    fromFront=[-1,.52*handed,-.08],
+    W=[axle+' wheel and tire '+side,axle+' wheel center cap '+side,axle+' hub nuts '+side],
+    shield=['Front wheelhouse shield, aft '+side,'Front wheelhouse shield, forward '+side],
+    clips='Front wheelhouse shield clips '+side, bleeder='AHC bleeder plug, '+corner,
+    hose='AHC pressure hose, '+corner, seal='AHC hose O-ring, '+corner, back='AHC hose backup ring, '+corner,
+    head=d=>front?[d*.08,-d*.16,d]:[-d*.32,-d*.5,d],
+    lifted={[hose]:head(.088),[seal]:head(.088),[back]:head(.088)},
+    spread={[hose]:head(.088),[seal]:head(.062),[back]:head(.041)},
+    aside=front?[.05,.25,-.17]:[-.085,.23,-.14],
+    onBench={[shock]:aside,[eyeBush]:aside},
+    eyeOut=[aside[0]-.125,aside[1],aside[2]-(front?0:.04)];
+  return [
+    {see:'OM60B63U',section:'Page 162, disable AHC before jacking',t:'Confirm the truck has hydraulic AHC. On firm level ground, unload and chock it. With everyone clear select N, let it settle, switch height control OFF and stop the engine. Prevent restart. Wait for all movement to stop.',s:['AHC height and damping switches']},
+    {...(front?{see:'RM000001ADW000X',section:'Step 1(a), sudden lowering caution'}:{see:'RM000001AEI000X',section:'Step 1(a), sudden lowering caution'}),t:'If using a shop jack, follow Toyota’s chock, parking brake and selector instructions. Secure the frame on stands at the specified points before touching the hydraulics. The body can drop suddenly. Keep clear of all pinch points. Wear eye protection and use a drain hose and catch container.',s:[shock,'AHC damping actuator, '+corner]},
+    {...(front?{see:'RM000001ADW000X',section:'Step 1(a), actuator hose and plug'}:{see:'RM000001AEI000X',section:'Step 1(a), actuator hose and plug'}),t:'Lift the cap from this corner’s damping actuator bleeder, leaving the tether attached. Secure the hose and slowly loosen the plug without removing it. Keep out of the fluid stream. The central accumulator can remain charged.',...ahcBleeder(corner,true)},
+    {...(front?{see:'RM000001ADW000X',section:'Step 1(b), closing torque'}:{see:'RM000001AEI000X',section:'Step 1(b), closing torque'}),t:'After the pressure falls and fluid stops draining, torque the bleeder to 8.3 N·m (73 in·lbf). Remove the hose and refit the cap. Stop if the plug is blocked or pressure release is uncertain. Never loosen a line to test it.',...ahcBleeder(corner)},
+    {...(front?{see:'RM000001ADW000X',section:'Step 2, front wheel'}:{see:'RM000001AEI000X',section:'Step 2, rear wheel'}),t:'With the frame secure, remove the wheel on the repair side.',m:Object.fromEntries(W.map(k=>[k,[0,.48,0]])),o:W},
+    ...(front ? [
+      {see:'RM000001ADV000X',section:'Component plate, clipped front fender apron',t:'Remove the clips securing the splash apron at the shock opening. Note their positions. Replace missing or damaged clips. Toyota’s illustration shows a removable cover here. Leave the welded fender apron in place.',m:{[clips]:[0,.12,0]},o:[clips]},
+      {see:'RM000001ADW000X',section:'Steps 3–4(a), apron and lower arm access',t:'Move the inner wheelhouse shields clear as needed for access. Keep the upper arm, height link and brake hose free. Support the lower arm separately without taking weight off the frame stands.',m:{[shield[0]]:[0,.25,.015],[shield[1]]:[0,.25,.015]},o:shield},
+      {see:'RM000001ADW000X',section:'Step 4(a), lower nut',t:'Support the front shock and the lower arm. Hold the lower bolt head and remove its nut. Leave the arm pivots, torsion bar and stabilizer link installed.',s:[armNut,bolt],m:{[armNut]:[.085,0,0]},o:[armNut],eye:[1,.6*handed,.08]},
+      {see:'RM000001ADW000X',section:'Step 4(a), lower bolt and eye',t:'Withdraw the through-bolt and washer. Free the lower eye from the arm while keeping the shock supported. Ease the support only enough to take the load off the bolt.',s:[bolt,eyeBush],m:{[bolt]:[-.132,0,0]},o:[bolt],eye:fromFront}
+    ] : [
+      {see:'RM000001AEI000X',section:'Step 3, rear axle support',t:'Use a separate jack to support the rear axle housing while the frame stays on stands. Control axle travel. Protect the left rear height sensor link, brake hoses and ABS leads from overextension.',s:['Rear axle housing','AHC height sensor, rear']},
+      {see:'RM000001AEI000X',section:'Step 4(a), discard the shock bolt',t:'Support the shock, remove the lower bolt and washer and slip the eye off the axle pin. Discard the bolt. Leave the adjacent suspension link bolt in place. The 150 N·m label on the drawing applies to the link.',m:{[bolt]:[-.084,0,-.027]},o:[bolt],s:[bolt,eyeBush],eye:fromFront}
+    ]),
+    {...(front?{see:'RM000001ADW000X',section:'Step 4(b), pressure hose'}:{see:'RM000001AEI000X',section:'Step 4(b), pressure hose'}),t:'Clean the upper fitting. Only after the corner is drained, remove the two flange bolts and lift the pressure hose off the stem. Keep the other end attached at the actuator. Support the hose without straining or twisting it.',m:lifted,v:[upper]},
+    {...(front?{see:'RM000001ADW000X',section:'Step 4(c), discard both seals'}:{see:'RM000001AEI000X',section:'Step 4(c), replace both seals'}),t:'Remove and discard the O-ring and backup ring from the hose end without scratching the gland. Cap both openings to keep out dirt. Keep steering, brake and other fluids away from AHC components.',m:spread,s:[seal,back],v:[seal,back],o:[hose,seal,back]},
+    {...(front?{see:'RM000001ADW000X',section:'Step 4(d), cushion counterhold'}:{see:'RM000001AEH000X',section:'Component plate, non-reusable stem nut'}),t:'Support the shock. Hold the cushion as shown in the removal figure, then remove the top nut.'+(front?'':' Discard the rear nut.'),m:{[nut]:head(.085)},o:[nut]},
+    {...(front?{see:'RM000001ADV000X',section:'Component plate, upper cushion and retainer'}:{see:'RM000001AEH000X',section:'Component plate, upper cushion and retainer'}),t:'Lift off the upper cushion and retainer. Record the tab and dish orientation. The model groups the retainer with its cushion.',m:{[upper]:head(.12)},o:[upper]},
+    {...(front?{see:'RM000001ADW000X',section:'Step 4(d–e), withdraw the shock'}:{see:'RM000001AEI000X',section:'Step 4(d–e), withdraw the shock'}),t:'Lower the shock clear of its mount with the lower cushion and retainer'+(front?'':'s')+' still on the stem. Do not let the suspension drop.',m:{...onBench,[lower]:aside}},
+    {...(front?{see:'RM000001ADU000X',section:'Step 1(a), resistance and noise'}:{see:'RM000001AEG000X',section:'Step 1(a), resistance and noise'}),t:'Remove the lower cushion and '+(front?'retainer':'both lower retainers')+'. Check the rubber, seats, rod and eye. On the bench, compress and extend the rod. Replace the shock for abnormal resistance or noise. Use qualified disposal for removed components.',m:{...onBench,[lower]:[aside[0],aside[1],aside[2]+.12]},o:[shock,lower,eyeBush]},
+    {...(front?{see:'RM000001DT1000X',section:'Step 1(a), optional bushing removal SSTs'}:{see:'RM000001AEF000X',section:'Step 1(a), optional bushing removal SSTs'}),t:'If the replacement shock comes with its bush installed, skip both press operations. For a separate bush replacement, support the eye as shown in Toyota’s '+axle.toLowerCase()+' bush illustration. Press the old bush out using SST 09710-14013 (09710-00061), 09710-28012 (09710-07031) and 09950-70010 (09951-07100).',m:{[shock]:aside,[eyeBush]:eyeOut},s:[eyeBush],v:[eyeBush]},
+    {...(front?{see:'RM000001DT1000X',section:'Step 2(a), new bushing and press setup'}:{see:'RM000001AEF000X',section:'Step 2(a), new bushing and press setup'}),t:'For a separate bush replacement only, use the installation arrangement of the same press tools to seat a NEW bush. Check that it is straight and the eye is undamaged. Keep press loads off the shock rod.',m:onBench,s:[eyeBush],v:[eyeBush]},
+    {...(front?{see:'RM000001ADV000X',section:'Component plate, lower cushion and retainer'}:{see:'RM000001AEH000X',section:'Component plate, lower cushion between two retainers'}),t:(front?'Fit the lower retainer and cushion to the stem below the tower.':'Below the frame mount, fit the lower retainer, cushion and second retainer on the stem in the illustrated order.')+' Support the shock in the mount without trapping the rubber.',r:[shock,eyeBush,lower],s:[shock,eyeBush,lower]},
+    {...(front?{see:'RM000001ADW000X',section:'Step 4(d), counterhold and stem nut torque'}:{see:'RM000001AEH000X',section:'Component plate, new upper nut and torque'}),t:'Locate the upper retainer and cushion over the mount, respecting the tab and flats. Hold the cushion and '+(front?'tighten the stem nut to 78 N·m.':'tighten a new stem nut to 68 N·m.'),r:[upper,nut],s:[upper,nut]},
+    {...(front?{see:'RM000001ADV000X',section:'Component plate, new pressure hose seals'}:{see:'RM000001AEH000X',section:'Component plate, new pressure hose seals'}),t:'Remove the protective caps and verify clean sealing faces. Fit a fresh O-ring above a fresh backup ring inside the pressure hose end. Check for seals already fitted. Keep the rings untwisted and free of cuts.',m:spread,s:[seal,back],v:[seal,back]},
+    {...(front?{see:'RM000001ADW000X',section:'Step 4(b), two hose bolts and torque'}:{see:'RM000001AEI000X',section:'Step 4(b), two hose bolts and torque'}),t:'Seat the hose flange squarely without pinching the seals. Start both bolts, then tighten to 18 N·m (13 ft·lbf). Verify the hose is clear through suspension travel.',r:[hose,back,seal],s:[hose,seal,back],v:[upper]},
+    ...(front ? [
+      {see:'RM000001ADV000X',section:'Component plate, lower eye and through-bolt',t:'Align the lower eye with the arm and seat the through-bolt with its washer. Keep the height link and brake hose clear. Match the removed hardware and confirm any factory thread treatment.',r:[bolt],s:[bolt,eyeBush],eye:fromFront},
+      {see:'RM000001ADW000X',section:'Step 4(a), lower mounting torque',t:'Fit the lower nut. Counterhold the bolt and tighten the nut to 135 N·m. Verify the eye is seated. Release the extra arm support carefully.',r:[armNut],s:[bolt,armNut],eye:[1,.6*handed,.08]},
+      {see:'RM000001ADW000X',section:'Step 3, refit the apron in reverse order',t:'Refit the splash shields in their original positions. Reinstall all retainers. Verify clearance to the shock hose and moving parts.',s:[...shield,clips],r:[...shield,clips]}
+    ] : [
+      {see:'RM000001AEI000X',section:'Step 4(a), new bolt and delayed tightening',t:'Guide the eye onto the axle mounting pin. Adjust the axle support for alignment. Start a NEW bolt with washer. Leave final tightening until the suspension is stabilized. Clear the brake hoses, wiring and rear height link before unloading the jack.',r:[bolt],s:[bolt,eyeBush],eye:fromFront}
+    ]),
+    {...(front?{see:'RM000001ADW000X',section:'Step 2, wheel torque'}:{see:'RM000001AEI000X',section:'Step 2, wheel torque'}),t:'Install the wheel and snug the nuts in a star. Lower safely, secure the vehicle and tighten in a star to 131 N·m (97 ft·lbf). With the engine still stopped, fill the AHC reservoir with Toyota suspension fluid AHC 08886-01805 before startup. Keep the pump supplied throughout bleeding.',r:W,s:[W[0],W[2],'AHC fluid reservoir'],v:['AHC fluid reservoir']},
+    {see:'RM000001DW9001X',section:'Steps 1–2, fill before starting and bleed',t:'With the truck on its wheels, doors closed and people clear, complete Bleed the system. Wait for the pump to stop at N before each shutdown. Secure the frame again before opening any actuator bleeder. Verify the running level at normal temperature, unloaded at N.',s:['AHC fluid reservoir','AHC pump and motor']},
+    ...(!front?[{see:'RM000001AEI000X',section:'Step 4(a), lower bolt after stabilization',t:'Once the suspension is stabilized at normal ride height, secure the vehicle on a wheel-supported lift, disable AHC and stop the engine. Keep the suspension loaded. Torque the new lower bolt to 98 N·m (72 ft·lbf). Do this before driving.',s:[bolt,eyeBush],eye:fromFront}]:[]),
+    {...(front?{see:'RM000001ADT000X',section:'Installation hint, bleed and leak check'}:{see:'RM000001AEE000X',section:'Installation hint, bleed and leak check'}),t:'Clear the vehicle and restore normal AHC operation. Inspect all opened connections for leaks without touching a pressurized line. Recheck hose routing, ride height, running level, warning lamps and all fasteners. Resolve any fault before driving.',s:[shock,hose,bleeder],v:[upper]}
+  ];
+};
+function ahcReservoirJob() {
+  const tank='AHC fluid reservoir', cap='AHC reservoir cap and cover',
+        screen='AHC reservoir strainer', seal='AHC reservoir grommet',
+        upper='AHC reservoir bracket', base='AHC pump bracket', pump='AHC pump and motor',
+        press='AHC fluid pressure sensor', temp='AHC fluid temperature sensor',
+        line='AHC line, pump to attenuator', drain='AHC bleeder plug, accumulator',
+        unit=[tank,cap,screen,seal,upper,base,pump,press,temp], top=[tank,cap,screen,seal],
+        whole=[-.16,-.12,.24], side=[-.24,-.30,.14], aside=[-.14,-.14,.46],
+        clear=[-.16,-.42,.32], apart=[-.43,-.12,.45], open=[-.14,-.14,.61],
+        desk=(cite,t,s,offsets={},eye=[-.7,.53,.44])=>({
+          ...cite,t,s,eye,m:Object.fromEntries(unit.map(k=>[k,offsets[k] || whole])),o:unit
+        }),
+        free={[base]:side}, lifted={...free,...Object.fromEntries(top.map(k=>[k,aside]))},
+        uncapped={...lifted,[cap]:open},
+        stripped={...uncapped,[screen]:[-.37,-.14,.59],[seal]:apart},
+        bare={...stripped,[upper]:clear};
+  return [
+    {see:'RM000001DU8000X',section:'Plate 2, reservoir and new grommet',t:'For trucks with factory AHC. Identify the reservoir on the right inner fender above the pump and motor. Verify the fault, replacement tank and new grommet. Have clean plugs, drain equipment, Toyota suspension fluid AHC and a Toyota-capable tester ready.',s:[tank,pump,seal],eye:[-.6,.7,.5]},
+    {see:'RM0000018UP000X',section:'Step 3, separate transmission and parking brake setup for jacking',t:'Record codes and settings. On firm level ground secure in P with parking brake applied. Chock, disable height control and switch off. Wait for movement to stop. For a shop jack use step 3 of the lift article, including chocks before parking brake release and transmission N. Secure the frame before reaching underneath.',s:['AHC height and damping switches','AHC height control accumulator']},
+    {see:'RM0000018UO000X',section:'Step 2, negative cable and 90-second wait',t:'Isolate battery negative and wait at least 90 seconds before disassembly. Wear eye protection. In “Release the pressure” follow the central accumulator branch for the pump. AHC OFF and battery isolation leave stored pressure in the system.',s:['Negative battery cable',drain],v:['Negative battery cable']},
+    {see:'RM000001DU9000X',section:'Step 1(a–b), accumulator drain and closing torque',t:'Confirm that the central accumulator drained through its hose and flow stopped. Tighten that bleeder to 6.9 N·m (61 in·lbf) and restore its cap. If it did not drain, stop and get specialist help. Never open a line to check for pressure. The corners and gas chambers can remain charged.',...ahcBleeder('accumulator')},
+    {see:'RM000001DU9000X',section:'Step 2, connectors',t:'Clean around the pump and set up a catch pan. Identify and unplug the pump motor A49, pressure sensor F20 and temperature sensor T24. Release the harness retainers and protect the plugs from fluid.',s:[pump,press,temp],eye:[-.5,.91,.22]},
+    {see:'RM000001DU9000X',section:'Step 3(a), pump line and flare SST',t:'Only after successful pressure release, support the rigid line, free its support as required and disconnect the pump flare with SST 09023-00100. Stop for any sign of residual pressure. Plug the open line and port immediately and keep the metal tube in shape.',s:[pump,line],v:[pump,press]},
+    desk({see:'RM000001DU9000X',section:'Step 4(a), complete assembly'},'Support the complete unit upright. Remove the body mounting bolt and three nuts and lift the pump, reservoir and lower bracket together. Catch residual fluid. Secure the assembly on a clean bench. The next views retain its installed orientation.',[base,pump,tank]),
+    desk({see:'RM000001DU9000X',section:'Step 4(b), pump-to-bracket hardware'},'Mark the lower mounts. Remove the single bolt, collar, cushion and two nuts to separate the pump from its lower bracket. Retain the hardware by position. Use plate 1 for the cushions and separate support stay.',[base,pump],free),
+    desk({see:'RM000001DU9000X',section:'Step 4(c–d), holders and support'},'Remove both holders, cushions and cushion bolts from the pump as shown. Remove the remaining bolt and support bracket. Keep these parts separate from the thin reservoir bracket directly under the tank.',[base,pump],free),
+    desk({see:'RM000001DUA000X',section:'Step 1(a), two tank bolts'},'Support the tank. Remove its two horizontal bolts, one at each end of the base. Pull the reservoir straight off the housing. Catch the remaining fluid and protect the pump intake. Check whether the grommet stayed in the tank or on the housing.',[pump,tank,seal],lifted),
+    desk({see:'RM000001DUA000X',section:'Step 1(b–c), cap and cover'},'Insert a flat screwdriver into the cover slit only far enough to engage the cap. Turn the cover and cap together in the removal direction shown in §1. Lift them out and separate the cover from the cap.',[cap,tank],uncapped,[-.65,-.62,.72]),
+    desk({see:'RM000001DUA000X',section:'Step 1(d), strainer and grommet'},'Remove the strainer and the old grommet. Discard the grommet. Inspect the screen, outlet, cap and tank for contamination or damage. Do not let dirt enter the pump. Investigate any debris before refilling.',[screen,seal,tank],stripped),
+    desk({see:'RM000001DUA000X',section:'Step 2(a–b), tank bracket and cushions'},'Remove the two vertical bolts of the upper reservoir bracket and lift it from the housing. Remove and inspect all three cushions. Stop here for reservoir service. Leave the pump, cover and sensors assembled.',[upper,pump],bare),
+    desk({see:'RM000001DUB000X',section:'Step 8(a–b), bracket bolts and torque'},'Fit three serviceable cushions to the upper reservoir bracket. Orient it over the housing as shown on plate 2. Tighten its two bolts to 12 N·m. This is the bracket setting.',[upper,pump],stripped),
+    desk({see:'RM000001DUB000X',section:'Step 9(a–d), new grommet, strainer, cap and cover'},'Seat one new grommet in the clean reservoir outlet. Fit the strainer at the neck. Join the cover to the cap, engage both through the slit and turn them together to install. Keep the tank upright.',[tank,seal,screen,cap],lifted),
+    desk({see:'RM000001DUB000X',section:'Step 9(e), tank bolt torque'},'Uncover the pump intake and check the seal position. Lower the tank squarely onto its cushions, seating the grommet without folding it. Install the two side bolts and tighten to 6.9 N·m (61 in·lbf).',[tank,upper,seal],free),
+    desk({see:'RM000001DU9000X',section:'Step 4(c–d), cushion bolts and stay torque'},'Refit the single support bracket and bolt at 5.5 N·m (48 in·lbf). Refit both holders, cushions and cushion bolts in their marked positions. Tighten the cushion bolts to 6.9 N·m (61 in·lbf).',[base,pump],free),
+    desk({see:'RM000001DU9000X',section:'Step 4(b), bracket torque'},'Align the pump with the lower mounting bracket. Refit the cushion and collar, single mounting bolt and two nuts in the original positions. Tighten these pump-to-bracket fasteners to 5.5 N·m (48 in·lbf).',[base,pump]),
+    {see:'RM000001DU9000X',section:'Step 4(a), body fastener torque',t:'Lower the complete assembly into its body mounts. Start the one bolt and three nuts by hand, then tighten them to 18 N·m (13 ft·lbf). Check that no line or harness is trapped.',s:[base,pump],r:unit},
+    {see:'RM000001DU9000X',section:'Steps 2–3(a), flare SST, torque and connectors',t:'Remove the plugs, align the flare without bending the pipe and start the nut by hand. Use SST 09023-00100 as illustrated at 15 N·m (11 ft·lbf). Restore the line support and verify clearance. Reconnect all three electrical plugs and secure the harness.',s:[pump,line,press,temp],v:[pump,press,temp]},
+    {see:'RM000001DW9001X',section:'Step 1(a), refill before starting',t:'With the engine stopped, fill with Toyota suspension fluid AHC 08886-01805 through the strainer and secure the cap. Never start with the reservoir empty. Account for all covers, tools and plugs, then safely return the truck to its wheels.',s:[tank,cap,screen]},
+    {see:'RM000001DW9001X',section:'Step 2(a–i), pump recovery notice and bleed',t:'With ignition off reconnect battery negative. Perform the required initialization. Keep the suspension clear, close all doors and the tailgate, enable AHC and complete “Bleed the system”. Follow its limited tester recovery only if air prevents operation after filling.',s:['Negative battery cable',tank,'AHC height and damping switches'],v:['Negative battery cable']},
+    {see:'RM000001DW8002X',section:'Steps 1–2 and 11(a), running level, operation and leaks',t:'Verify the running level with the unloaded truck level at N near 20 °C. Check normal height response, warning lamps and codes. Inspect all disturbed joints from a safe distance. Stop for leaks, pump noise, falling level or a fault. Release pressure again before any hydraulic correction.',s:[tank,pump,press],eye:[-.4,.86,.38]}
+  ];
+}
+const ahcTorsionJob = (c='front L') => {
+  const hand=c.slice(-1), sign=hand==='L'?1:-1,
+    on=n=>n+' '+hand, t=n=>on('Torsion bar '+n),
+    spring=t('spring'), anchor=t('anchor arm'), torque=t('torque arm'),
+    nuts=t('torque arm nuts'), shaft=t('torque arm bolt'),
+    bolt=t('adjusting bolt'), swivel=t('anchor swivel'), seat=t('adjusting seat'),
+    guard=['Engine under cover No.2','Engine under cover No.3'],
+    wheel=['Front wheel and tire','Front hub nuts','Front wheel center cap'].map(on),
+    switches='AHC height and damping switches', both=['Torsion bar adjusting bolt L','Torsion bar adjusting bolt R'],
+    fwd=[-.88,-.45*sign,-.52], rear=[.8,.25*sign,-.52], below=[-.31,-.35*sign,-.93],
+    along=d=>[.98946*d,.12711*d,.06931*d],
+    offset=(group,v)=>Object.fromEntries(group.map(k=>[k,v])),
+    ref=(see,section,t,s,other={})=>({see,section,t,s,...other}),
+    out='RM000001ADZ000X', back='RM000001ADX000X', height='RM000001DWA000X',
+    guardRef='RM000000PXQ002X', skid='RM000001A55000X';
+  return [
+    ref('RM000001ADY000X','Component plate','For a stock AHC truck, verify the correct bar by VIN, equipment and side. A loaded spring can turn the rear anchor arm violently. Use a shop with frame stands, an AHC-capable tester and alignment equipment. Keep the hydraulic system closed.',[spring,torque,anchor],{eye:below}),
+    ref('OM60B63U','Active height control, pp. 158–165','Unload and chock on firm level ground. Clear the truck, settle the suspension at N, disable height control and stop the engine. Prevent restart and wait for all motion to stop. Neither the OFF switch nor a hydraulic jack can support the truck safely.',[switches]),
+    ref('RM0000018UP000X','Steps 1 and 3, support diagram','Chock both sides of the rear wheels. Use the illustrated front jack and stand points. Observe Toyota’s N and parking brake release directions during jacking. Secure the frame on stands and verify stability before working underneath. Keep the lower arms clear to droop.',[on('Frame side rail'),on('Front lower suspension arm')],{eye:fwd}),
+    ref(out,'Step 1','Remove the selected front wheel. Control access to the work area and leave the suspension links and shocks connected.',wheel,{m:offset(wheel,[0,.44,0]),o:wheel}),
+    ref(out,'Step 2','Match the rear engine guard to the component drawing. With the frame supported independently, support the guard, remove its fasteners and lower it. The drain door can stay attached. Keep the front jack point intact.',guard,{m:offset(guard,[0,0,-.21]),o:guard,eye:below}),
+    ref(out,'Step 3(a), both spline joints','Mark each spline joint before loosening anything. Mark the bar to the forward torque arm and to the rear anchor arm. Preserve side and orientation. If the bar is broken, seized or already displaced, stop for a specialist assessment.',[spring,torque,anchor],{eye:below}),
+    ref(out,'Step 3(b), dimension A','Record loaded dimension A on the selected side, from the end of the adjusting bolt head to the frame datum exactly as shown. Do not measure exposed threads or scale the model. Wear eye protection and stay out of the swing path.',[anchor,bolt],{v:[bolt],eye:fwd,close:.32}),
+    ref(out,'Step 3(c), dimension B','Control the anchor and stay out of its path. Gradually back off the adjusting bolt until all spring load is gone. Record B in the released position using Toyota’s drawing. The model shows the installed angle. If load remains or is uncertain, stop. Never force or cut the bolt.',[anchor,bolt,seat,swivel],{v:[bolt],eye:fwd,close:.32}),
+    ref(out,'Step 3(d)','Only after complete unloading, support the loose pieces and remove the adjusting bolt. Preserve the direction of the swivel and curved lower seat. Leave the transverse support bolted in place.',[bolt],{m:{[bolt]:[0,0,-.175]},o:[bolt],eye:fwd,close:.29}),
+    ref(out,'Step 3(d), swivel and seat','Remove the threaded swivel and the lower adjusting seat. Note how the end grooves seat in the support and the curved face engages the arm. Keep these pieces with their own side.',[swivel,seat],{m:{[swivel]:[-.109,0,-.007],[seat]:[0,0,-.06]},o:[swivel,seat],eye:below,close:.34}),
+    ref(out,'Step 3(e)','Support the length of the unloaded bar and withdraw it with the rear anchor arm. Protect the splines and nearby pipes. The installed view does not show the change in arm angle as spring load comes off.',[spring,anchor],{o:[spring,anchor],eye:below}),
+    ref(out,'Step 3(f)','Separate the rear anchor from the bar on the bench. Preserve both marks for reuse. Check the splines, arms and adjuster hardware for damage. Resolve wear, corrosion or damaged threads before refitting.',[spring,anchor],{m:{[spring]:[0,.06,-.28],[anchor]:[.095,.072,-.273]},v:[anchor],eye:rear,close:.31,original:true}),
+    ref(out,'Step 4(a)','To remove the forward torque arm, take off both nuts and withdraw the long through-bolt. The short bolt stays captured in the lower arm. Leave the larger lower-arm pivot bolt alone.',[nuts,shaft],{m:{[nuts]:along(.048),[shaft]:along(-.134)},o:[nuts,shaft],v:[torque],eye:rear,close:.42}),
+    ref(out,'Step 4(a), torque arm','Remove the torque arm from the lower arm. Note which ear accepts the long bolt and which fits on the retained short bolt. Keep the ball joint and lower-arm pivots assembled.',[torque],{m:{[torque]:along(.079)},o:[torque],eye:rear,close:.33}),
+    ref(back,'Step 1(a)','Fit the torque arm over the retained bolt and install the long bolt and both nuts. Tighten both nuts to 225 N·m (166 ft·lbf). This setting applies only to this joint. The rear adjusting bolt is set by measurement.',[torque,nuts,shaft],{r:[torque,nuts,shaft],eye:rear,close:.33}),
+    ref(back,'Step 2, side marks and grease','Locate the L or R and arrow on the rear end. Confirm the vehicle side before assembly. Lightly coat the splines with multipurpose grease. The letters identify sides. They do not replace the matchmarks for a reused spring.',[spring],{m:{[spring]:[0,.06,-.28],[anchor]:[.12,.075,-.272]},v:[anchor],eye:rear,close:.48,original:true}),
+    ref(back,'Step 2(a)(1–3) or 2(b)(1–3)','For a new bar fit its anchor. For a reused bar restore the exact marks at both ends. Fit the bar and rear anchor together into the front torque arm. Confirm full engagement at both ends before loading.',[spring,anchor,torque],{r:[spring,anchor],eye:below}),
+    ref(back,'Step 2(a)(4–5) and 2(b)','Seat the adjuster under the anchor arm and locate the swivel in the support. Start the bolt by hand with the spring unloaded. For a new bar, check the bolt end is close to the recorded B. If the index or baseline cannot be established, stop and verify with Toyota.',[seat,swivel,bolt],{r:[seat,swivel,bolt],eye:below,close:.28}),
+    ref(back,'Step 2(a)(6) and 2(b)(4)','Load gradually with everyone clear. Restore the recorded A on a reused bar. On a new bar Toyota gives initial reference A of 8–25 mm on the left and 2–18 mm on the right. Use the drawing and check final ride height and pressure after settling.',[bolt,anchor],{v:[bolt],eye:fwd,close:.32}),
+    ref(guardRef,'First plate, rear engine under cover','Refit the guard. The illustrated eight original rear-cover bolts take 29 N·m (21 ft·lbf). Confirm the mounting pattern. This value does not apply to the small drain door or aftermarket plates.',guard,{r:guard,eye:below}),
+    ref(back,'Steps 3–4','Seat the wheel, start the nuts by hand and snug in a cross pattern. Clear the area. Keep rear wheels chocked front and back. Lower safely and secure in P with parking brake applied. Tighten in a cross pattern to 131 N·m (97 ft·lbf). Refit the center cap.',wheel,{r:wheel,eye:[-.36,sign,.1]}),
+    ref(height,'Steps 1 and 3(a–c)','Clear the truck. Restore AHC and let the suspension settle. Use Adjust the front pressure on level ground, full fuel, no occupants or cargo, engine bay 10–50 °C. Check sensor height first. At N with ignition OFF, the left-right height difference must be under 10 mm.',both,{eye:below}),
+    ref(height,'Step 3(d–h), final adjustment','Use the tester method in Adjust the front pressure. Cycle N to Lo to N, stop the engine and read the estimate. After adjustment the target is 6.9 ± 0.3 MPa. Adjust only with ignition OFF, recheck side balance and verify the running fluid level at N.',both,{eye:below}),
+    ref('RM000001ADP000X','Steps 1–7, front alignment','Have a shop verify and adjust front alignment after ride height stabilizes. Toyota’s general alignment setup and AHC neutral setup use different height values. Confirm the applicable setup before adjusting the cams or tie rods.',[on('Front upper suspension arm'),on('Tie rod end')]),
+    ref(skid,'Steps 1, 4 and 5','If alignment was adjusted, clear the VSC zero point with the Toyota tester. With the steering straight, selector in P, engine stopped and ignition ON, enter test mode. Hold stationary on a surface sloping less than 1° for at least two seconds.', ['Diagnostic connector (DLC3)','Yaw rate and deceleration sensor']),
+    ref(skid,'Step 5(e–f)','For that calibration verify VSC TRAC blinks, then turn the ignition off. If it fails, diagnose and repeat from clearing. In all cases verify normal warning lights, steering, height control and all fasteners before driving.', ['Combination meter'])
+  ];
+};
+
+const JA = {
+  'Release the pressure': c => [
+    {see:'RM000001FX3000X',section:'Height control accumulator and damping actuator, separate bleeder plugs',t:'Identify the unit in Toyota’s removal article. Choose either the corner drain or the central accumulator drain below. Opening one plug leaves pressure elsewhere. The damping actuators are on the frame rails, away from the wheels.',s:['AHC damping actuator, '+c,'AHC height control accumulator']},
+    {see:'OM60B63U',section:'Page 162, turning AHC off before jacking',t:'On firm level ground chock the wheels. Switch AHC off, stop the engine and prevent restart. Wait for all movement to stop. Support the frame securely before reaching underneath. Keep clear of pinch points and wear eye protection. AHC OFF leaves the fluid pressurized.',s:['AHC bleeder plug, '+c,'AHC bleeder plug, accumulator']},
+    {see:'RM000001DUH000X',section:'Step 1(a), actuator bleeder and sudden lowering caution',t:'Corner branch for the shock or damping actuator. Lift the cap, leaving its tether attached. Secure a drain hose to the nipple and lead it to a container. Crack the plug carefully. Fluid can jet out and the body can drop suddenly. Do not remove the plug.',...ahcBleeder(c,true)},
+    {see:'RM000001DUH000X',section:'Step 1(b), drain completion and actuator plug',t:'When pressure has fallen and flow ends, tighten this actuator bleeder to 8.3 N·m, remove the hose and refit the cap. If no fluid comes out or the plug is damaged, stop. A blockage can trap pressure. For corner service skip the central drain.',...ahcBleeder(c)},
+    {see:'RM000001DU1000X',section:'Step 1(a–b), accumulator bleeder',t:'Central branch for pump, attenuator or height control accumulator removal. With the frame supported and power off, lift the central cap and secure a hose and container. Open the plug carefully without removing it. After pressure falls and flow stops, tighten to 6.9 N·m. Remove the hose and refit the cap.',...ahcBleeder('accumulator',true)},
+    {see:'RM000001DU1000X',section:'Steps 1–2, accumulator drain and separate actuator removal',t:'If the accumulator bleeder will not drain, stop and seek specialist service. Never loosen a pipe to test for pressure. Removing the central accumulator also requires the actuator removal sequence with its own drain. Gas stays pressurized inside the components.',s:['AHC height control accumulator','AHC bleeder plug, accumulator']},
+    {see:'RM000001DW9001X',section:'Steps 1–2, refill and bleed',t:'Continue only with the matching removal article. After refitting, fill before starting, bleed the AHC system, verify the running level at N and check for leaks before returning to service.',s:['AHC fluid reservoir']}
+  ],
+  'Replace a globe': c => [
+    {see:'RM000001DUI000X',section:'Step 1(a–d), conditions and 30-second Hi delay',t:'Verify both neutral pressures first. Test unloaded with a full fuel tank, engine running and everyone clear. Record the reservoir at Lo, then 30 seconds after Hi stays lit. A valid drop below seven graduations calls for all four gas chambers. Front and rear differ.',s:WH.map(w=>'AHC globe, '+w)},
+    {see:'RM000001DUH000X',section:'Step 1(a), sudden lowering caution',t:'Chock the wheels on level ground. Switch AHC off, stop the engine and prevent restart. Wait for motion to end. Support the frame on stands and stay out of the drop path. Use eye protection and a catch container.',s:['AHC damping actuator, '+c]},
+    {see:'RM000001DUH000X',section:'Step 1(a–b), actuator drain',t:'Lift the cap, secure a hose to the actuator bleeder and slowly loosen it. Expect high pressure and sudden lowering. Once pressure falls and draining ends, tighten to 8.3 N·m, remove the hose and refit the cap. If flow is blocked or pressure is uncertain, stop.',...ahcBleeder(c,true)},
+    {see:'RM000001DUH000X',section:'Step 2(a), cover',t:'Remove the two guard bolts and the actuator cover.',m:{['AHC actuator cover, '+c]:[0,.18,0]},o:['AHC actuator cover, '+c]},
+    {see:'RM000001DUH000X',section:'Step 3, actuator connector',t:'Unplug the electrical connector and identify the inlet tube and the outlet hose to the shock. Keep both clean.',s:['AHC damping actuator, '+c]},
+    {see:'RM000001DUH000X',section:'Step 4(a), two lines',t:'Disconnect the two lines at the actuator and protect their openings from dirt. The hose flange at the shock can stay assembled.',v:['AHC damping actuator, '+c],m:{['AHC line, '+c]:[0,.05,.1],['AHC pressure hose, '+c]:[0,.05,.1]},o:['AHC line, '+c,'AHC pressure hose, '+c]},
+    {see:'RM000001DUH000X',section:'Step 4(b), actuator mounting',t:'Support the unit and remove one nut and two bolts. Take the actuator and globe to the bench as one assembly.',m:unit(c,0)},
+    {see:'RM000001DUE000X',section:'Step 1(a–b), vise and special tool',t:'Secure the actuator in a vise as shown. Use SST 09922-10010 to remove the globe. The nitrogen side remains charged. Keep away from heat and do not open or puncture the shell.',s:['AHC globe, '+c],m:unit(c,.135)},
+    {see:'RM000001DUE000X',section:'Steps 1(c) and 2(a–b), two new seals',t:'Discard the old seals. Fit a new backup ring toward the globe shoulder and a new O-ring toward the actuator. Check for factory-installed seals first. Protect the O-ring from cuts and coat it with suspension fluid AHC.',s:['AHC globe O-ring, '+c,'AHC globe backup ring, '+c],m:unit(c,.135,.036)},
+    {see:'RM000001DUE000X',section:'Step 2(c), SST direction and 345 mm wrench',t:'Install the globe with SST 09922-10010 in the direction shown in the replacement article. With the specified 345 mm torque wrench, set 25 N·m. The parts plate lists 90 N·m at the joint. Never apply that setting through this SST. Stop if the setup differs.',m:unit(c,0),s:['AHC globe, '+c]},
+    {see:'RM000001DUH000X',section:'Step 4(b), mounting torque on refit',t:'Refit the assembly with its nut and two bolts. Tighten to 29 N·m.',s:['AHC damping actuator, '+c]},
+    {see:'RM000001DUH000X',section:'Steps 3 and 4(a), inlet and outlet torques',t:'Reconnect the inlet tube at 15 N·m and the outlet hose to the shock at 44 N·m, both at the actuator. Ensure both seat correctly and reconnect the electrical plug.',r:['AHC line, '+c,'AHC pressure hose, '+c],s:['AHC line, '+c,'AHC pressure hose, '+c],v:['AHC damping actuator, '+c]},
+    {see:'RM000001DUH000X',section:'Steps 1 and 2(a), drain and cover torque',t:'Reinstall the guard with its two bolts at 28 N·m. Repeat for each required corner with its own pressure drain.',s:['AHC actuator cover, '+c],b:1},
+    {see:'RM000001DUD000X',section:'Installation hint, refill, bleed and leak check',t:'Once all lines are secured, fill the reservoir with suspension fluid AHC before starting. Complete Bleed the system. Check for leakage, normal travel and the running level at N before driving.',s:['AHC fluid reservoir']}
+  ],
+  'Bleed the system': (c='front L') => [
+    {see:'RM000001DW9001X',section:'Step 1(a), fluid and no-start notice',t:'Secure the truck unloaded on level ground. Keep everyone clear of the suspension. With the engine stopped, fill the reservoir with Toyota suspension fluid AHC 08886-01805 before startup. Never run the pump dry.',s:['AHC fluid reservoir']},
+    {see:'RM000001DW9001X',section:'Opening notice and step 2(a–b), select N',t:'With the truck back on its wheels, all doors and tailgate closed and AHC enabled, start the engine and select N. Wait for adjustment to finish and the pump to stop.',s:['AHC height and damping switches','AHC pump and motor']},
+    {see:'RM000001DW9001X',section:'Step 2(a), notice for air in the pump',t:'Only if an empty reservoir or pump removal has allowed air in and operation fails after filling, use the Toyota tester raise-front or raise-rear active test for about 10 seconds per the bleed article. Keep clear of sudden motion. Stop if control fails to recover.',s:['AHC pump and motor']},
+    {see:'RM000001DW9001X',section:'Step 2(b–c), stop engine and connect hose',t:'At N with the pump stopped, disable height control and stop the engine. Secure the frame against a sudden drop. Wear eye protection. At the selected front actuator, lift the cap and secure a hose and catch container. Leave the central accumulator bleeder closed.',...ahcBleeder('front '+c.slice(-1),true)},
+    {see:'RM000001DW9001X',section:'Step 2(d–e), lowering caution and plug torque',t:'Keep clear of the drop path. Loosen the plug carefully without removing it. When the aerated fluid has discharged, tighten to 8.3 N·m. Remove the hose and refit the cap. Keep the reservoir supplied.',...ahcBleeder('front '+c.slice(-1))},
+    {see:'RM000001DW9001X',section:'Step 2(f), repeat at the rear',t:'With the engine still stopped and the frame secured, repeat at the rear actuator on the same side. Use the same hose precautions and 8.3 N·m closing torque. Remove the hose and refit the cap.',...ahcBleeder('rear '+c.slice(-1),true)},
+    {see:'RM000001DW9001X',section:'Step 2(g), alternate sides',t:'Replenish the reservoir. Restore the vehicle to its wheels safely before each restart. Enable AHC, return to N and wait for the pump to stop. With height control disabled and engine off, secure the frame again and bleed front then rear on the other side. Alternate sides until clear.',s:['AHC fluid reservoir']},
+    {see:'RM000001DW8002X',section:'Step 1(a–b), running level and reservoir diagram',t:'Close all bleeders and secure the caps. With everyone clear, return the vehicle to level ground. Start the engine, enable AHC and select N, unloaded. Near 20 °C check the reservoir against Toyota’s standard band with the engine still running.',s:['AHC fluid reservoir']},
+    {see:'RM000001DW8002X',section:'Steps 2 and 11(a), height response and leak check',t:'Inspect connections for leakage without touching a pressurized line. Check height response and warning lamps. Resolve any leak, fault, low level or abnormal movement before driving.',s:['AHC control valve assembly','AHC height control accumulator']}
+  ],
+  'Adjust the front pressure': () => [
+    {see:'RM000001DWA000X',section:'Step 3, setup notice and DLC3',t:'Use a shop with an AHC-capable tester. Work level, with correct tire pressures, full fuel, no cargo or occupants and engine compartment at 10–50 °C. Note equipment changes over 15 kg. Connect at DLC3 and save fault codes before adjustment.',s:['Diagnostic connector (DLC3)']},
+    {see:'RM000001DWA000X',section:'Step 1(a–b), Lo to N',t:'Close the doors and tailgate, ensure AHC is enabled, clear the vehicle and run the engine. Select Lo then N. Allow the body to settle. Disable automatic movement, switch off the ignition and secure the vehicle before touching any link or adjuster.',s:['AHC height and damping switches']},
+    {see:'RM000001DWA000X',section:'Step 1(c), A–D measuring points',t:'Use the height diagram. Subtract the front lower arm front bolt center height from spindle center height. Nominal A minus B is 82.7 mm. Rear axle center minus the rear lower control arm front bolt center is 71.2 mm. Use the same ground plane throughout.',s:['Lower arm pivot bolt, front','Rear lower control arm']},
+    {see:'RM000001DWA000X',section:'Step 1(d)(1), signed reading example',t:'Compare tester sensor data to the signed height error. For example, 85.0 mm front corresponds to −2.3 mm on the tester. Allow ±5 mm from the expected value. Correct sensor errors before changing preload.',s:['AHC height sensor, front','AHC height sensor, rear']},
+    {see:'RM000001DUL000X',section:'Steps 1(c) and 2(c), upper-arm links and mounting nuts',t:'If needed, adjust the link at the slotted attachment as illustrated and tighten its nut to 5.6 N·m. Use the front upper arms and LH rear upper arm. Toyota’s removal step 2(c) and its drawing identify the rear upper arm. Both adjustment passages say rear lower arm in error. Its front bolt is the D height datum. Verify the bracket on the vehicle before loosening.',s:['AHC height sensor, front','AHC height sensor, rear','Rear upper control arm L']},
+    {see:'RM000001DWA000X',section:'Step 1(d)(4–6), threaded link and adhesive',t:'If the slot cannot give enough correction, use the adjustable threaded link where fitted. Clockwise raises and counterclockwise lowers in Toyota’s view. Tighten both locknuts to 5.4 N·m, then coat the threads with Toyota or Three Bond 1324 adhesive or equivalent. Recheck neutral height.',s:['AHC height sensor, front']},
+    {see:'RM000001DWA000X',section:'Step 3(a–c), use the metric side difference',t:'Set N again, then turn the ignition off. With the truck secured, check left and right heights. Correct any difference to under 10 mm using the torsion bar arms. Balance changes side to side as shown. The bars store energy. Never remove the loaded adjusting bolts.',s:['Torsion bar adjusting bolt L','Torsion bar adjusting bolt R']},
+    {see:'RM000001DW8002X',section:'Step 7(a–e), tester inspection range',t:'Keep everyone clear. Restore normal controls and run the engine through N to Lo to N. Stop the engine and read the front cylinder estimate. Inspection range is 6.4–7.4 MPa. A line gauge uses a different procedure and range.',s:['AHC fluid pressure sensor']},
+    {see:'RM000001DWA000X',section:'Step 3(f), ignition-off adjustment and direction',t:'If adjustment is required, work only with ignition off and the truck secured. Tighten both bolts equally to lower front pressure or loosen equally to raise it. A turn on each changes pressure by about 0.2 MPa. Make small changes and remeasure.',s:['Torsion bar adjusting bolt L','Torsion bar adjusting bolt R']},
+    {see:'RM000001DWA000X',section:'Step 3(c–f), final tester target after adjustment',t:'Repeat the N to Lo to N cycle and engine-off reading after each correction. The adjustment target is 6.9 ± 0.3 MPa on the tester. Confirm side-to-side difference is still under 10 mm. If the setting cannot be reached, diagnose before proceeding.',s:['AHC fluid pressure sensor']},
+    {see:'RM000001DW8002X',section:'Steps 1–2, 7(f–g), 9 and 11, final checks',t:'Return to level ground, restart and select N. Check fluid level with engine running and vehicle unloaded. Verify height response, no leaks or faults, rear pressure by the separate rear test and front alignment.',s:['AHC fluid reservoir']}
+  ],
+  'Replace a front shock absorber': c => ahcShockJob(true,c),
+  'Replace a rear shock absorber': c => ahcShockJob(false,c),
+  'Replace a front torsion bar': ahcTorsionJob,
+  'Replace the AHC reservoir': ahcReservoirJob
+};
+let job = null, ji = 0, jobN = ''; const pid = p => p.d.part+(p.d.side ? ' '+p.d.side[0].toUpperCase() : '');
+// All layers append to parts. Rebuild on each layer transition, then
+// reuse the name and side index for the per-frame drivetrain lookups.
+// Keep result order and the previous private-array behavior for callers.
+let partCount=-1;
+const byPartOrSide=new Map();
+function find(n){
+  if(partCount!==parts.length){
+    byPartOrSide.clear();
+    for(const p of parts){
+      const pair=pid(p);
+      for(const k of (pair===p.d.part?[pair]:[p.d.part,pair])){
+        if(!byPartOrSide.has(k))byPartOrSide.set(k,[]);
+        byPartOrSide.get(k).push(p);
+      }
+    }
+    partCount=parts.length;
+  }
+  return byPartOrSide.get(n)?.slice() || [];
+}
+// Some operations set an assembly aside intact. Keep its subparts
+// attached during removal, stepping back and refitting. The operator
+// may still pick a single component when viewing its own repair.
+const carried = {
+  'Automatic transmission (A750F)': /^Transmission oil cooler tube union(s| O-rings)$/,
+  'Transmission oil pump': /^Transmission (pump (drive gear|driven gear|(inner|outer) O-ring|stator shaft|seal rings)|front pump oil seal)$/,
+  'Input shaft and clutch drum': /^Transmission input shaft$/,
+  'Front wheel and tire': /^Front tire pressure valve and transmitter$/,
+  'Rear wheel and tire': /^Rear tire pressure valve and transmitter$/,
+  'Front brake caliper': /^Front brake bleeder (cap|plug)$/,
+  'Rear brake caliper': /^Rear brake bleeder (cap|plug)$/,
+  'Intake manifold': /^(V-bank cover bracket No\.[1-4]$|ACIS |Intake air control (valves|valve seats) \(ACIS\)$)/,
+  'ACIS actuator': /^ACIS actuator rod$/,
+  'Blower unit case': /^(Front blower motor|Air inlet (damper|servomotor)|Blower motor (wire|controller))$/,
+  'Front cooling unit case': /^(Front (cooler cover No\.1|evaporator|expansion valve( seals)?)|Evaporator (temperature sensor|drain hose|tubes|tube grommet))$/,
+  'Front evaporator': /^(Front expansion valve( seals)?|Evaporator (temperature sensor|tubes|tube grommet))$/,
+  'Lower No.2 panel': /^(Lamp wire|Glove box lamp|Tire pressure warning select switch)$/,
+  'A/C condenser': /^A\/C condenser (core, |dryer$)/,
+  'A/C pressure switch': /^A\/C pressure switch O-ring$/,
+  'Rear cooling unit case': /^(Rear cooler (blower (motor|housing)|power transistor|relay|floor tubes|inlet seal)|Rear A\/C amplifier|Rear evaporator( temperature sensor| pipes| pipe seals)?|Rear expansion valve (with magnetic valve|seals)|A\/C sub wire)$/,
+  'Water pump': /^Water pump rotor$/,
+  'Brake fluid reservoir': /^Brake fluid reservoir cap$/,
+  'Camshaft bearing caps': /^Camshaft (bearing cap seal washers|oil feed pipe)$/,
+  'Timing belt cover No.3': /^Timing belt cover No\.3 gasket$/,
+  'Steering knuckle': /^Steering knuckle (bush|oil seal|needle bearing)$/,
+  'Front axle hub': /^Front hub (inner bearing( cup)?|outer bearing cup|oil seal)$/,
+  'Front drive shaft': /^Front drive shaft ((inboard|outboard) (joint|boot)|inner race( snap ring)?|cage|balls|setting ring|tulip snap ring|dust cover|hub dust seal)$/,
+  'Check connector': /^Check connector cover$/,
+  'Oil pump': /^(Oil pump (drive rotor|driven rotor|relief .*|body cover)|Front crankshaft oil seal)$/,
+  'Alternator': /^Alternator (rotor|coil|brush holder|pulley|rear end cover|drive bearing)$/,
+  'Starter motor': /^Starter (armature|brush holder|idler gear|drive housing|end cover|pinion|magnetic switch)$/,
+  'Rear No.1 seat cushion': /^Rear No\.1 seat (hook cover (inner|outer)|lower anchor(s| cover))$/,
+  'Front console panel': /^(Seat heater switch|Pattern select switch|AHC height and damping switches)/,
+  'A/C control assembly': /^Integration control (board|housing|knobs)$/,
+  'Center register': /^(Center differential lock switch|Center cluster integration switch No.1|Hazard warning switch knob|Antenna switch knob)$/,
+  'AHC control valve assembly': /^AHC control valve (gasket|cover)$/,
+  'Steering intermediate shaft': /^Steering (shaft lower joint|lower joint cross)$/,
+  'Steering upper intermediate shaft': /^Steering upper joint cross$/,
+  'Steering wheel': /^(Cruise control switch|Steering wheel pad screw)$/,
+  'Spiral cable': /^Spiral cable wheel leads$/,
+  'Brake booster pump motor': /^Brake booster pump wire$/,
+  'Power steering pump': /^(Power steering (pump (pulley|rotor and vanes|rear housing|shaft seal|side plate|cam ring)|suction port union|pressure port union|port O-ring|flow control valve|valve spring))$/,
+  'A/C discharge hose': /^A\/C (discharge pipe clamps|service valve, high pressure)$/,
+  'A/C suction tube': /^A\/C service valve, low pressure$/,
+  'A/C clutch pressure plate': /^A\/C clutch armature$/,
+  'A/C compressor': /^A\/C (compressor (piston |lock sensor|shaft and swash plate|pulley|manifold)|clutch (coil|pressure plate|armature|shims))/,
+  'Throttle body': /^Throttle valve$/,
+  'Air cleaner cap': /^(Air cleaner charcoal filter|Air flow meter)$/,
+  'Drive belt idler pulley': /^Drive belt idler cover plate$/,
+  'Radiator reserve tank': /^Radiator reserve tank grommet$/,
+  'Radiator drain cock': /^Radiator drain cock packing$/,
+  'Radiator': /^Radiator (cap|drain cock( packing)?|side plate|lower bracket|(upper|lower) (insulator|collar))$/
+};
+function moveTogether(k) {
+  const own=find(k);
+  if(!own.length)return own;
+  const {part,side}=own[0].d, filter=carried[part];
+  if(!filter)return own;
+  // When a step names just one side of an assembly, carry only its
+  // own hardware. The three left register switches have no RH twin.
+  const split=part!==k;
+  return own.concat(parts.filter(p=>filter.test(p.d.part) &&
+    (!split || p.d.side===side || (part==='Center register'&&side==='left'&&!p.d.side))));
+}
+function stopJob() { if (!job) return; job = null; jobTrail=[];
+  if(SY==='eng') {throttlePose(false); crankTo(EC.th);}
+  if(SY==='coo'||SY==='vvt'){
+    turnBelt(0); unspin();
+    if(SY==='vvt'&&$('vk')){crankTo(EC.th);acis(VV.park,true);}
+  }
+  fastClear(); parts.forEach(p => { p.mv = null; p.hid = p.hid0; if (p.lit || p.companion) { p.original = p.companion = p.lit = false; paint(p, p === sel); } }); show(); playing(); }
+function step(n) {
+  if(SY==='eng'||SY==='vvt'||(SY==='coo'&&job.some(q=>q.a!==undefined))){
+    crankPlay(false);
+    if(SY==='eng'){setAdvance(0);throttlePose(!!job[n].throttle);}
+    else {
+      EC.va=0;
+      if(SY==='vvt'&&$('vk')){
+        $('vk').value=0;VV.go=0;VV.ts=0;vvtDraw();
+        acis(job[n].acis!=='vacuum',true);
+      }
+    }
+    const a=job.slice(0,n+1).filter(q=>q.a!==undefined).pop();
+    crankTo(a?a.a:0,job[n].cam);
+  }
+  ji = n; const s = job[n], off2 = new Set(); job.slice(0, n+1).forEach((q, i) => { if (q.b) off2.clear(); (q.r || []).forEach(v => off2.delete(v)); if (i < n) (q.o || []).forEach(v => off2.add(v)); });
+  const at = m => Object.entries(m || {}).flatMap(([k, v]) => moveTogether(k).map(p => [p, V(v[0], v[1]*(p.d.side === 'right' ? -1 : 1), v[2])])), mv = new Map(at(s.m)), now = new Set(s.s ? s.s.flatMap(find) : mv.keys()), gone = new Set([...off2].flatMap(moveTogether)), old = new Map(job.slice(0, n).flatMap(q => at(q.m))); now.forEach(p => { if (gone.has(p) && !mv.has(p) && old.has(p)) mv.set(p, old.get(p)); }); pick(null);   // a part that is off shows beside its place when a step names it
+  // Optional nearby parts in their normal finishes give a bench
+  // operation context. Only the active component receives the highlight.
+  const adjacent=s.context && new Set(s.context.flatMap(find));
+  parts.forEach(p => {
+    p.mv = mv.get(p) || null;
+    p.companion = !!adjacent?.has(p);
+    p.hid = gone.has(p) && !mv.has(p) && !now.has(p) && !p.companion;
+    p.lit = now.has(p);
+    // Keep contact plating, recesses or markings legible in bench views.
+    p.original = p.lit && !!s.original;
+    paint(p,false);
+  });
+  show();
+  const was = new Set(job.slice(0, n).flatMap(q => Object.keys(q.m || {}))), named = /\b(bolts?|nuts?|screws?|clips?|(?<!wire )clamps?|unscrew|loosen|tighten)\b/i.test(s.t) ? [...now].filter(p => !p.gh) : [];
+  fastShow('jf', Object.keys(s.m || {}).filter(k => !was.has(k)).flatMap(find), named);
+  player(jobN+($('jc').options.length ? ', '+$('jc').selectedOptions[0].textContent.toLowerCase() : ''), n, job.length, s.t, VW[SY].jobWarn?.[jobN] || VW[SY].warn || '');
+  if (s.v) frameOn(s.v.flatMap(find), [], s.close ? s.eye : undefined, s.close);
+  else frameOn([...now], [...mv.keys()], s.eye, s.close);
+}
+// Optional close sets a minimum viewing distance in meters for small
+// parts. A wider selection or narrow screen still pulls the camera back.
+function frameOn(l, more = [], eye, close) {
+  if (!l.length) return; const b = new THREE.Box3(), was = parts.filter(p => p.mc); was.forEach(p => p.o.position.sub(p.mc)); scene.updateMatrixWorld(true);
+  [...new Set([...l, ...more])].forEach(p => { const q = new THREE.Box3().setFromObject(p.o); b.union(p.mv ? q.translate(p.mv) : q); }); was.forEach(p => p.o.position.add(p.mc));
+  const detail = Number.isFinite(close) && close > 0, c = b.getCenter(new THREE.Vector3());
+  const r = Math.max(detail ? 0 : .25, b.getSize(new THREE.Vector3()).length());
+  const d = eye ? V(...eye).normalize() : new THREE.Vector3(Math.abs(c.x) < .2 ? .8 : Math.sign(c.x), c.y > .8 ? .7 : .45, .35).normalize();
+  const minimum = detail ? Math.max(.15, close) : eye ? .36 : .8;
+  ctl.target.copy(c);
+  cam.position.copy(c).addScaledVector(d, Math.max(minimum, r*1.8*Math.max(1, 1.2/cam.aspect)));
+  ctl.update(); draw();
+}
+const O0 = new THREE.Vector3();
+function slide(k) { let m = false; for (const p of parts) { if (!p.mv && !p.mc) continue; const t = p.mv || O0; p.mc ??= new THREE.Vector3(); if (p.mc.distanceTo(t) > 5e-4) { p.mc.lerp(t, k); m = true; } else { p.mc.copy(t); if (!p.mv) p.mc = null; m = true; if (p.mv && p.done === t) { m = false; } p.done = t; } } return m; }
+const SYMA = {
+  'The truck does not rise': ['Check load and added equipment. The U.S. owner’s manual allows height changes with up to four 75 kg occupants plus about 280 kg at N or 150 kg at Hi. Observe the vehicle load label as well.', 'Check reservoir level, fault codes and input signals. Compare both neutral pressures. Inspect the height links and measure actual height before changing preload. Equipment changes over 15 kg call for a front torsion bar check.', 'If height control never operates, check ECU power, inhibition conditions and lights first. Use the operation and input tests. RM000001CTJ000X · RM000001DW8002X · RM000001CU3000X'],
+  'The height switch does nothing': ['Secure the truck on level ground with everyone clear. To change height the engine must run, doors and tailgate must be closed and the height control OFF lamp must be out. Lo requires the truck to be stopped.', 'Adjustment can pause for a brake application longer than about 5 seconds at rest, fluid below −30 °C, rough terrain or an abrupt steering input over ¾ turn with the center differential locked. The truck may move when the condition clears.', 'OFF is remembered at shutdown. Toyota checks automatic reactivation above 80 km/h at N and above 30 km/h at Lo or Hi. Never rely on OFF to support the truck. For a failed command, read codes and check inputs. RM000001DW8002X · RM000001CU3000X'],
+  'The truck changes height by itself': ['Allow overhead clearance. Lo returns to N as the truck starts moving. Toyota verifies the change by about 10 km/h. In high range, Hi returns to N at about 30 km/h.', 'In low range, Hi changes to about 25 mm above N at about 50 km/h and can resume below about 20 km/h. A stuck vehicle in low range can rise from Hi to extra high.', 'Lowering can continue up to 12 seconds after shutdown. Cold or long parking can lower the body. Check unexplained movement for fault codes, sensor errors and leaks. See U.S. owner’s manual pp. 158–165.'],
+  'The truck rises slowly': ['Check load, temperature, codes and accumulator recharge. Fluid below about −15 °C can slow movement. Avoid repeated cycles that overheat the pump.', 'Unloaded with correct tire pressure, Toyota allows 15 seconds from N to Hi. About 5 seconds after settling, expect a rise of 30–45 mm at the front and 40–55 mm at the rear.', 'Check both neutral pressures, heights, links and accumulator performance before diagnosing the pump. The C1751 relay timeout is much longer than this operation check. RM000001CTJ000X · RM000001DW8002X'],
+  'The truck will not lower, or lowers slowly': ['Check that the truck is stopped and clear of obstacles. Ground contact, very low vehicle weight or an obstruction at the spring or shock can prevent lowering. Never reach under an unsupported truck.', 'Verify codes, input signals, both neutral pressures and height. Under Toyota’s test conditions N to Lo takes up to 10 seconds. Allow about 5 seconds to settle. Expect a drop of 40–55 mm at the front and 30–45 mm at the rear.', 'If the truck tilts while descending, check the gas chambers and damping operation. Test the control valve if the other checks pass. RM000001CTJ000X · RM000001DW8002X · RM000001DUI000X'],
+  'The ride is hard': ['Very cold fluid or low range can stiffen the ride. Check ECU power and codes. Main relay and valve faults can hold firm damping. Verify damping response, inputs and each actuator winding.', 'Check both neutral pressures before testing gas chambers. With valid pressures and a full tank, unloaded, the reservoir reading at Lo minus the reading 30 seconds after Hi steadies must be at least seven graduations. Inspect shocks if other checks pass. RM000001CTJ000X · RM000001DUI000X · RM000001DUF000X'],
+  'The ride is too soft, or the body rolls and dives': ['Check load distribution, ECU power, codes, damping response, inputs and actuator resistance. If left and right turns feel different, check the gas chambers as well.', 'After ruling out power, wiring and input faults, inspect the damping actuators and shocks. RM000001CTJ000X · RM000001DUF000X'],
+  'The truck is very low after it is parked': ['Some settling with time or temperature change is expected. For a large drop inspect the gas chambers, shocks and pipes for leakage. Never use a hand to find a pressurized leak.', 'If no external leak is found, check the control valve assembly for internal leakage. RM000001CTJ000X'],
+  'The truck leans to one side': ['Even out the load. Read codes and measure height, link position and neutral pressures with the truck unloaded.', 'If the lean persists, inspect the front and rear gate valves. Look for restrictions in lines or shocks. RM000001CTJ000X · RM000001DWA000X'],
+  'The front or rear is too low or too high': ['Check that AHC is enabled and inspect for leaks. Read fault codes, verify heights and inspect sensor links. The single rear sensor connects to the left upper arm. The lower arm bolt is a measurement datum.', 'If the links and heights have been checked and corrected, inspect the control valve assembly. RM000001CTJ000X · RM000001DUL000X · RM000001DWA000X'],
+  'The pump is noisy': ['Check clearances at the pipes, pump, motor and their mounts. If nothing contacts the body or nearby parts, inspect the pump attenuator.', 'Keep the system sealed. Pressure can remain after shutdown. RM000001CTJ000X'],
+  'The height lights flash, stay on or fail to light': ['At key-on the height indicators and OFF should illuminate for about 2 seconds. A blinking target height can mean movement or a queued request. Steady OFF means height control is disabled.', 'A flashing OFF lamp outside test mode signals a fault. The system may change height before it stops adjusting. Keep clear, record codes and restart only when safe. Seek service promptly if it flashes again or the lamp never lights.', 'If a lamp fails its check, inspect the meter, connectors and related circuit. RM000001CU1000X · RM000001CTT000X · RM000001CTU000X'],
+  'The scanner cannot read AHC codes or input tests fail to start': ['Use a Toyota-capable tester. Check communication on another vehicle and verify DLC3 power, grounds and the SIL line. For blink-code problems check the OFF lamp, TC and ECU power. For input checks inspect TS and power. RM000001CU1000X · RM000001CTO000X · RM000001CTZ000X · RM000001CU0000X', 'Use the signal-check table to establish each starting state before testing changes. A missed input can leave a test code. Use a controlled test area and follow the transfer and center lock precautions. RM000001CU3000X', 'Record all AHC and brake codes and freeze frames before clearing anything. Use the tester to clear the intended system. The manual AHC pedal sequence can also erase ABS codes. RM000001CU2000X · RM000001A5O000X']
+};
+const CODEA = {
+  'C1711': 'AHC 11. Right front height signal repeatedly at or below 0.3 V or at or above 4.7 V. Check live movement, the shared 5 V supply, sensor and harness. Front supply is pin 2, signal pin 1. Verify the connector face. RM000001CTY000X',
+  'C1712': 'AHC 12. Left front height signal repeatedly at or below 0.3 V or at or above 4.7 V. Check live movement, the shared 5 V supply, sensor and harness. Front supply is pin 2, signal pin 1. Verify the connector face. RM000001CTY000X',
+  'C1713': 'AHC 13. Rear height signal repeatedly at or below 0.3 V or at or above 4.7 V. Check live movement, the shared 5 V supply, sensor and harness. Rear supply is pin 1, signal pin 2. Verify the connector face. RM000001CTY000X',
+  'C1718': 'AHC 18. Pump pressure signal out of range or above 1 MPa for 10 s with the relay off. Check F20 wiring and the shared 5 V reference before testing sensor voltage at N. A valid reading leads to the ECU branch. RM000001CU4000X',
+  'C1719': 'AHC 19. Repeated fluid temperature signal fault. The rear pressure scan test disconnects T24. Reconnect and recheck. Compare live and actual temperature, test the isolated sensor at 20 °C, then check wiring. RM000001CU5000X',
+  'C1721': 'AHC 21. Front damping actuator overcurrent. The ECU can suspend damping control. If the factory damping test fails, check shared wiring and both motors on this axle. A bad winding points to that actuator. If tests pass, check the ECU. RM000001CU6000X',
+  'C1723': 'AHC 23. Rear damping actuator overcurrent. The ECU can suspend damping control. If the factory damping test fails, check shared wiring and both motors on this axle. A bad winding points to that actuator. If tests pass, check the ECU. RM000001CU6000X',
+  'C1731': 'AHC 31. Front gate solenoid circuit. The ECU sees voltage inconsistent with its command. Keep clear during the shop active test. If it fails, test wiring and the isolated coil. A failed C36 coil points to the control valve assembly. RM000001CU7000X',
+  'C1732': 'AHC 32. Front leveling solenoid circuit. The ECU sees voltage inconsistent with its command. Keep clear during the shop active test. If it fails, test wiring and the isolated coil. A failed C36 coil points to the control valve assembly. RM000001CU7000X',
+  'C1733': 'AHC 33. Rear gate solenoid circuit. The ECU sees voltage inconsistent with its command. Keep clear during the shop active test. If it fails, test wiring and the isolated coil. A failed C36 coil points to the control valve assembly. RM000001CU7000X',
+  'C1734': 'AHC 34. Rear leveling solenoid circuit. The ECU sees voltage inconsistent with its command. Keep clear during the shop active test. If it fails, test wiring and the isolated coil. A failed C36 coil points to the control valve assembly. RM000001CU7000X',
+  'C1736': 'AHC 36. Accumulator solenoid circuit. The ECU sees voltage inconsistent with its command. Keep clear during the shop active test. If it fails, test wiring and the isolated coil. A failed A58 coil points to the accumulator solenoid. RM000001CU7000X',
+  'C1741': 'AHC 41. Pump relay coil drive fault. Height changes can stop after an automatic adjustment. If the relay active test fails, check the engine room socket ground, AHC relay and pump wiring before the ECU. RM000001CTP000X',
+  'C1743': 'AHC 43. Main relay or B feed disagrees with command. Height control can stop and damping can stay firm. Check the command and ground, A57 relay, battery feed and harness before the ECU. RM000001CU8000X',
+  'C1751': 'AHC 51. Raise timeout with relay energized. Limits are 85 s Lo to N and 100 s N to Hi. Check level, leaks and links before pump delivery, relay and wiring. Inspect restrictions and front preload. Never force a sustained pump run. RM000001CTQ000X',
+  'C1761': 'AHC 61. Suspension ECU memory fault. Save codes, clear with the tester and recheck. The article’s final check says C1767/67, conflicting with its heading and chart. Confirm a recurring memory fault with Toyota before replacing the ECU. RM000001CTW000X',
+  'C1762': 'AHC 62. Pump pressure below 0.5 MPa for 0.6 s with relay on, or little pressure change during delivery. Check level and pump operation. A shop should follow the specific air purge before checking relay, wiring and pressure sensor. Keep clear. RM000001CU9000X',
+  'C1763': 'AHC 63. Leveling valve may not open. Pump pressure exceeded 15.8 MPa for 0.3 s. Check solenoids, obstructions, wiring and pressure signal. The resistance table conflicts with C1731–36 step 4. Confirm the coil test before replacing parts. RM000001CUA000X',
+  'C1764': 'AHC 64. Accumulator valve may not open. Pump pressure exceeded 15.8 MPa for 0.3 s. Check solenoids, obstructions, wiring and pressure signal. The resistance table conflicts with C1731–36 step 4. Confirm the coil test before replacing parts. RM000001CUA000X',
+  'C1776': 'AHC 76. Speed and height signals disagree at rest. Diagnose skid control codes first. Verify the front speed inputs and check live movement, supply and wiring for all three height sensors before the suspension ECU. RM000001CTX000X',
+  'C1777': 'AHC 77. Abnormal steering angle input. Check live angle, then C17 power and ground and the SS2 pair to S20. If the data fails with those circuits intact, check the sensor. Stay clear of SRS connectors. RM000001CTN006X',
+  'C1781': 'Input test only, AHC 81. No steering input of at least 36°. Confirm the test began straight ahead. Verify live angle, C17 supplies and the SS2 pair before the sensor. Avoid SRS circuits. RM000001CTN006X',
+  'C1782': 'Input test only, AHC 82. Stop light input did not change. Confirm the pedal went from released to depressed in the test. Check the brake lamps and stop switch, then compare live STP with S20-1 and inspect the harness. RM000001CTK000X',
+  'C1783': 'Input test only, AHC 83. Door input did not change. Check the open-door lamp for each door, then close all doors. Compare live data with S20-15. If wrong, inspect the signal from the body ECU before the suspension ECU. RM000001CTR000X',
+  'C1786': 'Input test only, AHC 86. Height selection did not change. Confirm N as the starting condition and both Hi and Lo requests. Check live UP and DOWN, the D28 switch and wiring. Keep everyone clear of the truck. RM000001CTV000X',
+  'C1787': 'Input test only, AHC 87. Damping selector inputs did not change. Start at Normal and verify the full Comfort to Sport 2 sweep both ways. Compare TSW1 and TSW2 with the table. Check D28 and its wiring if wrong. RM000001CTL000X',
+  'C1788': 'Input test only, AHC 88. Height control OFF input missing. Confirm press and release in the test. Compare switch status with S21-6, then inspect D28 and harness before any ECU decision. RM000001CTS000X',
+  'C1789': 'Input test only, AHC 89. Low-range input did not change. The scan tool should show ON in L4 and OFF in H4. Check D5 and the harness. The AHC voltage table and transfer diagram disagree on polarity. Verify the circuit on the truck. RM000001CUB000X',
+  'C1794': 'Input test only, AHC 94. Right front speed check did not reach 20 km/h. Confirm the test was completed safely. Diagnose ABS C0200 or C0205 first. If neither is present, inspect FRO from the skid ECU to the suspension ECU. RM000001CTM000X',
+  'C1795': 'Input test only, AHC 95. Left front speed check did not reach 20 km/h. Confirm the test was completed safely. Diagnose ABS C0200 or C0205 first. If neither is present, inspect FLO from the skid ECU to the suspension ECU. RM000001CTM000X',
+  'C1796': 'Input test only, AHC 96. Center differential lock input did not change. Confirm the test sequence and actual lock state. Compare live data with EXI at S20-18. Check the transfer indicator switch and wiring before the ECU. RM000001CUC000X'
+};
+const CPA = {
+  'C1711': 'AHC height sensor, front R',
+  'C1712': 'AHC height sensor, front L',
+  'C1713': 'AHC height sensor, rear',
+  'C1718': 'AHC fluid pressure sensor',
+  'C1719': 'AHC fluid temperature sensor',
+  'C1721': 'AHC damping actuator, front',
+  'C1723': 'AHC damping actuator, rear',
+  'C1731': 'AHC control valve assembly',
+  'C1732': 'AHC control valve assembly',
+  'C1733': 'AHC control valve assembly',
+  'C1734': 'AHC control valve assembly',
+  'C1736': 'AHC height control accumulator',
+  'C1741': 'AHC relay',
+  'C1743': 'AHC main relay',
+  'C1751': 'AHC pump and motor',
+  'C1761': 'AHC control unit (ECU)',
+  'C1762': 'AHC pump and motor',
+  'C1763': 'AHC control valve assembly',
+  'C1764': 'AHC height control accumulator',
+  'C1776': 'AHC control unit (ECU)',
+  'C1777': 'Steering angle sensor',
+  'C1781': 'Steering angle sensor',
+  'C1782': 'Stop light switch',
+  'C1783': 'Body ECU',
+  'C1786': 'AHC height and damping switches',
+  'C1787': 'AHC height and damping switches',
+  'C1788': 'AHC height and damping switches',
+  'C1789': 'Transfer L position switch',
+  'C1794': 'Front speed sensor R',
+  'C1795': 'Front speed sensor L',
+  'C1796': 'Center differential lock indicator switch'
+};

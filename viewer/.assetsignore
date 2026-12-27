@@ -1,0 +1,4 @@
+.assetsignore
+*.glb
+_t.html
+_test*.js

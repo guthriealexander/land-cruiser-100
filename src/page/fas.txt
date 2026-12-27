@@ -1,0 +1,172 @@
+// Joint locations use model geometry or explicitly marked estimates.
+// Select by side and by joint before pairing any locations with torque.
+const FAST = @@FAST@@, FADD = @@FADD@@;
+const FK = ['fastener', 'bolt', 'nut', 'screw', 'stud', 'clip', 'clamp', 'union nut'], FM = new THREE.Group(), FT = {};
+scene.add(FM);
+function fastSource(p, name) {
+  if (!name || name === p.d.part) return p;
+  const matches = find(name);
+  // A single assembly may use explicit positions from paired hardware
+  // (the wheel pad's left and right captive screws). Mirrored parts
+  // still default to their own side.
+  if (!p.d.side && matches.length===1 && pid(matches[0])===name) return matches[0];
+  return matches.find(q => q.d.side === p.d.side) || matches.find(q => !q.d.side);
+}
+function fastAccept(q, spec) {
+  const inRange = (v, pair) => !pair || (v >= pair[0] && v <= pair[1]);
+  return (!spec.k || spec.k.includes(String(q[0]))) &&
+    inRange(q[1],spec.x) && inRange(Math.abs(q[2]),spec.y) &&
+    inRange(q[3],spec.z) && inRange(q[7],spec.size);
+}
+function fastOf(p, follow=true) {
+  const id = pid(p), a = FADD[id] || FADD[p.d.part] || {};
+  if (follow && a.as) {
+    const q = fastSource(p,a.as);
+    if (q && q !== p) return {...fastOf(q,false), of:q};
+  }
+  const f = {p, l:[], owner:[], note:a.note, count:a.count};
+  // Keep the marker attached to the mesh that supplied it. A guide and
+  // its pillar pivot, for instance, do not follow the same door motion.
+  if (!a.none) for (const spec of a.take || [a]) {
+    const q = fastSource(p,spec.part);
+    if (q) for (const row of FAST[pid(q)] || []) {
+      if (fastAccept(row,spec)) { f.l.push(row); f.owner.push(q); }
+    }
+  }
+  // A stale set, an extra stud or an incidental housing screw must never
+  // carry an unrelated tightening value.
+  if (a.count && (f.l.length > a.count || (f.l.length < a.count && !a.partial))) {
+    f.l.length = f.owner.length = 0;
+  }
+  if (!f.l.length && a.p) {
+    f.l = p.d.side === 'right' ? a.r || a.p.map(q => q.map((v,i) => i === 2 || i === 5 ? -v : v)) : a.p;
+    f.est = !a.m;
+  }
+  if (!f.l.length && a.self) {
+    const center = new THREE.Box3().setFromObject(p.o).getCenter(new THREE.Vector3());
+    f.l = [[0,...mm(rest(p,center)),0,0,1,10]];
+    f.est = true;
+  }
+  return f;
+}
+function fastTex(kind, est, no) {                                        // hexagon = bolt or nut, circle = screw or other, square = clip, ring = clamp
+  const key = [kind, est, no].join(); if (FT[key]) return FT[key]; const c = document.createElement('canvas'), g = c.getContext('2d'), s = 96; c.width = c.height = s; g.beginPath();
+  if (kind === 5) g.rect(16, 16, 64, 64); else if (kind === 1 || kind === 2 || kind === 4 || kind === 7) for (let i = 0; i < 6; i++) g.lineTo(48+36*Math.cos(i*Math.PI/3), 48+36*Math.sin(i*Math.PI/3)); else g.arc(48, 48, 33, 0, 7);
+  g.closePath(); g.lineWidth = 16; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = est ? '#fff' : '#1d5f99'; g.fill(); g.lineWidth = 8; g.strokeStyle = '#1d5f99'; if (est) g.setLineDash([13, 8]); g.stroke();
+  g.fillStyle = est ? '#123f66' : '#fff'; if (no) { g.font = '700 40px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(no, 48, 51); } else { g.beginPath(); g.arc(48, 48, 9, 0, 7); g.fill(); }
+  return FT[key] = c;
+}
+const tqBook = t => {
+  if (/^RM0010U/.test(t)) return '2006 US repair manual, '+t;
+  if (/^RM1071U/.test(t)) return '2004 US repair manual, '+t;
+  if (/^RM1165U/.test(t)) return 'US 4Runner VVT-i repair manual, '+t;
+  if (/^RM\d+E/.test(t)) return 'Toyota manual for other markets, '+t;
+  return t;
+};
+const fastCount = l => {
+  const c = {};
+  for (const q of l) c[q[0]] = (c[q[0]] || 0)+1;
+  return Object.entries(c).map(([k,n]) => n+' '+FK[k]+(n > 1 ? 's' : '')).join(', ');
+};
+function fastSentence(s) {
+  if (!s) return '';
+  const t = s.trim();
+  return t.charAt(0).toUpperCase()+t.slice(1)+(/[.!?]$/.test(t) ? '' : '.');
+}
+function fastText(f, withTorque=true) {
+  const d = f.p.d, review=jointReview(f.p), info = [];
+  if (f.of) info.push('See '+label(f.p)+'.');
+  if (review.attachment || d.fix) info.push(fastSentence(review.attachment || d.fix));
+  if (f.note) info.push(fastSentence(f.note));
+  if (!info.length && f.l.length) info.push('Model only, '+fastCount(f.l)+'.');
+  if (withTorque && review.mismatch) info.push('Torque withheld. The part data changed after review.');
+  if (review.torque && withTorque) {
+    const torque = nm(review.torque);
+    info.push(fastSentence(/^In N·m,|^by hand|^hand tight/i.test(torque) ? torque : 'Torque '+torque));
+  }
+  if (!info.length) return '';
+  if (withTorque && f.count) {
+    if (!f.l.length) info.push('Locations are unmarked.');
+    else if (f.l.length < f.count) info.push('The model marks '+f.l.length+' of '+f.count+' locations.');
+  }
+  if (withTorque && f.est) info.push('Dashed marks are estimates.');
+  return info.join(' ');
+}
+function fastClear() { FM.children.forEach(s => { s.material.map.dispose(); s.material.dispose(); }); FM.clear(); $('jf').hidden = true; $('jf').replaceChildren(); draw(); }
+function fastShow(box, ps, quiet) {
+  fastClear();
+  const seen = new Set(), rows = [], none = [];
+  for (const p of [...ps,...quiet]) {
+    const f = fastOf(p), k = pid(f.of || p);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    const t = fastText(f);
+    const caution = /hold for confirmation|on hold|verify by VIN|stop and confirm/i.test(t);
+    if (t && (f.l.length || ps.includes(p) || caution)) rows.push({f,t,p});
+    else if (ps.includes(p)) none.push(label(p));
+  }
+  if (!rows.length && !none.length) return;
+  const E = (name, text, cls) => {
+    const e = document.createElement(name);
+    if (text) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  };
+  const many = rows.filter(r => r.f.l.length).length > 1, ul = E('ul');
+  let i = 0;
+  for (const {f,t,p} of rows) {
+    const li = E('li'), no = f.l.length && many ? String(++i) : '', tx = E('span');
+    tx.append(E('b',label(p)),E('br'),t);
+    if (f.l.length) {
+      const b = E('button'), pic = fastTex(f.l[0][0], !!f.est, no), im = E('img');
+      im.src = pic.toDataURL();
+      im.alt = no ? 'Mark '+no : 'Mark';
+      im.width = im.height = 28;
+      b.type = 'button';
+      b.title = 'Turn the model to these fasteners';
+      b.append(im,tx);
+      li.append(b);
+      const ms = f.l.map((q,j) => {
+        const s = new THREE.Sprite(new THREE.SpriteMaterial({
+          map:new THREE.CanvasTexture(fastTex(q[0],!!f.est,no)),
+          depthTest:false, depthWrite:false, sizeAttenuation:false, transparent:true
+        }));
+        s.material.map.colorSpace = THREE.SRGBColorSpace;
+        s.renderOrder = 10;
+        s.userData = {p:f.owner[j] || f.p, v:V(q[1],q[2],q[3]).multiplyScalar(.001), a:V(q[4],q[5],q[6])};
+        FM.add(s);
+        return s;
+      });
+      b.onclick = () => fastLook(ms, f.p);
+    } else {
+      li.append(tx);
+      li.className = 'nof';
+    }
+    // Keep the source numbers outside the camera button, even on hold rows.
+    const page = jointReview(f.p).source || f.p.d.page;
+    if (page) {
+      const source = E('small',tqBook(page).replace(/(?:\s*·\s*)?RM[0-9A-Z]{13}/g,'').trim());
+      citeJoint(source,f.p);
+      li.append(source);
+    }
+    ul.append(li);
+  }
+  $(box).append(E('h3','Fasteners'));
+  if (rows.length) $(box).append(ul);
+  if (none.length) $(box).append(E('p','No fastener details on file for '+none.join(', ')+'.','soft'));
+  if (rows.some(r => r.f.l.length)) {
+    $(box).append(E('p','Marks stay at the installed positions. Solid marks follow the model. Dashed marks are estimated. Check the article diagrams for bolt types and tightening order.','soft'));
+  }
+  $(box).hidden = false;
+  fastMove();
+  draw();
+}
+function fastMove() {                                                    // where the fastener is while the part is still fitted, also with an open hood or a turned wheel
+  const h = stage.clientHeight || 600, z = 25/h*2*Math.tan(cam.fov*Math.PI/360); for (const s of FM.children) { const {p, v} = s.userData, w = bent(p, v).clone();
+    if(p.stay && v.distanceToSquared(p.strut[1])<v.distanceToSquared(p.strut[0]))w.applyMatrix4(p.stay.gate);
+    if (p.sp) w.add(p.sp); p.o.parent.updateWorldMatrix(true, false); s.position.copy(p.o.parent.localToWorld(w)); s.scale.setScalar(z); }
+}
+function fastLook(ms, p) {
+  scene.updateMatrixWorld(true); fastMove(); const b = new THREE.Box3(); ms.forEach(s => b.expandByPoint(s.position)); const c = b.getCenter(new THREE.Vector3()), r = Math.max(.12, b.getSize(new THREE.Vector3()).length()), d = ms[0].userData.a.clone().transformDirection(ms[0].userData.p.o.parent.matrixWorld); if (d.lengthSq() < .1) d.copy(p.out);
+  if (d.dot(p.out) < -.05 || (Math.abs(d.dot(p.out)) <= .05 && d.dot(cam.position.clone().sub(ctl.target)) < 0)) d.negate(); d.normalize().add(new THREE.Vector3(.2, .3, .1)).normalize(); if (c.y+d.y < .1) d.y = .1; ctl.target.copy(c); cam.position.copy(c).addScaledVector(d, Math.max(.6, r*1.9*Math.max(1, 1.2/cam.aspect))); ctl.update(); if (steps) clear(); draw();
+}

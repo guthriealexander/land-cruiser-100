@@ -1,0 +1,43 @@
+
+// ---- one part panel: the systems, repairs and circuits that use the part
+let uses = null;
+function useMap() {                                                      // part name -> repairs and circuits. Built once from the same data as the repairs and diagrams
+  if (uses) return uses; uses = {fix: new Map(), wire: new Map()}; const near = new Map(), all = k => { if (!near.has(k)) near.set(k, new Set(moveTogether(k).map(p => p.d.part))); return near.get(k); };
+  const put = (m, n, e) => { if (!m.has(n)) m.set(n, new Set()); m.get(n).add(e); };
+  for (const [k, D] of Object.entries(VW)) for (const n in D.J) {
+    const e = {k, n, c: 0}, l = new Set(D.J[n](D.side?.[n] === 'rear' ? 'rear L' : 'front L').flatMap(s => [...Object.keys(s.m || {}), ...s.s || []]).flatMap(q => [...all(q)])); e.c = l.size; l.forEach(q => put(uses.fix, q, e));
+  }
+  const seen = new Set(); for (const k in WIR) for (const c in WIR[k]) if (!seen.has(WIR[k][c])) { seen.add(WIR[k][c]); for (const u of wireUses(WIR[k][c])) find(u).forEach(p => put(uses.wire, p.d.part, {k, c, n: WIR[k][c].n})); }
+  return uses;
+}
+function repairsOf(p) { const w = words(p.d.part).filter(q => q.length > 3 && !SKIP.has(q)), hits = e => words(e.n).filter(t => w.some(q => t.startsWith(q.replace(/s$/, '')))).length; return [...useMap().fix.get(p.d.part) || []].sort((a, b) => hits(b)-hits(a) || a.c-b.c); }
+const circuitsOf = p => [...new Map([...useMap().wire.get(p.d.part) || []].map(e => [e.k+e.c, e])).values()];
+function partLinks(p) {
+  const box = $('plinks'); box.replaceChildren(); requestAnimationFrame(seenPart); seenPart(); box.hidden = !p || !!job || !!steps; if (box.hidden) return;
+  const row = (t, s, f) => { const l = MK('li'), b = MK('button'); b.type = 'button'; b.append(MK('b', t), MK('span', s)); b.onclick = () => { jump = true; f(); if (innerWidth < 900) scrollTo(0, 0); }; l.append(b); return l; };
+  const group = (h, l) => { if (!l.length) return; const u = MK('ul', '', 'list'); u.append(...l.slice(0, 3)); box.append(MK('h3', h), u); if (l.length > 3) { const d = MK('details'), v = MK('ul', '', 'list'); v.append(...l.slice(3)); d.append(MK('summary', `${l.length-3} more`), v); box.append(d); } };
+  group('Repairs with this part', repairsOf(p).map(e => row(e.n, VW[e.k].n, () => { nav(e.k); openTab('fix'); startJob(e.n, wheels(e.n).find(w => p.d.side && w.endsWith(p.d.side === 'left' ? ' L' : ' R'))); })));
+  group('Circuits with this part', circuitsOf(p).map(e => row(e.n, VW[e.k].n, () => { nav(e.k); openTab('wire'); wireSet(e.c, true); })));
+  const own = Object.keys(VW).filter(k => k !== SY && VW[k].own(p)); if (own.length) { const r = MK('div', '', 'row'); r.append(...own.map(k => { const b = MK('button', VW[k].n); b.type = 'button'; b.onclick = () => { jump = true; sysHome(k); }; return b; })); box.append(MK('h3', own.length > 1 ? 'Systems' : 'System'), r); }
+}
+// The card on the picture shows only while the panel beside it does not show the part
+function seenPart() { const r = $('part').getBoundingClientRect(), top = innerWidth < 900 ? stage.getBoundingClientRect().bottom : $('part').closest('aside').getBoundingClientRect().top; stage.classList.toggle('seen', r.height > 0 && r.bottom > top+60 && r.top < innerHeight-8); }
+// ---- the toolbar on the picture: each button opens one small panel
+const TOOL = {tOpen: 'oOpen', tShow: 'oShow', tMeas: 'oMeas', tLight: 'oLight'};
+function toolsOpen(id) { for (const [b, o] of Object.entries(TOOL)) { $(o).hidden = b !== id; $(b).setAttribute('aria-expanded', b === id); } }
+function toolUI() {
+  const bar = $('bar'), off3 = () => { if (ms) $('meas').click(); if (ptG.visible) $('mpts').click(); };
+  for (const [b, o] of Object.entries(TOOL)) {
+    $(b).onclick = () => { const on = $(o).hidden; toolsOpen(on ? b : ''); if (b === 'tMeas') on ? ms || ptG.visible || $('meas').click() : off3(); };
+    $(o).onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); $(b).click(); $(b).focus(); } };
+  }
+  $('mdone').onclick = () => { off3(); toolsOpen(''); $('tMeas').focus(); };
+  new MutationObserver(() => $('tMeas').classList.toggle('on', ms || ptG.visible)).observe($('oMeas'), {attributes: true, subtree: true, attributeFilter: ['aria-pressed']});
+  $$('#oLight button').forEach(b => { b.onclick = () => { lightMode = b.value; $$('#oLight button').forEach(e => e.setAttribute('aria-pressed', e === b)); $('tLight').classList.toggle('on', lightMode === 'on'); draw(); }; });
+  if (!('focusGroup' in HTMLElement.prototype)) {
+    const items = () => $$('#bar button').filter(b => b.checkVisibility()), all = $$('#bar button'); all.forEach((b, i) => { b.tabIndex = i ? -1 : 0; });
+    bar.addEventListener('focusin', e => { if (all.includes(e.target)) all.forEach(b => { b.tabIndex = b === e.target ? 0 : -1; }); });
+    bar.addEventListener('keydown', e => { const l = items(), i = l.indexOf(document.activeElement), n = {ArrowRight: i+1, ArrowLeft: i-1, Home: 0, End: l.length-1}[e.key]; if (n === undefined || i < 0) return; e.preventDefault(); l[(n+l.length) % l.length].focus(); });
+  }
+  for (const t of ['resize', 'scroll', 'scrollend']) addEventListener(t, seenPart, {capture: true, passive: true}); seenPart();
+}

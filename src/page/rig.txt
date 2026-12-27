@@ -1,0 +1,107 @@
+// ---- height of the truck: the body moves, and each suspension part follows its own joints (table from lc_rig.py)
+const FMM = h => h*(h > 0 ? 40 : 50), RMM = h => h*(h > 0 ? 50 : 40);            // Toyota: millimeters from N at the front and the rear
+let RK = 0, RT = null, SU = false, H = 0, HT = 0, trip = null; const BG = {}, bends = [], I4 = new THREE.Matrix4();
+const bodyAt = (k, h) => { const s = RT.step, i = Math.max(0, Math.min(s.length-2, Math.floor((h-s[0])/(s[1]-s[0])))), t = (h-s[i])/(s[1]-s[0]), a = RT.m[k][i], b = RT.m[k][i+1], e = a.map((v, j) => v+(b[j]-v)*t); return new THREE.Matrix4().set(...e, 0, 0, 0, 1); };
+const weigh = (g, x, y, z) => {
+  const d = [x-g.p.x, y-g.p.y, z-g.p.z], l = d[0]*g.u.x+d[1]*g.u.y+d[2]*g.u.z, t = l/g.L;
+  if (g.sleeve) {
+    // Inner sleeve stays with the bolt or axle pin. The outer sleeve
+    // follows the shock eye. Interpolate across the bonded rubber only.
+    const radial=1000*Math.hypot(d[0]-l*g.u.x,d[1]-l*g.u.y,d[2]-l*g.u.z);
+    return Math.max(0, Math.min(1, (radial-g.sleeve[0])/(g.sleeve[1]-g.sleeve[0])));
+  }
+  if (g.r) return (t < g.s[0] || (t < g.s[1] && Math.hypot(d[0]-l*g.u.x, d[1]-l*g.u.y, d[2]-l*g.u.z) < g.r) ? 0 : 1)*g.k;
+  let w = Math.max(0, Math.min(1, (t-g.s[0])/(g.s[1]-g.s[0])))*g.k;
+  // Upper-arm clips on the rear ABS leads follow vehicle X in mm.
+  if (g.along) w *= Math.max(0, Math.min(1, (-1000*z-g.along[0])/(g.along[1]-g.along[0])));
+  return w;
+};
+function rigUp(table) {
+  RT = table; if (!RT) return; car.matrixAutoUpdate = false; for (const k in RT.m) { BG[k] = new THREE.Group(); BG[k].matrixAutoUpdate = false; car.add(BG[k]); }
+  for (const p of parts) {
+    if (!p.d.rig) continue; const d = JSON.parse(p.d.rig); if (!d.b && d.b !== '') { BG[d.a].add(p.o); continue; }
+    const a = V(...d.p).multiplyScalar(.001), b = V(...d.q).multiplyScalar(.001), g = {a: d.a, b: d.b, p: a, u: b.clone().sub(a).normalize(), L: b.distanceTo(a), s: d.s, r: (d.r || 0)/1000, k: d.k ?? 1, along: d.along, fixed: d.fixed, sleeve: d.sleeve, m: []}; p.bend = g; bends.push(p); const f = p.o.scale.x, c = p.home;
+    for (const [m] of p.m) { const q = m.geometry.attributes.position, n = q.count, P = new Float32Array(n*3), w = new Float32Array(n); for (let i = 0; i < n; i++) { P[i*3] = q.getX(i)*f+c.x; P[i*3+1] = q.getY(i)*f+c.y; P[i*3+2] = q.getZ(i)*f+c.z; w[i] = weigh(g, P[i*3], P[i*3+1], P[i*3+2]); } const A = new THREE.BufferAttribute(new Float32Array(n*3), 3); m.geometry.setAttribute('position', A); g.m.push([m.geometry, A, P, w]); }
+  }
+}
+const blend = (g, x, y, z, w, o) => {
+  const a = g.A.elements, b = g.B.elements;
+  for (let j = 0; j < 3; j++) o[j] = (a[j]*x+a[4+j]*y+a[8+j]*z+a[12+j])*(1-w)+(b[j]*x+b[4+j]*y+b[8+j]*z+b[12+j])*w;
+  // At the front ABS apron clip the harness stops moving with the arm.
+  if (g.fixed) {
+    const t = Math.max(0, Math.min(1, (-1000*z-g.fixed[0])/(g.fixed[1]-g.fixed[0])));
+    o[0] += (x-o[0])*t; o[1] += (y-o[1])*t; o[2] += (z-o[2])*t;
+  }
+  return o;
+};
+// The halfshafts swivel about their outer CV centres as the knuckles
+// turn. Each inner joint can slide along the axle while its stub stays
+// in the differential. See cv_motion() in lc_rig.py, in vehicle axes.
+function cvPose(M,s) {
+  if (!s?.cvi || !s.cvo) return;
+  for (const [side,sg] of [['L',1],['R',-1]]) {
+    const point=a=>new THREE.Vector3(sg*a[0],a[1],a[2]), p=point(s.cvi), q=point(s.cvo);
+    const end=q.clone().applyMatrix4(M['K'+side]), span=q.distanceToSquared(p)
+      -(end.y-p.y)**2-(end.z-p.z)**2;
+    const start=p.clone();
+    start.x=end.x-sg*Math.sqrt(Math.max(0,span));
+    const rotation=new THREE.Quaternion().setFromUnitVectors(
+      q.sub(p).normalize(),end.sub(start).normalize());
+    M['C'+side]=new THREE.Matrix4().makeRotationFromQuaternion(rotation)
+      .setPosition(start.sub(p.applyQuaternion(rotation)));
+  }
+}
+function height() {
+  if (!RT) return; const f = FMM(H), r = RMM(H), M = {'': I4}; for (const k in RT.m) { M[k] = bodyAt(k, RT.front.includes(k) ? f : r); } if (RK) steerM(M); cvPose(M,RT.steer); for (const k in RT.m) BG[k].matrix.copy(M[k]);
+  car.matrix.makeRotationX((r-f)/2850).setPosition(0, f/1000, 0); car.matrixWorldNeedsUpdate = true; const o = [0, 0, 0];
+  for (const p of bends) { const g = p.bend, c = p.home, s = 1/p.o.scale.x; g.A = M[g.a]; g.B = M[g.b]; for (const [G, A, P, w] of g.m) { const q = A.array; for (let i = 0; i < w.length; i++) { blend(g, P[i*3], P[i*3+1], P[i*3+2], w[i], o); q[i*3] = (o[0]-c.x)*s; q[i*3+1] = (o[1]-c.y)*s; q[i*3+2] = (o[2]-c.z)*s; } A.needsUpdate = true; G.computeBoundingSphere(); G.boundingBox = null; } }
+  marks(); draw();
+}
+const marks = () => { lineA.visible = lineB.visible = Math.abs(H) > .004 && !SU; };
+const bent = (p, v) => p.bend && p.bend.A ? new THREE.Vector3(...blend(p.bend, v.x, v.y, v.z, weigh(p.bend, v.x, v.y, v.z), [0, 0, 0])) : v.clone(), unbent = (p, w) => { if (!p.bend) return w; const v = w.clone(); for (let i = 0; i < 6; i++) v.add(w.clone().sub(bent(p, v))); return v; };
+const LINE = () => new THREE.BufferGeometry().setFromPoints([1, -1].flatMap(s => [V(-.75, s*1.03, .62), V(3.95, s*1.03, .62)]));
+const lineA = new THREE.LineSegments(LINE(), new THREE.LineDashedMaterial({color: 0x59646a, dashSize: .05, gapSize: .035})), lineB = new THREE.LineSegments(LINE(), new THREE.LineBasicMaterial({color: 0xe8842c})); lineA.computeLineDistances(); lineA.visible = lineB.visible = false; scene.add(lineA); car.add(lineB);
+// Diffuse contact shadow. A tiny generated alpha map keeps the underside
+// accessible and avoids a hard-edged gray rectangle in the technical views.
+const ground = (() => {
+  const w=128, h=256, data=new Uint8Array(w*h*4);
+  for (let j=0;j<h;j++) for(let i=0;i<w;i++) {
+    const y=3.35*((i+.5)/w-.5), x=1.6+6.3*((j+.5)/h-.5);
+    const body=.265*Math.exp(-(((x-1.54)/2.24)**6+(y/.915)**4));
+    const tires=.42*(Math.exp(-((x/.24)**2))+Math.exp(-(((x-2.85)/.24)**2)))*
+                Math.exp(-(((Math.abs(y)-.81)/.176)**2));
+    data.set([255,255,255,Math.round(255*(body+tires))],(j*w+i)*4);
+  }
+  const map=new THREE.DataTexture(data,w,h);
+  map.magFilter=THREE.LinearFilter; map.minFilter=THREE.LinearFilter;
+  map.needsUpdate=true;
+  const o=new THREE.Mesh(new THREE.PlaneGeometry(3.35,6.3),new THREE.MeshBasicMaterial(
+       {color:0x323b40,map,transparent:true,depthWrite:false}));
+  o.rotation.x=-Math.PI/2; o.position.copy(V(1.6,0,-.003)); scene.add(o);
+  return o;
+})();
+const NAME = {'-1': 'Lo', 0: 'N', 1: 'Hi'}, sg = v => (v = Math.round(v), (v > 0 ? '+' : v < 0 ? '\u2212' : '')+Math.abs(v)+' mm');
+function heightText() {
+  $$('#hgt button').forEach(b => b.setAttribute('aria-pressed', +b.value === HT)); const m = Math.abs(H-HT) > .002; $('hmm').textContent = `Front ${sg(FMM(H))}, rear ${sg(RMM(H))}`;
+  if (!m) $('hsay').textContent = HT > 0 ? 'Hi. The front is 40 mm higher than N, and the rear is 50 mm higher.' : HT < 0 ? 'Lo. The front is 50 mm lower than N, and the rear is 40 mm lower.' : 'N, the normal height.';
+}
+function go(h, then = 'hold') {                                            // drive to a height, then show the state that follows
+  if (h !== ht) { ht = h; glo(); } if (Math.abs(h-H) < .002) { HT = h; trip = null; state(then); heightText(); return; }
+  HT = h; trip = {up: h > H, then}; state(trip.up ? 'raise' : 'lower'); heightText();
+}
+function drive(dt) {
+  if (H !== HT) { const d = HT-H, s = dt/3600*Math.max(.12, Math.min(1, Math.abs(d)*5)); H = calm.matches || Math.abs(d) <= s ? HT : H+Math.sign(d)*s; height(); levels(); heightText(); return; }
+  if (trip && trip.up && ST === 'raise') state('refill'); if (trip && (!trip.up || AC > .995)) { const t = trip.then; trip = null; state(t); }
+}
+// views of the suspension by itself
+const LOOK = {all: [[1400, 0, 430], [-900, 3900, 1900]], fl: [[60, 500, 470], [-1050, 1900, 900]], fr: [[60, -500, 470], [-1050, -1900, 900]], rl: [[2760, 430, 450], [1800, 2200, 800]], rr: [[2760, -430, 450], [1800, -2200, 800]]};
+const LINK = 0x8f9aa0, COL = [[/^Frame side|crossmember|bracket|tower|seat|lug|Body mount/, 0x7d878d], [/coil spring|^Torsion bar spring/, 0x5f9e86], [/shock absorber/, 0xb4584a], [/suspension arm|control arm|control rod/, 0x5b83b0], [/stabilizer/, 0x8d72b3], [/^Tie rod|^Steering (gear|rack)|knuckle/, 0xc2913a]], CM = COL.map(([r, c]) => [r, new THREE.MeshStandardMaterial({color: c, roughness: .5, metalness: .1, side: THREE.DoubleSide})]), CL = new THREE.MeshStandardMaterial({color: LINK, roughness: .5, metalness: .1, side: THREE.DoubleSide});
+const RAIL = new THREE.MeshStandardMaterial({color: 0x7d878d, roughness: .5, metalness: .1, transparent: true, opacity: .42, side: THREE.DoubleSide});
+const colorOf = n => SU && /^Frame side|crossmember$/.test(n) ? RAIL : (/^Rear stabilizer|^Front stabilizer/.test(n) ? CM[4] : CM.find(([r]) => r.test(n)) || [0, CL])[1];
+function ghosts() { const on = SY || SU, D = VW[SY]; marks(); parts.forEach(p => { p.gh = !!on && !(D && wkeep(p)) && (D ? !D.own(p) && !D.keep.test(p.d.part) : p.d.asm !== A && !KEEP.test(p.d.part)); p.veil = !!on && p.gh && (D ? D.veil(p) || p.d.asm === 'Wiring' : p.d.asm === 'Wiring' || GONE.includes(p.sys) || /Fuel|Exhaust|Brakes|Pedals|Underbody/.test(p.d.asm)); }); tints(); parts.forEach(p => paint(p, p === sel)); show(); }
+function lookAt(k) {
+  if (k === 'car') { if (SU) { SU = false; ghosts(); level0(); } chrome(); SY ? overview() : home(); return; }
+  if (!SU && !SY) { end(); only = null; pick(null); spread = 0; $('spread').value = 0; for (const g in goal) if (goal[g]) setOpen(g, true); SU = true; ghosts(); place(); }
+  chrome();
+  const [t, c] = LOOK[k].map(q => V(...q).multiplyScalar(.001)), f = Math.max(1, 1.25/cam.aspect); ctl.target.copy(t); cam.position.copy(t).add(c.sub(t).multiplyScalar(f)); ctl.update(); draw();
+}

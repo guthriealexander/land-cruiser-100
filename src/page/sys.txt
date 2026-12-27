@@ -1,0 +1,58 @@
+// ---- views of one system: every view fills the same panel. VW[key] holds its text, diagram, states, repairs, symptoms and codes
+const VW = {ahc: {
+  n: 'AHC height control', h: 'How AHC works', i: 'AHC (active height control) lifts and lowers the truck with fluid. At each wheel, a spring and the fluid carry the weight together. Gas in four globes makes the fluid springy, so the globes set how soft the ride is.',
+  key: [['--hi', 'Fluid at high pressure'], ['--lo', 'Fluid at low pressure'], ['--gas', 'Nitrogen gas'], ['#5f9e86', 'Springs in the 3D view']], fc: 'Fluid circuit, not to scale. In a valve, a bar along the pipe means open, and a bar across the pipe means closed. Click a unit to find it on the truck. The same colors show in the 3D view.',
+  own: p => p.d.asm === A, keep: KEEP, veil: p => GONE.includes(p.sys) || /Fuel|Exhaust|Brakes|Pedals|Underbody|Driveline/.test(p.d.asm),
+  states: () => Object.entries(STATES).filter(([, s]) => !s.hide).map(([k, s]) => [k, s.n]), first: () => { levels(); state(ST); },
+  go: k => { k === 'refill' ? (AC = .12, trip = null, HT = H, state(k)) : k === 'raise' || k === 'lower' ? Math.abs(H-STATES[k].h) < .002 ? state(k) : go(STATES[k].h) : go(0, k); }, dia,
+  warn: 'The system can retain high pressure after shutdown. Before jacking, switch height control OFF and stop the engine. Lowering may continue for up to 12 seconds. Support the frame on stands. The truck can drop suddenly when a bleeder opens. Keep clear of the body and wheels.',
+  J: JA, wheel: ['Release the pressure', 'Replace a globe'], side: {'Replace a front shock absorber':'front','Replace a rear shock absorber':'rear','Replace a front torsion bar':'front','Bleed the system':'front'}, SYM: SYMA, CODE: CODEA, CP: CPA, tg: [.1, .5, -1.5], cm: [3.4, 2.3, 1.5]
+}};
+const units = (q = '#dia') => $$(q+' .el').forEach(g => { const f = () => { const p = find(g.dataset.p)[0]; if (p) { stopJob(); pick(p); look(p, true); } }; g.onclick = f; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
+const overview = () => { const D = VW[SY], k = 1.25*Math.max(1, 1.35/cam.aspect), t = D.tg; ctl.target.set(...t); cam.position.set(t[0]-.1+D.cm[0]*k, t[1]+D.cm[1]*k, t[2]+D.cm[2]*k); ctl.update(); draw(); };
+const opts = (id, l, first) => $(id).replaceChildren(...(first ? [new Option(first, '')] : []), ...l.map(k => new Option(k, k)));
+function mode(k) {
+  stopInspect();
+  k = k || ''; if (k === SY) return; openTab('learn'); wkeepC = ''; if (SY && VW[SY].leave) VW[SY].leave(); end(); stopJob(); only = null; if (sel) pick(null); SY = k; AH = k === 'ahc'; const D = VW[k]; document.body.classList.toggle('sys', !!k); document.body.classList.toggle('ahc', AH); 
+  if (D) {
+    spread = 0; $('spread').value = 0; for (const g in goal) if (goal[g]) setOpen(g, true);
+    $('svh').textContent = D.h; $('svi').textContent = D.i; $('dcap').textContent = D.fc; $('jw').textContent = D.warn; $('jw').hidden = !D.warn; extras(D.x || ''); $('svs').innerHTML = D.src || '';
+    $('key').replaceChildren(...D.key.map(([c, t]) => { const s = document.createElement('span'); s.style.setProperty('--k', c[0] === '-' ? `var(${c})` : c); s.textContent = t; return s; }));
+    $('st').replaceChildren(...D.states().map(([v, t]) => { const b = document.createElement('button'); b.type = 'button'; b.value = v; b.textContent = t; b.onclick = () => { stopJob(); D.go(v); }; return b; }));
+    D.dia(); closeUps(k); jobList(D); symList(D); opts('co', Object.keys(D.CODE || {}), 'Choose a code'); $('cob').hidden = !D.CODE; $('coo').textContent = ''; $('cow').hidden = true;
+  }
+  SU = false; wireUI(k); ghosts(); beads.visible = false; if (D) { D.first(); if (D.init) D.init(); overview(); } else home(); level0(); chrome(); place(); show(); $$('aside').forEach(a => { a.scrollTop = 0; });
+}
+// a system that is described by data only: P pipes, E drawing, S states (c colors, f flow, v valves, on lit marks, say caption)
+function plain(D) {
+  let st = Object.keys(D.S)[0], b = 0; const T = D.lines ? Object.entries(D.lines).map(([n, q]) => { const p = q.map(a => V(...a).multiplyScalar(.001)), d = [0]; for (let i = 1; i < p.length; i++) d.push(d[i-1]+p[i].distanceTo(p[i-1])); return {p, d, k: D.map[n]}; }) : [];
+  const M = Object.fromEntries(Object.entries(D.mat).map(([k, c]) => [k, MAT(c)]));
+  D.states = () => Object.entries(D.S).map(([k, s]) => [k, s.n]); D.first = () => set(st); D.go = k => set(k);
+  D.dia = () => { $('dia').innerHTML = `<svg viewBox="0 0 440 ${D.H}" role="group" aria-label="${D.al}">` + Object.entries(D.P).map(([k, d]) => `<path class="pi no" id="p_${k}" d="${d}"/><path class="fl" id="f_${k}" d="${d}"/>`).join('') + D.E() + Object.keys(D.P).map(k => `<path class="ar" id="a_${k}" d="M-6 -6L7 0L-6 6Z"/>`).join('') + '</svg>'; units(); };
+  function set(k) {
+    st = k; const s = D.S[k]; $$('#st button').forEach(e => e.setAttribute('aria-pressed', e.value === k)); $('cap').textContent = s.t;
+    for (const id in D.P) {
+      const v = (s.f || {})[id] || 0, p = $('p_'+id); p.setAttribute('class', 'pi '+((s.c || {})[id] || D.c0[id] || 'no')); $('f_'+id).classList.toggle('on', !!v); $('f_'+id).dataset.v = v;
+      const n = p.getTotalLength(), u = (D.am || {})[id] ?? .5, m = p.getPointAtLength(n*u), q = p.getPointAtLength(n*u+1), a = Math.atan2(q.y-m.y, q.x-m.x)*180/Math.PI+(v < 0 ? 180 : 0), r = $('a_'+id); r.classList.toggle('on', !!v && n > 20); r.setAttribute('transform', `translate(${m.x} ${m.y}) rotate(${a})`);
+    }
+    for (const id in D.V || {}) { const [x, y, o, across] = D.V[id]; bar(id, x, y, (s.v || {})[id] ?? o, across); }
+    $$('#dia [data-on]').forEach(e => e.classList.toggle('lampon', (s.on || []).includes(e.dataset.on))); if (D.set) D.set(k, s); D.tints(); draw();
+  }
+  D.tints = () => { const s = D.S[st]; parts.forEach(p => { const k = D.own(p) ? D.tint(p.d.part, s, p.d.side) : null; p.tint = SY && D === VW[SY] ? (k && M[k]) || (D.own(p) ? null : wtint(p) || (D.keep.test(p.d.part) ? CL2 : null)) : null; paint(p, p === sel); }); };
+  D.run = dt => {
+    const s = D.S[st], f = s.f || {}; if (D.tick) D.tick(dt, s); beads.visible = !job && T.length > 0 && (!D.showFlow || D.showFlow()); if (!Object.keys(f).length) { if (beads.count) { beads.count = 0; draw(); } return; } if (!calm.matches) b += dt*.00032; let c = 0;
+    for (const t of T) { const v = f[t.k]; if (!v) continue; const L = t.d.at(-1), g = .1; for (let u = ((b*v) % g+g) % g; u < L && c < 400; u += g) { let i = 1; while (t.d[i] < u) i++; P3.lerpVectors(t.p[i-1], t.p[i], (u-t.d[i-1])/(t.d[i]-t.d[i-1])); beads.setMatrixAt(c++, M4.makeTranslation(P3)); } }
+    beads.count = c; beads.instanceMatrix.needsUpdate = true; draw(); $$('#dia .fl.on').forEach(e => { e.style.strokeDashoffset = -b*120*e.dataset.v; });
+  };
+  return D;
+}
+const CL2 = new THREE.MeshStandardMaterial({color: 0x8f9aa0, roughness: .55, metalness: .1, transparent: true, opacity: .5, side: THREE.DoubleSide, depthWrite: false});
+const el = (part, name, s) => `<g class="el" data-p="${part}" tabindex="0" role="button" aria-label="${name}">${s}</g>`, tx = (x, y, s, c = '', a = 'middle') => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`, vlv = (id, x, y) => `<rect class="bx" x="${x-13}" y="${y-12}" width="26" height="24" rx="4"/><path id="${id}" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/>`;
+function sysUI() {
+  const btn = (box, l, f) => l.forEach(([v, t]) => { const b = document.createElement('button'); b.type = 'button'; b.value = v; b.textContent = t; b.setAttribute('aria-pressed', false); b.onclick = () => f(v); $(box).append(b); });
+  navUI();
+  btn('hb', [[-1, 'Lo'], [0, 'N'], [1, 'Hi']], v => { stopJob(); go(+v); }); heightText();
+  $('gas').oninput = glo; initAhcChecks(); glo();
+  $('wsel').onchange = e => { stopJob(); wireSet(e.target.value, true); }; $('wall').onclick = () => { ww = -1; wire3d(); wireText(); }; $('wsee').onclick = wireLook;
+  $('co').onchange = e => { const k = e.target.value, D = VW[SY]; $('coo').textContent = (D.CODE || {})[k] || ''; const l = (D.CP || {})[k] ? find(D.CP[k]) : [], w = WIR[SY] && WIR[SY][CW[k]] && CW[k]; $('cow').hidden = !w; $('cow').onclick = () => { openTab('wire'); wireSet(w, true); $('wsel').focus({preventScroll: true}); }; stopJob(); pick(l[0] || null); if (l[0]) frameOn(l); };
+}

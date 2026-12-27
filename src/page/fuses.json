@@ -1,0 +1,522 @@
+{
+ "slots": {
+  "bay": [
+   [
+    1,
+    2,
+    3,
+    0,
+    74,
+    75
+   ],
+   [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    0,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   [
+    18,
+    19,
+    20,
+    21,
+    0,
+    22,
+    23,
+    24,
+    0,
+    25,
+    26,
+    27,
+    28
+   ]
+  ],
+  "left": [
+   [
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+   ],
+   [
+    38,
+    39,
+    40,
+    41,
+    42,
+    0,
+    43,
+    44,
+    45
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    46,
+    47,
+    48,
+    49,
+    50
+   ]
+  ],
+  "right": [
+   [
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    -1,
+    57,
+    58
+   ],
+   [
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67
+   ],
+   [
+    68,
+    0,
+    69,
+    70,
+    71,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "aux": [
+   [
+    72,
+    73
+   ]
+  ]
+ },
+ "fuses": {
+  "1": {
+   "name": "ABS No.2",
+   "amps": 40,
+   "use": "ABS hydraulic unit"
+  },
+  "2": {
+   "name": "ABS No.1",
+   "amps": 50,
+   "use": "ABS hydraulic unit"
+  },
+  "3": {
+   "name": "AHC",
+   "amps": 50,
+   "use": "Height control pump",
+   "note": "AHC-equipped. EM0011U shows a 50 A supply. OM60B63U p. 345 calls this position unused. Check the lid and equipment before service."
+  },
+  "4": {
+   "name": "WIP-S",
+   "amps": 7.5,
+   "use": "Wiper option",
+   "blank": true,
+   "note": "No active fuse shown in this U.S. wiring drawing. Leave unused sockets empty."
+  },
+  "5": {
+   "name": "TOWING",
+   "amps": 30,
+   "use": "Trailer connection"
+  },
+  "6": {
+   "name": "MIR HTR",
+   "amps": 15,
+   "use": "Mirror heat"
+  },
+  "7": {
+   "name": "RR HTR",
+   "amps": 10,
+   "use": "Rear heat"
+  },
+  "8": {
+   "name": "HAZ-TRN",
+   "amps": 15,
+   "use": "Hazards and turn signals"
+  },
+  "9": {
+   "name": "ALT-S",
+   "amps": 7.5,
+   "use": "Alternator sense"
+  },
+  "10": {
+   "name": "NV-IR",
+   "amps": 20,
+   "use": "Night vision option",
+   "blank": true,
+   "note": "No active fuse shown in this U.S. wiring drawing. Leave unused sockets empty."
+  },
+  "11": {
+   "name": "FR FOG",
+   "amps": 15,
+   "use": "Front fog lights"
+  },
+  "12": {
+   "name": "TOWING BRK",
+   "amps": 30,
+   "use": "Trailer brakes"
+  },
+  "13": {
+   "name": "HEAD CLNER",
+   "amps": 20,
+   "use": "Headlamp washers",
+   "blank": true,
+   "note": "No active fuse shown in this U.S. wiring drawing. Leave unused sockets empty."
+  },
+  "14": {
+   "name": "FR-IG",
+   "amps": 10,
+   "use": "Front ignition feed"
+  },
+  "15": {
+   "name": "PANEL",
+   "amps": 7.5,
+   "use": "Panel illumination"
+  },
+  "16": {
+   "name": "TOWING TAIL",
+   "amps": 30,
+   "use": "Trailer tail lights"
+  },
+  "17": {
+   "name": "TAIL",
+   "amps": 15,
+   "use": "Tail and parking lights"
+  },
+  "18": {
+   "name": "BAT",
+   "amps": 30,
+   "use": "Battery feed"
+  },
+  "19": {
+   "name": "TEL",
+   "amps": 7.5,
+   "use": "Telephone option",
+   "blank": true,
+   "note": "No active fuse shown in this U.S. wiring drawing. Leave unused sockets empty."
+  },
+  "20": {
+   "name": "AMP",
+   "amps": 30,
+   "use": "Audio amplifier"
+  },
+  "21": {
+   "name": "EFI No.1",
+   "amps": 25,
+   "use": "Engine control"
+  },
+  "22": {
+   "name": "AM2",
+   "amps": 15,
+   "use": "Ignition feed"
+  },
+  "23": {
+   "name": "ETCS",
+   "amps": 10,
+   "use": "Electronic throttle"
+  },
+  "24": {
+   "name": "HORN",
+   "amps": 10,
+   "use": "Horn"
+  },
+  "25": {
+   "name": "HEAD RH-LWR",
+   "amps": 10,
+   "use": "Right low beam"
+  },
+  "26": {
+   "name": "HEAD LH-LWR",
+   "amps": 10,
+   "use": "Left low beam"
+  },
+  "27": {
+   "name": "HEAD RH-UPR",
+   "amps": 20,
+   "use": "Right high beam"
+  },
+  "28": {
+   "name": "HEAD LH-UPR",
+   "amps": 20,
+   "use": "Left high beam"
+  },
+  "29": {
+   "name": "PWR OUTLET",
+   "amps": 15,
+   "use": "Power outlet"
+  },
+  "30": {
+   "name": "CIG",
+   "amps": 15,
+   "use": "Lighter socket"
+  },
+  "31": {
+   "name": "ACC",
+   "amps": 7.5,
+   "use": "Accessory feed"
+  },
+  "32": {
+   "name": "AM1",
+   "amps": 7.5,
+   "use": "Ignition feed"
+  },
+  "33": {
+   "name": "DEFOG",
+   "amps": 20,
+   "use": "Rear defogger"
+  },
+  "34": {
+   "name": "AHC-B",
+   "amps": 15,
+   "use": "Height control battery feed",
+   "note": "AHC-equipped."
+  },
+  "35": {
+   "name": "FUEL HTR",
+   "amps": 20,
+   "use": "Fuel heater option",
+   "blank": true,
+   "note": "No active fuse shown in this U.S. wiring drawing. Leave unused sockets empty."
+  },
+  "36": {
+   "name": "POWER HTR",
+   "amps": 7.5,
+   "use": "Power heater option",
+   "blank": true,
+   "note": "No active fuse shown in this U.S. wiring drawing. Leave unused sockets empty."
+  },
+  "37": {
+   "name": "AHC-IG",
+   "amps": 20,
+   "use": "Height control ignition feed",
+   "note": "AHC-equipped."
+  },
+  "38": {
+   "name": "EFI No.2",
+   "amps": 10,
+   "use": "Emissions and engine control",
+   "note": "Marked EFI or ECD No.2 on the diagram."
+  },
+  "39": {
+   "name": "GAUGE1",
+   "amps": 10,
+   "use": "Instrument cluster"
+  },
+  "40": {
+   "name": "ECU-IG1",
+   "amps": 10,
+   "use": "Ignition-switched ECU supply"
+  },
+  "41": {
+   "name": "ECU-B1",
+   "amps": 10,
+   "use": "Constant ECU supply"
+  },
+  "42": {
+   "name": "DBL LOCK",
+   "amps": 15,
+   "use": "Double locking option",
+   "blank": true,
+   "note": "No active fuse shown in this U.S. wiring drawing. Leave unused sockets empty."
+  },
+  "43": {
+   "name": "A/C",
+   "amps": 15,
+   "use": "Climate control"
+  },
+  "44": {
+   "name": "STOP",
+   "amps": 15,
+   "use": "Brake lights"
+  },
+  "45": {
+   "name": "OBD-2",
+   "amps": 7.5,
+   "use": "Diagnostic power"
+  },
+  "46": {
+   "name": "IDLE UP",
+   "amps": 7.5,
+   "use": "Idle-up circuit",
+   "note": "OM60B63U spells the name IDEL UP. Check the lid for your equipment."
+  },
+  "47": {
+   "name": "LH SEAT",
+   "amps": 30,
+   "use": "Driver seat"
+  },
+  "48": {
+   "name": "DOOR",
+   "amps": 25,
+   "use": "Door locks and windows"
+  },
+  "49": {
+   "name": "SUN ROOF",
+   "amps": 25,
+   "use": "Sliding roof"
+  },
+  "50": {
+   "name": "RR WIPER",
+   "amps": 15,
+   "use": "Rear wiper"
+  },
+  "51": {
+   "name": "ECU-B2",
+   "amps": 10,
+   "use": "Constant ECU supply"
+  },
+  "52": {
+   "name": "DIFF",
+   "amps": 20,
+   "use": "Differential control"
+  },
+  "53": {
+   "name": "WASHER",
+   "amps": 15,
+   "use": "Washer pump"
+  },
+  "54": {
+   "name": "RADIO",
+   "amps": 10,
+   "use": "Audio receiver"
+  },
+  "55": {
+   "name": "DOME",
+   "amps": 10,
+   "use": "Interior lights"
+  },
+  "56": {
+   "name": "VGRS",
+   "amps": 40,
+   "use": "Variable-ratio steering option",
+   "blank": true,
+   "note": "No active fuse shown in this U.S. wiring drawing. Leave unused sockets empty."
+  },
+  "57": {
+   "name": "P/W (FL)",
+   "amps": 20,
+   "use": "Left front window"
+  },
+  "58": {
+   "name": "P/W (RL)",
+   "amps": 20,
+   "use": "Left rear window"
+  },
+  "59": {
+   "name": "WIPER",
+   "amps": 25,
+   "use": "Front wipers"
+  },
+  "60": {
+   "name": "ECU-IG2",
+   "amps": 10,
+   "use": "Ignition-switched ECU supply"
+  },
+  "61": {
+   "name": "SEAT HTR",
+   "amps": 15,
+   "use": "Seat heaters"
+  },
+  "62": {
+   "name": "GAUGE2",
+   "amps": 10,
+   "use": "Reverse lights and gauges"
+  },
+  "63": {
+   "name": "MET",
+   "amps": 7.5,
+   "use": "Instrument cluster"
+  },
+  "64": {
+   "name": "IGN",
+   "amps": 7.5,
+   "use": "Ignition feed"
+  },
+  "65": {
+   "name": "SECURITY",
+   "amps": 7.5,
+   "use": "Theft deterrent"
+  },
+  "66": {
+   "name": "P/W (RR)",
+   "amps": 20,
+   "use": "Right rear window"
+  },
+  "67": {
+   "name": "P/W (FR)",
+   "amps": 20,
+   "use": "Right front window"
+  },
+  "68": {
+   "name": "BATT CHARGE",
+   "amps": 30,
+   "use": "Trailer charging"
+  },
+  "69": {
+   "name": "TIL & TEL",
+   "amps": 20,
+   "use": "Steering column adjustment"
+  },
+  "70": {
+   "name": "RR A/C",
+   "amps": 30,
+   "use": "Rear climate control"
+  },
+  "71": {
+   "name": "RH SEAT",
+   "amps": 30,
+   "use": "Passenger seat"
+  },
+  "72": {
+   "name": "AIR PUMP",
+   "amps": 50,
+   "use": "Secondary air pump"
+  },
+  "73": {
+   "name": "A/F HTR",
+   "amps": 15,
+   "use": "Air-fuel sensor heaters"
+  },
+  "74": {
+   "name": "MAIN No.2",
+   "amps": 80,
+   "use": "Main feed",
+   "note": "EWD position without an owner’s manual index number."
+  },
+  "75": {
+   "name": "STARTER",
+   "amps": 30,
+   "use": "Starter circuit",
+   "note": "EWD position without an owner’s manual index number."
+  }
+ }
+}

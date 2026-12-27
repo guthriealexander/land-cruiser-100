@@ -1,0 +1,84 @@
+
+// ---- where each close-up belongs. One row for each group: name, system, views. "view:system" sets another system for one view
+const AREAS = [
+  ['dash', 'Dashboard and console', 'interior cabin inside cockpit dash', [
+    ['Dash and gauges', '', 'cabin gauges stack shifters meterrear ipframe ipcolumn'],
+    ['Glove box', '', 'glove tpselect gloveinner gloverelease'],
+    ['Center console', '', 'consolebox consoledrive consolecups'],
+    ['Driver controls', '', 'leftcontrols footwell pedal:ign handwheel wheelhub spiral column columnplugs keyswitch:body'],
+    ['Air vents', 'air', 'ventL ventR defrost nozzles registerducts footports'],
+    ['Sensors and switches', '', 'sunleft:air sunright roomprobe:air stackplugs integration locks:body switchlead gpstap']]],
+  ['seats', 'Seats and cargo', 'interior cabin inside trunk', [
+    ['Front seats', 'seat', 'row1 seatL powerseat seatunderside seatpassenger seatdrive lumbar seatwarm seatheatctl seatharness seatsocket seatwarning'],
+    ['Second row', '', 'row2 row2legs row2up row2bolts armdown armhinge topstraps loweranchors crscaps'],
+    ['Third row', '', 'cargo seatfold stowed seatlegs'],
+    ['Cargo area', '', 'emptycargo jack rightboxes kitbands steptrim'],
+    ['Seat belts and airbags', '', 'restraints srscenter ipbag bpost beltrail beltheight reel']]],
+  ['roof', 'Roof and headliner', 'interior cabin inside overhead sunroof moonroof', [
+    ['Switches and lamps', '', 'roof roofcontrols overhead roofmic roomcenter roomrear rcswitch:air rclead:air passRear'],
+    ['Sunroof', '', 'roofshade roofcassette roofguide roofmotor roofdrains roofgutter'],
+    ['Vents and wiring', '', 'vents:air ventmotor roofcircuits roofwire']]],
+  ['doors', 'Doors and rear gates', 'body exterior outside liftgate tailgate', [
+    ['Front doors', 'body', 'driver switch latch doorfront doorlock jambfront frontlockL frontlockR'],
+    ['Rear doors', 'body', 'rearcard doorrear'],
+    ['Hatch and tail gate', 'body', 'tail gateopen liftgate hatchlock lowergate pull taillamp']]],
+  ['bay', 'Engine bay', 'under hood front', [
+    ['Engine bay overview', '', 'bay hoodlatch horns'],
+    ['Brake booster', 'brk', 'hyd hbbcap brakeplug hbbloom hbbfront hbbpump pkplug'],
+    ['Washer and wipers', '', 'wash washerfix washerplug washerclip washroute wipers'],
+    ['Battery', 'sta', 'battery battposts linkplate linkwire linklug'],
+    ['Radiator and fan', 'coo', 'radtop radbase radplug radseal capvalve radrh radshoe fanshroud fan fanmount'],
+    ['Oil and fluid coolers', 'trn', 'auxcoolers lowerTank oilroute returnloop:str'],
+    ['Headlamps', '', 'lamps sockets']]],
+  ['engine', 'Engine', 'motor 2uz v8', [
+    ['Whole engine', 'eng', 'engine'],
+    ['Intake and throttle', 'ign', 'intake throttle pcv breathers idleup:str plenum:vvt ports:vvt acisvalves:vvt acisrod:vvt acisvsv:vvt v9:vvt'],
+    ['Ignition and injection', 'ign', 'coils plugs plug1 tip suppressors injrail:fue'],
+    ['Engine sensors', 'ign', 'camplug frontleads knock sensorbed ect:coo'],
+    ['Valves and camshafts', 'vvt', 'coverL headL camnose camplate camrotor camseal camgears camlobe capbolts ocvs screenL deckL:eng'],
+    ['Timing belt', 'eng', 'camcovers covseal idlers timing'],
+    ['Oil system', 'eng', 'oilpan drain oilfilter dipstick guide oilcast oilflange oilpickup pickup oilpump oilcap oilrotors pressplug oilports oilcooler oiljets jetpair'],
+    ['Water pump and coolant', 'coo', 'inlet thermostat wpseat wpcast wpback wpdrain drains drainlh drainrh wprise oilwat hotjoint coolerpipe valley'],
+    ['Starter', 'sta', 'reduction starterbrush starterbars armature'],
+    ['Alternator and drive belt', 'sta', 'accessory alternator charge endframe altbrush altrotor'],
+    ['Power steering pump', 'str', 'pspump psport pspulley pscam psrotor psvalve'],
+    ['Air injection', 'inj', 'secondary airpump airports']]],
+  ['hvac', 'Heating and air conditioning', 'climate hvac ac', [
+    ['Front heater', 'air', 'fronthtr heatergate heatmix heatmode modeplug heatcore heattubes heaterseat ventsfront heattees heatfeed'],
+    ['Front blower and cooler', 'air', 'blower impeller recirc frontcooler frontcore'],
+    ['Rear heater', 'air', 'rearheat heatback heatrun heatfloor heatwires heatservo heatfan heatpipes'],
+    ['Rear cooler', 'air', 'rcooler rctop rcplug rcin rcvalve rcnuts rcjoint'],
+    ['Refrigerant lines', 'air', 'condenser acpress acpipe acliquid acguard acunions acrun acrear discharge acportH acportL'],
+    ['Compressor', 'air', 'acplug acpads aclift acshaft']]],
+  ['elec', 'Fuses, computers and wiring', 'electrical relay ecu harness connector', [
+    ['Fuse and relay boxes', '', 'leftfuses rightfuses mainfuses auxfuses leftrelays dashblocks leftblock rightblock htrrelay'],
+    ['Engine computer', 'ign', 'ecms ecmwire'],
+    ['Diagnostic sockets', '', 'dlc3 dlc1 canjoin'],
+    ['Dash wiring', '', 'dlc alcharness iploom cowlQ lockrx:body doorfeedR'],
+    ['Floor and body wiring', '', 'floor harness eb:trn']]],
+  ['fuel', 'Fuel and exhaust', 'gas tank', [
+    ['Fuel tank and pump', 'fue', 'fueltank fuelaccess fuellines f12lead tanklead fuelpump fuelpickup pumpR fuelfilter filler neck'],
+    ['Fuel vapor', 'fue', 'purge canister canpump orvr'],
+    ['Exhaust pipes', 'exh', 'exhaust manifoldL converters crossover exsupport tailpipe'],
+    ['Exhaust sensors', 'exh', 'afsensor heatedo2 exhaustleads']]],
+  ['wheels', 'Wheels, brakes and steering', 'tire chassis', [
+    ['Wheels and tire pressure', '', 'wheel valvemount tpvalve tpws'],
+    ['Front brakes', 'brk', 'brakeFL pistonFL'],
+    ['Rear and parking brakes', 'brk', 'brakeRL slideRL parkingRL parkingwire'],
+    ['Front hub and knuckle', 'drv', 'hub bearingFL knucklebore steeringFL:str'],
+    ['Ball joints', 'sus', 'upperball lowerball ballstud'],
+    ['Steering shafts and rack', 'str', 'steeringShafts steeringTop steeringSlip steeringPinion steeringGear steeringClamp steeringValve']]],
+  ['susp', 'Suspension and height control', 'ahc chassis shock spring', [
+    ['Pump and valves', 'ahc', 'ahcpump ridevalve solenoids reserve frontvalve'],
+    ['Globes', 'ahc', 'globeFront globeRear globeSeal bleed'],
+    ['Height sensors', 'ahc', 'levelF levelR upperlink lowerlink'],
+    ['Shock absorber hoses', 'ahc', 'shockF shockR shockmount'],
+    ['Height control wiring', 'ahc', 'ridejoin rideharness']]],
+  ['under', 'Under the truck', 'underbody underside below bottom chassis', [
+    ['Underbody overview', '', 'under shields spare'],
+    ['Transmission', 'trn', 'trans atcover atdrive rearcrank:eng atpump atlines atf atpan atlevel atfilter atsols atplug atswitch'],
+    ['Transfer case and differentials', 'drv', 'hf2 hfcontrols transferguard frontdiff reardiff'],
+    ['Frame and body mounts', '', 'framepads bodystop pad1 pad2 pad3 padtab'],
+    ['Trailer hitch', '', 'hitch hitchfeet']]]
+].map(([id, name, kw, groups]) => ({id, name, kw, groups: groups.map(([n, sys, l]) => ({n, l: l.split(' ').map(q => { const [k, s] = q.split(':'); return {k, sys: s || sys}; })}))}));
+const viewAt = new Map(AREAS.flatMap(a => a.groups.flatMap(g => g.l.map(v => [v.k, {a, g, sys: v.sys}]))));

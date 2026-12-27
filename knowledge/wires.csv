@@ -1,0 +1,894 @@
+﻿system,circuit,from_unit,from_pin,signal,color,through_plugs,to_unit,to_pin,source,changes_after,lead_note
+Body and door locks,Key cylinders and door lock switches,"Fuses, left side panel",ECU-IG1-10A,SIG,B-W,2I-1,Master switch,P12-20,EM0011U (2006 US),,
+Body and door locks,Key cylinders and door lock switches,"Fuses, right side panel",P/W-FL-20A,BDR,L,3E-1 > 2E-42 > 2I-7,Master switch,P12-10,EM0011U (2006 US),,
+Body and door locks,Key cylinders and door lock switches,"Fuses, left side panel",2I-2,CPUB,L-W,,Master switch,P12-9,EM0011U (2006 US),,
+Body and door locks,Key cylinders and door lock switches,Body control unit,B7-24,MPX1,B,IC2-11,Master switch,P12-7,EM0011U (2006 US),,
+Body and door locks,Key cylinders and door lock switches,Master switch,P12-2,GND,W-B,2I-8,Ground IF,IF,EM0011U (2006 US),,
+Body and door locks,Key cylinders and door lock switches,Master switch,P12-4,KL,L-W,,Driver key,D18-2,EM0011U (2006 US),,
+Body and door locks,Key cylinders and door lock switches,Master switch,P12-14,KUL,G-B,,Driver key,D18-1,EM0011U (2006 US),,DLC sheet 2 identifies P12-3 as KEYE. RM0000018AG000X prints KEYE (P12-13) on the KUL row and SGND on 13 elsewhere. Use the isolated switch check in RM0000019PF000X §1. Never bridge 13 to ground.
+Body and door locks,Key cylinders and door lock switches,Master switch,P12-3,KEYE,W-B,,Driver key,D18-3,EM0011U (2006 US),,"W-B joins the common door ground, including P12-2 and the cylinder switch. See GP sheet 1."
+Body and door locks,Key cylinders and door lock switches,Driver key,D18-3,KEYE,W-B,2I-8,Ground IF,IF,EM0011U (2006 US),,
+Body and door locks,Key cylinders and door lock switches,"Fuses, left side panel",2Q-9,L1,SB → G-W,3Q-35 > 3I-7,RH lock switch,D20-3,EM0011U (2006 US),3I-7 → G-W,L1 at the internal body ECU contact. DLC sheet 5 connects this path to the separate passenger lock rocker D20.
+Body and door locks,Key cylinders and door lock switches,"Fuses, left side panel",2Q-10,UL1,SB → G-O,3Q-41 > 3J-13,RH lock switch,D20-1,EM0011U (2006 US),3J-13 → G-O,UL1 from the internal body ECU contact to the passenger lock rocker. RM0000018AG000X §2 uses driver wording. See DLC sheet 5.
+Body and door locks,Key cylinders and door lock switches,"Fuses, right side panel",GAUGE2-10A,LAMP,L,3I-1,RH lock switch,D20-4,EM0011U (2006 US),,
+Body and door locks,Key cylinders and door lock switches,RH lock switch,D20-2,E,W-B,3I-9,Ground II,II,EM0011U (2006 US),,
+Body and door locks,Key cylinders and door lock switches,"Fuses, left side panel",2Q-11,L2,SB → L-W,3Q-30 > 3I-8,Passenger key,D19-2,EM0011U (2006 US),3I-8 → L-W,L2 branches to D19 via the right cowl block and to B3 via 2K-29. The driver cylinder D18 leads to the master switch instead.
+Body and door locks,Key cylinders and door lock switches,Body control unit,B7-22,UL2,G-B,3E-40 > 3J-14,Passenger key,D19-1,EM0011U (2006 US),,D19-1 is UNLOCK per DLC sheet 6. The UL2 condition in RM0000018AG000X §2 says LOCK. Check the actual switch and circuit. This view does not assign a UL2 pass voltage.
+Body and door locks,Key cylinders and door lock switches,Passenger key,D19-3,E,W-B,3I-9,Ground II,II,EM0011U (2006 US),,
+Body and door locks,Key cylinders and door lock switches,"Fuses, left side panel",2K-29,L2,L-W,BQ2-1,Tailgate key,B3-2,EM0011U (2006 US),,
+Body and door locks,Key cylinders and door lock switches,Body control unit,B7-22,UL2,G-B → SB → G-B,3E-40 > 3Q-42 > 2Q-12 > 2K-24 > BQ2-2,Tailgate key,B3-3,EM0011U (2006 US),"3Q-42 → SB, 2K-24 → G-B",Shared with passenger key switch D19. G-B changes to SB between 3Q-42 and 2Q-12. G-B continues to the tailgate.
+Body and door locks,Key cylinders and door lock switches,Tailgate key,B3-1,E,W-B,BQ2-10,Ground BM,BM,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,"Fuses, left side panel",2I-3,ACT+,V,BS1-3,LF latch,D21-2,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,Body control unit,B7-10,ACTD,L-B,IC2-13 > BS1-2,LF latch,D21-3,EM0011U (2006 US),,"The driver motor return uses ACTD, a dedicated L-B path. BS1-2 goes to motor terminal 3. BS1-8 has the same color and a different function."
+Body and door locks,Door lock motors and latch feedback,Master switch,P12-16,LSWD,L-B,BS1-8,LF latch,D21-4,EM0011U (2006 US),,LSWD senses the latch through BS1-8. The ON/OFF voltage labels in RM0000018AG000X §1 conflict with the closure to ground at unlock shown by DLC sheet 5 and RM0000019OM000X §1. Use the isolated switch check.
+Body and door locks,Door lock motors and latch feedback,LF latch,D21-1,E,W-B,BS1-4 > 2I-8,Ground IF,IF,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,"Fuses, left side panel",2G-11,ACT+,V,3E-39 > 3I-3 > BT1-3,RF latch,D22-2,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,"Fuses, left side panel",2G-3,ACT−,L-B,3E-42 > 3I-5 > BT1-2,RF latch,D22-3,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,Body control unit,B7-30,LSWP,L-O,IY2-4 > BT1-8,RF latch,D22-4,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,RF latch,D22-1,E,W-B,BT1-4 > 3I-9,Ground II,II,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,"Fuses, left side panel",2K-38,ACT+,V,BA3-8,LR latch,D23-2,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,"Fuses, left side panel",2K-42,ACT−,L-B,BA3-9,LR latch,D23-3,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,"Fuses, left side panel",2K-25,LSR,GR-L,BA4-13,LR latch,D23-4,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,LR latch,D23-1,E,W-B,BA4-14 > J22-E,Ground BM,BM,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,"Fuses, left side panel",2G-11,ACT+,V,3E-39 > 3K-5 > BC3-8,RR latch,D24-2,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,"Fuses, left side panel",2G-3,ACT−,L-B,3E-42 > 3K-34 > BC3-9,RR latch,D24-3,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,"Fuses, left side panel",2K-25,LSR,GR-L,BD4-9 > BL5-2 > BC4-13,RR latch,D24-4,EM0011U (2006 US),,The GR-L right rear detection lead crosses the rear floor from BD4 to BL5. Both rear doors and the hatch report on LSR.
+Body and door locks,Door lock motors and latch feedback,RR latch,D24-1,E,W-B,BC4-14,Ground BK,BK,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,"Fuses, left side panel",2K-38,ACT+,V,BP3-2 > BH2-5,Hatch actuator,B4-2,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,"Fuses, left side panel",2K-42,ACT−,L-B,BP3-1 > BH2-6,Hatch actuator,B4-3,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,"Fuses, left side panel",2K-25,LSR,GR-L,BP3-7 > BH1-3,Hatch actuator,B4-4,EM0011U (2006 US),,
+Body and door locks,Door lock motors and latch feedback,Hatch actuator,B4-1,E,W-B,BH2-3 > BP3-6,Ground BM,BM,EM0011U (2006 US),,
+Body and door locks,Door opening and key reminder inputs,Body control unit,B8-23,DCTY,R-Y,2E-8 > 2K-10,LF opening,D14-1,EM0011U (2006 US),,
+Body and door locks,Door opening and key reminder inputs,Body control unit,B8-24,PCTY,R-B,3E-15 > 3K-26,RF opening,D15-1,EM0011U (2006 US),,
+Body and door locks,Door opening and key reminder inputs,Body control unit,B8-11,RLCY,R-L,ID4-15,LR opening,D16-1,EM0011U (2006 US),,
+Body and door locks,Door opening and key reminder inputs,Body control unit,B8-12,RRCY,R-G,IV4-7,RR opening,D17-1,EM0011U (2006 US),,
+Body and door locks,Door opening and key reminder inputs,Body control unit,B8-7,BCTY,R-L,ID4-16 > J22-C > BP4-11 > BH1-5,Hatch switch,B2-2,EM0011U (2006 US),,"Hatch courtesy input with navigation. D27 uses BP4-3 and BP4-8, separate from BP4-11 on this route."
+Body and door locks,Door opening and key reminder inputs,Hatch switch,B2-1,E,W-B,BH2-3 > BP3-6,Ground BM,BM,EM0011U (2006 US),,
+Body and door locks,Door opening and key reminder inputs,Body control unit,B9-14,KSW,R-B,3E-18 > 3E-23,Key reminder,U1-2,EM0011U (2006 US),,
+Body and door locks,Door opening and key reminder inputs,Key reminder,U1-1,E,W-B,3P-3 > 3P-1 > 2E-18,Ground IF,IF,EM0011U (2006 US),,"The W-B route passes through the right cowl block 3P, then crosses to the left block at 2E-18 and grounds at IF. See GP sheet 1."
+Body and door locks,Wireless door lock receiver,"Fuses, right side panel",DOME-10A,+B,SB → L-Y,3Q-17 > 2Q-79 > 2K-9 > BP4-1,Lock receiver,D27-5,EM0011U (2006 US),2K-9 → L-Y,"Source conflict. RM000001DOH000X §2(c) prints 4.6–5.4 V unplugged. EM0011U WDLC sheet 6 shows the battery feed before the DOME relay contact, no regulator. Confirm vehicle, connector and Toyota service data. Do not jumper this line or judge a receiver by that number."
+Body and door locks,Wireless door lock receiver,Body control unit,B8-4,RDA,L,ID4-17 > BP4-8,Lock receiver,D27-2,EM0011U (2006 US),,B1242 concerns RDA shorted to ground. The two ends have different published idle voltage limits. Keep the location and test state with the reading.
+Body and door locks,Wireless door lock receiver,Body control unit,B8-3,PRG,V,ID4-18 > BP4-3,Lock receiver,D27-3,EM0011U (2006 US),,PRG is V on WDLC sheet 6 and IL sheet 4. RM000001BHZ000X lists both V and R-B for B8-3 and gives no voltage threshold. Do not apply test power.
+Body and door locks,Wireless door lock receiver,Lock receiver,D27-1,E,W-B,BP4-9 > J22-E,Ground BM,BM,EM0011U (2006 US),,The return is W-B through BP4-9 and junction J22 group E. GP sheet 4 identifies ground BM.
+AHC height control,Power and grounds,Fusible link block,F16-1,,B-G,2C-1,"Fuses, left side panel",AHC-B,EM0011U (2006 US),,
+AHC height control,Power and grounds,"Fuses, left side panel",AHC-B,,W-R,2E-32,AHC main relay,A57-2,EM0011U (2006 US),,
+AHC height control,Power and grounds,AHC control unit,S20-25,MRLY,W,,AHC main relay,A57-3,EM0011U (2006 US),,
+AHC height control,Power and grounds,AHC control unit,S20-13,B,W-L,,AHC main relay,A57-4,EM0011U (2006 US),,
+AHC height control,Power and grounds,AHC main relay,A57-1,,W-B,J8-D > 3D-18,Ground II,II,EM0011U (2006 US),,
+AHC height control,Power and grounds,AHC control unit,S22-1,IG,B-Y,2E-3,"Fuses, left side panel",AHC-IG,EM0011U (2006 US),,
+AHC height control,Power and grounds,AHC control unit,S20-22,MOD2,W-B,J8-D > 3D-18,Ground II,II,EM0011U (2006 US),,
+AHC height control,Power and grounds,AHC control unit,S22-7,GND,W-B,J3-A > 3E-35,Ground II,II,EM0011U (2006 US),,
+AHC height control,Power and grounds,AHC control unit,S20-26,GND,W-B,J8-B > 2E-34,Ground IF,IF,EM0011U (2006 US),,
+AHC height control,Pump motor,Fusible link block,F15-1,,B-G,1C-2,Fuse AHC 50 A,in,EM0011U (2006 US),,
+AHC height control,Pump motor,Fuse AHC 50 A,out,,B-W,,AHC relay,1,EM0011U (2006 US),,
+AHC height control,Pump motor,AHC control unit,S20-5,RC,G-Y,2E-33 > 2B-1 > 5D-6 > 5D-5,AHC relay,3,EM0011U (2006 US),,
+AHC height control,Pump motor,AHC control unit,S20-5,RC,G-Y,2E-33 > 2B-1 > 5D-6 > 5B-2,Body control unit,B7-17,EM0011U (2006 US),,
+AHC height control,Pump motor,AHC relay,4,,W-B,1B-42 > 1B-39,Ground EE,EE,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+AHC height control,Pump motor,AHC relay,4,,W-B,1B-42 > 1A-43,Ground EA,EA,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+AHC height control,Pump motor,AHC relay,2,,L,,AHC pump motor,A49-2,EM0011U (2006 US),,
+AHC height control,Pump motor,AHC pump motor,A49-1,,W-B,3B-1,Ground II,II,EM0011U (2006 US),,
+AHC height control,Pump motor,AHC pump motor,A49-1,,W-B,,Ground EB,EB,EM0011U (2006 US),,
+AHC height control,Height valves,AHC control unit,S20-6,SLAC,L-R,ID5-1 > BD4-17 > BF3-7 > Bb1-12,Accumulator,A58-2,EM0011U (2006 US),,
+AHC height control,Height valves,AHC control unit,S20-24,SLB,L-Y,ID5-2 > BD4-16 > BF4-8 > Bb2-5,Accumulator,A58-1,EM0011U (2006 US),,
+AHC height control,Height valves,AHC control unit,S20-24,SLB,L-Y,ID5-2 > BD4-16 > BF4-8 > Bb1-11,Control valve,C36-2,EM0011U (2006 US),,
+AHC height control,Height valves,AHC control unit,S20-7,SLFG,V,ID5-3 > BD4-12 > BF4-1 > Bb2-2,Control valve,C36-1,EM0011U (2006 US),,
+AHC height control,Height valves,AHC control unit,S20-20,SLFL,B-Y,ID5-4 > BD4-13 > BF4-4 > Bb2-1,Control valve,C36-4,EM0011U (2006 US),,
+AHC height control,Height valves,AHC control unit,S20-8,SLRG,B-R,ID5-5 > BD4-14 > BF4-7 > Bb2-4,Control valve,C36-3,EM0011U (2006 US),,
+AHC height control,Height valves,AHC control unit,S20-21,SLRL,B-L,ID5-6 > BD4-15 > BF4-9 > Bb2-3,Control valve,C36-5,EM0011U (2006 US),,
+AHC height control,"Damping actuators, front",AHC control unit,S22-4,FB+,Y,ID5-18 > BD4-3 > BF4-6 > Bb1-3,"Actuator, front left",D29-5,EM0011U (2006 US),,
+AHC height control,"Damping actuators, front",AHC control unit,S22-10,FB−,R,ID5-16 > BD4-4 > BF4-10 > Bb1-4,"Actuator, front left",D29-3,EM0011U (2006 US),,
+AHC height control,"Damping actuators, front",AHC control unit,S22-5,FA+,B,ID5-19 > BD4-1 > BF4-2 > Bb1-1,"Actuator, front left",D29-1,EM0011U (2006 US),,
+AHC height control,"Damping actuators, front",AHC control unit,S22-11,FA−,L,ID5-17 > BD4-2 > BF3-8 > Bb1-2,"Actuator, front left",D29-4,EM0011U (2006 US),,
+AHC height control,"Damping actuators, front",Ground BM,BM,,W-B,BD2-1 > BF2-4 > Bb1-9,"Actuator, front left",D29-2,EM0011U (2006 US),,
+AHC height control,"Damping actuators, front",AHC control unit,S22-4,FB+,Y,ID5-18 > BD4-3 > BF4-6 > Bc1-7,"Actuator, front right",D30-5,EM0011U (2006 US),,
+AHC height control,"Damping actuators, front",AHC control unit,S22-10,FB−,R,ID5-16 > BD4-4 > BF4-10 > Bc1-8,"Actuator, front right",D30-3,EM0011U (2006 US),,
+AHC height control,"Damping actuators, front",AHC control unit,S22-5,FA+,B,ID5-19 > BD4-1 > BF4-2 > Bc2-2,"Actuator, front right",D30-1,EM0011U (2006 US),,
+AHC height control,"Damping actuators, front",AHC control unit,S22-11,FA−,L,ID5-17 > BD4-2 > BF3-8 > Bc1-6,"Actuator, front right",D30-4,EM0011U (2006 US),,
+AHC height control,"Damping actuators, front",Ground BM,BM,,W-B,BD2-1 > BF2-4 > Bc2-4,"Actuator, front right",D30-2,EM0011U (2006 US),,
+AHC height control,"Damping actuators, rear",AHC control unit,S22-2,RB+,G-W,ID5-14 > BD4-7 > BF3-10 > Bb1-7,"Actuator, rear left",D31-5,EM0011U (2006 US),,
+AHC height control,"Damping actuators, rear",AHC control unit,S22-8,RB−,LG,ID5-12 > BD4-8 > BF3-12 > Bb1-8,"Actuator, rear left",D31-3,EM0011U (2006 US),,
+AHC height control,"Damping actuators, rear",AHC control unit,S22-3,RA+,W,ID5-15 > BD4-5 > BF3-9 > Bb1-5,"Actuator, rear left",D31-1,EM0011U (2006 US),,
+AHC height control,"Damping actuators, rear",AHC control unit,S22-9,RA−,GR,ID5-13 > BD4-6 > BF3-11 > Bb1-6,"Actuator, rear left",D31-4,EM0011U (2006 US),,
+AHC height control,"Damping actuators, rear",Ground BM,BM,,W-B,BD2-1 > BF2-4 > Bb1-10,"Actuator, rear left",D31-2,EM0011U (2006 US),,
+AHC height control,"Damping actuators, rear",AHC control unit,S22-2,RB+,G-W,ID5-14 > BD4-7 > BF3-10 > Bc1-3,"Actuator, rear right",D32-5,EM0011U (2006 US),,
+AHC height control,"Damping actuators, rear",AHC control unit,S22-8,RB−,LG,ID5-12 > BD4-8 > BF3-12 > Bc1-4,"Actuator, rear right",D32-3,EM0011U (2006 US),,
+AHC height control,"Damping actuators, rear",AHC control unit,S22-3,RA+,W,ID5-15 > BD4-5 > BF3-9 > Bc2-3,"Actuator, rear right",D32-1,EM0011U (2006 US),,
+AHC height control,"Damping actuators, rear",AHC control unit,S22-9,RA−,GR,ID5-13 > BD4-6 > BF3-11 > Bc1-2,"Actuator, rear right",D32-4,EM0011U (2006 US),,
+AHC height control,"Damping actuators, rear",Ground BM,BM,,W-B,BD2-1 > BF2-4 > Bc2-1,"Actuator, rear right",D32-2,EM0011U (2006 US),,
+AHC height control,Height sensors,AHC control unit,S21-1,SHB,R-B,7C-18 > 7D-29,"Height sensor, front left",H13-2,EM0011U (2006 US),,
+AHC height control,Height sensors,AHC control unit,S21-10,SHFL,R-L,7C-17 > 7D-30,"Height sensor, front left",H13-1,EM0011U (2006 US),,
+AHC height control,Height sensors,AHC control unit,S21-9,SHG,G-Y,7C-12 > 7D-35,"Height sensor, front left",H13-3,EM0011U (2006 US),,
+AHC height control,Height sensors,AHC control unit,S21-1,SHB,R-B,7C-18 > 7D-27,"Height sensor, front right",H14-2,EM0011U (2006 US),,
+AHC height control,Height sensors,AHC control unit,S21-11,SHFR,R-Y,7C-16 > 7D-31,"Height sensor, front right",H14-1,EM0011U (2006 US),,
+AHC height control,Height sensors,AHC control unit,S21-9,SHG,G-Y,7C-12 > 7D-37,"Height sensor, front right",H14-3,EM0011U (2006 US),,
+AHC height control,Height sensors,AHC control unit,S21-1,SHB,R-B,7C-18 > 7C-19 > ID3-6 > BD4-19 > BF4-5,"Height sensor, rear",H15-1,EM0011U (2006 US),,
+AHC height control,Height sensors,AHC control unit,S21-2,SHRR,W,ID3-5 > BD4-18 > BF4-3,"Height sensor, rear",H15-2,EM0011U (2006 US),,
+AHC height control,Height sensors,AHC control unit,S21-9,SHG,G-Y,7C-12 > 7C-13 > ID3-4 > BD4-20 > BF4-11,"Height sensor, rear",H15-3,EM0011U (2006 US),,
+AHC height control,Fluid pressure and temperature,AHC control unit,S21-1,SHB,R-B,7C-18 > 7D-28,Fluid pressure sensor,F20-1,EM0011U (2006 US),,
+AHC height control,Fluid pressure and temperature,AHC control unit,S21-4,PACC,R-W,7C-14 > 7D-33,Fluid pressure sensor,F20-2,EM0011U (2006 US),,
+AHC height control,Fluid pressure and temperature,AHC control unit,S21-9,SHG,G-Y,7C-12 > 7D-34,Fluid pressure sensor,F20-3,EM0011U (2006 US),,
+AHC height control,Fluid pressure and temperature,AHC control unit,S21-3,TOIL,G-R,7C-15 > 7D-32,Fluid temp. sensor,T24-2,EM0011U (2006 US),,
+AHC height control,Fluid pressure and temperature,AHC control unit,S21-9,SHG,G-Y,7C-12 > 7D-36,Fluid temp. sensor,T24-1,EM0011U (2006 US),,
+AHC height control,Switches,AHC control unit,S21-8,UPSW,R-Y,,Height and ride switches,D28-6,EM0011U (2006 US),,
+AHC height control,Switches,AHC control unit,S21-7,DNSW,L-B,,Height and ride switches,D28-10,EM0011U (2006 US),,
+AHC height control,Switches,AHC control unit,S21-6,NSW,LG-R,,Height and ride switches,D28-9,EM0011U (2006 US),,
+AHC height control,Switches,AHC control unit,S21-5,TSW1,L-W,,Height and ride switches,D28-2,EM0011U (2006 US),,
+AHC height control,Switches,AHC control unit,S21-13,TSW2,L-Y,,Height and ride switches,D28-7,EM0011U (2006 US),,
+AHC height control,Switches,Ground IF,IF,,W-B,2D-22 > 4D-8 > 4B-3,Height and ride switches,D28-4,EM0011U (2006 US),,
+AHC height control,Switches,AHC control unit,S20-1,STP,G-W,2E-35 > 2D-35,Stop light switch,S5-1,EM0011U (2006 US),,
+AHC height control,Switches,AHC control unit,S20-15,DOOR,G-Y,3D-21 > 3E-19,Body control unit,B9-12,EM0011U (2006 US),,
+AHC height control,Switches,AHC control unit,S21-12,L4SW,B-L → SB → B-L,3D-6 > 3Q-54 > IX1-5 > 6D-32 > 6D-31 > EB1-3,Transfer L4 switch,D5-1,EM0011U (2006 US),"3Q-54 → SB, IX1-5 → B-L",B-L at both ends. SB from 3Q-54 to IX1-5. D5 closes to the GAUGE2 supply in low range.
+AHC height control,Switches,AHC control unit,S20-18,EXI,P-B → SB → P-B,3D-17 > 3Q-56 > IX1-2,Center diff. lock indicator,D4-2,EM0011U (2006 US),"3Q-56 → SB, IX1-2 → P-B",P-B at both ends. SB from 3Q-56 to IX1-2. D4 closes to ground with the center differential locked.
+AHC height control,"Speed, steering and lights",AHC control unit,S20-3,SS2+,R,J8-C > II3-8,Steering angle sensor,C17-4,EM0011U (2006 US),,
+AHC height control,"Speed, steering and lights",AHC control unit,S20-16,SS2−,G-W,J8-A > II3-9,Steering angle sensor,C17-12,EM0011U (2006 US),,
+AHC height control,"Speed, steering and lights",AHC control unit,S20-4,FRO,R-W,5C-17 > 5D-30,Skid control ECU,A43-24,EM0011U (2006 US),,
+AHC height control,"Speed, steering and lights",AHC control unit,S20-17,FLO,R-Y,5C-11 > 5D-35,Skid control ECU,A43-25,EM0011U (2006 US),,
+AHC height control,"Speed, steering and lights",AHC control unit,S20-12,MOD4,R,5C-20 > 5D-27,Skid control ECU,A43-8,EM0011U (2006 US),,
+AHC height control,"Speed, steering and lights",AHC control unit,S20-23,VN,B-R,3D-15 > 3B-16,Skid control ECU,A44-12,EM0011U (2006 US),,
+AHC height control,"Speed, steering and lights",AHC control unit,S20-2,REG,B,2E-36 > 2B-6 > 1B-38 > 1A-40 > EE2-2,Alternator,G1-4,EM0011U (2006 US),,
+AHC height control,"Speed, steering and lights",AHC control unit,S20-11,HI,Y → SB,IU2-5,Combination meter,C13-4,EM0011U (2006 US),IU2-5 → SB,Y to IU2-5. SB from IU2-5 to the combination meter.
+AHC height control,"Speed, steering and lights",AHC control unit,S20-10,NR,Y-B → SB,IU2-4,Combination meter,C13-5,EM0011U (2006 US),IU2-4 → SB,Y-B to IU2-4. SB from IU2-4 to the combination meter.
+AHC height control,"Speed, steering and lights",AHC control unit,S20-9,LO,Y-R → SB,IU2-3,Combination meter,C13-6,EM0011U (2006 US),IU2-3 → SB,Y-R to IU2-3. SB from IU2-3 to the combination meter.
+AHC height control,"Speed, steering and lights",AHC control unit,S20-23,VN,B-R → SB,3D-15 > 3Q-22,Combination meter,C13-7,EM0011U (2006 US),3Q-22 → SB,B-R to 3D-15. SB from 3Q-22 to the combination meter.
+AHC height control,"Speed, steering and lights",AHC control unit,S21-14,TS,W,3D-4 > 3E-9 > 7B-1 > 7B-2,Diagnostic connector,D7-12,EM0011U (2006 US),,
+AHC height control,"Speed, steering and lights",AHC control unit,S21-15,TC,P-B,4B-2 > 4D-12 > 7B-3 > 7B-5,Diagnostic connector,D7-13,EM0011U (2006 US),,
+AHC height control,"Speed, steering and lights",AHC control unit,S21-16,SIL,V-W,4B-1 > 4D-18 > 7B-6 > 7B-8,Diagnostic connector,D7-7,EM0011U (2006 US),,
+AHC height control,DLC3 and underhood check connector,"Fuses, left side panel",OBD-2-7.5A,BAT,B-W,2D-20,Diagnostic connector,D7-16,EM0011U (2006 US),,
+AHC height control,DLC3 and underhood check connector,Ground IF,IF,CG,W-B,2D-18,Diagnostic connector,D7-4,EM0011U (2006 US),,
+AHC height control,DLC3 and underhood check connector,Ground ED,ED,SG,BR → SB → BR,IX1-9 > 3Q-53 > 3E-10,Diagnostic connector,D7-5,EM0011U (2006 US),"IX1-9 → SB, 3E-10 → BR","SG runs brown to IX1-9, sky blue from IX1-9 to 3Q-53, then brown from 3E-10 to D7-5. CG uses a different terminal."
+AHC height control,DLC3 and underhood check connector,CAN junction connector,J32-1,CANH,L,,Diagnostic connector,D7-6,EM0011U (2006 US),,
+AHC height control,DLC3 and underhood check connector,CAN junction connector,J32-2,CANL,W,,Diagnostic connector,D7-14,EM0011U (2006 US),,
+AHC height control,DLC3 and underhood check connector,Gateway ECU,G4-7,SIL,V-W,J28-75 > J28-55 > 4E-17 > 4D-18 > 7B-6 > 7B-8,Diagnostic connector,D7-7,EM0011U (2006 US),,
+AHC height control,DLC3 and underhood check connector,Engine ECU,E8-1,TAC,B,4C-10 > 4D-5,Diagnostic connector,D7-9,EM0011U (2006 US),,
+AHC height control,DLC3 and underhood check connector,Engine ECU,E9-23,TC,P-B,4E-21 > 4D-12 > 7B-3 > 7B-5,Diagnostic connector,D7-13,EM0011U (2006 US),,
+AHC height control,DLC3 and underhood check connector,"Fuses, right side panel",IGN-7.5A,+B,B-R,3B-22,Check connector,D1-12,EM0011U (2006 US),,
+AHC height control,DLC3 and underhood check connector,Ground EB,EB,E1,W-B,,Check connector,D1-3,EM0011U (2006 US),,
+AHC height control,DLC3 and underhood check connector,Ground II,II,E1,W-B,3B-1,Check connector,D1-3,EM0011U (2006 US),,
+AHC height control,DLC3 and underhood check connector,Check connector,D1-11,TC,P-B,7D-4 > 7B-5,Diagnostic connector,D7-13,EM0011U (2006 US),,
+AHC height control,DLC3 and underhood check connector,Check connector,D1-16,TS,W,7D-6 > 7B-2,Diagnostic connector,D7-12,EM0011U (2006 US),,
+Brakes,Power and grounds,Fuse ABS No.1 50 A,2,,B-R,,ABS solenoid relay,1,EM0011U (2006 US),,
+Brakes,Power and grounds,ABS solenoid relay,3,BS,L-B,,Booster unit,A37-4,EM0011U (2006 US),,
+Brakes,Power and grounds,Skid control ECU,A41-19,SR,G-Y,,ABS solenoid relay,6,EM0011U (2006 US),,
+Brakes,Power and grounds,Skid control ECU,A41-1,R1+,P,,ABS solenoid relay,4,EM0011U (2006 US),,
+Brakes,Power and grounds,Skid control ECU,A44-15,+BI,L-W,3A-8,"Fuses, right side panel",ECU-B2-10A,EM0011U (2006 US),,
+Brakes,Power and grounds,Skid control ECU,A42-6,IG1,B-W,2B-18,"Fuses, left side panel",ECU-IG1-10A,EM0011U (2006 US),,
+Brakes,Power and grounds,Skid control ECU,A44-22,IG2,B-R,3B-22,"Fuses, right side panel",IGN-7.5A,EM0011U (2006 US),,
+Brakes,Power and grounds,"Fuses, right side panel",IGN-7.5A,,B-R,3E-4 > J4-A,Ignition switch,I18-6,EM0011U (2006 US),,
+Brakes,Power and grounds,Ignition switch,I18-7,,W-R,2E-41 > 2A-10 > 1B-9,Engine room fuses,AM2-15A,EM0011U (2006 US),,
+Brakes,Power and grounds,Skid control ECU,A41-31,GND1,W-B,2B-13,Ground IF,IF,EM0011U (2006 US),,
+Brakes,Power and grounds,Skid control ECU,A41-6,GND2,W-B,2B-13,Ground IF,IF,EM0011U (2006 US),,
+Brakes,Power and grounds,Skid control ECU,A42-8,GND3,W-B,2A-3,Ground IF,IF,EM0011U (2006 US),,ABS sheet 2 and GP sheets 1 and 2 show this shared splice. Check EE and the 2A-3 branch to IF. GND1 at A41-31 is a different lead.
+Brakes,Power and grounds,Skid control ECU,A42-17,GND4,W-B,,Ground EE,EE,EM0011U (2006 US),,ABS sheet 2 and GP sheets 1 and 2 show this shared splice. Check EE and the 2A-3 branch to IF. GND1 at A41-31 is a different lead.
+Brakes,Power and grounds,Skid control ECU,A42-8,GND3,W-B,,Ground EE,EE,EM0011U (2006 US),,ABS sheet 2 and GP sheets 1 and 2 show this shared splice. Check EE and the 2A-3 branch to IF. GND1 at A41-31 is a different lead.
+Brakes,Power and grounds,Skid control ECU,A42-17,GND4,W-B,2A-3,Ground IF,IF,EM0011U (2006 US),,ABS sheet 2 and GP sheets 1 and 2 show this shared splice. Check EE and the 2A-3 branch to IF. GND1 at A41-31 is a different lead.
+Brakes,Power and grounds,Booster unit,A40-1,GND,W-B,,Ground EE,EE,EM0011U (2006 US),,
+Brakes,Booster pump motor,Fuse ABS No.2 40 A,2,,not printed,,ABS motor relay 1,1,EM0011U (2006 US),,Connection inside relay block No. 1. ABS sheet 1 gives no wire color for this link.
+Brakes,Booster pump motor,Fuse ABS No.2 40 A,2,,not printed,,ABS motor relay 2,1,EM0011U (2006 US),,Connection inside relay block No. 1. ABS sheet 1 gives no wire color for this link.
+Brakes,Booster pump motor,Skid control ECU,A41-1,R1+,P,,ABS motor relay 1,3,EM0011U (2006 US),,
+Brakes,Booster pump motor,Skid control ECU,A41-29,MR1,R,,ABS motor relay 1,4,EM0011U (2006 US),,
+Brakes,Booster pump motor,ABS motor relay 1,2,BM1,R,,Booster pump motor,A37-2,EM0011U (2006 US),,
+Brakes,Booster pump motor,Skid control ECU,A44-3,R2+,W-L,,ABS motor relay 2,3,EM0011U (2006 US),,
+Brakes,Booster pump motor,Skid control ECU,A44-2,MR2,Y-B,,ABS motor relay 2,4,EM0011U (2006 US),,
+Brakes,Booster pump motor,ABS motor relay 2,2,BM2,L-R,,Booster pump motor,A38-3,EM0011U (2006 US),,
+Brakes,Booster pump motor,Skid control ECU,A41-27,MTT,B-R,,Booster pump motor,A38-7,EM0011U (2006 US),,
+Brakes,Booster pump motor,Skid control ECU,A41-28,MT+,L,,Booster pump motor,A38-5,EM0011U (2006 US),,
+Brakes,Booster pump motor,Skid control ECU,A41-18,MT−,GR,,Booster pump motor,A38-8,EM0011U (2006 US),,
+Brakes,Booster pump motor,Booster pump motor,A37-1,GND1,W-B,,Ground EE,EE,EM0011U (2006 US),,ABS sheet 2 and GP sheets 1 and 2 show this shared splice. Check EE and the 2A-3 branch to IF. GND1 at A41-31 is a different lead.
+Brakes,Booster pump motor,Booster pump motor,A37-1,GND1,W-B,2A-3,Ground IF,IF,EM0011U (2006 US),,ABS sheet 2 and GP sheets 1 and 2 show this shared splice. Check EE and the 2A-3 branch to IF. GND1 at A41-31 is a different lead.
+Brakes,Booster pump motor,Booster pump motor,A38-6,GND2,W-B,,Ground EE,EE,EM0011U (2006 US),,
+Brakes,Control valves,ABS solenoid relay,3,BS,L-B,,Booster unit,A37-4,EM0011U (2006 US),,
+Brakes,Control valves,Skid control ECU,A41-21,SFLH,Y,,Booster unit,A39-8,EM0011U (2006 US),,
+Brakes,Control valves,Skid control ECU,A41-7,SFLR,B-Y,,Booster unit,A39-7,EM0011U (2006 US),,
+Brakes,Control valves,Skid control ECU,A44-16,SFRH,LG,,Booster unit,A39-10,EM0011U (2006 US),,
+Brakes,Control valves,Skid control ECU,A44-8,SFRR,B-W,,Booster unit,A39-9,EM0011U (2006 US),,
+Brakes,Control valves,Skid control ECU,A44-7,SRLH,R-W,,Booster unit,A39-4,EM0011U (2006 US),,
+Brakes,Control valves,Skid control ECU,A44-1,SRLR,R-G,,Booster unit,A39-3,EM0011U (2006 US),,
+Brakes,Control valves,Skid control ECU,A41-8,SRRH,W,,Booster unit,A39-2,EM0011U (2006 US),,
+Brakes,Control valves,Skid control ECU,A41-9,SRRR,B-O,,Booster unit,A39-1,EM0011U (2006 US),,
+Brakes,Control valves,Skid control ECU,A41-2,SA1,G,,Booster unit,A39-12,EM0011U (2006 US),,
+Brakes,Control valves,Skid control ECU,A41-3,SA2,B,,Booster unit,A39-11,EM0011U (2006 US),,
+Brakes,Control valves,Skid control ECU,A41-4,SA3,G-W,,Booster unit,A39-5,EM0011U (2006 US),,
+Brakes,Control valves,Skid control ECU,A41-5,STR,G-Y,,Booster unit,A39-6,EM0011U (2006 US),,
+Brakes,Pressure switches and sensor,Skid control ECU,A41-11,PH,O,,Booster unit,A37-3,EM0011U (2006 US),,
+Brakes,Pressure switches and sensor,Skid control ECU,A44-9,PL,W,,Booster unit,A38-4,EM0011U (2006 US),,
+Brakes,Pressure switches and sensor,Skid control ECU,A44-6,AST,R-Y,,Booster unit,A38-1,EM0011U (2006 US),,
+Brakes,Pressure switches and sensor,Booster unit,A37-5,PHG,W-B,2B-13,Ground IF,IF,EM0011U (2006 US),,
+Brakes,Pressure switches and sensor,Booster unit,A38-2,PLG,W-B,,Ground EE,EE,EM0011U (2006 US),,
+Brakes,Pressure switches and sensor,Skid control ECU,A41-10,VCM,B,,Master cylinder pressure sensor,M4-1,EM0011U (2006 US),,
+Brakes,Pressure switches and sensor,Skid control ECU,A41-22,PMC,R,,Master cylinder pressure sensor,M4-2,EM0011U (2006 US),,
+Brakes,Pressure switches and sensor,Skid control ECU,A41-12,E2,W,,Master cylinder pressure sensor,M4-3,EM0011U (2006 US),,
+Brakes,"Speed sensors, front",Skid control ECU,A41-16,FL+,R,,"Speed sensor, front left",A12-2,EM0011U (2006 US),,
+Brakes,"Speed sensors, front",Skid control ECU,A41-15,FL−,G,,"Speed sensor, front left",A12-4,EM0011U (2006 US),,
+Brakes,"Speed sensors, front",Skid control ECU,A41-14,FR+,L,,"Speed sensor, front right",A13-1,EM0011U (2006 US),,
+Brakes,"Speed sensors, front",Skid control ECU,A41-13,FR−,P,,"Speed sensor, front right",A13-2,EM0011U (2006 US),,
+Brakes,"Speed sensors, rear",Skid control ECU,A42-18,RL+,R,IA2-15 > BD3-6 > BF2-5,"Speed sensor, rear left",A35-1,EM0011U (2006 US),,
+Brakes,"Speed sensors, rear",Skid control ECU,A42-19,RL−,G,IA2-14 > BD3-7 > BF2-6,"Speed sensor, rear left",A35-2,EM0011U (2006 US),,
+Brakes,"Speed sensors, rear",Skid control ECU,A42-20,RR+,B,IA2-6 > BD3-9 > BF2-1,"Speed sensor, rear right",A36-1,EM0011U (2006 US),,
+Brakes,"Speed sensors, rear",Skid control ECU,A42-21,RR−,W,IA2-5 > BD3-10 > BF2-2,"Speed sensor, rear right",A36-2,EM0011U (2006 US),,
+Brakes,Yaw rate and deceleration sensor,Skid control ECU,A43-28,YAW,W,IG4-20,Yaw and decel. sensor,Y1-1,EM0011U (2006 US),,
+Brakes,Yaw rate and deceleration sensor,Skid control ECU,A43-10,GL2,Y,IG4-17,Yaw and decel. sensor,Y1-2,EM0011U (2006 US),,
+Brakes,Yaw rate and deceleration sensor,Skid control ECU,A43-22,GL1,G,IG4-16,Yaw and decel. sensor,Y1-4,EM0011U (2006 US),,
+Brakes,Yaw rate and deceleration sensor,Skid control ECU,A43-27,GYAW,R,IG4-18,Yaw and decel. sensor,Y1-5,EM0011U (2006 US),,
+Brakes,Yaw rate and deceleration sensor,Skid control ECU,A43-19,YD,L,IG4-21,Yaw and decel. sensor,Y1-6,EM0011U (2006 US),,
+Brakes,Yaw rate and deceleration sensor,Skid control ECU,A43-9,VYS,B,IG4-19,Yaw and decel. sensor,Y1-8,EM0011U (2006 US),,
+Brakes,Steering angle sensor,Skid control ECU,A43-14,SS1+,W,IG1-15 > II3-27,Steering angle sensor,C17-3,EM0011U (2006 US),,
+Brakes,Steering angle sensor,Skid control ECU,A43-23,SS1−,G,IG1-16 > II3-26,Steering angle sensor,C17-11,EM0011U (2006 US),,
+Brakes,Steering angle sensor,Skid control ECU,A44-20,TRIG,L-R,IG1-14 > II3-28,Steering angle sensor,C17-10,EM0011U (2006 US),,
+Brakes,Steering angle sensor,Skid control ECU,A44-21,+BO,LG → L-W,5D-32 > 5C-15 > II3-7,Steering angle sensor,C17-9,EM0011U (2006 US),5C-15 → L-W,LG to 5D-32. L-W from 5C-15 through II3-7 to C17-9.
+Brakes,Steering angle sensor,"Fuses, left side panel",ECU-IG1-10A,IG1,SB → B-W,2Q-16 > IH2-6,Steering angle sensor,C17-1,EM0011U (2006 US),IH2-6 → B-W,SB from 2Q-16 to IH2-6. B-W from IH2-6 to C17-1.
+Brakes,Steering angle sensor,Steering angle sensor,C17-2,ESS,W-B → SB,IH2-9 > 2Q-23,Ground IF,IF,EM0011U (2006 US),IH2-9 → SB,W-B to IH2-9. SB from IH2-9 to 2Q-23.
+Brakes,"Lights, buzzer and switches",Skid control ECU,A42-1,WA,R-L → SB,3A-4 > 3Q-5,Combination meter,C12-12,EM0011U (2006 US),3Q-5 → SB,R-L to 3A-4. SB from 3Q-5 to the combination meter.
+Brakes,"Lights, buzzer and switches",Skid control ECU,A43-5,BRL,Y-G → SB,3A-11 > 3Q-6,Combination meter,C14-19,EM0011U (2006 US),3Q-6 → SB,Y-G to 3A-11. SB from 3Q-6 to the combination meter.
+Brakes,"Lights, buzzer and switches",Skid control ECU,A43-4,VSCW,L-W → SB,3B-18 > 3Q-27,Combination meter,C13-16,EM0011U (2006 US),3Q-27 → SB,L-W to 3B-18. SB from 3Q-27 to the combination meter.
+Brakes,"Lights, buzzer and switches",Skid control ECU,A43-6,IND,L-B → SB,IG1-12 > IU4-12,Combination meter,C13-15,EM0011U (2006 US),IU4-12 → SB,L-B to IG1-12. SB from IU4-12 to the combination meter.
+Brakes,"Lights, buzzer and switches",Skid control ECU,A43-7,WT,L-R → SB,3B-14 > 3Q-26,Combination meter,C13-17,EM0011U (2006 US),3Q-26 → SB,L-R to 3B-14. SB from 3Q-26 to the combination meter.
+Brakes,"Lights, buzzer and switches",Skid control ECU,A43-15,INFR,B-R → SB,IG1-13 > IU4-13,Combination meter,C13-18,EM0011U (2006 US),IU4-13 → SB,B-R to IG1-13. SB from IU4-13 to the combination meter.
+Brakes,"Lights, buzzer and switches",Booster unit,A40-2,LBL,Y-G → SB,2B-20 > 2Q-36,Combination meter,C14-20,EM0011U (2006 US),2Q-36 → SB,Y-G to 2B-20. SB from 2Q-36 to the combination meter.
+Brakes,"Lights, buzzer and switches",Skid control ECU,A42-2,BZ,L,,VSC warning buzzer,V8-1,EM0011U (2006 US),,
+Brakes,"Lights, buzzer and switches","Fuses, left side panel",ECU-IG1-10A,,B-W,2B-18,VSC warning buzzer,V8-2,EM0011U (2006 US),,
+Brakes,"Lights, buzzer and switches","Fuses, left side panel",STOP-15A,STOP,G-R,2D-31,Stop light switch,S5-2,EM0011U (2006 US),,
+Brakes,"Lights, buzzer and switches",Skid control ECU,A42-10,STP,G-W,2B-23 > 2D-35,Stop light switch,S5-1,EM0011U (2006 US),,
+Brakes,"Lights, buzzer and switches",Skid control ECU,A42-13,PKB,R-W,2B-4 > 2K-27,Parking brake switch,P8-1,EM0011U (2006 US),,
+Brakes,"Lights, buzzer and switches","Fuses, right side panel",GAUGE2-10A,RB,R-L,3E-3 > Ia4-6 > IN2-14,Neutral start switch,P1-2,EM0011U (2006 US),,
+Brakes,"Lights, buzzer and switches",Skid control ECU,A42-5,P,G-W,5D-11 > 5C-6 > 6C-5 > 6D-13,Neutral start switch,P1-6,EM0011U (2006 US),,
+Brakes,"Lights, buzzer and switches",Skid control ECU,A43-3,EXI,P-B → SB → P-B,3B-3 > 3Q-56 > IX1-2,Center diff. lock indicator,D4-2,EM0011U (2006 US),"3Q-56 → SB, IX1-2 → P-B",P-B at both ends. SB from 3Q-56 to IX1-2. D4 closes to ground with the center differential locked.
+Brakes,"Lights, buzzer and switches","Fuses, right side panel",GAUGE2-10A,IG,R-L,3E-3 > Ia4-6 > IN2-14 > EB1-11,Transfer L4 switch,D5-2,EM0011U (2006 US),,
+Brakes,"Lights, buzzer and switches",Skid control ECU,A43-2,EXI2,B-L → SB → B-L,3B-20 > 3Q-54 > IX1-5 > 6D-32 > 6D-31 > EB1-3,Transfer L4 switch,D5-1,EM0011U (2006 US),"3Q-54 → SB, IX1-5 → B-L",B-L at both ends. SB from 3Q-54 to IX1-5. D5 closes to the GAUGE2 supply in low range.
+Brakes,"Lights, buzzer and switches",Skid control ECU,A42-3,D/G,V-W,7D-1 > 7B-8,Diagnostic connector,D7-7,EM0011U (2006 US),,
+Brakes,"Lights, buzzer and switches",Skid control ECU,A42-11,TC,P-B,7D-3 > 7B-5,Diagnostic connector,D7-13,EM0011U (2006 US),,
+Brakes,"Lights, buzzer and switches",Skid control ECU,A42-12,TS,W,7D-5 > 7B-2,Diagnostic connector,D7-12,EM0011U (2006 US),,
+Brakes,Links to other control units,Skid control ECU,A42-14,ENG+,R,IG4-12,Translate ECU,T29-14,EM0011U (2006 US),,
+Brakes,Links to other control units,Skid control ECU,A42-22,ENG−,G,IG4-13,Translate ECU,T29-15,EM0011U (2006 US),,
+Brakes,Links to other control units,Skid control ECU,A42-24,TRC+,Y,IG4-1,Translate ECU,T29-16,EM0011U (2006 US),,
+Brakes,Links to other control units,Skid control ECU,A42-16,TRC−,L,IG4-2,Translate ECU,T29-17,EM0011U (2006 US),,
+Brakes,Links to other control units,Skid control ECU,A43-24,FRO,R-W,5D-30 > 5C-17,AHC control unit,S20-4,EM0011U (2006 US),,
+Brakes,Links to other control units,Skid control ECU,A43-25,FLO,R-Y,5D-35 > 5C-11,AHC control unit,S20-17,EM0011U (2006 US),,
+Brakes,Links to other control units,Skid control ECU,A43-8,AHCO,R,5D-27 > 5C-20,AHC control unit,S20-12,EM0011U (2006 US),,
+Brakes,Links to other control units,Skid control ECU,A44-12,WAHC,B-R,3B-16 > 3D-15,AHC control unit,S20-23,EM0011U (2006 US),,
+Brakes,CAN data line,Engine ECU,E8-33,CANH,B,,CAN junction connector,J29-1,EM0011U (2006 US),,
+Brakes,CAN data line,Engine ECU,E8-34,CANL,W,,CAN junction connector,J29-2,EM0011U (2006 US),,
+Brakes,CAN data line,Gateway ECU,G4-17,CA1H,B,,CAN junction connector,J30-1,EM0011U (2006 US),,
+Brakes,CAN data line,Gateway ECU,G4-18,CA1L,W,,CAN junction connector,J30-2,EM0011U (2006 US),,
+Brakes,CAN data line,Translate ECU,T29-7,CANH,R,,CAN junction connector,J31-1,EM0011U (2006 US),,
+Brakes,CAN data line,Translate ECU,T29-10,CANL,W,,CAN junction connector,J31-2,EM0011U (2006 US),,
+Brakes,CAN data line,CAN junction connector,J32-1,CANH,L,,Diagnostic connector,D7-6,EM0011U (2006 US),,
+Brakes,CAN data line,CAN junction connector,J32-2,CANL,W,,Diagnostic connector,D7-14,EM0011U (2006 US),,
+Brakes,CAN data line,Gateway ECU,G4-3,MPD1,B → SB,4E-6 > 4C-12 > 2E-24 > 2Q-66,Combination meter,C15-20,EM0011U (2006 US),2Q-66 → SB,B from the gateway to 2E-24. SB from 2Q-66 to C15-20.
+Brakes,CAN data line,"Fuses, right side panel",ECU-B2-10A,BATT,SB → L-W,3Q-71 > 2Q-22 > 2E-19 > 4A-9 > 4E-5,Gateway ECU,G4-10,EM0011U (2006 US),2E-19 → L-W,SB from 3Q-71 to 2Q-22. L-W from 2E-19 to G4-10.
+Brakes,CAN data line,"Fuses, left side panel",ACC-7.5A,ACC,SB → GR,2Q-2 > 3Q-18 > 3D-33 > J28-91 > J28-72,Gateway ECU,G4-2,EM0011U (2006 US),3D-33 → GR,SB from 2Q-2 to 3Q-18. GR from 3D-33 through J28 to G4-2.
+Brakes,CAN data line,"Fuses, left side panel",ECU-IG1-10A,IG,B-W,2D-16 > 4D-10 > 4E-2 > J28-84 > J28-74,Gateway ECU,G4-1,EM0011U (2006 US),,
+Brakes,CAN data line,Ground II,II,GND,W-B,3D-8 > J28-89 > J28-80,Gateway ECU,G4-24,EM0011U (2006 US),,
+Brakes,CAN data line,Ground II,II,GND,W-B,3D-10 > J28-90 > J28-80,Gateway ECU,G4-24,EM0011U (2006 US),,
+Brakes,CAN data line,Gateway ECU,G4-7,SIL,V-W,J28-75 > J28-55 > 4E-17 > 4D-18 > 7B-6 > 7B-8,Diagnostic connector,D7-7,EM0011U (2006 US),,
+Brakes,CAN data line,"Fuses, left side panel",ECU-IG1-10A,IG1,B-W,2B-18 > IG4-3,Translate ECU,T29-1,EM0011U (2006 US),,
+Brakes,CAN data line,Ground IF,IF,GND,W-B,2B-13 > IG4-7,Translate ECU,T29-40,EM0011U (2006 US),,
+Brakes,"Tire pressure warning, switches and mirror antennas","Fuses, left side panel",ECU-IG1-10A,IG,B-W,2D-16 > 4D-10 > 4E-2 > J28-84 > J28-64,Tire pressure ECU,T25-1,EM0011U (2006 US),,"T25 is the 12-position main plug. The replacement article refers to a single connector. EM0011U and C2195 also identify T26, the three-position antenna plug. Verify the fitted pair."
+Brakes,"Tire pressure warning, switches and mirror antennas",Tire pressure ECU,T25-9,GND,W-B,3G-6,Ground II,II,EM0011U (2006 US),,
+Brakes,"Tire pressure warning, switches and mirror antennas",Tire pressure ECU,T25-4,SIL,V-W,J28-65 > J28-55 > 4E-17 > 4D-18 > 7B-6 > 7B-8,Diagnostic connector,D7-7,EM0011U (2006 US),,
+Brakes,"Tire pressure warning, switches and mirror antennas",Tire pressure ECU,T25-10,TC,P-B,J28-67 > J28-57 > 4E-18 > 4D-12 > 7B-3 > 7B-5,Diagnostic connector,D7-13,EM0011U (2006 US),,D1-11 shares this TC line. See the DLC3 and check connector diagram. Never jumper terminals from this diagram.
+Brakes,"Tire pressure warning, switches and mirror antennas",Tire pressure ECU,T25-8,CALSW,G-W → SB → G-W,Id4-1 > IU1-15 > IF2-12,SET switch,T27-3,EM0011U (2006 US),"IU1-15 → SB, IF2-12 → G-W","Id4 is the small dash joint, with a lowercase d. ID4 at the left kick panel is different. The SB section runs from IU1 to IF2. Use the tester test mode for the reset switch check to avoid starting initialization."
+Brakes,"Tire pressure warning, switches and mirror antennas",Tire pressure ECU,T25-7,IDSW,G → SB → G,Id4-2 > IU1-14 > IQ2-4,MAIN / 2nd,T28-2,EM0011U (2006 US),"IU1-14 → SB, IQ2-4 → G",G at both ends with SB between IU1 and IQ2. The glove compartment selector chooses the registered transmitter set. Confirm that it matches the wheels actually installed.
+Brakes,"Tire pressure warning, switches and mirror antennas",SET switch,T27-4,GND,W-B → SB,IF2-11 > J12-A > 2Q-43,Ground IF,IF,EM0011U (2006 US),IF2-11 → SB,J12 group A shares returns to IF and II. The instrument panel wire at IF2 is grouped with the dash loom in this view.
+Brakes,"Tire pressure warning, switches and mirror antennas",SET switch,T27-4,GND,W-B → SB,IF2-11 > J12-A > 3Q-58,Ground II,II,EM0011U (2006 US),IF2-11 → SB,
+Brakes,"Tire pressure warning, switches and mirror antennas",MAIN / 2nd,T28-1,GND,W-B → SB,IQ2-3 > J12-A > 2Q-43,Ground IF,IF,EM0011U (2006 US),IQ2-3 → SB,
+Brakes,"Tire pressure warning, switches and mirror antennas",MAIN / 2nd,T28-1,GND,W-B → SB,IQ2-3 > J12-A > 3Q-58,Ground II,II,EM0011U (2006 US),IQ2-3 → SB,J12 group A has two ground paths through 2Q-43 and 3Q-58. IQ2 also serves the glove compartment lamp.
+Brakes,"Tire pressure warning, switches and mirror antennas",Tire pressure ECU,T26-3,ANTL,GR,Ii1-1,LH antenna,T30-1,EM0011U (2006 US),,Left mirror. The gray monitor wire has its own Ii1 joint at the left kick panel. The model groups it with adjacent looms through the door sleeve.
+Brakes,"Tire pressure warning, switches and mirror antennas",Tire pressure ECU,T26-2,ANTR,GR,Ij1-1,RH antenna,T31-1,EM0011U (2006 US),,Right mirror via Ij1 at the right kick panel. The transmitter in each wheel sends a radio signal. Register IDs after receiver or transmitter replacement.
+Brakes,"Tire pressure warning, switches and mirror antennas",Tire pressure ECU,T25-5,IND,G-R → SB,3G-2 > 3Q-24,Combination meter,C13-13,EM0011U (2006 US),3Q-24 → SB,"An open light circuit can also illuminate the lamp. Check all five tires. Owner manual p. 149 says the spare lacks a sensor, while pp. 150–151, RM0010U and the U.S. catalog support a monitored spare. Confirm your spare valve and the five registered IDs."
+Brakes,"Tire pressure warning, switches and mirror antennas",Tire pressure ECU,T25-3,SPD,V-W → SB,3G-10 > 3Q-43 > J14-B,Combination meter,C15-16,EM0011U (2006 US),3Q-43 → SB,"The meter sends speed through J14 group B. C2191 step 3 prints Z34, while the preceding step, the ECU terminal table and EM0011U identify T25. Verify the fitted plug before testing. For the V2 input see the transmission speedometer sender circuit."
+Brakes,"Tire pressure warning, switches and mirror antennas","Fuses, right side panel",MET-7.5A,MET,SB,3Q-7,Combination meter,C12-10,EM0011U (2006 US),,
+Brakes,"Tire pressure warning, switches and mirror antennas","Fuses, right side panel",ECU-B2-10A,+B,SB,3Q-44,Combination meter,C15-12,EM0011U (2006 US),,EM0011U CM 2 shows a constant feed on C15-12. RM000001A4U000X and RM000001ACC000X give C13-12. Verify fitted wiring and corrected Toyota data. Do not apply battery power to either terminal.
+Brakes,"Tire pressure warning, switches and mirror antennas","Fuses, left side panel",GAUGE1-10A,IG,SB,2Q-65 > J14-A,Combination meter,C15-11,EM0011U (2006 US),,
+Brakes,"Tire pressure warning, switches and mirror antennas",Ground ED,ED,GND,BR → SB,IX1-8,Combination meter,C15-1,EM0011U (2006 US),IX1-8 → SB,BR from ED to IX1-8 changes to SB on the meter side to C15-1.
+Brakes,DLC3 and underhood check connector,"Fuses, left side panel",OBD-2-7.5A,BAT,B-W,2D-20,Diagnostic connector,D7-16,EM0011U (2006 US),,
+Brakes,DLC3 and underhood check connector,Ground IF,IF,CG,W-B,2D-18,Diagnostic connector,D7-4,EM0011U (2006 US),,
+Brakes,DLC3 and underhood check connector,Ground ED,ED,SG,BR → SB → BR,IX1-9 > 3Q-53 > 3E-10,Diagnostic connector,D7-5,EM0011U (2006 US),"IX1-9 → SB, 3E-10 → BR","SG runs brown to IX1-9, sky blue from IX1-9 to 3Q-53, then brown from 3E-10 to D7-5. CG uses a different terminal."
+Brakes,DLC3 and underhood check connector,CAN junction connector,J32-1,CANH,L,,Diagnostic connector,D7-6,EM0011U (2006 US),,
+Brakes,DLC3 and underhood check connector,CAN junction connector,J32-2,CANL,W,,Diagnostic connector,D7-14,EM0011U (2006 US),,
+Brakes,DLC3 and underhood check connector,Gateway ECU,G4-7,SIL,V-W,J28-75 > J28-55 > 4E-17 > 4D-18 > 7B-6 > 7B-8,Diagnostic connector,D7-7,EM0011U (2006 US),,
+Brakes,DLC3 and underhood check connector,Engine ECU,E8-1,TAC,B,4C-10 > 4D-5,Diagnostic connector,D7-9,EM0011U (2006 US),,
+Brakes,DLC3 and underhood check connector,Engine ECU,E9-23,TC,P-B,4E-21 > 4D-12 > 7B-3 > 7B-5,Diagnostic connector,D7-13,EM0011U (2006 US),,
+Brakes,DLC3 and underhood check connector,"Fuses, right side panel",IGN-7.5A,+B,B-R,3B-22,Check connector,D1-12,EM0011U (2006 US),,
+Brakes,DLC3 and underhood check connector,Ground EB,EB,E1,W-B,,Check connector,D1-3,EM0011U (2006 US),,
+Brakes,DLC3 and underhood check connector,Ground II,II,E1,W-B,3B-1,Check connector,D1-3,EM0011U (2006 US),,
+Brakes,DLC3 and underhood check connector,Check connector,D1-11,TC,P-B,7D-4 > 7B-5,Diagnostic connector,D7-13,EM0011U (2006 US),,
+Brakes,DLC3 and underhood check connector,Check connector,D1-16,TS,W,7D-6 > 7B-2,Diagnostic connector,D7-12,EM0011U (2006 US),,
+Power steering,"Power, ground and data line","Fuses, right side panel",TIL&TEL-20A,+B,G-B,3D-38,Tilt and telescopic ECU,T8-4,EM0011U (2006 US),,
+Power steering,"Power, ground and data line","Fuses, right side panel",ECU-IG2-10A,IG,B-W,3D-37,Tilt and telescopic ECU,T7-4,EM0011U (2006 US),,
+Power steering,"Power, ground and data line","Fuses, right side panel",ECU-B2-10A,ECUB,L-W,3D-39,Tilt and telescopic ECU,T7-1,EM0011U (2006 US),,
+Power steering,"Power, ground and data line",Tilt and telescopic ECU,T7-6,GND,W-B,J1-A > 3D-42,Ground II,II,EM0011U (2006 US),,
+Power steering,"Power, ground and data line",Tilt and telescopic ECU,T7-3,MPX1,B → SB → B,3D-41 > 3Q-37 > 2Q-7 > 2G-4,Body control unit,B7-23,EM0011U (2006 US),"3Q-37 → SB, 2G-4 → B",B at both ends. SB from 3Q-37 to 2Q-7.
+Power steering,Tilt and telescopic switch,Tilt and telescopic ECU,T7-2,VC,V,II5-8,Tilt and telescopic switch,C17-16,EM0011U (2006 US),,
+Power steering,Tilt and telescopic switch,Tilt and telescopic ECU,T7-5,MSW,V-Y,II5-9,Tilt and telescopic switch,C17-8,EM0011U (2006 US),,
+Power steering,Tilt motor and position sensor,Tilt and telescopic ECU,T8-7,A1,R → P,II3-16,Tilt motor,T9-1,EM0011U (2006 US),II3-16 → P,R to II3-16. P from II3-16 to the tilt motor. Preserve the shield shown on PTPT 1.
+Power steering,Tilt motor and position sensor,Tilt and telescopic ECU,T8-16,B1,W → L,II3-17,Tilt motor,T9-4,EM0011U (2006 US),II3-17 → L,W to II3-17. L from II3-17 to the tilt motor. Preserve the shield shown on PTPT 1.
+Power steering,Tilt motor and position sensor,Tilt and telescopic ECU,T8-15,COM1,G → Y,II3-18,Tilt motor,T9-5,EM0011U (2006 US),II3-18 → Y,G to II3-18. PTPT 1 prints Y from II3-18 to the shield junction. The dashed return to T9-5 has no separate color marking. Preserve the shield.
+Power steering,Tilt motor and position sensor,Tilt and telescopic ECU,T8-6,F/B1,B,II3-15,Tilt motor,T9-6,EM0011U (2006 US),,
+Power steering,Tilt motor and position sensor,Tilt and telescopic ECU,T8-13,S5V1,G-W,II5-10,Tilt motor,T9-3,EM0011U (2006 US),,
+Power steering,Tilt motor and position sensor,Tilt and telescopic ECU,T8-5,SIN1,G-R,II5-11,Tilt motor,T9-8,EM0011U (2006 US),,
+Power steering,Tilt motor and position sensor,Tilt and telescopic ECU,T8-14,SG1,G-Y,II5-12,Tilt motor,T9-7,EM0011U (2006 US),,
+Power steering,Telescopic motor and position sensor,Tilt and telescopic ECU,T8-1,A2,W,,Telescopic motor,T4-1,EM0011U (2006 US),,
+Power steering,Telescopic motor and position sensor,Tilt and telescopic ECU,T8-8,B2,G,,Telescopic motor,T4-4,EM0011U (2006 US),,
+Power steering,Telescopic motor and position sensor,Tilt and telescopic ECU,T8-9,COM2,B,,Telescopic motor,T4-5,EM0011U (2006 US),,
+Power steering,Telescopic motor and position sensor,Tilt and telescopic ECU,T8-2,F/B2,R,,Telescopic motor,T4-6,EM0011U (2006 US),,
+Power steering,Telescopic motor and position sensor,Tilt and telescopic ECU,T8-12,S5V2,B-W,,Telescopic motor,T4-3,EM0011U (2006 US),,
+Power steering,Telescopic motor and position sensor,Tilt and telescopic ECU,T8-11,SIN2,B-R,,Telescopic motor,T4-8,EM0011U (2006 US),,
+Power steering,Telescopic motor and position sensor,Tilt and telescopic ECU,T8-10,SG2,B-Y,,Telescopic motor,T4-7,EM0011U (2006 US),,
+Cooling,Coolant temperature sensor,Engine ECU,E5-21,THW,G-B,,Coolant temperature sensor,E2-2,EM0011U (2006 US),,
+Cooling,Coolant temperature sensor,Coolant temperature sensor,E2-1,E2,BR,J17-D,Engine ECU,E5-28,EM0011U (2006 US),,
+Fuel and vapor,Fuel pump and its relays,EFI relay,1,+B,B-Y,,C/OPN relay,5,EM0011U (2006 US),,
+Fuel and vapor,Fuel pump and its relays,"Fuses, right side panel",IGN,,B-R,3B-22,C/OPN relay,2,EM0011U (2006 US),,
+Fuel and vapor,Fuel pump and its relays,Engine ECU,E9-10,FC,B-W,5C-4 > 5D-13,C/OPN relay,1,EM0011U (2006 US),,
+Fuel and vapor,Fuel pump and its relays,C/OPN relay,3,,R-L,,Fuel pump relay,3,EM0011U (2006 US),,
+Fuel and vapor,Fuel pump and its relays,C/OPN relay,3,,R-L,,Fuel pump relay,2,EM0011U (2006 US),,
+Fuel and vapor,Fuel pump and its relays,Engine ECU,E7-30,FPR,G-W,If1-13 > 6D-10 > 6C-7 > 5C-1 > 5D-16,Fuel pump relay,1,EM0011U (2006 US),,
+Fuel and vapor,Fuel pump and its relays,Fuel pump relay,5,,L-B,,Pump resistor,F14-1,EM0011U (2006 US),,
+Fuel and vapor,Fuel pump and its relays,Fuel pump relay,4,,B,IA2-9 > BB1-2,Fuel pump,F12-4,EM0011U (2006 US),,
+Fuel and vapor,Fuel pump and its relays,Pump resistor,F14-2,,B,IA2-9 > BB1-2,Fuel pump,F12-4,EM0011U (2006 US),,
+Fuel and vapor,Fuel pump and its relays,Fuel pump,F12-5,,W-B,BB1-8 > 2K-33,Ground IF,IF,EM0011U (2006 US),,
+Fuel and vapor,Fuel pump and its relays,Fuel pump,F12-5,,W-B,BB1-8,Ground BJ,BJ,EM0011U (2006 US),,"GP sheets 1, 3 and 4 show this shared floor ground and the branch to IF. ECS sheet 3 labels IF."
+Fuel and vapor,Fuel level sender and meter,Combination meter,C15-4,,SB → Y-B,2Q-63 > 2K-19 > BB1-5,Fuel level sender,F12-2,EM0011U (2006 US),2K-19 → Y-B,Y-B runs through BB1-5 to the upper middle terminal in F12. Compare EM0011U CM 2 with the terminal conflict described above.
+Fuel and vapor,Fuel level sender and meter,Combination meter,C15-6,,SB → Y-R,2Q-62 > 2K-21 > BB1-1,Fuel level sender,F12-1,EM0011U (2006 US),2K-21 → Y-R,The wiper of the sender reaches C15-6 through BB1-1. The colors identify harness segments. The arrow does not indicate current flow.
+Fuel and vapor,Fuel level sender and meter,Combination meter,C15-2,,SB → Y-G,2Q-61 > 2K-13 > BB1-6,Fuel level sender,F12-3,EM0011U (2006 US),2K-13 → Y-G,The diagram places F12-3 on C15-2. The terminal table reads C13-2. Check a corrected Toyota wiring publication before testing.
+Fuel and vapor,"Injectors, left bank",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-7 > IN2-12,Injector 1,I9-1,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, left bank",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-7 > IN2-12,Injector 3,I11-1,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, left bank",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-7 > IN2-12,Injector 5,I13-1,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, left bank",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-7 > IN2-12,Injector 7,I15-1,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, left bank",Engine ECU,E7-2,#10,Y,,Injector 1,I9-2,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, left bank",Engine ECU,E7-4,#30,L,,Injector 3,I11-2,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, left bank",Engine ECU,E7-6,#50,G,,Injector 5,I13-2,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, left bank",Engine ECU,E5-3,#70,W,,Injector 7,I15-2,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, right bank",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-7 > IN2-12,Injector 2,I10-1,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, right bank",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-7 > IN2-12,Injector 4,I12-1,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, right bank",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-7 > IN2-12,Injector 6,I14-1,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, right bank",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-7 > IN2-12,Injector 8,I16-1,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, right bank",Engine ECU,E7-3,#20,B,,Injector 2,I10-2,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, right bank",Engine ECU,E7-5,#40,R,,Injector 4,I12-2,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, right bank",Engine ECU,E7-7,#60,R-L,,Injector 6,I14-2,EM0011U (2006 US),,
+Fuel and vapor,"Injectors, right bank",Engine ECU,E5-2,#80,B-W,,Injector 8,I16-2,EM0011U (2006 US),,
+Fuel and vapor,Purge valve,"Fuses, left side panel",EFI2,,SB → B-Y,2Q-45 > IX2-1,Purge valve,V4-2,EM0011U (2006 US),IX2-1 → B-Y,SB from 2Q-45 changes to B-Y at IX2-1 for the valve.
+Fuel and vapor,Purge valve,Engine ECU,E5-34,PRG,L-B,,Purge valve,V4-1,EM0011U (2006 US),,
+Fuel and vapor,Canister pump module,"Fuses, left side panel",EFI2,+B,B-Y,2K-16 > BD3-1,Canister pump module,L5-9,EM0011U (2006 US),,
+Fuel and vapor,Canister pump module,Engine ECU,E9-5,VPMP,L,ID4-10 > BD3-20,Canister pump module,L5-8,EM0011U (2006 US),,
+Fuel and vapor,Canister pump module,Engine ECU,E9-6,MPMP,B-R,ID4-11 > BD3-21,Canister pump module,L5-1,EM0011U (2006 US),,
+Fuel and vapor,Canister pump module,Engine ECU,E9-22,PPMP,L-B,ID4-12 > BD3-22,Canister pump module,L5-3,EM0011U (2006 US),,
+Fuel and vapor,Canister pump module,Engine ECU,E5-23,VC,L-R,J17-A > IN2-3 > Id1-1 > ID4-13 > BD3-23,Canister pump module,L5-4,EM0011U (2006 US),,
+Fuel and vapor,Canister pump module,Engine ECU,E5-28,E2,BR,J17-D > IN2-1 > Id1-2 > ID4-14 > BD3-24,Canister pump module,L5-2,EM0011U (2006 US),,
+Fuel and vapor,Canister pump module,Ground BJ,BJ,GND,W-B,J22-E > BD3-12,Canister pump module,L5-6,EM0011U (2006 US),,
+Fuel and vapor,Canister pump module,Ground BM,BM,GND,W-B,J22-E > BD3-12,Canister pump module,L5-6,EM0011U (2006 US),,GP sheet 4 shows BJ and BM on the shared ground at J22 group E.
+Fuel and vapor,"ECM power, grounds and MIL",Engine room fuses,EFI1,BATT,B-R,1B-3 > IG1-1 > Id1-5,Engine ECU,E9-3,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",Engine room fuses,ETCS,+BM,Y-B,1B-2 > IG1-2 > Id1-4,Engine ECU,E9-7,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL","Fuses, right side panel",IGN,IGSW,B-R,3E-8 > 4D-9 > 4E-14,Engine ECU,E9-9,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",Engine ECU,E9-8,MREL,B-W,5C-2 > 5D-15,EFI relay,4,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",EFI relay,2,,W-B,1B-44 > 1B-39,Ground EE,EE,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Fuel and vapor,"ECM power, grounds and MIL",EFI relay,2,,W-B,1B-44 > 1A-43,Ground EA,EA,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Fuel and vapor,"ECM power, grounds and MIL",Engine room fuses,EFI1,,B-Y,1B-11,EFI relay,3,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",EFI relay,1,+B,B-Y,2A-5 > 2D-36,Engine ECU,E9-1,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",EFI relay,1,+B2,B-Y,2A-5 > 2D-34,Engine ECU,E9-2,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",Engine ECU,E5-7,E01,W-B,,Ground ED,ED,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",Engine ECU,E5-6,E02,W-B,,Ground ED,ED,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",Engine ECU,E7-1,E1,BR,,Ground ED,ED,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",Engine ECU,E6-4,E03,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",Engine ECU,E6-7,E04,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",Engine ECU,E6-6,E05,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",Engine ECU,E6-3,ME01,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",Engine ECU,E7-9,EC,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",Engine ECU,E8-35,EOM,W-B,4C-11 > 4D-8 > 2D-22,Ground IF,IF,EM0011U (2006 US),,
+Fuel and vapor,"ECM power, grounds and MIL",Engine ECU,E8-30,W,W → SB,Id3-3 > 2D-32 > 2Q-78,Combination meter,C13-11,EM0011U (2006 US),2Q-78 → SB,W from E8-30 through Id3-3 to 2D-32 changes to SB from 2Q-78 to C13-11.
+Fuel and vapor,"ECM power, grounds and MIL","Fuses, right side panel",MET-7.5A,MET,SB,3Q-7,Combination meter,C12-10,EM0011U (2006 US),,
+VVT-i valve timing and ACIS,Oil control valves,Engine ECU,E7-17,OC1+,R,,"Oil control valve, left",C32-1,EM0011U (2006 US),,
+VVT-i valve timing and ACIS,Oil control valves,Engine ECU,E7-16,OC1−,W,,"Oil control valve, left",C32-2,EM0011U (2006 US),,
+VVT-i valve timing and ACIS,Oil control valves,Engine ECU,E7-15,OC2+,R-B,,"Oil control valve, right",C33-1,EM0011U (2006 US),,
+VVT-i valve timing and ACIS,Oil control valves,Engine ECU,E7-14,OC2−,R-W,,"Oil control valve, right",C33-2,EM0011U (2006 US),,
+VVT-i valve timing and ACIS,VVT sensors and camshaft position sensor,Engine ECU,E7-25,VV1+,W,,"VVT sensor, left",C34-1,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+VVT-i valve timing and ACIS,VVT sensors and camshaft position sensor,Engine ECU,E7-24,VV1−,B,,"VVT sensor, left",C34-2,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+VVT-i valve timing and ACIS,VVT sensors and camshaft position sensor,Engine ECU,E7-18,VV2+,W,,"VVT sensor, right",C35-1,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+VVT-i valve timing and ACIS,VVT sensors and camshaft position sensor,Engine ECU,E7-28,VV2−,B,,"VVT sensor, right",C35-2,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+VVT-i valve timing and ACIS,VVT sensors and camshaft position sensor,Engine ECU,E5-23,VC,L-R,J17-A,Camshaft sensor,C31-3,EM0011U (2006 US),,
+VVT-i valve timing and ACIS,VVT sensors and camshaft position sensor,Engine ECU,E7-19,G2+,R,,Camshaft sensor,C31-2,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+VVT-i valve timing and ACIS,VVT sensors and camshaft position sensor,Engine ECU,E7-29,G2−,G,,Camshaft sensor,C31-1,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+VVT-i valve timing and ACIS,ACIS vacuum valve,"Fuses, left side panel",EFI2,,SB → B-Y,2Q-45 > IX2-1,ACIS vacuum valve,V9-1,EM0011U (2006 US),IX2-1 → B-Y,The feed is SB from 2Q-45 to IX2-1 and B-Y from IX2-1 to the valve.
+VVT-i valve timing and ACIS,ACIS vacuum valve,Engine ECU,E5-33,ACIS,W,,ACIS vacuum valve,V9-2,EM0011U (2006 US),,
+Air injection,"Driver, pump and electric valve","Air pump fuse, No.8 box",out,BATT,W → L,EG1-7,Air injection driver,A52-1,EM0011U (2006 US),EG1-7 → L,W from the 50 A fuse to EG1-7 changes to L on the A52-1 side.
+Air injection,"Driver, pump and electric valve",EFI relay,1,+B,B-Y,,Air injection driver,A53-5,EM0011U (2006 US),,
+Air injection,"Driver, pump and electric valve",Ground EE,EE,E,W-B,,Air injection driver,A53-1,EM0011U (2006 US),,
+Air injection,"Driver, pump and electric valve",Engine ECU,E9-25,AIRP,L,5C-8 > 5D-9,Air injection driver,A53-4,EM0011U (2006 US),,
+Air injection,"Driver, pump and electric valve",Engine ECU,E9-4,AIRV,R,5C-7 > 5D-10,Air injection driver,A53-3,EM0011U (2006 US),,
+Air injection,"Driver, pump and electric valve",Engine ECU,E9-13,AIDI,W,5C-5 > 5D-12,Air injection driver,A53-2,EM0011U (2006 US),,
+Air injection,"Driver, pump and electric valve",Air injection driver,A52-2,VP,R,ED2-1,Air pump,A55-1,EM0011U (2006 US),,The red A55-1 feed uses ED2-1 per ECS 4 and overall 4. The starter uses ED2-2 per overall 2. Confirm both cavities before probing.
+Air injection,"Driver, pump and electric valve",Ground EN,EN,,BR,,Air pump,A55-2,EM0011U (2006 US),,
+Air injection,"Driver, pump and electric valve",Air injection driver,A53-6,VV,B-L,ED2-3,Electric valve,A56-1,EM0011U (2006 US),,
+Air injection,"Driver, pump and electric valve",Ground EN,EN,,W-B,,Electric valve,A56-2,EM0011U (2006 US),,
+Air injection,Air pressure sensor,Engine ECU,E5-23,VC,L-R,J17-A > EC2-3,Air pressure sensor,A54-3,EM0011U (2006 US),,
+Air injection,Air pressure sensor,Engine ECU,E5-32,AIP,W-L,EC2-1,Air pressure sensor,A54-2,EM0011U (2006 US),,
+Air injection,Air pressure sensor,Engine ECU,E5-28,E2,BR,J17-D > EC2-4,Air pressure sensor,A54-1,EM0011U (2006 US),,
+Air injection,Vacuum switching valves,"Fuses, left side panel",EFI2,,SB → B-Y,2Q-45 > IX2-1,"Vacuum valve, left",V10-1,EM0011U (2006 US),IX2-1 → B-Y,SB from 2Q-45 changes to B-Y at IX2-1 for the valve.
+Air injection,Vacuum switching valves,Engine ECU,E5-27,AIV1,W-G,,"Vacuum valve, left",V10-2,EM0011U (2006 US),,
+Air injection,Vacuum switching valves,"Fuses, left side panel",EFI2,,SB → B-Y,2Q-45 > IX2-1,"Vacuum valve, right",V11-1,EM0011U (2006 US),IX2-1 → B-Y,SB from 2Q-45 changes to B-Y at IX2-1 for the valve.
+Air injection,Vacuum switching valves,Engine ECU,E5-26,AIV2,W-R,,"Vacuum valve, right",V11-2,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",Engine room fuses,EFI1,BATT,B-R,1B-3 > IG1-1 > Id1-5,Engine ECU,E9-3,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",Engine room fuses,ETCS,+BM,Y-B,1B-2 > IG1-2 > Id1-4,Engine ECU,E9-7,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL","Fuses, right side panel",IGN,IGSW,B-R,3E-8 > 4D-9 > 4E-14,Engine ECU,E9-9,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",Engine ECU,E9-8,MREL,B-W,5C-2 > 5D-15,EFI relay,4,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",EFI relay,2,,W-B,1B-44 > 1B-39,Ground EE,EE,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Ignition and engine control,"ECM power, grounds and MIL",EFI relay,2,,W-B,1B-44 > 1A-43,Ground EA,EA,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Ignition and engine control,"ECM power, grounds and MIL",Engine room fuses,EFI1,,B-Y,1B-11,EFI relay,3,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",EFI relay,1,+B,B-Y,2A-5 > 2D-36,Engine ECU,E9-1,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",EFI relay,1,+B2,B-Y,2A-5 > 2D-34,Engine ECU,E9-2,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",Engine ECU,E5-7,E01,W-B,,Ground ED,ED,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",Engine ECU,E5-6,E02,W-B,,Ground ED,ED,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",Engine ECU,E7-1,E1,BR,,Ground ED,ED,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",Engine ECU,E6-4,E03,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",Engine ECU,E6-7,E04,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",Engine ECU,E6-6,E05,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",Engine ECU,E6-3,ME01,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",Engine ECU,E7-9,EC,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",Engine ECU,E8-35,EOM,W-B,4C-11 > 4D-8 > 2D-22,Ground IF,IF,EM0011U (2006 US),,
+Ignition and engine control,"ECM power, grounds and MIL",Engine ECU,E8-30,W,W → SB,Id3-3 > 2D-32 > 2Q-78,Combination meter,C13-11,EM0011U (2006 US),2Q-78 → SB,W from E8-30 through Id3-3 to 2D-32 changes to SB from 2Q-78 to C13-11.
+Ignition and engine control,"ECM power, grounds and MIL","Fuses, right side panel",MET-7.5A,MET,SB,3Q-7,Combination meter,C12-10,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-8 > IN2-11 > J27-A,Coil 1,I1-1,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-8 > IN2-11 > J27-A,Coil 2,I2-1,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-8 > IN2-11 > J27-A,Coil 3,I3-1,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-8 > IN2-11 > J27-A,Coil 4,I4-1,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-8 > IN2-11 > J27-A,Coil 5,I5-1,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-8 > IN2-11 > J27-A,Coil 6,I6-1,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-8 > IN2-11 > J27-A,Coil 7,I7-1,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-8 > IN2-11 > J27-A,Coil 8,I8-1,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ground EO,EO,,W-B,,Coil 1,I1-4,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ground EO,EO,,W-B,,Coil 2,I2-4,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ground EO,EO,,W-B,,Coil 3,I3-4,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ground EO,EO,,W-B,,Coil 4,I4-4,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ground EO,EO,,W-B,,Coil 5,I5-4,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ground EO,EO,,W-B,,Coil 6,I6-4,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ground EO,EO,,W-B,,Coil 7,I7-4,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ground EO,EO,,W-B,,Coil 8,I8-4,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-8 > IN2-11 > J27-A,Noise filter N1,N1-1,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Noise filter N1,N1-2,,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Ignition switch,I18-6,IG2,B-R,J4-A > Ia4-8 > IN2-11 > J27-A,Noise filter N5,N5-1,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Noise filter N5,N5-2,,W-B,,Ground ED,ED,EM0011U (2006 US),,
+Ignition and engine control,"Coils, power and grounds",Engine room fuses,AM2,AM2,W-R,1B-9 > 2A-10 > 2E-41,Ignition switch,I18-7,EM0011U (2006 US),,
+Ignition and engine control,"Coils, left bank",Engine ECU,E5-8,IGT1,B,,Coil 1,I1-3,EM0011U (2006 US),,
+Ignition and engine control,"Coils, left bank",Engine ECU,E5-11,IGT3,L,,Coil 3,I3-3,EM0011U (2006 US),,
+Ignition and engine control,"Coils, left bank",Engine ECU,E5-13,IGT5,Y,,Coil 5,I5-3,EM0011U (2006 US),,
+Ignition and engine control,"Coils, left bank",Engine ECU,E5-14,IGT7,B-L,,Coil 7,I7-3,EM0011U (2006 US),,
+Ignition and engine control,"Coils, left bank",Engine ECU,E5-24,IGF1,B-W,If1-6,Coil 1,I1-2,EM0011U (2006 US),,
+Ignition and engine control,"Coils, left bank",Engine ECU,E5-25,IGF2,B-R,If1-7,Coil 3,I3-2,EM0011U (2006 US),,
+Ignition and engine control,"Coils, left bank",Engine ECU,E5-25,IGF2,B-R,If1-7,Coil 5,I5-2,EM0011U (2006 US),,
+Ignition and engine control,"Coils, left bank",Engine ECU,E5-24,IGF1,B-W,If1-6,Coil 7,I7-2,EM0011U (2006 US),,
+Ignition and engine control,"Coils, right bank",Engine ECU,E5-15,IGT2,R,,Coil 2,I2-3,EM0011U (2006 US),,
+Ignition and engine control,"Coils, right bank",Engine ECU,E5-10,IGT4,G,,Coil 4,I4-3,EM0011U (2006 US),,
+Ignition and engine control,"Coils, right bank",Engine ECU,E5-12,IGT6,B-Y,,Coil 6,I6-3,EM0011U (2006 US),,
+Ignition and engine control,"Coils, right bank",Engine ECU,E5-9,IGT8,L-B,,Coil 8,I8-3,EM0011U (2006 US),,
+Ignition and engine control,"Coils, right bank",Engine ECU,E5-25,IGF2,B-R,If1-7,Coil 2,I2-2,EM0011U (2006 US),,
+Ignition and engine control,"Coils, right bank",Engine ECU,E5-24,IGF1,B-W,If1-6,Coil 4,I4-2,EM0011U (2006 US),,
+Ignition and engine control,"Coils, right bank",Engine ECU,E5-24,IGF1,B-W,If1-6,Coil 6,I6-2,EM0011U (2006 US),,
+Ignition and engine control,"Coils, right bank",Engine ECU,E5-25,IGF2,B-R,If1-7,Coil 8,I8-2,EM0011U (2006 US),,
+Ignition and engine control,Electronic throttle,Engine ECU,E5-5,M+,R,,Throttle body,T16-2,EM0011U (2006 US),,"The motor pair has a separate shield at GE01, E5-17. Keep it isolated from M+ and M−."
+Ignition and engine control,Electronic throttle,Engine ECU,E5-4,M−,W,,Throttle body,T16-1,EM0011U (2006 US),,"The motor pair has a separate shield at GE01, E5-17. Keep it isolated from M+ and M−."
+Ignition and engine control,Electronic throttle,Engine ECU,E5-23,VC,L-R,J17-A,Throttle body,T16-5,EM0011U (2006 US),,
+Ignition and engine control,Electronic throttle,Engine ECU,E5-20,VTA1,R-Y,,Throttle body,T16-6,EM0011U (2006 US),,
+Ignition and engine control,Electronic throttle,Engine ECU,E5-19,VTA2,Y-B,,Throttle body,T16-4,EM0011U (2006 US),,
+Ignition and engine control,Electronic throttle,Engine ECU,E5-28,E2,BR,J17-D,Throttle body,T16-3,EM0011U (2006 US),,
+Ignition and engine control,Accelerator pedal sensor,Engine ECU,E9-26,VCPA,L-R,,Pedal sensor,A14-6,EM0011U (2006 US),,
+Ignition and engine control,Accelerator pedal sensor,Engine ECU,E9-18,VPA,R,,Pedal sensor,A14-5,EM0011U (2006 US),,
+Ignition and engine control,Accelerator pedal sensor,Engine ECU,E9-20,EPA,BR-W,,Pedal sensor,A14-3,EM0011U (2006 US),,
+Ignition and engine control,Accelerator pedal sensor,Engine ECU,E9-27,VCP2,W,,Pedal sensor,A14-4,EM0011U (2006 US),,
+Ignition and engine control,Accelerator pedal sensor,Engine ECU,E9-19,VPA2,R-B,,Pedal sensor,A14-2,EM0011U (2006 US),,
+Ignition and engine control,Accelerator pedal sensor,Engine ECU,E9-21,EPA2,W-R,,Pedal sensor,A14-1,EM0011U (2006 US),,
+Ignition and engine control,Air flow meter,"Fuses, left side panel",EFI2,+B,B-Y,2B-10,Air flow meter,M1-1,EM0011U (2006 US),,
+Ignition and engine control,Air flow meter,Engine ECU,E5-30,VG,L-Y,IN2-8 > IW3-6,Air flow meter,M1-3,EM0011U (2006 US),,
+Ignition and engine control,Air flow meter,Engine ECU,E5-29,E2G,G-W,IN2-2 > IW3-5,Air flow meter,M1-2,EM0011U (2006 US),,
+Ignition and engine control,Air flow meter,Engine ECU,E5-22,THA,Y-B,IN2-10 > IW3-8,Air flow meter,M1-4,EM0011U (2006 US),,
+Ignition and engine control,Air flow meter,Engine ECU,E5-28,E2,BR,J17-D > IN2-7 > IW3-7,Air flow meter,M1-5,EM0011U (2006 US),,
+Ignition and engine control,"Crank, cam and VVT pickups",Engine ECU,E7-21,NE+,L,,Crankshaft sensor,C3-1,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+Ignition and engine control,"Crank, cam and VVT pickups",Engine ECU,E7-20,NE−,G,,Crankshaft sensor,C3-2,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+Ignition and engine control,"Crank, cam and VVT pickups",Engine ECU,E5-23,VC,L-R,J17-A,Camshaft sensor,C31-3,EM0011U (2006 US),,
+Ignition and engine control,"Crank, cam and VVT pickups",Engine ECU,E7-19,G2+,R,,Camshaft sensor,C31-2,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+Ignition and engine control,"Crank, cam and VVT pickups",Engine ECU,E7-29,G2−,G,,Camshaft sensor,C31-1,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+Ignition and engine control,"Crank, cam and VVT pickups",Engine ECU,E7-25,VV1+,W,,"VVT sensor, left",C34-1,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+Ignition and engine control,"Crank, cam and VVT pickups",Engine ECU,E7-24,VV1−,B,,"VVT sensor, left",C34-2,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+Ignition and engine control,"Crank, cam and VVT pickups",Engine ECU,E7-18,VV2+,W,,"VVT sensor, right",C35-1,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+Ignition and engine control,"Crank, cam and VVT pickups",Engine ECU,E7-28,VV2−,B,,"VVT sensor, right",C35-2,EM0011U (2006 US),,The pair has a separate shield drain at J17. Preserve polarity. Use the paired signal return for scope checks.
+Ignition and engine control,Knock sensors,Engine ECU,E6-29,KNK1,G,EC1-4,"Knock sensor, left",K1-1,EM0011U (2006 US),,The brown wire at EC1-2 carries the shield drain. Each sensor has its own two signal contacts.
+Ignition and engine control,Knock sensors,Engine ECU,E6-28,EKNK,R,EC1-5,"Knock sensor, left",K1-2,EM0011U (2006 US),,The brown wire at EC1-2 carries the shield drain. Each sensor has its own two signal contacts.
+Ignition and engine control,Knock sensors,Engine ECU,E6-21,KNK2,W,EC1-1,"Knock sensor, right",K2-1,EM0011U (2006 US),,The brown wire at EC1-2 carries the shield drain. Each sensor has its own two signal contacts.
+Ignition and engine control,Knock sensors,Engine ECU,E6-20,EKN2,B,EC1-6,"Knock sensor, right",K2-2,EM0011U (2006 US),,The brown wire at EC1-2 carries the shield drain. Each sensor has its own two signal contacts.
+Ignition and engine control,"Exhaust sensors, left bank",EFI relay,1,,B-Y,EG1-2,"Sensor heater relay, No.8 box",2,EM0011U (2006 US),,
+Ignition and engine control,"Exhaust sensors, left bank",Ground EE,EE,,W-B,EG1-4,"Sensor heater relay, No.8 box",1,EM0011U (2006 US),,
+Ignition and engine control,"Exhaust sensors, left bank","A/F HTR fuse, No.8 box",A/F-HTR-15A,,B-W,,"Sensor heater relay, No.8 box",5,EM0011U (2006 US),,
+Ignition and engine control,"Exhaust sensors, left bank","Sensor heater relay, No.8 box",3,+B,B-R,EG1-1 > ED2-4 > EC2-2,"Air-fuel ratio sensor, left",A50-2,EM0011U (2006 US),,
+Ignition and engine control,"Exhaust sensors, left bank",Engine ECU,E6-2,HA1A,R,,"Air-fuel ratio sensor, left",A50-1,EM0011U (2006 US),,
+Ignition and engine control,"Exhaust sensors, left bank",Engine ECU,E6-22,A1A+,B,,"Air-fuel ratio sensor, left",A50-3,EM0011U (2006 US),,Preserve the paired A/F sensor shield to J17.
+Ignition and engine control,"Exhaust sensors, left bank",Engine ECU,E6-30,A1A−,W,,"Air-fuel ratio sensor, left",A50-4,EM0011U (2006 US),,Preserve the paired A/F sensor shield to J17.
+Ignition and engine control,"Exhaust sensors, left bank","Fuses, left side panel",EFI2,+B,SB → B-Y,2Q-45 > IX2-1 > EB3-5,"Oxygen sensor, left",H6-2,EM0011U (2006 US),IX2-1 → B-Y,SB from 2Q-45 changes to B-Y at IX2-1 and continues through EB3-5 to H6-2.
+Ignition and engine control,"Exhaust sensors, left bank",Engine ECU,E5-1,HT1B,L,EB3-3,"Oxygen sensor, left",H6-1,EM0011U (2006 US),,
+Ignition and engine control,"Exhaust sensors, left bank",Engine ECU,E5-18,OX1B,B,EB3-8,"Oxygen sensor, left",H6-3,EM0011U (2006 US),,The OX1B signal passes through EB3-8. The H6 shield drain passes through EB1-9.
+Ignition and engine control,"Exhaust sensors, left bank",Engine ECU,E5-28,E2,BR,J17-D > EB3-1,"Oxygen sensor, left",H6-4,EM0011U (2006 US),,H6 pin 4 is marked E1 on the sensor. The brown lead returns to E2 at E5-28.
+Ignition and engine control,"Exhaust sensors, right bank",EFI relay,1,,B-Y,EG1-2,"Sensor heater relay, No.8 box",2,EM0011U (2006 US),,
+Ignition and engine control,"Exhaust sensors, right bank",Ground EE,EE,,W-B,EG1-4,"Sensor heater relay, No.8 box",1,EM0011U (2006 US),,
+Ignition and engine control,"Exhaust sensors, right bank","A/F HTR fuse, No.8 box",A/F-HTR-15A,,B-W,,"Sensor heater relay, No.8 box",5,EM0011U (2006 US),,
+Ignition and engine control,"Exhaust sensors, right bank","Sensor heater relay, No.8 box",3,+B,B-R,EG1-1 > ED2-4 > EC2-2,"Air-fuel ratio sensor, right",A51-2,EM0011U (2006 US),,
+Ignition and engine control,"Exhaust sensors, right bank",Engine ECU,E6-1,HA2A,Y,,"Air-fuel ratio sensor, right",A51-1,EM0011U (2006 US),,
+Ignition and engine control,"Exhaust sensors, right bank",Engine ECU,E6-23,A2A+,R,,"Air-fuel ratio sensor, right",A51-3,EM0011U (2006 US),,Preserve the paired A/F sensor shield to J17.
+Ignition and engine control,"Exhaust sensors, right bank",Engine ECU,E6-31,A2A−,G,,"Air-fuel ratio sensor, right",A51-4,EM0011U (2006 US),,Preserve the paired A/F sensor shield to J17.
+Ignition and engine control,"Exhaust sensors, right bank","Fuses, left side panel",EFI2,+B,SB → B-Y,2Q-45 > IX2-1,"Oxygen sensor, right",H12-2,EM0011U (2006 US),IX2-1 → B-Y,SB from 2Q-45 changes to B-Y at IX2-1 for the H12-2 feed.
+Ignition and engine control,"Exhaust sensors, right bank",Engine ECU,E6-5,HT2B,R-B,,"Oxygen sensor, right",H12-1,EM0011U (2006 US),,
+Ignition and engine control,"Exhaust sensors, right bank",Engine ECU,E6-33,OX2B,W,,"Oxygen sensor, right",H12-3,EM0011U (2006 US),,Keep the OX2B shield separate from the signal and sensor return.
+Ignition and engine control,"Exhaust sensors, right bank",Engine ECU,E5-28,E2,BR,J17-D,"Oxygen sensor, right",H12-4,EM0011U (2006 US),,H12 pin 4 is marked E1 on the sensor. The brown lead returns to E2 at E5-28.
+Ignition and engine control,DLC3 and underhood check connector,"Fuses, left side panel",OBD-2-7.5A,BAT,B-W,2D-20,Diagnostic connector,D7-16,EM0011U (2006 US),,
+Ignition and engine control,DLC3 and underhood check connector,Ground IF,IF,CG,W-B,2D-18,Diagnostic connector,D7-4,EM0011U (2006 US),,
+Ignition and engine control,DLC3 and underhood check connector,Ground ED,ED,SG,BR → SB → BR,IX1-9 > 3Q-53 > 3E-10,Diagnostic connector,D7-5,EM0011U (2006 US),"IX1-9 → SB, 3E-10 → BR","SG runs brown to IX1-9, sky blue from IX1-9 to 3Q-53, then brown from 3E-10 to D7-5. CG uses a different terminal."
+Ignition and engine control,DLC3 and underhood check connector,CAN junction connector,J32-1,CANH,L,,Diagnostic connector,D7-6,EM0011U (2006 US),,
+Ignition and engine control,DLC3 and underhood check connector,CAN junction connector,J32-2,CANL,W,,Diagnostic connector,D7-14,EM0011U (2006 US),,
+Ignition and engine control,DLC3 and underhood check connector,Gateway ECU,G4-7,SIL,V-W,J28-75 > J28-55 > 4E-17 > 4D-18 > 7B-6 > 7B-8,Diagnostic connector,D7-7,EM0011U (2006 US),,
+Ignition and engine control,DLC3 and underhood check connector,Engine ECU,E8-1,TAC,B,4C-10 > 4D-5,Diagnostic connector,D7-9,EM0011U (2006 US),,
+Ignition and engine control,DLC3 and underhood check connector,Engine ECU,E9-23,TC,P-B,4E-21 > 4D-12 > 7B-3 > 7B-5,Diagnostic connector,D7-13,EM0011U (2006 US),,
+Ignition and engine control,DLC3 and underhood check connector,"Fuses, right side panel",IGN-7.5A,+B,B-R,3B-22,Check connector,D1-12,EM0011U (2006 US),,
+Ignition and engine control,DLC3 and underhood check connector,Ground EB,EB,E1,W-B,,Check connector,D1-3,EM0011U (2006 US),,
+Ignition and engine control,DLC3 and underhood check connector,Ground II,II,E1,W-B,3B-1,Check connector,D1-3,EM0011U (2006 US),,
+Ignition and engine control,DLC3 and underhood check connector,Check connector,D1-11,TC,P-B,7D-4 > 7B-5,Diagnostic connector,D7-13,EM0011U (2006 US),,
+Ignition and engine control,DLC3 and underhood check connector,Check connector,D1-16,TS,W,7D-6 > 7B-2,Diagnostic connector,D7-12,EM0011U (2006 US),,
+Ignition and engine control,Starting circuit,Engine room fuses,AM2,,W-R,1B-9 > 2A-10 > 2E-41,Ignition switch,I18-7,EM0011U (2006 US),,
+Ignition and engine control,Starting circuit,Engine room fuses,STARTER,,B-Y,1D-2,Starter relay,5,EM0011U (2006 US),,
+Ignition and engine control,Starting circuit,Ignition switch,I18-8,STSW,B-W,6B-1 > 6D-6 > If1-9,Engine ECU,E7-12,EM0011U (2006 US),,
+Ignition and engine control,Starting circuit,Engine ECU,E6-8,STAR,B-W,,Neutral start switch,P1-4,EM0011U (2006 US),,
+Ignition and engine control,Starting circuit,Neutral start switch,P1-5,,B-R,6D-14 > 6C-3 > 5C-3 > 5D-14,Starter relay,1,EM0011U (2006 US),,
+Ignition and engine control,Starting circuit,Neutral start switch,P1-5,STA,B-R,6D-14 > 6D-15 > If1-12,Engine ECU,E7-11,EM0011U (2006 US),,
+Ignition and engine control,Starting circuit,Starter relay,2,,W-B,1B-43 > 1B-39,Ground EE,EE,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Ignition and engine control,Starting circuit,Starter relay,2,,W-B,1B-43 > 1A-43,Ground EA,EA,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Ignition and engine control,Starting circuit,Starter relay,3,,B-W,ED2-2,Starter,S1-1,EM0011U (2006 US),,B-W is shown through ED2-2 in overall circuit 2. The Starting sheet has a conflicting ED2-1 callout. Verify before service.
+Ignition and engine control,Starting circuit,Battery,+,,B-R,,Starter terminal B,S2-1,EM0011U (2006 US),,Direct battery cable. The 30 A STARTER fuse protects the relay contact circuit only. Isolate battery power per the manual before touching S2.
+Ignition and engine control,Stop signals and shift interlock,"Fuses, left side panel",STOP-15A,STOP,G-R,2D-31,Stop light switch,S5-2,EM0011U (2006 US),,
+Ignition and engine control,Stop signals and shift interlock,Stop light switch,S5-1,STP,G-W,2D-35 > 2E-26 > 3M-4 > 3M-5 > Id3-8,Engine ECU,E9-15,EM0011U (2006 US),,
+Ignition and engine control,Stop signals and shift interlock,Stop light switch,S5-1,STP,G-W,2D-35 > 2E-26 > 3M-4 > 3P-11,Shift lock ECU,A48-11,EM0011U (2006 US),,
+Ignition and engine control,Stop signals and shift interlock,"Fuses, left side panel",ECU-IG1-10A,IG,B-W,2D-16 > 4D-10 > 4D-1,Shift lock ECU,A48-4,EM0011U (2006 US),,
+Ignition and engine control,Stop signals and shift interlock,Ignition switch,I18-3,ACC,B,7A-6 > 7C-1,Shift lock ECU,A48-3,EM0011U (2006 US),,
+Ignition and engine control,Stop signals and shift interlock,Ground IF,IF,E,W-B,2E-18 > 3P-1 > 3P-8,Shift lock ECU,A48-10,EM0011U (2006 US),,
+Ignition and engine control,Stop signals and shift interlock,"Fuses, right side panel",IGN-7.5A,IGN,B-R,3E-8 > 4D-9 > 4E-15,Stop light switch,S5-3,EM0011U (2006 US),,
+Ignition and engine control,Stop signals and shift interlock,Stop light switch,S5-4,ST1−,R-G,,Engine ECU,E9-16,EM0011U (2006 US),,
+Ignition and engine control,Stop signals and shift interlock,Shift lock ECU,A48-9,KLS+,L-W,,Key interlock solenoid,K3-2,EM0011U (2006 US),,
+Ignition and engine control,Stop signals and shift interlock,Ground IF,IF,KLS−,W-B,2E-18 > 3P-1 > 3P-9,Key interlock solenoid,K3-1,EM0011U (2006 US),,
+Ignition and engine control,Speedometer sender V2 and SPD,"Fuses, right side panel",GAUGE2-10A,VCC,R-L,3E-3 > Ia4-6 > IN2-14 > EB1-11,Speedometer sender,V2-1,EM0011U (2006 US),,
+Ignition and engine control,Speedometer sender V2 and SPD,Ground ED,ED,GND,BR,EB1-9,Speedometer sender,V2-2,EM0011U (2006 US),,
+Ignition and engine control,Speedometer sender V2 and SPD,Speedometer sender,V2-3,OUT,R-G → SB,EB1-10 > IX1-6,Combination meter,C15-15,EM0011U (2006 US),IX1-6 → SB,R-G from V2-3 through EB1-10 changes to SB at IX1-6 for C15-15.
+Ignition and engine control,Speedometer sender V2 and SPD,Combination meter,C15-16,SPD,SB → V,J14-B > 2Q-70 > 2E-28,Engine ECU,E8-8,EM0011U (2006 US),2E-28 → V,SB from C15-16 through J14 group B to 2Q-70. The branch leaves 2E-28 as V for E8-8.
+Ignition and engine control,Speedometer sender V2 and SPD,Ground ED,ED,GND,BR → SB,IX1-8,Combination meter,C15-1,EM0011U (2006 US),IX1-8 → SB,BR from ED to IX1-8 changes to SB on the meter side to C15-1.
+Starting and charging,Starting circuit,Engine room fuses,AM2,,W-R,1B-9 > 2A-10 > 2E-41,Ignition switch,I18-7,EM0011U (2006 US),,
+Starting and charging,Starting circuit,Engine room fuses,STARTER,,B-Y,1D-2,Starter relay,5,EM0011U (2006 US),,
+Starting and charging,Starting circuit,Ignition switch,I18-8,STSW,B-W,6B-1 > 6D-6 > If1-9,Engine ECU,E7-12,EM0011U (2006 US),,
+Starting and charging,Starting circuit,Engine ECU,E6-8,STAR,B-W,,Neutral start switch,P1-4,EM0011U (2006 US),,
+Starting and charging,Starting circuit,Neutral start switch,P1-5,,B-R,6D-14 > 6C-3 > 5C-3 > 5D-14,Starter relay,1,EM0011U (2006 US),,
+Starting and charging,Starting circuit,Neutral start switch,P1-5,STA,B-R,6D-14 > 6D-15 > If1-12,Engine ECU,E7-11,EM0011U (2006 US),,
+Starting and charging,Starting circuit,Starter relay,2,,W-B,1B-43 > 1B-39,Ground EE,EE,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Starting and charging,Starting circuit,Starter relay,2,,W-B,1B-43 > 1A-43,Ground EA,EA,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Starting and charging,Starting circuit,Starter relay,3,,B-W,ED2-2,Starter,S1-1,EM0011U (2006 US),,B-W is shown through ED2-2 in overall circuit 2. The Starting sheet has a conflicting ED2-1 callout. Verify before service.
+Starting and charging,Starting circuit,Battery,+,,B-R,,Starter terminal B,S2-1,EM0011U (2006 US),,Direct battery cable. The 30 A STARTER fuse protects the relay contact circuit only. Isolate battery power per the manual before touching S2.
+Starting and charging,Charging circuit,Fusible link block,F19-1,B,B,,Alternator,G2-1,EM0011U (2006 US),,
+Starting and charging,Charging circuit,Engine room fuses,ALT-S,S,W-L,1A-39 > EE2-3,Alternator,G1-1,EM0011U (2006 US),,
+Starting and charging,Charging circuit,Engine room fuses,FR-IG,IG,B-W,1A-60 > EE2-1,Alternator,G1-2,EM0011U (2006 US),,
+Starting and charging,Charging circuit,Alternator,G1-4,L,B → SB,EE2-2 > 1A-40 > 1B-38 > 2B-6 > 2Q-38,Combination meter,C14-14,EM0011U (2006 US),2Q-38 → SB,B from G1-4 through EE2-2 and 2B-6. This branch leaves 2Q-38 as SB for C14-14.
+Starting and charging,Charging circuit,Alternator,G1-4,L,B,EE2-2 > 1A-40 > 1B-38 > 2B-6 > 2G-8,Body control unit,B7-14,EM0011U (2006 US),,
+Starting and charging,Charging circuit,Alternator,G1-4,L,B,EE2-2 > 1A-40 > 1B-38 > 2B-6 > 2E-36,AHC control unit,S20-2,EM0011U (2006 US),,
+Starting and charging,Charging circuit,"Fuses, right side panel",MET-7.5A,,SB,3Q-7,Combination meter,C12-10,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",Engine room fuses,EFI1,BATT,B-R,1B-3 > IG1-1 > Id1-5,Engine ECU,E9-3,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",Engine room fuses,ETCS,+BM,Y-B,1B-2 > IG1-2 > Id1-4,Engine ECU,E9-7,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL","Fuses, right side panel",IGN,IGSW,B-R,3E-8 > 4D-9 > 4E-14,Engine ECU,E9-9,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",Engine ECU,E9-8,MREL,B-W,5C-2 > 5D-15,EFI relay,4,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",EFI relay,2,,W-B,1B-44 > 1B-39,Ground EE,EE,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Starting and charging,"ECM power, grounds and MIL",EFI relay,2,,W-B,1B-44 > 1A-43,Ground EA,EA,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Starting and charging,"ECM power, grounds and MIL",Engine room fuses,EFI1,,B-Y,1B-11,EFI relay,3,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",EFI relay,1,+B,B-Y,2A-5 > 2D-36,Engine ECU,E9-1,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",EFI relay,1,+B2,B-Y,2A-5 > 2D-34,Engine ECU,E9-2,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",Engine ECU,E5-7,E01,W-B,,Ground ED,ED,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",Engine ECU,E5-6,E02,W-B,,Ground ED,ED,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",Engine ECU,E7-1,E1,BR,,Ground ED,ED,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",Engine ECU,E6-4,E03,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",Engine ECU,E6-7,E04,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",Engine ECU,E6-6,E05,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",Engine ECU,E6-3,ME01,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",Engine ECU,E7-9,EC,W-B,,Ground EO,EO,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",Engine ECU,E8-35,EOM,W-B,4C-11 > 4D-8 > 2D-22,Ground IF,IF,EM0011U (2006 US),,
+Starting and charging,"ECM power, grounds and MIL",Engine ECU,E8-30,W,W → SB,Id3-3 > 2D-32 > 2Q-78,Combination meter,C13-11,EM0011U (2006 US),2Q-78 → SB,W from E8-30 through Id3-3 to 2D-32 changes to SB from 2Q-78 to C13-11.
+Starting and charging,"ECM power, grounds and MIL","Fuses, right side panel",MET-7.5A,MET,SB,3Q-7,Combination meter,C12-10,EM0011U (2006 US),,
+Automatic transmission,Lever position,"Fuses, right side panel",GAUGE2-10A,RB,R-L,3E-3 > Ia4-6 > IN2-14,Neutral start switch,P1-2,EM0011U (2006 US),,
+Automatic transmission,Lever position,Neutral start switch,P1-6,P,G-W,6D-13 > 6C-4 > Id3-1,Engine ECU,E8-23,EM0011U (2006 US),,
+Automatic transmission,Lever position,Neutral start switch,P1-1,R,R-B,If1-1 > 6D-34 > 6C-13,Engine ECU,E8-11,EM0011U (2006 US),,
+Automatic transmission,Lever position,Neutral start switch,P1-9,N,G-R,6D-17 > 6C-1 > Id3-2,Engine ECU,E8-22,EM0011U (2006 US),,
+Automatic transmission,Lever position,Neutral start switch,P1-7,D,G-Y,6D-27 > 6C-19,Engine ECU,E8-21,EM0011U (2006 US),,
+Automatic transmission,Lever position,Neutral start switch,P1-3,3,G,6D-28 > 6C-18,Engine ECU,E8-19,EM0011U (2006 US),,
+Automatic transmission,Lever position,Neutral start switch,P1-8,2,G-B,6D-30 > 6C-17,Engine ECU,E8-10,EM0011U (2006 US),,
+Automatic transmission,Lever position,Neutral start switch,P1-7,NSSD,G-Y,6D-27 > 6C-20 > 3M-1 > 3P-12,Shift lock ECU,A48-1,EM0011U (2006 US),,
+Automatic transmission,Lever position,Neutral start switch,P1-8,NSSL,G-B,6D-30 > 6C-16 > 3M-3 > 3P-10,Shift lock ECU,A48-6,EM0011U (2006 US),,
+Automatic transmission,Lever position,Shift lock ECU,A48-8,4,G-R,3P-14 > 3M-6,Engine ECU,E8-20,EM0011U (2006 US),,
+Automatic transmission,Lever position,Shift lock ECU,A48-12,L,R-L,3P-13 > 3M-2,Engine ECU,E8-9,EM0011U (2006 US),,
+Automatic transmission,"Shift valves S1, S2, SR and SL1",Engine ECU,E6-11,S1,R,EB2-8,Transmission plug E1,E1-8,EM0011U (2006 US),,R to E1-8. The internal S1 lead is W.
+Automatic transmission,"Shift valves S1, S2, SR and SL1",Engine ECU,E6-10,S2,W,EB2-9,Transmission plug E1,E1-15,EM0011U (2006 US),,W to E1-15. The internal S2 lead is B.
+Automatic transmission,"Shift valves S1, S2, SR and SL1",Engine ECU,E6-9,SR,G,EB2-7,Transmission plug E1,E1-7,EM0011U (2006 US),,G to E1-7. The internal SR lead is SB.
+Automatic transmission,"Shift valves S1, S2, SR and SL1",Engine ECU,E6-19,SL1+,R-L,EB3-6,Transmission plug E1,E1-12,EM0011U (2006 US),,R-L to E1-12. Inside the transmission the SL1 positive lead is R.
+Automatic transmission,"Shift valves S1, S2, SR and SL1",Engine ECU,E6-18,SL1−,R-W,EB3-10,Transmission plug E1,E1-4,EM0011U (2006 US),,R-W to E1-4. The internal SL1 return is L.
+Automatic transmission,"Pressure valves SLT, SL2 and SLU",Engine ECU,E6-13,SLT+,G-W,EB2-3,Transmission plug E1,E1-14,EM0011U (2006 US),,G-W to E1-14. Inside the transmission the SLT positive lead is G.
+Automatic transmission,"Pressure valves SLT, SL2 and SLU",Engine ECU,E6-12,SLT−,G-B,EB2-6,Transmission plug E1,E1-6,EM0011U (2006 US),,G-B to E1-6. The internal SLT return is GR.
+Automatic transmission,"Pressure valves SLT, SL2 and SLU",Engine ECU,E6-17,SL2+,P-B,EB3-4,Transmission plug E1,E1-11,EM0011U (2006 US),,P-B to E1-11. The internal SL2 positive lead is Y.
+Automatic transmission,"Pressure valves SLT, SL2 and SLU",Engine ECU,E6-16,SL2−,P-L,EB3-7,Transmission plug E1,E1-3,EM0011U (2006 US),,P-L to E1-3. The internal SL2 return is V.
+Automatic transmission,"Pressure valves SLT, SL2 and SLU",Engine ECU,E6-15,SLU+,P-G,EB2-2,Transmission plug E1,E1-13,EM0011U (2006 US),,P-G to E1-13. The internal SLU positive lead is LG.
+Automatic transmission,"Pressure valves SLT, SL2 and SLU",Engine ECU,E6-14,SLU−,B,EB3-2,Transmission plug E1,E1-5,EM0011U (2006 US),,B to E1-5. The internal SLU return is BR.
+Automatic transmission,Speed sensors NT and SP2,Engine ECU,E6-35,NT+,L,EB2-10,Input speed sensor NT,T17-1,EM0011U (2006 US),,
+Automatic transmission,Speed sensors NT and SP2,Engine ECU,E6-27,NT−,W,EB2-5,Input speed sensor NT,T17-2,EM0011U (2006 US),,
+Automatic transmission,Speed sensors NT and SP2,Engine ECU,E6-34,SP2+,R,,Output speed sensor SP2,V3-1,EM0011U (2006 US),,
+Automatic transmission,Speed sensors NT and SP2,Engine ECU,E6-26,SP2−,G,,Output speed sensor SP2,V3-2,EM0011U (2006 US),,
+Automatic transmission,Fluid temperature sensors,Engine ECU,E6-24,THO1,G-Y,EB2-1,Transmission plug E1,E1-10,EM0011U (2006 US),,"G-Y to E1-10, then O inside the transmission to No. 1."
+Automatic transmission,Fluid temperature sensors,Engine ECU,E5-28,E2,BR,J17-D > EB3-1,Transmission plug E1,E1-2,EM0011U (2006 US),,"BR to E1-2 through J17 group D and EB3-1, then O inside the transmission."
+Automatic transmission,Fluid temperature sensors,Engine ECU,E6-32,THO2,L,EB2-4,Transmission plug E1,E1-9,EM0011U (2006 US),,"L to E1-9, then Y inside the transmission to No. 2."
+Automatic transmission,Fluid temperature sensors,Engine ECU,E5-28,E2,BR,J17-D > EB3-1,Transmission plug E1,E1-1,EM0011U (2006 US),,"BR to E1-1 through J17 group D and EB3-1, then Y inside the transmission."
+Automatic transmission,PWR and 2nd start switches,Pattern switch,E4-5,PWR,L-W,,Engine ECU,E8-31,EM0011U (2006 US),,
+Automatic transmission,PWR and 2nd start switches,Pattern switch,E4-2,SNWI,L-R,,Engine ECU,E8-27,EM0011U (2006 US),,
+Automatic transmission,PWR and 2nd start switches,Ground IF,IF,E,W-B,2E-18 > 3P-1 > 3M-10,Pattern switch,E4-3,EM0011U (2006 US),,
+Automatic transmission,Stop signals and shift interlock,"Fuses, left side panel",STOP-15A,STOP,G-R,2D-31,Stop light switch,S5-2,EM0011U (2006 US),,
+Automatic transmission,Stop signals and shift interlock,Stop light switch,S5-1,STP,G-W,2D-35 > 2E-26 > 3M-4 > 3M-5 > Id3-8,Engine ECU,E9-15,EM0011U (2006 US),,
+Automatic transmission,Stop signals and shift interlock,Stop light switch,S5-1,STP,G-W,2D-35 > 2E-26 > 3M-4 > 3P-11,Shift lock ECU,A48-11,EM0011U (2006 US),,
+Automatic transmission,Stop signals and shift interlock,"Fuses, left side panel",ECU-IG1-10A,IG,B-W,2D-16 > 4D-10 > 4D-1,Shift lock ECU,A48-4,EM0011U (2006 US),,
+Automatic transmission,Stop signals and shift interlock,Ignition switch,I18-3,ACC,B,7A-6 > 7C-1,Shift lock ECU,A48-3,EM0011U (2006 US),,
+Automatic transmission,Stop signals and shift interlock,Ground IF,IF,E,W-B,2E-18 > 3P-1 > 3P-8,Shift lock ECU,A48-10,EM0011U (2006 US),,
+Automatic transmission,Stop signals and shift interlock,"Fuses, right side panel",IGN-7.5A,IGN,B-R,3E-8 > 4D-9 > 4E-15,Stop light switch,S5-3,EM0011U (2006 US),,
+Automatic transmission,Stop signals and shift interlock,Stop light switch,S5-4,ST1−,R-G,,Engine ECU,E9-16,EM0011U (2006 US),,
+Automatic transmission,Stop signals and shift interlock,Shift lock ECU,A48-9,KLS+,L-W,,Key interlock solenoid,K3-2,EM0011U (2006 US),,
+Automatic transmission,Stop signals and shift interlock,Ground IF,IF,KLS−,W-B,2E-18 > 3P-1 > 3P-9,Key interlock solenoid,K3-1,EM0011U (2006 US),,
+Automatic transmission,Speedometer sender V2 and SPD,"Fuses, right side panel",GAUGE2-10A,VCC,R-L,3E-3 > Ia4-6 > IN2-14 > EB1-11,Speedometer sender,V2-1,EM0011U (2006 US),,
+Automatic transmission,Speedometer sender V2 and SPD,Ground ED,ED,GND,BR,EB1-9,Speedometer sender,V2-2,EM0011U (2006 US),,
+Automatic transmission,Speedometer sender V2 and SPD,Speedometer sender,V2-3,OUT,R-G → SB,EB1-10 > IX1-6,Combination meter,C15-15,EM0011U (2006 US),IX1-6 → SB,R-G from V2-3 through EB1-10 changes to SB at IX1-6 for C15-15.
+Automatic transmission,Speedometer sender V2 and SPD,Combination meter,C15-16,SPD,SB → V,J14-B > 2Q-70 > 2E-28,Engine ECU,E8-8,EM0011U (2006 US),2E-28 → V,SB from C15-16 through J14 group B to 2Q-70. The branch leaves 2E-28 as V for E8-8.
+Automatic transmission,Speedometer sender V2 and SPD,Ground ED,ED,GND,BR → SB,IX1-8,Combination meter,C15-1,EM0011U (2006 US),IX1-8 → SB,BR from ED to IX1-8 changes to SB on the meter side to C15-1.
+Automatic transmission,Rear camera and reverse signal,"Fuses, right side panel",RADIO-10A,+B,L-Y,3K-8 > J25-A > J26-E,Camera ECU,T22-1,EM0011U (2006 US),,The permanent 10 A RADIO supply passes through J25 group A and J26 group E. Verify the vehicle has the navigation harness.
+Automatic transmission,Rear camera and reverse signal,"Fuses, right side panel",ECU-IG2-10A,IG,B-W,3K-33,Camera ECU,T22-2,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,"Fuses, left side panel",ACC-7.5A,ACC,SB → GR,2Q-2 > 3Q-18 > 3K-17 > J25-F > J26-H,Camera ECU,T22-5,EM0011U (2006 US),3K-17 → GR,SB from 2Q-2 to 3Q-18 becomes GR at 3K-17. J25-F and J26-H are bridged internally.
+Automatic transmission,Rear camera and reverse signal,Camera ECU,T22-8,GND1,W-B,,Ground BK,BK,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,"Fuses, right side panel",GAUGE2-10A,RB,R-L,3E-3 > Ia4-6 > IN2-14,Neutral start switch,P1-2,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Neutral start switch,P1-1,REV,R-B,IN2-4 > Ia4-4 > 2E-38 > 2K-39 > BD2-12 > BL1-6 > J25-E > J26-A,Camera ECU,T21-27,EM0011U (2006 US),,"R-B runs through the left junction block, the rear floor plugs and the J25/J26 bridge. NS 4 and RM0000017CD001X §1 show T21-27. Ignore the conflicting T21-11 label in §3 and the T21-6 ground label in RM0000017KV001X. GND1 is on T22-8."
+Automatic transmission,Rear camera and reverse signal,Neutral start switch,P1-1,REV,R-B,IN2-4 > Ia4-4 > 2E-38 > 2K-39 > BD2-12 > BL1-6,Navigation ECU,N2-14,EM0011U (2006 US),,NS 1–2 and RM000001B5V000X show the R-B branch from P1-1 to N2-14. RM000001BUX000X lists N2-10 for REV as well as two audio signals. NS 2 assigns AUI− to N2-10 and AUO− to N2-11. Verify on the truck.
+Automatic transmission,Rear camera and reverse signal,"Fuses, right side panel",RADIO-10A,+B,L-Y,3K-16,Navigation ECU,N2-9,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,"Fuses, left side panel",ACC-7.5A,ACC,SB → GR,2Q-2 > 3Q-18 > 3K-2,Navigation ECU,N2-18,EM0011U (2006 US),3K-2 → GR,SB from 2Q-2 to 3Q-18 becomes GR at 3K-2.
+Automatic transmission,Rear camera and reverse signal,Navigation ECU,N2-17,GND,W-B,,Ground BK,BK,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Camera ECU,T21-20,CB+,B,BZ1-2 > BY1-4 > BH1-6,Rear camera,T20-4,EM0011U (2006 US),,CB+ supplies the rear camera at about 6 V with reverse selected. Never apply 12 V. This black lead is the supply and the white lead is its return.
+Automatic transmission,Rear camera and reverse signal,Camera ECU,T21-19,CGND,W,BZ1-3 > BY1-1 > BH1-9,Rear camera,T20-3,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Rear camera,T20-2,CV+,R,BH1-7 > BY1-3 > BZ1-4,Camera ECU,T21-40,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Rear camera,T20-1,CV−,BR,BH1-8 > BY1-2 > BZ1-1,Camera ECU,T21-39,EM0011U (2006 US),,"Shield return. NS 4–5 print BR at T20-1 and either side of BZ1-1. BH1-8, BY1-2 and T21-39 show the drain with no separate color. Short changes between shielding and BR inside a bundle are approximate."
+Automatic transmission,Rear camera and reverse signal,Navigation ECU,N3-2,R1,Y,,Camera ECU,T21-15,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Navigation ECU,N3-7,G1,W,,Camera ECU,T21-14,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Navigation ECU,N3-3,B1,R,,Camera ECU,T21-13,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Navigation ECU,N3-8,SYN1,G,,Camera ECU,T21-34,EM0011U (2006 US),,RM0000017KV001X prints T221-8. Verify the reference as GND1 at T22-8 before testing.
+Automatic transmission,Rear camera and reverse signal,Navigation ECU,N3-1,VR1,B,,Camera ECU,T21-33,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Navigation ECU,N3-6,VG1,not printed,,Camera ECU,T21-16,EM0011U (2006 US),,VG1 is the cable shield. RM0000017CE001X §1 checks its continuity separately from the insulation of the signal leads.
+Automatic transmission,Rear camera and reverse signal,Navigation ECU,N3-5,TX1+,P,,Camera ECU,T21-36,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Navigation ECU,N3-10,TX1−,L-B,,Camera ECU,T21-35,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Camera ECU,T21-10,R,Y,Ig1-7,Multi-display,M6-24,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Camera ECU,T21-11,G,W,Ig1-8,Multi-display,M6-25,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Camera ECU,T21-12,B,R,Ig1-9,Multi-display,M6-26,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Camera ECU,T21-31,SYNC,G,Ig1-10,Multi-display,M6-27,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Camera ECU,T21-32,VR,B,Ig1-11,Multi-display,M6-23,EM0011U (2006 US),,NS 4 and RM0000017CE001X §2 show T21-32. RM0000017KV001X instead prints T22-32 and T21-8. Verify VR at T21-32 and GND1 at T22-8 before using the table.
+Automatic transmission,Rear camera and reverse signal,Camera ECU,T21-9,VG,not printed,Ig1-12,Multi-display,M6-28,EM0011U (2006 US),,VG is the cable shield. RM0000017CE001X §2 checks its continuity separately from the insulation of the signal leads.
+Automatic transmission,Rear camera and reverse signal,Camera ECU,T21-29,TX+,P,Ig1-39,Multi-display,M5-4,EM0011U (2006 US),,
+Automatic transmission,Rear camera and reverse signal,Camera ECU,T21-30,TX−,L-B,Ig1-40,Multi-display,M5-5,EM0011U (2006 US),,
+"4WD, shafts and axles",Center differential lock motor,"Fuses, right side panel",DIFF-20A,IG,L-B,3E-5,Center diff. lock relay,C5-3,EM0011U (2006 US),,
+"4WD, shafts and axles",Center differential lock motor,Ground II,II,GND,W-B,3E-6,Center diff. lock relay,C5-2,EM0011U (2006 US),,
+"4WD, shafts and axles",Center differential lock motor,Center diff. lock relay,C5-1,M1,G,Ia4-1 > IN2-13 > EB1-6,Center diff. lock motor,C2-5,EM0011U (2006 US),,
+"4WD, shafts and axles",Center differential lock motor,Center diff. lock relay,C5-4,M2,G-R,Ia4-10 > IN2-5 > EB1-2,Center diff. lock motor,C2-1,EM0011U (2006 US),,
+"4WD, shafts and axles",Center differential lock motor,Center diff. lock relay,C5-5,REL1,G-Y,6B-2 > 6D-5 > EB1-1,Center diff. lock motor,C2-3,EM0011U (2006 US),,
+"4WD, shafts and axles",Center differential lock motor,Center diff. lock relay,C5-10,REL2,G-B,6B-3 > 6D-4 > EB1-12,Center diff. lock motor,C2-2,EM0011U (2006 US),,
+"4WD, shafts and axles",Center differential lock motor,Ground EO,EO,E,W-B,EB1-5,Center diff. lock motor,C2-4,EM0011U (2006 US),,
+"4WD, shafts and axles",Center differential lock switch,"Fuses, left side panel",GAUGE1-10A,DEFC,R-L,2D-19 > 4D-17 > 4C-5,Center lock switch,C28-2,EM0011U (2006 US),,
+"4WD, shafts and axles",Center differential lock switch,Center lock switch,C28-1,2WD,B,Ia3-3 > Ia4-3,Center diff. lock relay,C5-9,EM0011U (2006 US),,
+"4WD, shafts and axles",Center differential lock switch,Center lock switch,C28-13,4WD,B-R,Ia3-2 > Ia4-2,Center diff. lock relay,C5-6,EM0011U (2006 US),,
+"4WD, shafts and axles",Lock indicator and feedback,"Fuses, right side panel",MET-7.5A,MET,SB,3Q-7,Combination meter,C12-10,EM0011U (2006 US),,
+"4WD, shafts and axles",Lock indicator and feedback,Combination meter,C13-14,CDL,SB → P-B,3Q-28 > 3Q-56 > IX1-2,Center diff. lock indicator,D4-2,EM0011U (2006 US),IX1-2 → P-B,"SB from C13-14 through 3Q-28 and 3Q-56 to IX1-2, then P-B to D4-2."
+"4WD, shafts and axles",Lock indicator and feedback,Ground EO,EO,E,W-B,,Center diff. lock indicator,D4-1,EM0011U (2006 US),,W-B at D4-1. CDL shows BR between the splice and EO. Ground Point shows W-B. Check the actual ground lead.
+"4WD, shafts and axles",Lock indicator and feedback,Center diff. lock indicator,D4-2,EXI,P-B → SB → P-B,IX1-2 > 3Q-56 > 3B-3,Skid control ECU,A43-3,EM0011U (2006 US),"IX1-2 → SB, 3B-3 → P-B","P-B at D4-2 and A43-3, with SB between IX1-2 and 3Q-56."
+"4WD, shafts and axles",Lock indicator and feedback,Center diff. lock indicator,D4-2,EXI,P-B → SB → P-B,IX1-2 > 3Q-56 > 3D-17,AHC control unit,S20-18,EM0011U (2006 US),"IX1-2 → SB, 3D-17 → P-B","P-B at D4-2 and S20-18, with SB between IX1-2 and 3Q-56."
+"4WD, shafts and axles",Transfer L and N switches,"Fuses, right side panel",GAUGE2-10A,IG,R-L,3E-3 > Ia4-6 > IN2-14 > EB1-11,Transfer L4 switch,D5-2,EM0011U (2006 US),,
+"4WD, shafts and axles",Transfer L and N switches,Transfer L4 switch,D5-1,L4,B-L,EB1-3 > 6D-31 > 6D-33 > If1-2,Engine ECU,E7-13,EM0011U (2006 US),,
+"4WD, shafts and axles",Transfer L and N switches,Transfer L4 switch,D5-1,L4SW,B-L → SB → B-L,EB1-3 > 6D-31 > 6D-32 > IX1-5 > 3Q-54 > 3D-6,AHC control unit,S21-12,EM0011U (2006 US),"IX1-5 → SB, 3D-6 → B-L",B-L at both ends with SB from IX1-5 to 3Q-54.
+"4WD, shafts and axles",Transfer L and N switches,Transfer L4 switch,D5-1,EXI2,B-L → SB → B-L,EB1-3 > 6D-31 > 6D-32 > IX1-5 > 3Q-54 > 3B-20,Skid control ECU,A43-2,EM0011U (2006 US),"IX1-5 → SB, 3B-20 → B-L",B-L at both ends with SB from IX1-5 to 3Q-54.
+"4WD, shafts and axles",Transfer L and N switches,Transfer neutral switch,D6-2,TFN,Y-G,EB1-8 > 6D-39 > 6D-38 > If1-10,Engine ECU,E6-25,EM0011U (2006 US),,
+"4WD, shafts and axles",Transfer L and N switches,Ground EO,EO,E,W-B,EB1-5,Transfer neutral switch,D6-1,EM0011U (2006 US),,
+Air conditioning and heater,Power and grounds of the control unit,"Fuses, right side panel",ECU-B2-10A,+B,SB → L-W,3Q-71 > 2Q-22 > 2E-19 > 4A-9 > 4A-18,Front A/C amplifier,A47-11,EM0011U (2006 US),2E-19 → L-W,SB runs from 3Q-71 to 2Q-22. The feed leaves 2E-19 as L-W through junction block No. 4 to A47-11.
+Air conditioning and heater,Power and grounds of the control unit,"Fuses, left side panel",A/C-15A,IG,R-L,2D-6,Front A/C amplifier,A47-22,EM0011U (2006 US),,
+Air conditioning and heater,Power and grounds of the control unit,"Fuses, left side panel",GAUGE1-10A,DEFC*,R-L,2D-19 > 4D-17 > 4C-5,Front A/C amplifier,A45-27,EM0011U (2006 US),,Without navigation only. For navigation use C28-2 on the separate center cluster panel.
+Air conditioning and heater,Power and grounds of the control unit,Ground IF,IF,GND,W-B,2D-2 > J11-A,Front A/C amplifier,A47-12,EM0011U (2006 US),,
+Air conditioning and heater,Power and grounds of the control unit,Ground IF,IF,VER2,W-B,2D-2 > J11-A,Front A/C amplifier,A47-17,EM0011U (2006 US),,
+Air conditioning and heater,Power and grounds of the control unit,Ground IF,IF,VER4,W-B,2D-2 > J11-A,Front A/C amplifier,A47-15,EM0011U (2006 US),,The amplifier table flags VER4 for trucks without navigation. Check the cavity before testing.
+Air conditioning and heater,Power and grounds of the control unit,Ground IF,IF,VER5,W-B,2D-2 > J11-A,Front A/C amplifier,A47-14,EM0011U (2006 US),,
+Air conditioning and heater,Power and grounds of the control unit,Ground BK,BK,VER1,W-B,J25-H > IV4-18 > 4C-2 > 4F-10,Front A/C amplifier,A47-18,EM0011U (2006 US),,J25 group H with navigation. Without navigation the same W-B path uses J23 group F.
+Air conditioning and heater,Magnetic clutch and lock sensor,Front A/C amplifier,A45-7,MGC,L,5A-10 > 5D-39 > 1B-8,Magnetic clutch relay,coil,EM0011U (2006 US),,
+Air conditioning and heater,Magnetic clutch and lock sensor,"Fuses, left side panel",A/C-15A,,R-L,2A-7 > 1B-16,Magnetic clutch relay,in,EM0011U (2006 US),,
+Air conditioning and heater,Magnetic clutch and lock sensor,Magnetic clutch relay,out,,B-Y,1B-26 > IG1-4 > IN2-6,Compressor clutch coil,A5-3,EM0011U (2006 US),,
+Air conditioning and heater,Magnetic clutch and lock sensor,Compressor lock sensor,A5-1,LOCK,L,6D-25 > 6B-10,Front A/C amplifier,A47-21,EM0011U (2006 US),,The engine wire enters 6D-25. The dash wire leaves 6B-10 for A47-21. See AC-FRO sheet 2 and J/B No.6.
+Air conditioning and heater,Magnetic clutch and lock sensor,Compressor lock sensor,A5-2,GND,BR,,Ground ED,ED,EM0011U (2006 US),,EM0011U AC-FRO 2 and GP 5 show ED. The code 22 illustration labels this point EC. Confirm the actual ground before disturbing it.
+Air conditioning and heater,Magnetic clutch and lock sensor,Engine ECU,E8-24,AC1,W-G,3M-7 > 3N-12,Front A/C amplifier,A45-11,EM0011U (2006 US),,
+Air conditioning and heater,Magnetic clutch and lock sensor,Engine ECU,E8-25,ACT,L-B,3M-8 > 3N-14,Front A/C amplifier,A47-4,EM0011U (2006 US),,
+Air conditioning and heater,Magnetic clutch and lock sensor,Engine ECU,E8-1,TACH,B → V-W,4C-10 > 4E-7,Front A/C amplifier,A47-13,EM0011U (2006 US),4E-7 → V-W,B from the ECM to 4C-10. The lead leaves 4E-7 as V-W to IGN A47-13. The other branch is black to DLC3 pin 9.
+Air conditioning and heater,Magnetic clutch and lock sensor,Engine ECU,E8-1,TAC,B,4C-10 > 4D-5,Diagnostic connector,D7-9,EM0011U (2006 US),,
+Air conditioning and heater,Front blower motor,Fusible link block,F18-1,HTR-50A,L-B,,Heater relay,5,EM0011U (2006 US),,
+Air conditioning and heater,Front blower motor,"Fuses, left side panel",A/C-15A,,R-L,2A-7,Heater relay,1,EM0011U (2006 US),,
+Air conditioning and heater,Front blower motor,Heater relay,2,FRHR,Y-R,2A-15 > 2D-29,Front A/C amplifier,A45-9,EM0011U (2006 US),,
+Air conditioning and heater,Front blower motor,Heater relay,4,,W-B,1B-56 > 1A-43,Ground EA,EA,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Air conditioning and heater,Front blower motor,Heater relay,4,,W-B,1B-56 > 1B-39,Ground EE,EE,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Air conditioning and heater,Front blower motor,Heater relay,3,,L-R,IG5-2,Blower motor,B1-1,EM0011U (2006 US),,
+Air conditioning and heater,Front blower motor,Front A/C amplifier,A45-23,FRBLW,W-R,4C-1 > 4F-9,Blower motor,B1-3,EM0011U (2006 US),,
+Air conditioning and heater,Front blower motor,Ground II,II,,W-B,3H-2,Blower motor,B1-2,EM0011U (2006 US),,
+Air conditioning and heater,Pressure switch,Pressure switch,A4-1,PSW,L-W,1A-46 > 1B-46 > 5D-18 > 5A-5,Front A/C amplifier,A47-8,EM0011U (2006 US),,
+Air conditioning and heater,Pressure switch,Ground EA,EA,,W-B,1A-43 > 1A-34,Pressure switch,A4-4,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Air conditioning and heater,Pressure switch,Ground EE,EE,,W-B,1B-39 > 1A-34,Pressure switch,A4-4,EM0011U (2006 US),,GP sheet 2 shows two branches from the same relay block bus. Check 1B-39 to EE and 1A-43 to EA.
+Air conditioning and heater,A31 automatic lights and the AUTO switch,Body control unit,B9-6,CLTB,R → SB → R,IU3-18 > IM2-1,Automatic light sensor,A31-3,EM0011U (2006 US),"IU3-18 → SB, IM2-1 → R",CLTB is red at the body ECU and again at A31. The intermediate run is sky blue. Use different checks with A31 connected and disconnected.
+Air conditioning and heater,A31 automatic lights and the AUTO switch,Body control unit,B9-4,CLTS,Y → SB → Y,J28-28 > J28-18 > IU3-17 > IM2-2,Automatic light sensor,A31-4,EM0011U (2006 US),"IU3-17 → SB, IM2-2 → Y",The CLTS pulse crosses the internal J28 link between positions 28 and 18. The sky blue section is between IU3-17 and IM2-2.
+Air conditioning and heater,A31 automatic lights and the AUTO switch,Body control unit,B9-21,CLTE,BR → SB → BR,IU3-16 > IM2-3,Automatic light sensor,A31-6,EM0011U (2006 US),"IU3-16 → SB, IM2-3 → BR",Brown at both ends. The sky blue section is between IU3-16 and IM2-3. Use cavity numbers to distinguish the three sky blue leads.
+Air conditioning and heater,A31 automatic lights and the AUTO switch,Body control unit,B9-3,AUTO,G-O,II5-1,Light control switch,C16-12,EM0011U (2006 US),,G-O from the AUTO contact through II5-1 to the body ECU. C16 is the combination switch on the column.
+Air conditioning and heater,A31 automatic lights and the AUTO switch,Light control switch,C16-16,E,W-B,II3-3 > J3-A > 3E-35,Ground II,II,EM0011U (2006 US),,The W-B return runs through II3-3 and group A of J3 to 3E-35. Group A has several equivalent positions.
+Air conditioning and heater,Temperature and solar sensors,Front A/C amplifier,A46-17,FRTR,B,,"Room sensor, front",R7-2,EM0011U (2006 US),,
+Air conditioning and heater,Temperature and solar sensors,Front A/C amplifier,A46-18,FRSG,Y-G,5B-16 > 5B-13,"Room sensor, front",R7-1,EM0011U (2006 US),,
+Air conditioning and heater,Temperature and solar sensors,Front A/C amplifier,A46-7,TAM,L-Y,5B-12 > 5D-23 > 1B-32 > 1A-13,Ambient sensor,A1-2,EM0011U (2006 US),,
+Air conditioning and heater,Temperature and solar sensors,Front A/C amplifier,A46-18,FRSG,Y-G,5B-16 > 5D-22 > 1B-31 > 1A-25,Ambient sensor,A1-1,EM0011U (2006 US),,
+Air conditioning and heater,Temperature and solar sensors,Front A/C amplifier,A46-16,FRTE,GR-B,,Evaporator sensor,A19-2,EM0011U (2006 US),,
+Air conditioning and heater,Temperature and solar sensors,Front A/C amplifier,A46-18,FRSG,Y-G,5B-16 > 5B-14 > 3N-3 > 3N-1,Evaporator sensor,A19-1,EM0011U (2006 US),,
+Air conditioning and heater,Temperature and solar sensors,Front A/C amplifier,A46-8,TS,B-Y → SB,3D-28 > 3Q-83,Solar sensor,A18-2,EM0011U (2006 US),3Q-83 → SB,B-Y leaves A46-8 for 3D-28. The run from 3Q-83 to solar sensor pin 2 is SB.
+Air conditioning and heater,Temperature and solar sensors,Front A/C amplifier,A46-9,FRS5,G-R → SB,3N-5 > 3P-7 > 3E-30 > 3Q-81,Solar sensor,A18-1,EM0011U (2006 US),3Q-81 → SB,G-R runs from A46-9 to 3E-30 through 3N-5 and 3P-7. The run from 3Q-81 to solar sensor pin 1 is SB.
+Air conditioning and heater,Air mix motor,Front A/C amplifier,A45-22,FRAMC,P-G,,Air mix motor,A25-2,EM0011U (2006 US),,
+Air conditioning and heater,Air mix motor,Front A/C amplifier,A45-21,FRAMH,P-B,,Air mix motor,A25-3,EM0011U (2006 US),,
+Air conditioning and heater,Air mix motor,Front A/C amplifier,A46-9,FRS5,G-R,3N-5 > 3N-4,Air mix motor,A25-5,EM0011U (2006 US),,
+Air conditioning and heater,Air mix motor,Front A/C amplifier,A46-5,FRTP,B-Y,,Air mix motor,A25-4,EM0011U (2006 US),,
+Air conditioning and heater,Air mix motor,Front A/C amplifier,A46-18,FRSG,Y-G,5B-16 > 5B-14 > 3N-3 > 3N-2,Air mix motor,A25-6,EM0011U (2006 US),,
+Air conditioning and heater,Air inlet motor,Front A/C amplifier,A45-1,AIF,G-W,,Air inlet motor,A24-4,EM0011U (2006 US),,
+Air conditioning and heater,Air inlet motor,Front A/C amplifier,A45-2,AIR,LG-B,,Air inlet motor,A24-5,EM0011U (2006 US),,
+Air conditioning and heater,Air inlet motor,Front A/C amplifier,A46-14,TPI,L-R,3N-8 > 3N-19,Air inlet motor,A24-3,EM0011U (2006 US),,
+Air conditioning and heater,Air inlet motor,Front A/C amplifier,A46-9,FRS5,G-R,3N-5 > 3N-15,Air inlet motor,A24-2,EM0011U (2006 US),,
+Air conditioning and heater,Air inlet motor,Front A/C amplifier,A46-18,FRSG,Y-G,5B-16 > 5B-14 > 3N-3 > 3N-13,Air inlet motor,A24-1,EM0011U (2006 US),,
+Air conditioning and heater,Air outlet motor,"Fuses, left side panel",A/C-15A,,R-L,2D-25 > 3N-21 > 3N-22,Air outlet motor,A26-6,EM0011U (2006 US),,
+Air conditioning and heater,Air outlet motor,Ground IF,IF,,W-B,2D-23,Air outlet motor,A26-7,EM0011U (2006 US),,
+Air conditioning and heater,Air outlet motor,Front A/C amplifier,A45-16,FACE,GR,,Air outlet motor,A26-1,EM0011U (2006 US),,
+Air conditioning and heater,Air outlet motor,Front A/C amplifier,A45-15,B/L,BR-W,,Air outlet motor,A26-2,EM0011U (2006 US),,
+Air conditioning and heater,Air outlet motor,Front A/C amplifier,A45-14,FOOT,W,,Air outlet motor,A26-3,EM0011U (2006 US),,
+Air conditioning and heater,Air outlet motor,Front A/C amplifier,A45-13,F/D,P-L,,Air outlet motor,A26-4,EM0011U (2006 US),,
+Air conditioning and heater,Air outlet motor,Front A/C amplifier,A45-12,DEF,B-W,,Air outlet motor,A26-5,EM0011U (2006 US),,
+Air conditioning and heater,Rear amplifier power and data,Front A/C amplifier,A46-10,FRCID,B,IV4-15,Rear A/C amplifier,A32-18,EM0011U (2006 US),,
+Air conditioning and heater,Rear amplifier power and data,Front A/C amplifier,A46-1,FRCLK,W,IV4-16,Rear A/C amplifier,A32-20,EM0011U (2006 US),,
+Air conditioning and heater,Rear amplifier power and data,Front A/C amplifier,A46-2,FRCSD,R,IV4-17,Rear A/C amplifier,A32-19,EM0011U (2006 US),,
+Air conditioning and heater,Rear amplifier power and data,"Fuses, right side panel",ECU-B2-10A,+B,L-W,3K-19,Rear A/C amplifier,A32-1,EM0011U (2006 US),,
+Air conditioning and heater,Rear amplifier power and data,"Fuses, right side panel",ECU-IG2-10A,IG,B-W,3K-35,Rear A/C amplifier,A32-2,EM0011U (2006 US),,
+Air conditioning and heater,Rear amplifier power and data,Ground BK,BK,GND,W-B,J25-H,Rear A/C amplifier,A32-22,EM0011U (2006 US),,J25 group H with navigation. The alternative W-B path uses J23 group F.
+Air conditioning and heater,"Rear cooler, blower and magnetic valve","Fuses, right side panel",RR-A/C-30A,,LG,3K-42 > BW1-7,Rear cooler relay,R17-4,EM0011U (2006 US),,
+Air conditioning and heater,"Rear cooler, blower and magnetic valve",Rear A/C amplifier,A32-13,HRRC,R-Y,BW1-10,Rear cooler relay,R17-1,EM0011U (2006 US),,
+Air conditioning and heater,"Rear cooler, blower and magnetic valve","Fuses, right side panel",ECU-IG2-10A,,B-W → R-L,3K-39 > BW1-1,Rear cooler relay,R17-3,EM0011U (2006 US),BW1-1 → R-L,B-W from 3K-39 to BW1-1 changes to R-L for the relay coil and magnetic valve.
+Air conditioning and heater,"Rear cooler, blower and magnetic valve",Rear cooler relay,R17-2,,L,,Rear blower motor,R14-1,EM0011U (2006 US),,
+Air conditioning and heater,"Rear cooler, blower and magnetic valve",Rear blower motor,R14-2,,W,,Rear power transistor,R16-4,EM0011U (2006 US),,
+Air conditioning and heater,"Rear cooler, blower and magnetic valve",Rear A/C amplifier,A32-4,BLWRC,R,BW1-6,Rear power transistor,R16-2,EM0011U (2006 US),,
+Air conditioning and heater,"Rear cooler, blower and magnetic valve",Rear A/C amplifier,A32-3,VMRC,W-L,BW1-5,Rear power transistor,R16-3,EM0011U (2006 US),,
+Air conditioning and heater,"Rear cooler, blower and magnetic valve",Ground BK,BK,,W-B,BW1-8,Rear power transistor,R16-1,EM0011U (2006 US),,
+Air conditioning and heater,"Rear cooler, blower and magnetic valve","Fuses, right side panel",ECU-IG2-10A,,B-W → R-L,3K-39 > BW1-1,Rear magnetic valve,R15-1,EM0011U (2006 US),BW1-1 → R-L,B-W from 3K-39 to BW1-1 changes to R-L for the relay coil and magnetic valve.
+Air conditioning and heater,"Rear cooler, blower and magnetic valve",Front A/C amplifier,A45-40,RRMGV,LG-R,IV4-22 > BW1-2,Rear magnetic valve,R15-2,EM0011U (2006 US),,
+Air conditioning and heater,"Rear cooler, blower and magnetic valve",Rear A/C amplifier,A32-7,TER,Y,BW1-3,Rear evaporator sensor,R21-1,EM0011U (2006 US),,
+Air conditioning and heater,"Rear cooler, blower and magnetic valve",Rear A/C amplifier,A32-9,SG1,Y-G,J25-C > BW1-4,Rear evaporator sensor,R21-2,EM0011U (2006 US),,J25 group C with navigation. Without navigation use J23 group C.
+Air conditioning and heater,Rear heater,Engine room fuses,RR-HTR-10A,,L,1B-71 > IA2-18,Rear heater motor,R22-1,EM0011U (2006 US),,The 10 A RR HTR fuse feeds the relay inside the engine-room junction block. L leaves its switched contact at 1B-71.
+Air conditioning and heater,Rear heater,Rear A/C amplifier,A32-14,HRRH,L-B,3K-18 > 3B-10,Rear heater relay,1B-52,EM0011U (2006 US),,
+Air conditioning and heater,Rear heater,Rear heater relay,1B-50,,L-B,2B-3 > 2E-37,Ignition switch,I18-4,EM0011U (2006 US),,
+Air conditioning and heater,Rear heater,Rear heater motor,R22-2,,L-B,J22-F,Heater power transistor,R25-4,EM0011U (2006 US),,
+Air conditioning and heater,Rear heater,Rear A/C amplifier,A32-15,VMRH,R-W,BL4-1 > BD3-19,Heater power transistor,R25-3,EM0011U (2006 US),,
+Air conditioning and heater,Rear heater,Rear A/C amplifier,A32-16,BLWRH,R-G,BL4-2 > BD3-18,Heater power transistor,R25-2,EM0011U (2006 US),,
+Air conditioning and heater,Rear heater,Ground BJ,BJ,,W-B,,Heater power transistor,R25-1,EM0011U (2006 US),,
+Air conditioning and heater,Rear heater,Rear A/C amplifier,A32-12,MHR,Y,BL4-4 > BD3-14,Rear air mix motor,R9-1,EM0011U (2006 US),,
+Air conditioning and heater,Rear heater,Rear A/C amplifier,A32-11,MCR,W-L,BL4-3 > BD3-13,Rear air mix motor,R9-2,EM0011U (2006 US),,
+Air conditioning and heater,Rear heater,Rear A/C amplifier,A32-5,S51,R-Y,BL4-5 > BD3-15,Rear air mix motor,R9-5,EM0011U (2006 US),,
+Air conditioning and heater,Rear heater,Rear A/C amplifier,A32-6,TPR,GR-R,BL4-7 > BD3-16,Rear air mix motor,R9-3,EM0011U (2006 US),,
+Air conditioning and heater,Rear heater,Rear A/C amplifier,A32-9,SG1,Y-G,J25-C > BL1-7 > BD3-2 > J22-D,Rear air mix motor,R9-4,EM0011U (2006 US),,"J25 group C with navigation or J23 group C without, then J22 group D."
+Air conditioning and heater,Rear heater,Rear A/C amplifier,A32-8,TINR,GR-G,BL4-6 > BD3-17,Rear inlet sensor,R26-1,EM0011U (2006 US),,
+Air conditioning and heater,Rear heater,Rear A/C amplifier,A32-9,SG1,Y-G,J25-C > BL1-7 > BD3-2 > J22-D,Rear inlet sensor,R26-2,EM0011U (2006 US),,"J25 group C with navigation or J23 group C without, then J22 group D."
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-19,AUTO-S,W-G,,Rear A/C amplifier,A34-1,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-18,OFF-S,Y-B,,Rear A/C amplifier,A34-2,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-17,LO-S,GR,,Rear A/C amplifier,A34-3,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-16,ME-S,L-Y,,Rear A/C amplifier,A34-4,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-15,HI-S,GR-R,,Rear A/C amplifier,A34-9,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-14,FACE-S,R-L,,Rear A/C amplifier,A34-10,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-13,B/L-S,R-Y,,Rear A/C amplifier,A34-11,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-12,FOOT-S,R-G,,Rear A/C amplifier,A34-12,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-10,SRG,G-W,,Rear A/C amplifier,A34-8,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-11,RG,G-W,,Rear A/C amplifier,A34-8,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-7,AUTO-I,L-R,,Rear A/C amplifier,A34-5,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-6,LO-I,L-W,,Rear A/C amplifier,A34-6,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-5,ME-I,L,,Rear A/C amplifier,A34-7,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-4,HI-I,L,,Rear A/C amplifier,A34-18,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-3,FACE-I,G,,Rear A/C amplifier,A34-15,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-2,B/L-I,W-G,,Rear A/C amplifier,A34-16,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-1,FOOT-I,W-R,,Rear A/C amplifier,A34-17,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-21,T-SET,L-O,,Rear A/C amplifier,A33-8,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-22,S5,Y-R,,Rear A/C amplifier,A33-4,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-20,SG,G-Y,,Rear A/C amplifier,A33-12,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-9,IG,L-R,,Rear A/C amplifier,A33-1,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,Rear control switch,R8-8,ILL,G,,Rear A/C amplifier,A33-5,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,"Room sensor, rear",R34-1,TRR,B,,Rear A/C amplifier,A33-7,EM0011U (2006 US),,
+Air conditioning and heater,Rear switch and rear room sensor,"Room sensor, rear",R34-2,SG2,G-Y,,Rear A/C amplifier,A33-12,EM0011U (2006 US),,
+Air conditioning and heater,Coolant temperature to A/C,Engine ECU,E5-21,THW,G-B,,Coolant temperature sensor,E2-2,EM0011U (2006 US),,
+Air conditioning and heater,Coolant temperature to A/C,Coolant temperature sensor,E2-1,E2,BR,J17-D,Engine ECU,E5-28,EM0011U (2006 US),,
+Air conditioning and heater,Coolant temperature to A/C,Engine ECU,E8-14,THWO,Y-B,3M-9 > 3N-16,Front A/C amplifier,A47-5,EM0011U (2006 US),,
+Air conditioning and heater,Center cluster controls with navigation,"Fuses, left side panel",GAUGE1-10A,DEFC,R-L,2D-19 > 4D-17 > 4C-5,Integration control board,C28-2,EM0011U (2006 US),,
+Air conditioning and heater,Center cluster controls with navigation,"Fuses, left side panel",A/C-15A,IG,R-L,2D-25 > 3N-21 > 3N-11,Integration control board,C28-8,EM0011U (2006 US),,
+Air conditioning and heater,Center cluster controls with navigation,Ground IF,IF,GND,W-B,2E-18 > 3P-1 > 3N-7,Integration control board,C28-16,EM0011U (2006 US),,
+Air conditioning and heater,Center cluster controls with navigation,Front A/C amplifier,A45-38,BLK,L,,Integration control board,C28-5,EM0011U (2006 US),,
+Air conditioning and heater,Center cluster controls with navigation,Front A/C amplifier,A45-37,STX,L-B,,Integration control board,C28-6,EM0011U (2006 US),,
+Air conditioning and heater,Center cluster controls with navigation,Front A/C amplifier,A45-36,CLK,L-R,,Integration control board,C28-7,EM0011U (2006 US),,
+Air conditioning and heater,Center cluster controls with navigation,Front A/C amplifier,A45-35,DPD,L-Y,,Integration control board,C28-18,EM0011U (2006 US),,
+Air conditioning and heater,Center cluster controls with navigation,Front A/C amplifier,A45-34,SWD,L-O,,Integration control board,C28-19,EM0011U (2006 US),,
+Air conditioning and heater,Center cluster controls with navigation,Integration control board,C28-10,TCOL,W-L,Ia3-7 > 4B-7 > 4A-8 > 3E-26 > 3E-21,Body control unit,B9-5,EM0011U (2006 US),,
+Air conditioning and heater,Center cluster controls with navigation,Front A/C amplifier,A47-3,TC,W-L,4A-17 > 4A-8 > 3E-26 > 3E-21,Body control unit,B9-5,EM0011U (2006 US),,
+Air conditioning and heater,Navigation display and speed signal,Front A/C amplifier,A45-19,MPX+,B → SB,4A-10 > 4F-3 > IU1-9,Combination meter,C15-19,EM0011U (2006 US),IU1-9 → SB,B at A45-19 and through block No. 4 changes to SB at IU1-9 for C15-19.
+Air conditioning and heater,Navigation display and speed signal,Combination meter,C15-20,MPD1,SB → B,2Q-66 > 2E-24 > 4C-12 > 4E-6,Gateway ECU,G4-3,EM0011U (2006 US),2E-24 → B,SB from C15-20 to 2Q-66. The lead leaves 2E-24 as B through junction block No. 4 to G4-3.
+Air conditioning and heater,Navigation display and speed signal,Front A/C amplifier,A45-39,MPX−,P-B,4C-3 > 4E-4,Gateway ECU,G4-12,EM0011U (2006 US),,
+Air conditioning and heater,Navigation display and speed signal,Gateway ECU,G4-6,GTX+,P-L,Ic2-5,Multi-display,M6-11,EM0011U (2006 US),,
+Air conditioning and heater,Navigation display and speed signal,Gateway ECU,G4-21,GTX−,P-B,Ic2-4,Multi-display,M6-12,EM0011U (2006 US),,
+Air conditioning and heater,Navigation display and speed signal,Combination meter,C15-16,SPD,SB → V,J14-B > 2Q-70 > 2D-30,Front A/C amplifier,A47-6,EM0011U (2006 US),2D-30 → V,SB from C15-16 through J14 group B to 2Q-70. The branch leaves 2D-30 as V to A47-6.
+Front seats,Seat adjusters · feeds and grounds,Fusible link block,F16-1,,B-G,2C-1,"Fuses, left side panel",LH-SEAT-30A,EM0011U (2006 US),,
+Front seats,Seat adjusters · feeds and grounds,Fusible link block,F17-1,,B-G,3C-1,"Fuses, right side panel",RH-SEAT-30A,EM0011U (2006 US),,
+Front seats,Seat adjusters · feeds and grounds,"Fuses, left side panel",LH-SEAT-30A,B,Y-R,2K-1 > BM3-3,Seat switch L,P23-12,EM0011U (2006 US),,"PST 1 shows BM3-3. Overall diagram 24 shows BM3-10 for this same Y-R feed. Verify the fitted harness. Do not probe, jumper or repin either cavity based on this diagram."
+Front seats,Seat adjusters · feeds and grounds,"Fuses, left side panel",LH-SEAT-30A,B2,Y-R,2K-1 > BM3-3,Lumbar switch L,L3-4,EM0011U (2006 US),,"PST 1 shows BM3-3. Overall diagram 24 shows BM3-10 for this same Y-R feed. Verify the fitted harness. Do not probe, jumper or repin either cavity based on this diagram."
+Front seats,Seat adjusters · feeds and grounds,Seat switch L,P23-6,E,W-B,BM3-8,Ground BJ,BJ,EM0011U (2006 US),,
+Front seats,Seat adjusters · feeds and grounds,Lumbar switch L,L3-3,E2,W-B,BM3-8,Ground BJ,BJ,EM0011U (2006 US),,
+Front seats,Seat adjusters · feeds and grounds,"Fuses, right side panel",RH-SEAT-30A,B,Y-R,3K-1 > BO3-10,Seat switch R,P24-12,EM0011U (2006 US),,
+Front seats,Seat adjusters · feeds and grounds,"Fuses, right side panel",RH-SEAT-30A,B2,Y-R,3K-1 > BO3-10,Lumbar switch R,L4-1,EM0011U (2006 US),,
+Front seats,Seat adjusters · feeds and grounds,Seat switch R,P24-6,E,W-B,BO3-8,Ground BK,BK,EM0011U (2006 US),,
+Front seats,Seat adjusters · feeds and grounds,Lumbar switch R,L4-2,E2,W-B,BO3-8,Ground BK,BK,EM0011U (2006 US),,
+Front seats,"Driver · slide, lift and recline",Seat switch L,P23-8,SLDF,R-W,,Slide motor L,P29-2,EM0011U (2006 US),,
+Front seats,"Driver · slide, lift and recline",Seat switch L,P23-4,SLDR,G,,Slide motor L,P29-1,EM0011U (2006 US),,
+Front seats,"Driver · slide, lift and recline",Seat switch L,P23-10,FUP,R-B,,Front lift L,P25-1,EM0011U (2006 US),,
+Front seats,"Driver · slide, lift and recline",Seat switch L,P23-9,FDWN,G-B,,Front lift L,P25-2,EM0011U (2006 US),,
+Front seats,"Driver · slide, lift and recline",Seat switch L,P23-2,LUP,R-Y,,Rear lift L,P27-1,EM0011U (2006 US),,
+Front seats,"Driver · slide, lift and recline",Seat switch L,P23-3,LDWN,G-Y,,Rear lift L,P27-2,EM0011U (2006 US),,
+Front seats,"Driver · slide, lift and recline",Seat switch L,P23-1,RCLF,R-L,,Recline motor L,P28-2,EM0011U (2006 US),,
+Front seats,"Driver · slide, lift and recline",Seat switch L,P23-5,RCLR,G-R,,Recline motor L,P28-1,EM0011U (2006 US),,
+Front seats,"Passenger · slide, lift and recline",Seat switch R,P24-8,SLDF,R-W,,Slide motor R,P33-1,EM0011U (2006 US),,
+Front seats,"Passenger · slide, lift and recline",Seat switch R,P24-4,SLDR,G,,Slide motor R,P33-2,EM0011U (2006 US),,
+Front seats,"Passenger · slide, lift and recline",Seat switch R,P24-9,FUP,R-B,,Front lift R,P30-2,EM0011U (2006 US),,
+Front seats,"Passenger · slide, lift and recline",Seat switch R,P24-10,FDWN,G-B,,Front lift R,P30-1,EM0011U (2006 US),,
+Front seats,"Passenger · slide, lift and recline",Seat switch R,P24-3,LUP,R-Y,,Rear lift R,P31-2,EM0011U (2006 US),,
+Front seats,"Passenger · slide, lift and recline",Seat switch R,P24-2,LDWN,G-Y,,Rear lift R,P31-1,EM0011U (2006 US),,
+Front seats,"Passenger · slide, lift and recline",Seat switch R,P24-1,RCLF,R-L,,Recline motor R,P32-2,EM0011U (2006 US),,
+Front seats,"Passenger · slide, lift and recline",Seat switch R,P24-5,RCLR,G-R,,Recline motor R,P32-1,EM0011U (2006 US),,
+Front seats,Lumbar support · both seats,Lumbar switch L,L3-1,LF,L-R → L-W,BN1-1,Lumbar drive L,P26-1,EM0011U (2006 US),BN1-1 → L-W,L-R from L3 to BN1-1 changes to L-W at the seatback. Toyota’s motor polarity table conflicts with this switch path. Do not jumper.
+Front seats,Lumbar support · both seats,Lumbar switch L,L3-2,LR,L-W → L-R,BN1-2,Lumbar drive L,P26-2,EM0011U (2006 US),BN1-2 → L-R,L-W from L3 to BN1-2 changes to L-R at the seatback. Toyota’s motor polarity table conflicts with this switch path. Do not jumper.
+Front seats,Lumbar support · both seats,Lumbar switch R,L4-4,LF,L-R,Ba1-2,Lumbar drive R,P34-2,EM0011U (2006 US),,The switch and wiring diagrams disagree with the separate motor test about direction. Do not jumper this circuit.
+Front seats,Lumbar support · both seats,Lumbar switch R,L4-3,LR,L-W,Ba1-1,Lumbar drive R,P34-1,EM0011U (2006 US),,The switch and wiring diagrams disagree with the separate motor test about direction. Do not jumper this circuit.
+Front seats,Driver · seat heater,"Fuses, right side panel",SEAT-HTR-15A,IG,L-W,3D-2 > J20-E > J21-D,Heater switch L,S3-4,EM0011U (2006 US),,
+Front seats,Driver · seat heater,Heater switch L,S3-6,E,W-B,J19-D > J18-E > 3D-1,Ground II,II,EM0011U (2006 US),,
+Front seats,Driver · seat heater,Heater switch L,S3-3,HI,R-G,J19-C > J18-A > ID3-8 > BM3-5,Back heater L,S9-3,EM0011U (2006 US),,
+Front seats,Driver · seat heater,Heater switch L,S3-5,LO,B-R,J19-B > J18-B > ID3-9 > BM3-6,Cushion heater L,S15-2,EM0011U (2006 US),,
+Front seats,Driver · seat heater,Back heater L,S9-2,,R-B,,Cushion heater L,S15-3,EM0011U (2006 US),,
+Front seats,Driver · seat heater,Back heater L,S9-1,,B-Y,,Cushion heater L,S15-4,EM0011U (2006 US),,
+Front seats,Driver · seat heater,Cushion heater L,S15-1,GND,W-B,BM3-8,Ground BJ,BJ,EM0011U (2006 US),,
+Front seats,Passenger · seat heater,"Fuses, right side panel",SEAT-HTR-15A,IG,L-W,3D-2 > J20-E > J21-D,Heater switch R,S4-4,EM0011U (2006 US),,
+Front seats,Passenger · seat heater,Heater switch R,S4-6,E,W-B,J19-D > J18-E > 3D-1,Ground II,II,EM0011U (2006 US),,
+Front seats,Passenger · seat heater,Heater switch R,S4-3,HI,R-L,J21-C > J20-A > IV4-40 > BO3-5,Back heater R,S10-3,EM0011U (2006 US),,
+Front seats,Passenger · seat heater,Heater switch R,S4-5,LO,B,J21-B > J20-B > IV4-41 > BO3-6,Cushion heater R,S16-2,EM0011U (2006 US),,
+Front seats,Passenger · seat heater,Back heater R,S10-2,,R-Y,,Cushion heater R,S16-3,EM0011U (2006 US),,
+Front seats,Passenger · seat heater,Back heater R,S10-1,,B-W,,Cushion heater R,S16-4,EM0011U (2006 US),,
+Front seats,Passenger · seat heater,Cushion heater R,S16-1,GND,W-B,BO3-8,Ground BK,BK,EM0011U (2006 US),,
+Front seats,Heater switch illumination,Engine room fuses,PANEL-7.5A,ILL+,G,1B-63 > 2B-11 > 2D-15 > 4D-4 > 4B-4 > J20-D > J21-E,Heater switch L,S3-1,EM0011U (2006 US),,
+Front seats,Heater switch illumination,Heater switch L,S3-2,ILL−,W-G → SB → W-R,J19-E > J18-D > 4B-5 > 4F-1 > IU1-13 > J6-A > IF2-8,Panel dimmer,R6-3,EM0011U (2006 US),"IU1-13 → SB, IF2-8 → W-R","W-G to IU1-13, SB through J6 group A to IF2-8, then W-R to R6-3. This dimmer return is separate from terminal 6 ground."
+Front seats,Heater switch illumination,Engine room fuses,PANEL-7.5A,ILL+,G,1B-63 > 2B-11 > 2D-15 > 4D-4 > 4B-4 > J20-D > J21-E,Heater switch R,S4-1,EM0011U (2006 US),,
+Front seats,Heater switch illumination,Heater switch R,S4-2,ILL−,W-G → SB → W-R,J19-E > J18-D > 4B-5 > 4F-1 > IU1-13 > J6-A > IF2-8,Panel dimmer,R6-3,EM0011U (2006 US),"IU1-13 → SB, IF2-8 → W-R","W-G to IU1-13, SB through J6 group A to IF2-8, then W-R to R6-3. This dimmer return is separate from terminal 6 ground."
+Exhaust,"Exhaust sensors, left bank",EFI relay,1,,B-Y,EG1-2,"Sensor heater relay, No.8 box",2,EM0011U (2006 US),,
+Exhaust,"Exhaust sensors, left bank",Ground EE,EE,,W-B,EG1-4,"Sensor heater relay, No.8 box",1,EM0011U (2006 US),,
+Exhaust,"Exhaust sensors, left bank","A/F HTR fuse, No.8 box",A/F-HTR-15A,,B-W,,"Sensor heater relay, No.8 box",5,EM0011U (2006 US),,
+Exhaust,"Exhaust sensors, left bank","Sensor heater relay, No.8 box",3,+B,B-R,EG1-1 > ED2-4 > EC2-2,"Air-fuel ratio sensor, left",A50-2,EM0011U (2006 US),,
+Exhaust,"Exhaust sensors, left bank",Engine ECU,E6-2,HA1A,R,,"Air-fuel ratio sensor, left",A50-1,EM0011U (2006 US),,
+Exhaust,"Exhaust sensors, left bank",Engine ECU,E6-22,A1A+,B,,"Air-fuel ratio sensor, left",A50-3,EM0011U (2006 US),,Preserve the paired A/F sensor shield to J17.
+Exhaust,"Exhaust sensors, left bank",Engine ECU,E6-30,A1A−,W,,"Air-fuel ratio sensor, left",A50-4,EM0011U (2006 US),,Preserve the paired A/F sensor shield to J17.
+Exhaust,"Exhaust sensors, left bank","Fuses, left side panel",EFI2,+B,SB → B-Y,2Q-45 > IX2-1 > EB3-5,"Oxygen sensor, left",H6-2,EM0011U (2006 US),IX2-1 → B-Y,SB from 2Q-45 changes to B-Y at IX2-1 and continues through EB3-5 to H6-2.
+Exhaust,"Exhaust sensors, left bank",Engine ECU,E5-1,HT1B,L,EB3-3,"Oxygen sensor, left",H6-1,EM0011U (2006 US),,
+Exhaust,"Exhaust sensors, left bank",Engine ECU,E5-18,OX1B,B,EB3-8,"Oxygen sensor, left",H6-3,EM0011U (2006 US),,The OX1B signal passes through EB3-8. The H6 shield drain passes through EB1-9.
+Exhaust,"Exhaust sensors, left bank",Engine ECU,E5-28,E2,BR,J17-D > EB3-1,"Oxygen sensor, left",H6-4,EM0011U (2006 US),,H6 pin 4 is marked E1 on the sensor. The brown lead returns to E2 at E5-28.
+Exhaust,"Exhaust sensors, right bank",EFI relay,1,,B-Y,EG1-2,"Sensor heater relay, No.8 box",2,EM0011U (2006 US),,
+Exhaust,"Exhaust sensors, right bank",Ground EE,EE,,W-B,EG1-4,"Sensor heater relay, No.8 box",1,EM0011U (2006 US),,
+Exhaust,"Exhaust sensors, right bank","A/F HTR fuse, No.8 box",A/F-HTR-15A,,B-W,,"Sensor heater relay, No.8 box",5,EM0011U (2006 US),,
+Exhaust,"Exhaust sensors, right bank","Sensor heater relay, No.8 box",3,+B,B-R,EG1-1 > ED2-4 > EC2-2,"Air-fuel ratio sensor, right",A51-2,EM0011U (2006 US),,
+Exhaust,"Exhaust sensors, right bank",Engine ECU,E6-1,HA2A,Y,,"Air-fuel ratio sensor, right",A51-1,EM0011U (2006 US),,
+Exhaust,"Exhaust sensors, right bank",Engine ECU,E6-23,A2A+,R,,"Air-fuel ratio sensor, right",A51-3,EM0011U (2006 US),,Preserve the paired A/F sensor shield to J17.
+Exhaust,"Exhaust sensors, right bank",Engine ECU,E6-31,A2A−,G,,"Air-fuel ratio sensor, right",A51-4,EM0011U (2006 US),,Preserve the paired A/F sensor shield to J17.
+Exhaust,"Exhaust sensors, right bank","Fuses, left side panel",EFI2,+B,SB → B-Y,2Q-45 > IX2-1,"Oxygen sensor, right",H12-2,EM0011U (2006 US),IX2-1 → B-Y,SB from 2Q-45 changes to B-Y at IX2-1 for the H12-2 feed.
+Exhaust,"Exhaust sensors, right bank",Engine ECU,E6-5,HT2B,R-B,,"Oxygen sensor, right",H12-1,EM0011U (2006 US),,
+Exhaust,"Exhaust sensors, right bank",Engine ECU,E6-33,OX2B,W,,"Oxygen sensor, right",H12-3,EM0011U (2006 US),,Keep the OX2B shield separate from the signal and sensor return.
+Exhaust,"Exhaust sensors, right bank",Engine ECU,E5-28,E2,BR,J17-D,"Oxygen sensor, right",H12-4,EM0011U (2006 US),,H12 pin 4 is marked E1 on the sensor. The brown lead returns to E2 at E5-28.

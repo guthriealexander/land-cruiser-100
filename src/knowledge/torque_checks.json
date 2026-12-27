@@ -1,0 +1,7734 @@
+{
+ "joints": {
+  "A/C clutch pressure plate": {
+   "torque": "13.2",
+   "source": "RM0010U RM0000018QH000X · RM0000018QJ000X · RM0000018QK000X",
+   "attachment": "Center bolt. Hold with SST 07112-76060. Check travel after tightening.",
+   "points": [
+    [
+     "RM0000018QJ000X",
+     "step",
+     "Step 1",
+     [
+      "13.2"
+     ]
+    ]
+   ]
+  },
+  "A/C compressor": {
+   "torque": "49",
+   "source": "RM0010U RM0000018QG000X",
+   "attachment": "3 bolts at cylinder block",
+   "points": [
+    [
+     "RM0000018QG000X",
+     "step",
+     "Step 1",
+     [
+      "49"
+     ]
+    ]
+   ]
+  },
+  "A/C condenser": {
+   "torque": "tube bolts 10 each",
+   "source": "RM0010U RM0000018QW000X",
+   "attachment": "Two tube bolts only. Six brackets are separate. Use qualified A/C service and recover refrigerant first.",
+   "points": [
+    [
+     "RM0000018QW000X",
+     "step",
+     "Step 5",
+     [
+      "10"
+     ]
+    ],
+    [
+     "RM0000018QW000X",
+     "step",
+     "Step 6",
+     [
+      "10"
+     ]
+    ]
+   ]
+  },
+  "A/C discharge hose": {
+   "torque": "10",
+   "source": "RM0010U RM0000018QH000X · RM0000018QI000X · RM0000018QG000X",
+   "attachment": "One bolt at compressor. Recover refrigerant first. Cap both ends once disconnected. Use a new lubricated O-ring.",
+   "points": [
+    [
+     "RM0000018QH000X",
+     "drawing",
+     "Drawing 1 · compressor hose connection",
+     [
+      "10"
+     ]
+    ]
+   ]
+  },
+  "A/C discharge pipe clamps": {
+   "torque": "5.0",
+   "source": "RM0010U RM000001BKZ000X",
+   "attachment": "Two nuts on the wire brackets, one at each clamp. Keep the discharge line sealed and supported.",
+   "points": [
+    [
+     "RM000001BKZ000X",
+     "step",
+     "Step 2(h)",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "A/C discharge tube": {
+   "torque": "bolt 10, union nut 22",
+   "source": "RM0010U RM0000018QW000X · RM0000018QM000X",
+   "attachment": "Discharge tube only. One bolt at condenser and one union nut. Recover first. Fit two new lubricated O-rings.",
+   "points": [
+    [
+     "RM0000018QW000X",
+     "step",
+     "Step 5",
+     [
+      "10",
+      "22"
+     ]
+    ]
+   ]
+  },
+  "A/C liquid tube, condenser to pressure switch": {
+   "torque": "10",
+   "source": "RM0010U RM0000018QW000X",
+   "attachment": "One bolt at condenser. Recover refrigerant first. Cap openings immediately and fit a new O-ring lubricated with compressor oil.",
+   "points": [
+    [
+     "RM0000018QW000X",
+     "step",
+     "Step 6",
+     [
+      "10"
+     ]
+    ]
+   ]
+  },
+  "A/C liquid tube, front feed": {
+   "torque": "union nut 14",
+   "source": "RM0010U RM0000018PJ000X",
+   "attachment": "Liquid line. The value applies to the liquid tube union nuts shown in the diagram. Recover refrigerant first. Counterhold the fitting and fit new lubricated O-rings. Match each connection to the indicated joint.",
+   "points": [
+    [
+     "RM0000018PJ000X",
+     "drawing",
+     "Drawing 1 · liquid line union nut",
+     [
+      "14"
+     ]
+    ]
+   ]
+  },
+  "A/C liquid tube, rear, across the dash": {
+   "torque": "union nut 14",
+   "source": "RM0010U RM0000018PJ000X",
+   "attachment": "Liquid line. The value applies to the liquid tube union nuts shown in the diagram. Recover refrigerant first. Counterhold the fitting and fit new lubricated O-rings. Match each connection to the indicated joint.",
+   "points": [
+    [
+     "RM0000018PJ000X",
+     "drawing",
+     "Drawing 1 · liquid line union nut",
+     [
+      "14"
+     ]
+    ]
+   ]
+  },
+  "A/C liquid tube, rear, beyond the condenser": {
+   "torque": "union nut 14",
+   "source": "RM0010U RM0000018PJ000X",
+   "attachment": "Liquid line. The value applies to the liquid tube union nuts shown in the diagram. Recover refrigerant first. Counterhold the fitting and fit new lubricated O-rings. Match each connection to the indicated joint.",
+   "points": [
+    [
+     "RM0000018PJ000X",
+     "drawing",
+     "Drawing 1 · liquid line union nut",
+     [
+      "14"
+     ]
+    ]
+   ]
+  },
+  "A/C liquid tube, rear, by the right sill": {
+   "torque": "union nut 14",
+   "source": "RM0010U RM0000018PJ000X",
+   "attachment": "Liquid line. The value applies to the liquid tube union nuts shown in the diagram. Recover refrigerant first. Counterhold the fitting and fit new lubricated O-rings. Match each connection to the indicated joint.",
+   "points": [
+    [
+     "RM0000018PJ000X",
+     "drawing",
+     "Drawing 1 · liquid line union nut",
+     [
+      "14"
+     ]
+    ]
+   ]
+  },
+  "A/C liquid tube, rear, in the engine bay": {
+   "torque": "union nut 14",
+   "source": "RM0010U RM0000018PJ000X",
+   "attachment": "Liquid line. The value applies to the liquid tube union nuts shown in the diagram. Recover refrigerant first. Counterhold the fitting and fit new lubricated O-rings. Match each connection to the indicated joint.",
+   "points": [
+    [
+     "RM0000018PJ000X",
+     "drawing",
+     "Drawing 1 · liquid line union nut",
+     [
+      "14"
+     ]
+    ]
+   ]
+  },
+  "A/C liquid tube, rear, under the floor": {
+   "torque": "plate bolt 10",
+   "source": "RM0010U RM0000018PT000X",
+   "attachment": "Underfloor line. The plate under the rear cooler secures both lines with one bolt. The internal union is a different connection.",
+   "points": [
+    [
+     "RM0000018PT000X",
+     "step",
+     "Step 3",
+     [
+      "10"
+     ]
+    ]
+   ]
+  },
+  "A/C pressure switch": {
+   "torque": "10",
+   "source": "RM0010U RM0000018SK000X",
+   "attachment": "Recover refrigerant first. Disconnect A4 and counterhold the tube mount with an open-end wrench. Fit a new O-ring lubricated with compressor oil.",
+   "points": [
+    [
+     "RM0000018SK000X",
+     "step",
+     "Step 3",
+     [
+      "10"
+     ]
+    ]
+   ]
+  },
+  "A/C suction hose": {
+   "torque": "10",
+   "source": "RM0010U RM0000018QH000X · RM0000018QI000X · RM0000018QG000X",
+   "attachment": "One bolt at compressor. Recover refrigerant first. Cap both ends once disconnected. Use a new lubricated O-ring.",
+   "points": [
+    [
+     "RM0000018QH000X",
+     "drawing",
+     "Drawing 1 · compressor hose connection",
+     [
+      "10"
+     ]
+    ]
+   ]
+  },
+  "A/C suction hose, rear": {
+   "torque": "union nut 32",
+   "source": "RM0010U RM0000018PJ000X",
+   "attachment": "Suction line. The value applies only to the depicted suction tube unions. Recover refrigerant first. Counterhold the fitting and fit new lubricated O-rings. Match each connection to the indicated joint.",
+   "points": [
+    [
+     "RM0000018PJ000X",
+     "drawing",
+     "Drawing 1 · suction line union nut",
+     [
+      "32"
+     ]
+    ]
+   ]
+  },
+  "A/C suction tube, rear, by the right sill": {
+   "torque": "union nut 32",
+   "source": "RM0010U RM0000018PJ000X",
+   "attachment": "Suction line. The value applies only to the depicted suction tube unions. Recover refrigerant first. Counterhold the fitting and fit new lubricated O-rings. Match each connection to the indicated joint.",
+   "points": [
+    [
+     "RM0000018PJ000X",
+     "drawing",
+     "Drawing 1 · suction line union nut",
+     [
+      "32"
+     ]
+    ]
+   ]
+  },
+  "A/C suction tube, rear, in the engine bay": {
+   "torque": "union nut 32",
+   "source": "RM0010U RM0000018PJ000X",
+   "attachment": "Suction line. The value applies only to the depicted suction tube unions. Recover refrigerant first. Counterhold the fitting and fit new lubricated O-rings. Match each connection to the indicated joint.",
+   "points": [
+    [
+     "RM0000018PJ000X",
+     "drawing",
+     "Drawing 1 · suction line union nut",
+     [
+      "32"
+     ]
+    ]
+   ]
+  },
+  "A/C suction tube, rear, under the floor": {
+   "torque": "plate bolt 10",
+   "source": "RM0010U RM0000018PT000X",
+   "attachment": "Underfloor return. The shared plate at the rear cooler has one bolt. Use the specified seals.",
+   "points": [
+    [
+     "RM0000018PT000X",
+     "step",
+     "Step 3",
+     [
+      "10"
+     ]
+    ]
+   ]
+  },
+  "ACIS VSV wire": {
+   "torque": "7.5",
+   "source": "RM0010U RM0000018IV000X",
+   "attachment": "1 upper support bolt for the short V9 lead. See drawing 3.",
+   "points": [
+    [
+     "RM0000018IV000X",
+     "drawing",
+     "Drawing 3 · ACIS support",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "ACIS vacuum valve (VSV)": {
+   "torque": "7.5",
+   "source": "RM0010U RM0000018IT000X RM0000018IU000X",
+   "attachment": "1 bolt under the manifold. Unplug the lower lead and mark both hoses.",
+   "points": [
+    [
+     "RM0000018IT000X",
+     "step",
+     "Step 1",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "AHC actuator cover, front": {
+   "torque": "28",
+   "source": "RM0010U RM000001DUH000X",
+   "attachment": "Two bolts",
+   "points": [
+    [
+     "RM000001DUH000X",
+     "step",
+     "Step 2",
+     [
+      "28"
+     ]
+    ]
+   ]
+  },
+  "AHC actuator cover, rear": {
+   "torque": "28",
+   "source": "RM0010U RM000001DUH000X",
+   "attachment": "Two bolts",
+   "points": [
+    [
+     "RM000001DUH000X",
+     "step",
+     "Step 2",
+     [
+      "28"
+     ]
+    ]
+   ]
+  },
+  "AHC bleeder plug, accumulator": {
+   "torque": "6.9",
+   "source": "RM0010U RM000001DU1000X",
+   "attachment": "Central accumulator bleeder",
+   "points": [
+    [
+     "RM000001DU1000X",
+     "step",
+     "Step 1",
+     [
+      "6.9"
+     ]
+    ]
+   ]
+  },
+  "AHC bleeder plug, front": {
+   "torque": "8.3",
+   "source": "RM0010U RM000001DUH000X · RM000001DW9001X",
+   "attachment": "Actuator bleeder",
+   "points": [
+    [
+     "RM000001DUH000X",
+     "step",
+     "Step 1",
+     [
+      "8.3"
+     ]
+    ],
+    [
+     "RM000001DW9001X",
+     "step",
+     "Step 2",
+     [
+      "8.3"
+     ]
+    ]
+   ]
+  },
+  "AHC bleeder plug, rear": {
+   "torque": "8.3",
+   "source": "RM0010U RM000001DUH000X · RM000001DW9001X",
+   "attachment": "Actuator bleeder",
+   "points": [
+    [
+     "RM000001DUH000X",
+     "step",
+     "Step 1",
+     [
+      "8.3"
+     ]
+    ],
+    [
+     "RM000001DW9001X",
+     "step",
+     "Step 2",
+     [
+      "8.3"
+     ]
+    ]
+   ]
+  },
+  "AHC control valve assembly": {
+   "torque": "nuts 5.5, cushion bolts 7.8, cover bolts 4.4",
+   "source": "RM0010U RM000001DTW000X",
+   "attachment": "Three nuts over the isolators. Use a new gasket at the cover.",
+   "points": [
+    [
+     "RM000001DTW000X",
+     "step",
+     "Step 3",
+     [
+      "5.5",
+      "7.8",
+      "4.4"
+     ]
+    ]
+   ]
+  },
+  "AHC control valve cover": {
+   "torque": "4.4",
+   "source": "RM0010U RM000001DTW000X",
+   "attachment": "4 bolts. Replace the cover gasket.",
+   "points": [
+    [
+     "RM000001DTW000X",
+     "step",
+     "Step 3",
+     [
+      "4.4"
+     ]
+    ]
+   ]
+  },
+  "AHC damping actuator, front": {
+   "torque": "29",
+   "source": "RM0010U RM000001DUH000X",
+   "attachment": "Two bolts and one nut",
+   "points": [
+    [
+     "RM000001DUH000X",
+     "step",
+     "Step 4",
+     [
+      "29"
+     ]
+    ]
+   ]
+  },
+  "AHC damping actuator, rear": {
+   "torque": "29",
+   "source": "RM0010U RM000001DUH000X",
+   "attachment": "Two bolts and one nut",
+   "points": [
+    [
+     "RM000001DUH000X",
+     "step",
+     "Step 4",
+     [
+      "29"
+     ]
+    ]
+   ]
+  },
+  "AHC fluid pressure sensor": {
+   "torque": "44",
+   "source": "RM0010U RM000001DUB000X",
+   "attachment": "Threaded into pump housing",
+   "points": [
+    [
+     "RM000001DUB000X",
+     "step",
+     "Step 7",
+     [
+      "44"
+     ]
+    ]
+   ]
+  },
+  "AHC fluid reservoir": {
+   "torque": "6.9",
+   "source": "RM0010U RM000001DUB000X",
+   "attachment": "Two side bolts and a new grommet. Keep dirt and moisture out.",
+   "points": [
+    [
+     "RM000001DUB000X",
+     "step",
+     "Step 9",
+     [
+      "6.9"
+     ]
+    ]
+   ]
+  },
+  "AHC fluid temperature sensor": {
+   "torque": "22",
+   "source": "RM0010U RM000001DUB000X",
+   "attachment": "Threaded into pump cover",
+   "points": [
+    [
+     "RM000001DUB000X",
+     "step",
+     "Step 6",
+     [
+      "22"
+     ]
+    ]
+   ]
+  },
+  "AHC globe, front": {
+   "torque": "25 with specified SST setup, 90 at joint",
+   "source": "RM0010U RM000001DUE000X · RM000001DUG000X · RM000001FX3000X",
+   "attachment": "Threaded chamber with new O-ring and backup ring. Use SST 09922-10010 as shown, 345 mm wrench.",
+   "points": [
+    [
+     "RM000001DUE000X",
+     "step",
+     "Step 2",
+     [
+      "25"
+     ]
+    ],
+    [
+     "RM000001FX3000X",
+     "table",
+     "Table · gas chamber and actuator",
+     [
+      "25",
+      "90"
+     ]
+    ]
+   ]
+  },
+  "AHC globe, rear": {
+   "torque": "25 with specified SST setup, 90 at joint",
+   "source": "RM0010U RM000001DUE000X · RM000001DUG000X · RM000001FX3000X",
+   "attachment": "Threaded chamber with new O-ring and backup ring. Use SST 09922-10010 as shown, 345 mm wrench.",
+   "points": [
+    [
+     "RM000001DUE000X",
+     "step",
+     "Step 2",
+     [
+      "25"
+     ]
+    ],
+    [
+     "RM000001FX3000X",
+     "table",
+     "Table · gas chamber and actuator",
+     [
+      "25",
+      "90"
+     ]
+    ]
+   ]
+  },
+  "AHC height control accumulator": {
+   "torque": "29",
+   "source": "RM0010U RM000001DU1000X",
+   "attachment": "One nut and three bolts",
+   "points": [
+    [
+     "RM000001DU1000X",
+     "step",
+     "Step 4",
+     [
+      "29"
+     ]
+    ]
+   ]
+  },
+  "AHC height sensor, front": {
+   "torque": "bolts 28, arm nut 5.6, link locknuts 5.4",
+   "source": "RM0010U RM000001DUL000X · RM000001DWA000X",
+   "attachment": "Two mounting bolts and one slotted link nut. Two locknuts on threaded link.",
+   "points": [
+    [
+     "RM000001DUL000X",
+     "step",
+     "Step 1",
+     [
+      "28",
+      "5.6"
+     ]
+    ],
+    [
+     "RM000001DWA000X",
+     "step",
+     "Step 1",
+     [
+      "5.6",
+      "5.4"
+     ]
+    ],
+    [
+     "RM000001DWA000X",
+     "step",
+     "Step 2",
+     [
+      "5.6",
+      "5.4"
+     ]
+    ]
+   ]
+  },
+  "AHC height sensor, rear": {
+   "torque": "bolts 28, link nut 5.6",
+   "source": "RM0010U RM000001DUK000X · RM000001DUL000X",
+   "attachment": "Two mounting bolts and one slotted link nut on the LH rear upper arm. See removal step 2(c).",
+   "points": [
+    [
+     "RM000001DUL000X",
+     "step",
+     "Step 2",
+     [
+      "28",
+      "5.6"
+     ]
+    ]
+   ]
+  },
+  "AHC line, accumulator to control valve": {
+   "torque": "15 each",
+   "source": "RM0010U RM000001DU0000X · RM000001DU1000X · RM000001DTW000X · RM000001FX3000X",
+   "attachment": "Smaller line. Use the component plates for port identification. The summary table reverses the accumulator labels.",
+   "points": [
+    [
+     "RM000001DU1000X",
+     "step",
+     "Step 4",
+     [
+      "15"
+     ]
+    ],
+    [
+     "RM000001DTW000X",
+     "step",
+     "Step 2",
+     [
+      "15"
+     ]
+    ]
+   ],
+   "note": "Use the component views to identify the smaller accumulator line. The table reverses the port names."
+  },
+  "AHC line, attenuator to accumulator": {
+   "torque": "30 each at joint. Verify adapter correction for the actual tool before tightening",
+   "source": "RM0010U RM000001DU4000X · RM000001DU5000X · RM000001DU0000X · RM000001DU1000X · RM000001FX3000X",
+   "attachment": "Larger line. Use the component plates for port identification. The summary table reverses the accumulator labels.",
+   "points": [
+    [
+     "RM000001DU5000X",
+     "step",
+     "Step 3",
+     [
+      "30"
+     ]
+    ],
+    [
+     "RM000001DU1000X",
+     "step",
+     "Step 4",
+     [
+      "30"
+     ]
+    ]
+   ],
+   "note": "Use the component views to identify the larger accumulator line. The table reverses the port names."
+  },
+  "AHC line, front": {
+   "torque": "15 each",
+   "source": "RM0010U RM000001DTW000X · RM000001DUH000X",
+   "attachment": "Fittings at control valve and actuator",
+   "points": [
+    [
+     "RM000001DTW000X",
+     "step",
+     "Step 2",
+     [
+      "15"
+     ]
+    ],
+    [
+     "RM000001DUH000X",
+     "step",
+     "Step 4",
+     [
+      "15"
+     ]
+    ]
+   ]
+  },
+  "AHC line, pump to attenuator": {
+   "torque": "15 each",
+   "source": "RM0010U RM000001DU9000X · RM000001DU5000X",
+   "attachment": "Line nuts at pump and attenuator",
+   "points": [
+    [
+     "RM000001DU9000X",
+     "step",
+     "Step 3",
+     [
+      "15"
+     ]
+    ],
+    [
+     "RM000001DU5000X",
+     "step",
+     "Step 3",
+     [
+      "15"
+     ]
+    ]
+   ]
+  },
+  "AHC line, rear": {
+   "torque": "15 each",
+   "source": "RM0010U RM000001DTW000X · RM000001DUH000X",
+   "attachment": "Fittings at control valve and actuator",
+   "points": [
+    [
+     "RM000001DTW000X",
+     "step",
+     "Step 2",
+     [
+      "15"
+     ]
+    ],
+    [
+     "RM000001DUH000X",
+     "step",
+     "Step 4",
+     [
+      "15"
+     ]
+    ]
+   ]
+  },
+  "AHC pressure hose, front": {
+   "torque": "18 each at shock, 44 at actuator",
+   "source": "RM0010U RM000001ADW000X · RM000001DUH000X",
+   "attachment": "Use new seals at shock. Two flange bolts and actuator outlet union.",
+   "points": [
+    [
+     "RM000001ADW000X",
+     "step",
+     "Step 4",
+     [
+      "18"
+     ]
+    ],
+    [
+     "RM000001DUH000X",
+     "step",
+     "Step 4",
+     [
+      "44"
+     ]
+    ]
+   ]
+  },
+  "AHC pressure hose, rear": {
+   "torque": "18 each at shock, 44 at actuator",
+   "source": "RM0010U RM000001AEI000X · RM000001DUH000X",
+   "attachment": "Use new seals at shock. Two flange bolts and actuator outlet union.",
+   "points": [
+    [
+     "RM000001AEI000X",
+     "step",
+     "Step 4",
+     [
+      "18"
+     ]
+    ],
+    [
+     "RM000001DUH000X",
+     "step",
+     "Step 4",
+     [
+      "44"
+     ]
+    ]
+   ]
+  },
+  "AHC pump and motor": {
+   "torque": "seat 5.5, cushion bolts 6.9",
+   "source": "RM0010U RM000001DU9000X",
+   "attachment": "Bracket seat with two nuts, one bolt and cushions",
+   "points": [
+    [
+     "RM000001DU9000X",
+     "step",
+     "Step 4",
+     [
+      "5.5",
+      "6.9"
+     ]
+    ]
+   ]
+  },
+  "AHC pump attenuator": {
+   "torque": "18",
+   "source": "RM0010U RM000001DU5000X",
+   "attachment": "Two bolts with collars and cushions",
+   "points": [
+    [
+     "RM000001DU5000X",
+     "step",
+     "Step 3",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "AHC pump bracket": {
+   "torque": "18",
+   "source": "RM0010U RM000001DU9000X",
+   "attachment": "One bolt and three nuts to body",
+   "points": [
+    [
+     "RM000001DU9000X",
+     "step",
+     "Step 4",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "AHC reservoir bracket": {
+   "torque": "12",
+   "source": "RM0010U RM000001DUB000X",
+   "attachment": "Two bolts to pump housing and three cushions",
+   "points": [
+    [
+     "RM000001DUB000X",
+     "step",
+     "Step 8",
+     [
+      "12"
+     ]
+    ]
+   ]
+  },
+  "Accelerator pedal with position sensor": {
+   "torque": "5.0",
+   "source": "RM0010U RM0000017GH001X",
+   "attachment": "2 bolts, do not disassemble pedal",
+   "points": [
+    [
+     "RM0000017GH001X",
+     "step",
+     "Step 1",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Air cleaner case": {
+   "torque": "5.0",
+   "source": "RM0010U RM000000SLB004X",
+   "attachment": "3 bolts",
+   "points": [
+    [
+     "RM000000SLB004X",
+     "step",
+     "Step 21",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Air injection control driver": {
+   "torque": "19.5",
+   "source": "RM0010U RM0000017XC001X",
+   "attachment": "2 Land Cruiser body bolts only. Check bulletin for single fastener",
+   "points": [
+    [
+     "RM0000017XC001X",
+     "step",
+     "Step 1",
+     [
+      "19.5"
+     ]
+    ]
+   ]
+  },
+  "Air injection control valve, electric": {
+   "torque": "16",
+   "source": "RM0010U RM0000017XN001X",
+   "attachment": "2 bolts to the air pump bracket",
+   "points": [
+    [
+     "RM0000017XN001X",
+     "step",
+     "Step 1",
+     [
+      "16"
+     ]
+    ]
+   ]
+  },
+  "Air injection pipe": {
+   "torque": "10",
+   "source": "RM0010U RM0000017XC001X",
+   "attachment": "2 bolts at valve and 2 nuts at exhaust manifold per bank",
+   "points": [
+    [
+     "RM0000017XC001X",
+     "step",
+     "Step 2",
+     [
+      "10"
+     ]
+    ]
+   ]
+  },
+  "Air injection vacuum valve (VSV)": {
+   "torque": "7.5",
+   "source": "RM0010U RM0000017XC001X",
+   "attachment": "2 bolts for the valve set to intake manifold",
+   "points": [
+    [
+     "RM0000017XC001X",
+     "step",
+     "Step 4",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Air pressure sensor (air injection)": {
+   "torque": "5.0",
+   "source": "RM0010U RM0000017XN001X",
+   "attachment": "2 bolts on the electric valve. Use the metric specification",
+   "points": [
+    [
+     "RM0000017XN001X",
+     "step",
+     "Step 2",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Air pump bracket": {
+   "torque": "16",
+   "source": "RM0010U RM0000017XC001X",
+   "attachment": "bracket to block, 2 nuts and 2 bolts shown",
+   "points": [
+    [
+     "RM0000017XC001X",
+     "step",
+     "Step 3",
+     [
+      "16"
+     ]
+    ]
+   ]
+  },
+  "Air switching valve": {
+   "torque": "10",
+   "source": "RM0010U RM0000017XC001X",
+   "attachment": "2 bolts to rear joint per bank. Use a new gasket",
+   "points": [
+    [
+     "RM0000017XC001X",
+     "step",
+     "Step 2",
+     [
+      "10"
+     ]
+    ]
+   ]
+  },
+  "Air-fuel ratio sensor": {
+   "torque": "44 without SST, 40 with specified SST setup",
+   "source": "RM0010U RM0000017SR001X",
+   "attachment": "threads into manifold. SST 09224-00010 with 30 cm torque wrench",
+   "points": [
+    [
+     "RM0000017SR001X",
+     "step",
+     "Step 1",
+     [
+      "44",
+      "40"
+     ]
+    ],
+    [
+     "RM0000017SR001X",
+     "step",
+     "Step 2",
+     [
+      "44",
+      "40"
+     ]
+    ]
+   ]
+  },
+  "Alternator": {
+   "torque": "bolt and nut A 39, nut B 16, output nut 9.8",
+   "source": "RM0010U RM00000188W000X",
+   "attachment": "identify nut A and nut B in the installation picture",
+   "points": [
+    [
+     "RM00000188W000X",
+     "step",
+     "Step 1",
+     [
+      "39",
+      "16",
+      "9.8"
+     ]
+    ]
+   ]
+  },
+  "Alternator brush holder": {
+   "torque": "1.8",
+   "source": "RM0010U RM000001891000X",
+   "attachment": "2 screws, remove retaining pin after installation",
+   "points": [
+    [
+     "RM000001891000X",
+     "step",
+     "Step 4",
+     [
+      "1.8"
+     ]
+    ]
+   ]
+  },
+  "Alternator coil": {
+   "torque": "5.8",
+   "source": "RM0010U RM000001891000X",
+   "attachment": "4 bolts after pressing coil assembly into position",
+   "points": [
+    [
+     "RM000001891000X",
+     "step",
+     "Step 2",
+     [
+      "5.8"
+     ]
+    ]
+   ]
+  },
+  "Alternator drive bearing": {
+   "torque": "2.3",
+   "source": "RM0010U RM0000018Z4000X",
+   "attachment": "4 retainer screws. New press-fit bearing",
+   "points": [
+    [
+     "RM0000018Z4000X",
+     "step",
+     "Step 1",
+     [
+      "2.3"
+     ]
+    ]
+   ]
+  },
+  "Alternator pulley": {
+   "torque": "111",
+   "source": "RM0010U RM000001891000X",
+   "attachment": "pulley nut, SST 09820-63011 step 3(f)",
+   "points": [
+    [
+     "RM000001891000X",
+     "step",
+     "Step 3",
+     [
+      "111"
+     ]
+    ]
+   ]
+  },
+  "Alternator rear end cover": {
+   "torque": "4.6",
+   "source": "RM0010U RM000001891000X",
+   "attachment": "3 rear cover nuts. Orient terminal insulator as drawn",
+   "points": [
+    [
+     "RM000001891000X",
+     "step",
+     "Step 5",
+     [
+      "4.6"
+     ]
+    ]
+   ]
+  },
+  "Alternator wire": {
+   "torque": "9.8",
+   "source": "RM0010U RM00000188W000X",
+   "attachment": "G2 output nut and insulating cap",
+   "points": [
+    [
+     "RM00000188W000X",
+     "step",
+     "Step 1",
+     [
+      "9.8"
+     ]
+    ]
+   ]
+  },
+  "Automatic transmission (A750F)": {
+   "torque": "A 71, B 37",
+   "source": "RM0010U RM0000018ZB000X · RM000001EUH000X · RM000000W6T003X",
+   "attachment": "Use A750F step 5. Six A bolts and four B bolts at engine. Engine chapter rounds the larger setting differently, to 72 N·m.",
+   "points": [
+    [
+     "RM0000018ZB000X",
+     "step",
+     "Step 5",
+     [
+      "71",
+      "37"
+     ]
+    ],
+    [
+     "RM000001EUH000X",
+     "table",
+     "Table · housing to engine, bolt A",
+     [
+      "71"
+     ]
+    ],
+    [
+     "RM000001EUH000X",
+     "table",
+     "Table · housing to engine, bolt B",
+     [
+      "37"
+     ]
+    ]
+   ],
+   "note": "The A750F procedure and table agree on the larger bolts. The engine installation page rounds them to 72 N·m."
+  },
+  "Back door lock": {
+   "torque": "7.0",
+   "source": "RM0010U RM000001BLH000X",
+   "attachment": "4 bolts",
+   "points": [
+    [
+     "RM000001BLH000X",
+     "step",
+     "Step 14(a)",
+     [
+      "7"
+     ]
+    ]
+   ]
+  },
+  "Back door lock control": {
+   "torque": "5.0",
+   "source": "RM0010U RM000001BLH000X",
+   "attachment": "3 bolts",
+   "points": [
+    [
+     "RM000001BLH000X",
+     "step",
+     "Step 11(b)",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Back door outside handle": {
+   "torque": "5.0",
+   "source": "RM0010U RM000001BLH000X",
+   "attachment": "3 bolts",
+   "points": [
+    [
+     "RM000001BLH000X",
+     "step",
+     "Step 12(b)",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Back door striker": {
+   "torque": "11.5",
+   "source": "RM0010U RM000001BLG000X",
+   "attachment": "2 bolts",
+   "points": [
+    [
+     "RM000001BLG000X",
+     "drawing",
+     "Drawing 3 · lower lock striker",
+     [
+      "11.5"
+     ]
+    ]
+   ]
+  },
+  "Brake booster accumulator": {
+   "torque": "54",
+   "source": "RM0010U RM0000019ZF000X · RM000001EZE000X",
+   "attachment": "Use SST 09318-12010 and a new O-ring. Confirm silencer and spring. Use metric value. Printed imperial conversion conflicts.",
+   "points": [
+    [
+     "RM0000019ZF000X",
+     "step",
+     "Step 1",
+     [
+      "54"
+     ]
+    ]
+   ],
+   "note": "Use SI units. Toyota’s imperial conversion differs."
+  },
+  "Brake booster pump hose and tube": {
+   "torque": "15 without SST, 14 with specified tool setup",
+   "source": "RM0010U RM0000019ZF000X",
+   "attachment": "No. 1 actuator tube nuts. With SST 09023-00101 use a 300 mm effective-length wrench as specified. Separate hose uses clamps.",
+   "points": [
+    [
+     "RM0000019ZF000X",
+     "step",
+     "Step 5",
+     [
+      "15",
+      "14"
+     ]
+    ]
+   ]
+  },
+  "Brake fluid reservoir": {
+   "torque": "1.7",
+   "source": "RM0010U RM0000019ZE000X · RM0000019ZF000X",
+   "attachment": "Three screws. Verify all three grommets.",
+   "points": [
+    [
+     "RM0000019ZF000X",
+     "step",
+     "Step 8",
+     [
+      "1.7"
+     ]
+    ]
+   ]
+  },
+  "Brake master cylinder and booster": {
+   "torque": "nuts 15, clevis locknut 25",
+   "source": "RM0010U RM0000019ZA000X · RM0000019ZF000X",
+   "attachment": "Four nuts with new gasket, separate clevis pin and clip",
+   "points": [
+    [
+     "RM0000019ZA000X",
+     "step",
+     "Step 1",
+     [
+      "15"
+     ]
+    ],
+    [
+     "RM0000019ZF000X",
+     "step",
+     "Step 7",
+     [
+      "25"
+     ]
+    ]
+   ]
+  },
+  "Brake pedal bracket": {
+   "torque": "bracket bolts 20, booster nuts 15",
+   "source": "RM0010U RM0000018DH000X · RM0000018DG000X · RM0000019ZA000X",
+   "attachment": "Two upper bolts plus the separate booster mounting nuts",
+   "points": [
+    [
+     "RM0000018DG000X",
+     "step",
+     "Step 4",
+     [
+      "20"
+     ]
+    ],
+    [
+     "RM0000019ZA000X",
+     "step",
+     "Step 1",
+     [
+      "15"
+     ]
+    ]
+   ]
+  },
+  "Brake pedal lever and link": {
+   "torque": "25 for pushrod locknut only",
+   "source": "RM0010U RM0000018DJ000X · RM0000019ZF000X",
+   "attachment": "Clevis pin and clip. Locknut secures master cylinder pushrod adjustment.",
+   "points": [
+    [
+     "RM0000018DJ000X",
+     "step",
+     "Step 2",
+     [
+      "25"
+     ]
+    ],
+    [
+     "RM0000019ZF000X",
+     "step",
+     "Step 7",
+     [
+      "25"
+     ]
+    ]
+   ]
+  },
+  "Brake tube, front left": {
+   "torque": "15 without SST, 14 with specified tool setup",
+   "source": "RM0010U RM0000019ZA000X",
+   "attachment": "At the booster only. For SST 09023-00101 use a 300 mm effective-length wrench as specified.",
+   "points": [
+    [
+     "RM0000019ZA000X",
+     "step",
+     "Step 1",
+     [
+      "15",
+      "14"
+     ]
+    ]
+   ]
+  },
+  "Brake tube, front right": {
+   "torque": "15 without SST, 14 with specified tool setup",
+   "source": "RM0010U RM0000019ZA000X",
+   "attachment": "At the booster only. For SST 09023-00101 use a 300 mm effective-length wrench as specified.",
+   "points": [
+    [
+     "RM0000019ZA000X",
+     "step",
+     "Step 1",
+     [
+      "15",
+      "14"
+     ]
+    ]
+   ]
+  },
+  "Brake tube, rear left": {
+   "torque": "15 without SST, 14 with specified tool setup",
+   "source": "RM0010U RM0000019ZA000X",
+   "attachment": "At the booster only. For SST 09023-00101 use a 300 mm effective-length wrench as specified.",
+   "points": [
+    [
+     "RM0000019ZA000X",
+     "step",
+     "Step 1",
+     [
+      "15",
+      "14"
+     ]
+    ]
+   ]
+  },
+  "Brake tube, rear right": {
+   "torque": "15 without SST, 14 with specified tool setup",
+   "source": "RM0010U RM0000019ZA000X",
+   "attachment": "At the booster only. For SST 09023-00101 use a 300 mm effective-length wrench as specified.",
+   "points": [
+    [
+     "RM0000019ZA000X",
+     "step",
+     "Step 1",
+     [
+      "15",
+      "14"
+     ]
+    ]
+   ]
+  },
+  "Camshaft bearing caps": {
+   "torque": "bolts 1–20 16, bolts 21 and 22 7.5",
+   "source": "RM0010U RM000000SMR003X",
+   "attachment": "22 bolts per head. Four new seal washers at positions 1–4. Use the illustrated sequence and lubrication instructions.",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 9",
+     [
+      "16",
+      "7.5"
+     ]
+    ],
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 13",
+     [
+      "16",
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Camshaft drive gear": {
+   "torque": "7.5",
+   "source": "RM0010U RM000000SM1004X",
+   "attachment": "Use the gear holder SST. Tighten 4 bolts evenly in passes using a 5 mm hex.",
+   "points": [
+    [
+     "RM000000SM1004X",
+     "step",
+     "Step 2",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Camshaft drive gear screws": {
+   "torque": "7.5",
+   "source": "RM0010U RM000000SM1004X",
+   "attachment": "4 screws on rear face of the gear. Use a 5 mm hex and the specified gear holder SST. Tighten evenly in passes.",
+   "points": [
+    [
+     "RM000000SM1004X",
+     "step",
+     "Step 2",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Camshaft position sensor": {
+   "torque": "7.5",
+   "source": "RM0010U RM0000017FN001X",
+   "attachment": "bolt and stud bolt",
+   "points": [
+    [
+     "RM0000017FN001X",
+     "step",
+     "Step 1",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Camshaft timing oil control valve": {
+   "torque": "7.5",
+   "source": "RM0010U RM0000017FJ001X",
+   "attachment": "1 bolt, new O-ring",
+   "points": [
+    [
+     "RM0000017FJ001X",
+     "step",
+     "Step 1",
+     [
+      "7.5"
+     ]
+    ],
+    [
+     "RM0000017FJ001X",
+     "step",
+     "Step 2",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Camshaft timing pulley": {
+   "torque": "8.1",
+   "source": "RM0010U RM000000SMR003X",
+   "attachment": "4 outer pulley bolts. Hold with the specified pulley SST. Never disturb the 4 screws in the timing tube housing.",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 12",
+     [
+      "8.1"
+     ]
+    ],
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 16",
+     [
+      "8.1"
+     ]
+    ]
+   ]
+  },
+  "Camshaft timing pulley bolts": {
+   "torque": "8.1",
+   "source": "RM0010U RM000000SMR003X",
+   "attachment": "4 outer bolts. Use the specified holder. Never release the housing setting screws.",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 12",
+     [
+      "8.1"
+     ]
+    ],
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 16",
+     [
+      "8.1"
+     ]
+    ]
+   ]
+  },
+  "Camshaft timing tube": {
+   "torque": "center bolt 78, screw plug 15",
+   "source": "RM0010U RM000000SM1004X",
+   "attachment": "If a housing setting screw is removed, replace the tube assembly. Service the center fastener only on the removed intake camshaft.",
+   "points": [
+    [
+     "RM000000SM1004X",
+     "step",
+     "Step 2",
+     [
+      "78",
+      "15"
+     ]
+    ]
+   ]
+  },
+  "Camshaft timing tube bolt": {
+   "torque": "78",
+   "source": "RM0010U RM000000SM1004X",
+   "attachment": "Center bolt with 10 mm hex recess. Hold the removed intake camshaft by the wrench flats.",
+   "points": [
+    [
+     "RM000000SM1004X",
+     "step",
+     "Step 2",
+     [
+      "78"
+     ]
+    ]
+   ]
+  },
+  "Camshaft timing tube screw plug": {
+   "torque": "15",
+   "source": "RM0010U RM000000SM1004X",
+   "attachment": "Install the center screw plug and its seal washer after tightening the bolt beneath them.",
+   "points": [
+    [
+     "RM000000SM1004X",
+     "step",
+     "Step 2",
+     [
+      "15"
+     ]
+    ]
+   ]
+  },
+  "Center airbag sensor assembly": {
+   "torque": "17.5",
+   "source": "RM0010U RM000001BGZ002X",
+   "attachment": "3 bolts",
+   "points": [
+    [
+     "RM000001BGZ002X",
+     "step",
+     "Step 1",
+     [
+      "17.5"
+     ]
+    ]
+   ]
+  },
+  "Center differential case": {
+   "torque": "88, then loosen, then 98",
+   "source": "RM0010U RM0000018D8000X",
+   "attachment": "12 case bolts. Turn the pinion gear after the first torque, then loosen all 12 and retorque.",
+   "points": [
+    [
+     "RM0000018D8000X",
+     "step",
+     "Step 4",
+     [
+      "88",
+      "98"
+     ]
+    ]
+   ]
+  },
+  "Center differential lock indicator switch": {
+   "torque": "37",
+   "source": "RM0010U RM0000018CZ000X",
+   "attachment": "new gasket",
+   "points": [
+    [
+     "RM0000018CZ000X",
+     "step",
+     "Step 21",
+     [
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Center differential lock motor": {
+   "torque": "18",
+   "source": "RM0010U RM0000018CZ000X",
+   "attachment": "4 bolts",
+   "points": [
+    [
+     "RM0000018CZ000X",
+     "step",
+     "Step 26",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Center pillar garnish, upper": {
+   "torque": "belt anchors only 42",
+   "source": "RM0010U RM000001B22001X · RM0000018ZX001X · RM000001FDL000X · RM0000018ZV002X",
+   "attachment": "Trim retainers. For the shoulder anchor and adjuster-to-body bolts, use the front belt illustration. Isolate SRS before belt service.",
+   "points": [
+    [
+     "RM0000018ZX001X",
+     "step",
+     "Step 1",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · front shoulder height adjuster",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · front shoulder anchor",
+     [
+      "42"
+     ]
+    ]
+   ]
+  },
+  "Charcoal canister": {
+   "torque": "14.7",
+   "source": "RM0010U RM0000017S3001X",
+   "attachment": "3 bolts to body, installation step 1",
+   "points": [
+    [
+     "RM0000017S3001X",
+     "step",
+     "Step 1",
+     [
+      "14.7"
+     ]
+    ]
+   ]
+  },
+  "Child restraint tether bracket": {
+   "torque": "27",
+   "source": "RM0010U RM000001904001X · RM000001FDL000X",
+   "attachment": "Three separate top tether locations on the floor behind row two. One bolt per bracket. Lower anchors are separate.",
+   "points": [
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · child restraint tether",
+     [
+      "27"
+     ]
+    ]
+   ]
+  },
+  "Connecting rod 1": {
+   "torque": "cap bolts 24.5 then 90°",
+   "source": "RM0010U RM000000SMJ003X · RM000000SMG003X · RM000000SMF003X",
+   "attachment": "Match the cap, confirm direction and inspect both bolts before reuse. Lightly oil threads and under heads. Alternate in passes, mark and check rotation.",
+   "points": [
+    [
+     "RM000000SMJ003X",
+     "step",
+     "Step 10",
+     [
+      "24.5"
+     ]
+    ]
+   ]
+  },
+  "Connecting rod 2": {
+   "torque": "cap bolts 24.5 then 90°",
+   "source": "RM0010U RM000000SMJ003X · RM000000SMG003X · RM000000SMF003X",
+   "attachment": "Match the cap, confirm direction and inspect both bolts before reuse. Lightly oil threads and under heads. Alternate in passes, mark and check rotation.",
+   "points": [
+    [
+     "RM000000SMJ003X",
+     "step",
+     "Step 10",
+     [
+      "24.5"
+     ]
+    ]
+   ]
+  },
+  "Connecting rod 3": {
+   "torque": "cap bolts 24.5 then 90°",
+   "source": "RM0010U RM000000SMJ003X · RM000000SMG003X · RM000000SMF003X",
+   "attachment": "Match the cap, confirm direction and inspect both bolts before reuse. Lightly oil threads and under heads. Alternate in passes, mark and check rotation.",
+   "points": [
+    [
+     "RM000000SMJ003X",
+     "step",
+     "Step 10",
+     [
+      "24.5"
+     ]
+    ]
+   ]
+  },
+  "Connecting rod 4": {
+   "torque": "cap bolts 24.5 then 90°",
+   "source": "RM0010U RM000000SMJ003X · RM000000SMG003X · RM000000SMF003X",
+   "attachment": "Match the cap, confirm direction and inspect both bolts before reuse. Lightly oil threads and under heads. Alternate in passes, mark and check rotation.",
+   "points": [
+    [
+     "RM000000SMJ003X",
+     "step",
+     "Step 10",
+     [
+      "24.5"
+     ]
+    ]
+   ]
+  },
+  "Connecting rod 5": {
+   "torque": "cap bolts 24.5 then 90°",
+   "source": "RM0010U RM000000SMJ003X · RM000000SMG003X · RM000000SMF003X",
+   "attachment": "Match the cap, confirm direction and inspect both bolts before reuse. Lightly oil threads and under heads. Alternate in passes, mark and check rotation.",
+   "points": [
+    [
+     "RM000000SMJ003X",
+     "step",
+     "Step 10",
+     [
+      "24.5"
+     ]
+    ]
+   ]
+  },
+  "Connecting rod 6": {
+   "torque": "cap bolts 24.5 then 90°",
+   "source": "RM0010U RM000000SMJ003X · RM000000SMG003X · RM000000SMF003X",
+   "attachment": "Match the cap, confirm direction and inspect both bolts before reuse. Lightly oil threads and under heads. Alternate in passes, mark and check rotation.",
+   "points": [
+    [
+     "RM000000SMJ003X",
+     "step",
+     "Step 10",
+     [
+      "24.5"
+     ]
+    ]
+   ]
+  },
+  "Connecting rod 7": {
+   "torque": "cap bolts 24.5 then 90°",
+   "source": "RM0010U RM000000SMJ003X · RM000000SMG003X · RM000000SMF003X",
+   "attachment": "Match the cap, confirm direction and inspect both bolts before reuse. Lightly oil threads and under heads. Alternate in passes, mark and check rotation.",
+   "points": [
+    [
+     "RM000000SMJ003X",
+     "step",
+     "Step 10",
+     [
+      "24.5"
+     ]
+    ]
+   ]
+  },
+  "Connecting rod 8": {
+   "torque": "cap bolts 24.5 then 90°",
+   "source": "RM0010U RM000000SMJ003X · RM000000SMG003X · RM000000SMF003X",
+   "attachment": "Match the cap, confirm direction and inspect both bolts before reuse. Lightly oil threads and under heads. Alternate in passes, mark and check rotation.",
+   "points": [
+    [
+     "RM000000SMJ003X",
+     "step",
+     "Step 10",
+     [
+      "24.5"
+     ]
+    ]
+   ]
+  },
+  "Crankshaft": {
+   "torque": "main cap bolts 27 then 90°",
+   "source": "RM0010U RM000000SMJ003X · RM000000SMG003X · RM000000SMF003X · RM000001F96000X",
+   "attachment": "Match five caps. Inspect all ten bolts before reuse. Lightly oil threads and under heads. Follow the sequence in step 8, mark and check rotation.",
+   "points": [
+    [
+     "RM000000SMJ003X",
+     "step",
+     "Step 8",
+     [
+      "27"
+     ]
+    ]
+   ]
+  },
+  "Crankshaft position sensor": {
+   "torque": "6.5",
+   "source": "RM0010U RM0000017FR001X",
+   "attachment": "1 mounting bolt",
+   "points": [
+    [
+     "RM0000017FR001X",
+     "step",
+     "Step 1",
+     [
+      "6.5"
+     ]
+    ]
+   ]
+  },
+  "Crankshaft pulley": {
+   "torque": "245",
+   "source": "RM0010U RM000000SLB004X",
+   "attachment": "damper bolt, use specified holder",
+   "points": [
+    [
+     "RM000000SLB004X",
+     "step",
+     "Step 4",
+     [
+      "245"
+     ]
+    ]
+   ]
+  },
+  "Curtain shield airbag (if equipped)": {
+   "torque": "9.8",
+   "source": "RM0010U RM000001BGV001X",
+   "attachment": "8 new bolts",
+   "points": [
+    [
+     "RM000001BGV001X",
+     "step",
+     "Step 1",
+     [
+      "9.8"
+     ]
+    ]
+   ]
+  },
+  "Cylinder head": {
+   "torque": "oiled 40, then 90°, then 90°",
+   "source": "RM0010U RM000000SMR003X",
+   "attachment": "10 bolts and plate washers. Use the correct bank sequence",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 6",
+     [
+      "40"
+     ]
+    ],
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 8",
+     [
+      "40"
+     ]
+    ]
+   ]
+  },
+  "Cylinder head bolt set": {
+   "torque": "oiled 40, then 90°, then 90°",
+   "source": "RM0010U RM000000SMR003X",
+   "attachment": "10 bolts and plate washers. See RM step 6 or 8",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 6",
+     [
+      "40"
+     ]
+    ],
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 8",
+     [
+      "40"
+     ]
+    ]
+   ]
+  },
+  "Cylinder head cover": {
+   "torque": "6.0",
+   "source": "RM0010U RM000000SMR003X",
+   "attachment": "9 bolts with seal washers, tighten evenly in several passes",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 19",
+     [
+      "6"
+     ]
+    ],
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 20",
+     [
+      "6"
+     ]
+    ]
+   ]
+  },
+  "Cylinder head cover fasteners": {
+   "torque": "6.0",
+   "source": "RM0010U RM000000SMR003X",
+   "attachment": "9 bolts and 9 seal washers, tighten evenly in several passes",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 19",
+     [
+      "6"
+     ]
+    ],
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 20",
+     [
+      "6"
+     ]
+    ]
+   ]
+  },
+  "Drive belt idler pulley": {
+   "torque": "39",
+   "source": "RM0010U RM000000SLB004X",
+   "attachment": "external No.2 idler, bolt with cover plate",
+   "points": [
+    [
+     "RM000000SLB004X",
+     "step",
+     "Step 8",
+     [
+      "39"
+     ]
+    ]
+   ]
+  },
+  "Drive belt tensioner": {
+   "torque": "16",
+   "source": "RM0010U RM000000SLB004X",
+   "attachment": "106 mm bolt and 2 nuts",
+   "points": [
+    [
+     "RM000000SLB004X",
+     "step",
+     "Step 6",
+     [
+      "16"
+     ]
+    ]
+   ]
+  },
+  "Engine ECU": {
+   "torque": "5.5",
+   "source": "RM0010U RM0000017GE001X",
+   "attachment": "3 mounting screws",
+   "points": [
+    [
+     "RM0000017GE001X",
+     "step",
+     "Step 1",
+     [
+      "5.5"
+     ]
+    ]
+   ]
+  },
+  "Engine coolant temperature sensor": {
+   "torque": "20",
+   "source": "RM0010U RM0000017FV001X · RM0000018KD000X · RM0000019J4000X",
+   "attachment": "New gasket. Install in a cool, drained system. Refill and check for coolant leaks.",
+   "points": [
+    [
+     "RM0000017FV001X",
+     "step",
+     "Step 1",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Engine drain plug": {
+   "torque": "12.7",
+   "source": "RM0010U RM000001A4O000X",
+   "attachment": "Inner cylinder block drain plug, one per side. Do not turn the complete drain fitting.",
+   "points": [
+    [
+     "RM000001A4O000X",
+     "step",
+     "Step 2",
+     [
+      "12.7"
+     ]
+    ]
+   ]
+  },
+  "Engine mount": {
+   "torque": "frame 30",
+   "source": "RM0010U RM000000W6T003X · RM000000W6W003X",
+   "attachment": "Support the engine and transmission using Toyota’s procedure. Two nuts and four bolts total at the frame attachments. Keep the hoist attached through tightening.",
+   "points": [
+    [
+     "RM000000W6T003X",
+     "step",
+     "Step 31",
+     [
+      "30"
+     ]
+    ]
+   ]
+  },
+  "Engine mount bracket": {
+   "torque": "block 36, frame 30",
+   "source": "RM0010U RM000000W6T003X · RM000000W6W003X",
+   "attachment": "Four block bolts per side. Confirm L or R mark. Secure the engine assembly before removing a bracket. The center nut belongs to the frame attachment step.",
+   "points": [
+    [
+     "RM000000W6T003X",
+     "step",
+     "Step 20",
+     [
+      "36"
+     ]
+    ],
+    [
+     "RM000000W6T003X",
+     "step",
+     "Step 21",
+     [
+      "36"
+     ]
+    ],
+    [
+     "RM000000W6T003X",
+     "step",
+     "Step 31",
+     [
+      "30"
+     ]
+    ]
+   ]
+  },
+  "Engine under cover": {
+   "torque": "29",
+   "source": "RM0010U RM000000PXQ002X",
+   "attachment": "No.1 main cover, check mounting pattern on vehicle",
+   "points": [
+    [
+     "RM000000PXQ002X",
+     "drawing",
+     "Drawing 1 · under cover bolt callout",
+     [
+      "29"
+     ]
+    ]
+   ]
+  },
+  "Engine under cover No.2": {
+   "torque": "29",
+   "source": "RM0010U RM000000PXQ002X",
+   "attachment": "rear main guard, check mounting pattern on vehicle",
+   "points": [
+    [
+     "RM000000PXQ002X",
+     "drawing",
+     "Drawing 1 · under cover bolt callout",
+     [
+      "29"
+     ]
+    ]
+   ]
+  },
+  "Evaporator tubes": {
+   "torque": "valve bolts only 3.5",
+   "source": "RM0010U RM0000018Q5000X · RM0000018Q6000X",
+   "attachment": "The valve and tube share the same pair of 5 mm hexagon-socket bolts. The firewall connections use clamps.",
+   "points": [
+    [
+     "RM0000018Q6000X",
+     "step",
+     "Step 2",
+     [
+      "3.5"
+     ]
+    ]
+   ]
+  },
+  "Exhaust center pipe": {
+   "torque": "40",
+   "source": "RM0010U RM0000018YC000X",
+   "attachment": "3 rings. 2 gaskets, 4 bolts and 4 new nuts at the two inlets",
+   "points": [
+    [
+     "RM0000018YC000X",
+     "step",
+     "Step 4",
+     [
+      "40"
+     ]
+    ]
+   ]
+  },
+  "Exhaust front pipe": {
+   "torque": "manifold 62, outlet 40",
+   "source": "RM0010U RM0000018YC000X",
+   "attachment": "3 new nuts and new gasket at manifold, 2 bolts and 2 new nuts at outlet",
+   "points": [
+    [
+     "RM0000018YC000X",
+     "step",
+     "Step 1",
+     [
+      "62"
+     ]
+    ],
+    [
+     "RM0000018YC000X",
+     "step",
+     "Step 2",
+     [
+      "62"
+     ]
+    ],
+    [
+     "RM0000018YC000X",
+     "step",
+     "Step 3",
+     [
+      "40"
+     ]
+    ],
+    [
+     "RM0000018YC000X",
+     "step",
+     "Step 4",
+     [
+      "40"
+     ]
+    ]
+   ]
+  },
+  "Exhaust front pipe No.2": {
+   "torque": "40",
+   "source": "RM0010U RM0000018YC000X",
+   "attachment": "1 hanger and 2 bolts with new gasket and new nuts at each end",
+   "points": [
+    [
+     "RM0000018YC000X",
+     "step",
+     "Step 3",
+     [
+      "40"
+     ]
+    ],
+    [
+     "RM0000018YC000X",
+     "step",
+     "Step 4",
+     [
+      "40"
+     ]
+    ]
+   ]
+  },
+  "Exhaust heat insulator, center": {
+   "torque": "5.0",
+   "source": "RM0010U RM0000018YD000X",
+   "attachment": "new body mounting nuts",
+   "points": [
+    [
+     "RM0000018YD000X",
+     "drawing",
+     "Drawing 1 · body heat shield fasteners",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Exhaust heat insulator, front": {
+   "torque": "5.0",
+   "source": "RM0010U RM0000018YD000X",
+   "attachment": "new body mounting nuts",
+   "points": [
+    [
+     "RM0000018YD000X",
+     "drawing",
+     "Drawing 2 · body heat shield fasteners",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Exhaust heat insulator, rear": {
+   "torque": "5.0",
+   "source": "RM0010U RM0000018YD000X",
+   "attachment": "new body mounting nuts",
+   "points": [
+    [
+     "RM0000018YD000X",
+     "drawing",
+     "Drawing 1 · body heat shield fasteners",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Exhaust manifold": {
+   "torque": "44",
+   "source": "RM0010U RM000000SMR003X",
+   "attachment": "8 new nuts, in the illustrated order for that bank",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 1",
+     [
+      "44"
+     ]
+    ],
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 3",
+     [
+      "44"
+     ]
+    ]
+   ]
+  },
+  "Exhaust manifold heat insulator": {
+   "torque": "7.5",
+   "source": "RM0010U RM000000SMR003X",
+   "attachment": "4 bolts, in illustrated order",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 2",
+     [
+      "7.5"
+     ]
+    ],
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 4",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Exhaust pipe clamp": {
+   "torque": "35",
+   "source": "RM0010U RM0000018YC000X",
+   "attachment": "1 bolt. Always renew clamp and gasket",
+   "points": [
+    [
+     "RM0000018YC000X",
+     "step",
+     "Step 5",
+     [
+      "35"
+     ]
+    ]
+   ]
+  },
+  "Exhaust tail pipe": {
+   "torque": "clamp 35",
+   "source": "RM0010U RM0000018YC000X",
+   "attachment": "2 rings, new gasket and new clamp",
+   "points": [
+    [
+     "RM0000018YC000X",
+     "step",
+     "Step 5",
+     [
+      "35"
+     ]
+    ]
+   ]
+  },
+  "Fan": {
+   "torque": "8.5",
+   "source": "RM0010U RM000001BKZ000X",
+   "attachment": "4 nuts to coupling",
+   "points": [
+    [
+     "RM000001BKZ000X",
+     "step",
+     "Step 1",
+     [
+      "8.5"
+     ]
+    ]
+   ]
+  },
+  "Fan bracket": {
+   "torque": "12 mm head 16, 14 mm head 32",
+   "source": "RM0010U RM000000SLB004X",
+   "attachment": "2 bolts and 2 nuts",
+   "points": [
+    [
+     "RM000000SLB004X",
+     "step",
+     "Step 5",
+     [
+      "16",
+      "32"
+     ]
+    ]
+   ]
+  },
+  "Fan pulley": {
+   "torque": "29",
+   "source": "RM0010U RM000001BKZ000X",
+   "attachment": "4 mounting nuts shared with coupling",
+   "points": [
+    [
+     "RM000001BKZ000X",
+     "step",
+     "Step 2",
+     [
+      "29"
+     ]
+    ]
+   ]
+  },
+  "Fan shroud": {
+   "torque": "5.0",
+   "source": "RM0010U RM000001BKZ000X",
+   "attachment": "3 shroud bolts",
+   "points": [
+    [
+     "RM000001BKZ000X",
+     "step",
+     "Step 2",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Fluid coupling": {
+   "torque": "29",
+   "source": "RM0010U RM000001BKZ000X",
+   "attachment": "4 nuts to fan pulley",
+   "points": [
+    [
+     "RM000001BKZ000X",
+     "step",
+     "Step 2",
+     [
+      "29"
+     ]
+    ]
+   ]
+  },
+  "Flywheel housing under cover": {
+   "torque": "18",
+   "source": "RM0010U RM0000018ZB000X · RM000000W6T003X",
+   "attachment": "One bolt on the lower service opening. Refit after the six converter bolts. A750F installation step 10(b) and engine step 30 agree.",
+   "points": [
+    [
+     "RM0000018ZB000X",
+     "step",
+     "Step 10(b)",
+     [
+      "18"
+     ]
+    ],
+    [
+     "RM000000W6T003X",
+     "step",
+     "Step 30",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Fog light": {
+   "torque": "5.0",
+   "source": "RM0010U RM0000018QY000X · RM0000018QZ000X · RM0000018R0000X · RM000001AFP000X · RM000001B7Y000X",
+   "attachment": "One retaining nut per fog lamp. Use the metric value on both sides. Connect the harness before securing the cover. Confirm aim after installation.",
+   "points": [
+    [
+     "RM0000018QY000X",
+     "step",
+     "Step 3",
+     [
+      "5"
+     ]
+    ],
+    [
+     "RM0000018QY000X",
+     "step",
+     "Step 4",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Front airbag sensor": {
+   "torque": "7.5",
+   "source": "RM0010U RM000001BH3001X",
+   "attachment": "2 bolts",
+   "points": [
+    [
+     "RM000001BH3001X",
+     "step",
+     "Step 1",
+     [
+      "7.5"
+     ]
+    ],
+    [
+     "RM000001BH3001X",
+     "step",
+     "Step 2",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Front axle hub": {
+   "torque": "disc 74, flange 33",
+   "source": "RM0010U RM0000018RT000X · RM0000018RP000X",
+   "attachment": "Five disc bolts on the inside. Six drive flange nuts on the outside. The wheel nuts and the two spindle nuts are separate joints.",
+   "points": [
+    [
+     "RM0000018RT000X",
+     "step",
+     "Step 1",
+     [
+      "74"
+     ]
+    ],
+    [
+     "RM0000018RP000X",
+     "step",
+     "Step 4",
+     [
+      "33"
+     ]
+    ]
+   ]
+  },
+  "Front brake bleeder plug": {
+   "torque": "11",
+   "source": "RM0010U RM0000018DF000X · RM0000018DU000X · RM0000018DW000X · RM0000018DX000X",
+   "attachment": "Brake line bleed screw. Seat temporarily during caliper assembly. After bleeding, torque the screw and refit the cap.",
+   "points": [
+    [
+     "RM0000018DF000X",
+     "step",
+     "Step 4(e)",
+     [
+      "11"
+     ]
+    ]
+   ]
+  },
+  "Front brake caliper": {
+   "torque": "bolts 123, bleeder 11",
+   "source": "RM0010U RM0000018DS000X · RM0000018RP000X · RM0000018DF000X",
+   "attachment": "Two mounting bolts with washers. Each caliper also has a separate bleed screw.",
+   "points": [
+    [
+     "RM0000018DS000X",
+     "step",
+     "Step 1",
+     [
+      "123"
+     ]
+    ],
+    [
+     "RM0000018RP000X",
+     "step",
+     "Step 5",
+     [
+      "123"
+     ]
+    ],
+    [
+     "RM0000018DF000X",
+     "step",
+     "Step 4",
+     [
+      "11"
+     ]
+    ]
+   ]
+  },
+  "Front brake disc": {
+   "torque": "74",
+   "source": "RM0010U RM0000018RT000X",
+   "attachment": "Five disc-to-hub bolts",
+   "points": [
+    [
+     "RM0000018RT000X",
+     "step",
+     "Step 1",
+     [
+      "74"
+     ]
+    ]
+   ]
+  },
+  "Front brake dust cover": {
+   "torque": "18",
+   "source": "RM0010U RM0000018RX000X",
+   "attachment": "Four bolts through the dust cover, new gasket and seal",
+   "points": [
+    [
+     "RM0000018RX000X",
+     "step",
+     "Step 4",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Front brake flexible hose": {
+   "torque": "caliper union 30, knuckle bracket 28",
+   "source": "RM0010U RM0000018DS000X · RM0000018RP000X",
+   "attachment": "Union bolt with two new gaskets and a separate bolt at the knuckle",
+   "points": [
+    [
+     "RM0000018DS000X",
+     "step",
+     "Step 2",
+     [
+      "30"
+     ]
+    ],
+    [
+     "RM0000018RP000X",
+     "step",
+     "Step 5",
+     [
+      "28"
+     ]
+    ]
+   ]
+  },
+  "Front bumper cover": {
+   "torque": "screws 3.0, bolts 8.5",
+   "source": "RM0010U RM0000018QY000X · RM0000018QZ000X · RM0000018R0000X",
+   "attachment": "Disconnect battery negative and wait at least 90 seconds. Remove grille. Free three clips, two screws and four bolts. Support the cover while disconnecting both fog lamps. Reconnect and initialize affected systems after refitting.",
+   "points": [
+    [
+     "RM0000018QY000X",
+     "step",
+     "Step 5",
+     [
+      "3",
+      "8.5"
+     ]
+    ]
+   ]
+  },
+  "Front bumper reinforcement": {
+   "torque": "58",
+   "source": "RM0010U RM0000018QY000X · RM0000018QZ000X · RM0000018R0000X · RM000001FUG000X",
+   "attachment": "Confirm the stock mounting pattern before work. Toyota RM0010U depicts eight bolts. U.S. plate 520905-A and the illustrated two-nut frame ends use four bolts total in the outer openings. Stop and check by VIN if the hardware differs.",
+   "points": [
+    [
+     "RM0000018QY000X",
+     "step",
+     "Step 1",
+     [
+      "58"
+     ]
+    ]
+   ]
+  },
+  "Front differential": {
+   "torque": "to body 186, support to carrier 78, tube to carrier 105",
+   "source": "RM0010U RM000001EH2000X",
+   "attachment": "Mounts. Identify the joint before tightening.",
+   "points": [
+    [
+     "RM000001EH2000X",
+     "table",
+     "Table · support to body",
+     [
+      "186"
+     ]
+    ],
+    [
+     "RM000001EH2000X",
+     "table",
+     "Table · front carrier cover to body",
+     [
+      "186"
+     ]
+    ],
+    [
+     "RM000001EH2000X",
+     "table",
+     "Table · support to front carrier",
+     [
+      "78"
+     ]
+    ],
+    [
+     "RM000001EH2000X",
+     "table",
+     "Table · front tube to carrier",
+     [
+      "105"
+     ]
+    ]
+   ]
+  },
+  "Front differential axle tube": {
+   "torque": "105",
+   "source": "RM0010U RM000001ADE000X",
+   "attachment": "4 bolts to carrier, specified seal packing",
+   "points": [
+    [
+     "RM000001ADE000X",
+     "step",
+     "Step 31",
+     [
+      "105"
+     ]
+    ]
+   ]
+  },
+  "Front differential carrier cover": {
+   "torque": "47",
+   "source": "RM0010U RM000001ADE000X",
+   "attachment": "9 cover bolts, specified seal packing. Excludes the mount.",
+   "points": [
+    [
+     "RM000001ADE000X",
+     "step",
+     "Step 33",
+     [
+      "47"
+     ]
+    ]
+   ]
+  },
+  "Front differential drain plug": {
+   "torque": "49",
+   "source": "RM0010U RM000001EH2000X",
+   "attachment": "New gasket",
+   "points": [
+    [
+     "RM000001EH2000X",
+     "table",
+     "Table · front drain plug",
+     [
+      "49"
+     ]
+    ]
+   ]
+  },
+  "Front differential filler plug": {
+   "torque": "49",
+   "source": "RM0010U RM000001EH2000X",
+   "attachment": "New gasket",
+   "points": [
+    [
+     "RM000001EH2000X",
+     "table",
+     "Table · front filler plug",
+     [
+      "49"
+     ]
+    ]
+   ]
+  },
+  "Front differential mount cushion": {
+   "torque": "186",
+   "source": "RM0010U RM000001ADB000X",
+   "attachment": "Vertical bolt at carrier cover mount",
+   "points": [
+    [
+     "RM000001ADB000X",
+     "drawing",
+     "Drawing 2 · carrier, supports and mount stoppers",
+     [
+      "186"
+     ]
+    ]
+   ]
+  },
+  "Front differential ring gear and case": {
+   "torque": "ring 97, case 47",
+   "source": "RM0010U RM000001ADE000X",
+   "attachment": "10 ring bolts and 5 new lock plates, 8 case bolts. Follow heat, cooling and staking instructions.",
+   "points": [
+    [
+     "RM000001ADE000X",
+     "step",
+     "Step 2",
+     [
+      "97"
+     ]
+    ],
+    [
+     "RM000001ADE000X",
+     "step",
+     "Step 1",
+     [
+      "47"
+     ]
+    ]
+   ]
+  },
+  "Front differential support, left": {
+   "torque": "186",
+   "source": "RM0010U RM000001ADB000X",
+   "attachment": "2 bolts at tube and 1 horizontal bolt at No. 3 crossmember",
+   "points": [
+    [
+     "RM000001ADB000X",
+     "drawing",
+     "Drawing 2 · carrier, supports and mount stoppers",
+     [
+      "186"
+     ]
+    ]
+   ]
+  },
+  "Front differential support, right": {
+   "torque": "mount 186, carrier 78",
+   "source": "RM0010U RM000001ADB000X",
+   "attachment": "Vertical mount and 2 support bolts to carrier",
+   "points": [
+    [
+     "RM000001ADB000X",
+     "drawing",
+     "Drawing 2 · carrier, supports and mount stoppers",
+     [
+      "186",
+      "78"
+     ]
+    ]
+   ]
+  },
+  "Front door check": {
+   "torque": "door nuts 5.0, body bolt 27",
+   "source": "RM0010U RM0000018PC000X · RM000001F8Y000X",
+   "attachment": "Arm with sliding check mechanism. Support the door and control its travel while the check is disconnected.",
+   "points": [
+    [
+     "RM000001F8Y000X",
+     "table",
+     "Table · front door check at door",
+     [
+      "5"
+     ]
+    ],
+    [
+     "RM000001F8Y000X",
+     "table",
+     "Table · front door check at body",
+     [
+      "27"
+     ]
+    ]
+   ]
+  },
+  "Front door check bracket": {
+   "torque": "body bolt 27",
+   "source": "RM0010U RM0000018PC000X · RM000001F8Y000X",
+   "attachment": "Pivot attachment at body pillar. Keep the door supported. The two smaller nuts at the door are separate.",
+   "points": [
+    [
+     "RM000001F8Y000X",
+     "table",
+     "Table · front door check at body",
+     [
+      "27"
+     ]
+    ]
+   ]
+  },
+  "Front door check guide": {
+   "torque": "door nuts 5.0",
+   "source": "RM0010U RM0000018PC000X · RM000001F8Y000X",
+   "attachment": "Two flange nuts secure the sliding guide to the door. Inspect the panel around the studs for cracks. The single pillar bolt is separate.",
+   "points": [
+    [
+     "RM000001F8Y000X",
+     "table",
+     "Table · front door check at door",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Front door glass": {
+   "torque": "8.0",
+   "source": "RM0010U RM0000018PD000X · RM0000018PC000X · RM000001F8Y000X",
+   "attachment": "Two bolts to the regulator. Support the glass before disconnecting and lift it out through the belt opening.",
+   "points": [
+    [
+     "RM0000018PD000X",
+     "step",
+     "Step 13",
+     [
+      "8"
+     ]
+    ]
+   ]
+  },
+  "Front door hinge leaf, lower": {
+   "torque": "door 26",
+   "source": "RM0010U RM0000018PB000X · RM0000018PC000X · RM000001F8Y000X",
+   "attachment": "Two door-side hinge bolts. Support and align the door and verify the latch. The body attachment has a separate setting.",
+   "points": [
+    [
+     "RM0000018PB000X",
+     "step",
+     "Step 1",
+     [
+      "26"
+     ]
+    ]
+   ]
+  },
+  "Front door hinge leaf, upper": {
+   "torque": "door 26",
+   "source": "RM0010U RM0000018PB000X · RM0000018PC000X · RM000001F8Y000X",
+   "attachment": "Two door-side hinge bolts. Support and align the door and verify the latch. The body attachment has a separate setting.",
+   "points": [
+    [
+     "RM0000018PB000X",
+     "step",
+     "Step 1",
+     [
+      "26"
+     ]
+    ]
+   ]
+  },
+  "Front door hinge, lower": {
+   "torque": "body 23",
+   "source": "RM0010U RM0000018PB000X · RM0000018PC000X · RM000001F8Y000X",
+   "attachment": "Two bolts on the body side. Support and align the door. Use the separate door-side specification for the leaf.",
+   "points": [
+    [
+     "RM0000018PB000X",
+     "step",
+     "Step 1",
+     [
+      "23"
+     ]
+    ]
+   ]
+  },
+  "Front door hinge, upper": {
+   "torque": "body 23",
+   "source": "RM0010U RM0000018PB000X · RM0000018PC000X · RM000001F8Y000X",
+   "attachment": "Two bolts on the body side. Support and align the door. Use the separate door-side specification for the leaf.",
+   "points": [
+    [
+     "RM0000018PB000X",
+     "step",
+     "Step 1",
+     [
+      "23"
+     ]
+    ]
+   ]
+  },
+  "Front door lock": {
+   "torque": "5.0",
+   "source": "RM0010U RM0000018PD000X · RM0000018PC000X · RM0000018PE000X · RM0000018UO000X",
+   "attachment": "Release the link protector clip, connector and two links. Torque applies to the three T30 screws only. Follow the precoated fastener instructions with Toyota or ThreeBond 1324. Use MP grease on sliding and rotating parts.",
+   "points": [
+    [
+     "RM0000018PD000X",
+     "step",
+     "Step 18",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Front door lock cylinder": {
+   "torque": "5.0",
+   "source": "RM0010U RM0000018PD000X · RM0000018PC000X · RM0000018PE000X · RM000001F8Y000X · RM000001A0M000X",
+   "attachment": "Both front doors have key cylinders. Remove the outside handle assembly first. One bolt secures the cylinder to the handle. Protect the key switch and rod retainer. Verify mechanical operation and both electrical commands before closing the door.",
+   "points": [
+    [
+     "RM0000018PD000X",
+     "step",
+     "Step 19",
+     [
+      "5"
+     ]
+    ],
+    [
+     "RM000001F8Y000X",
+     "table",
+     "Table · front lock cylinder",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Front door lock striker": {
+   "torque": "11",
+   "source": "RM0010U RM0000018PB000X · RM000001F8Y000X · RM0000018UT000X",
+   "attachment": "Check door fit and linkages first. Adjust the striker and secure both screws. Verify the latch.",
+   "points": [
+    [
+     "RM0000018PB000X",
+     "step",
+     "Step 2",
+     [
+      "11"
+     ]
+    ]
+   ]
+  },
+  "Front door outside handle": {
+   "torque": "5.0",
+   "source": "RM0010U RM0000018PD000X · RM0000018PC000X · RM0000018PE000X · RM000001F8Y000X",
+   "attachment": "Support the handle with its lock cylinder. Make sure the two links and electrical connections are free. Remove two handle bolts. The separate cylinder bolt comes out after removal of the handle assembly.",
+   "points": [
+    [
+     "RM0000018PD000X",
+     "step",
+     "Step 19",
+     [
+      "5"
+     ]
+    ],
+    [
+     "RM000001F8Y000X",
+     "table",
+     "Table · front handle",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Front door window regulator": {
+   "torque": "8.0",
+   "source": "RM0010U RM0000018PD000X · RM0000018PC000X · RM0000018PE000X · RM000001F8Y000X",
+   "attachment": "One A and 5 B mounting bolts. Support the glass and control spring load. Apply MP grease to the mechanism and keep the spring dry.",
+   "points": [
+    [
+     "RM0000018PD000X",
+     "step",
+     "Step 17",
+     [
+      "8"
+     ]
+    ]
+   ]
+  },
+  "Front drive flange": {
+   "torque": "33",
+   "source": "RM0010U RM0000018RP000X",
+   "attachment": "Seat on both dowels with a new gasket. Fit all six cone washers, flat washers and new nuts.",
+   "points": [
+    [
+     "RM0000018RP000X",
+     "step",
+     "Step 4",
+     [
+      "33"
+     ]
+    ]
+   ]
+  },
+  "Front expansion valve": {
+   "torque": "3.5",
+   "source": "RM0010U RM0000018Q5000X · RM0000018Q6000X",
+   "attachment": "Two hexagon-socket bolts, 5 mm hex bit. Recover refrigerant. Renew all four O-rings at the valve, lubricated with ND-OIL 8 or equivalent.",
+   "points": [
+    [
+     "RM0000018Q6000X",
+     "step",
+     "Step 2",
+     [
+      "3.5"
+     ]
+    ]
+   ]
+  },
+  "Front fuel pipe": {
+   "torque": "union bolts 39, support 7.5",
+   "source": "RM0010U RM0000018R8000X",
+   "attachment": "2 union bolts and 4 new gaskets plus 1 support bolt",
+   "points": [
+    [
+     "RM0000018R8000X",
+     "step",
+     "Step 1(h)",
+     [
+      "39",
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Front hub adjusting nut": {
+   "torque": "seat 59, reset 4.3–6.5",
+   "source": "RM0010U RM0000018RP000X · RM0000018RY000X",
+   "attachment": "Use SST 09607-60020. Seat, rotate the hub, loosen to hand-turnable and reset. Verify no play and 42–67 N tangential starting pull at a wheel stud. Repeat after the lock nut. Renew if removed per the knuckle plate.",
+   "points": [
+    [
+     "RM0000018RP000X",
+     "step",
+     "Step 2",
+     [
+      "59",
+      "4.3",
+      "6.5"
+     ]
+    ]
+   ]
+  },
+  "Front hub lock nut": {
+   "torque": "64",
+   "source": "RM0010U RM0000018RP000X · RM0000018RY000X",
+   "attachment": "Use a new outer nut per the knuckle plate. Torque over a new tab washer. Check free rotation, no play and 42–67 N starting pull again before securing the tabs.",
+   "points": [
+    [
+     "RM0000018RP000X",
+     "step",
+     "Step 3",
+     [
+      "64"
+     ]
+    ]
+   ]
+  },
+  "Front hub nuts": {
+   "torque": "131",
+   "source": "RM0010U RM000001EH6000X · RM000001ADX000X",
+   "attachment": "Five wheel nuts per wheel, clean and dry. Tighten in a star pattern with a torque wrench.",
+   "points": [
+    [
+     "RM000001ADX000X",
+     "step",
+     "Step 4",
+     [
+      "131"
+     ]
+    ]
+   ]
+  },
+  "Front lower ball joint nut and cotter pin": {
+   "torque": "159",
+   "source": "RM0010U RM0000018RX000X",
+   "attachment": "Castellated nut. Use a new cotter pin.",
+   "points": [
+    [
+     "RM0000018RX000X",
+     "step",
+     "Step 1",
+     [
+      "159"
+     ]
+    ]
+   ]
+  },
+  "Front lower suspension arm": {
+   "torque": "ball-joint nut only 159",
+   "source": "RM0010U RM000001AE9000X · RM000001AE8000X · RM000001EH4000X · RM0000018RX000X",
+   "attachment": "Pivot torque on hold. Verify the 167 versus 230 N·m conflict before loosening the arm. New cotter pin at lower ball joint.",
+   "points": [
+    [
+     "RM000001AE9000X",
+     "step",
+     "Step 6",
+     [
+      "159"
+     ]
+    ],
+    [
+     "RM0000018RX000X",
+     "step",
+     "Step 1",
+     [
+      "159"
+     ]
+    ]
+   ],
+   "note": "Ball joint only. The lower arm pivots are on hold."
+  },
+  "Front passenger airbag": {
+   "torque": "panel nuts 6.0, reinforcement bolts 20",
+   "source": "RM0010U RM000001BGL001X · RM000001FPC000X · RM000001BGO001X · RM0000018UO000X",
+   "attachment": "SRS precautions required. Three nuts to panel, two bolts to reinforcement. Protect the strap and wiring. Check SRS lamp after installation.",
+   "points": [
+    [
+     "RM000001BGL001X",
+     "step",
+     "Step 1",
+     [
+      "6"
+     ]
+    ],
+    [
+     "RM000001BGL001X",
+     "step",
+     "Step 6",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Front propeller shaft": {
+   "torque": "80",
+   "source": "RM0010U RM000001EQF000X",
+   "attachment": "4 flange nuts at each end. Leave the center nut alone.",
+   "points": [
+    [
+     "RM000001EQF000X",
+     "table",
+     "Table · front shaft at axle",
+     [
+      "80"
+     ]
+    ],
+    [
+     "RM000001EQF000X",
+     "table",
+     "Table · front shaft at transfer",
+     [
+      "80"
+     ]
+    ]
+   ]
+  },
+  "Front propeller shaft flange yoke, front": {
+   "torque": "80",
+   "source": "RM0010U RM000001EQF000X",
+   "attachment": "4 flange nuts. Leave the center nut alone.",
+   "points": [
+    [
+     "RM000001EQF000X",
+     "table",
+     "Table · front shaft at axle",
+     [
+      "80"
+     ]
+    ]
+   ]
+  },
+  "Front propeller shaft flange yoke, rear": {
+   "torque": "80",
+   "source": "RM0010U RM000001EQF000X",
+   "attachment": "4 flange nuts. Leave the center nut alone.",
+   "points": [
+    [
+     "RM000001EQF000X",
+     "table",
+     "Table · front shaft at transfer",
+     [
+      "80"
+     ]
+    ]
+   ]
+  },
+  "Front seat adjuster": {
+   "torque": "42",
+   "source": "RM0010U RM0000019Z4006X · RM0000019Z6000X · RM000001FZ6000X · RM0000018UO000X",
+   "attachment": "Four seat-to-floor bolts. Ignition off, disconnect battery negative and wait at least 90 seconds before unplugging the seat. Protect SRS wiring.",
+   "points": [
+    [
+     "RM0000019Z4006X",
+     "step",
+     "Step 1",
+     [
+      "42"
+     ]
+    ]
+   ]
+  },
+  "Front seat armrest": {
+   "torque": "37",
+   "source": "RM0010U RM000001A8Y000X · RM000001AAA000X · RM000001FZ6000X",
+   "attachment": "Single pivot bolt with bushing at the front seatback.",
+   "points": [
+    [
+     "RM000001A8Y000X",
+     "step",
+     "Step 6",
+     [
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Front seat back": {
+   "torque": "43",
+   "source": "RM0010U RM000001A8Y000X · RM000001AAA000X · RM000001FZ6000X · RM0000019Z6000X",
+   "attachment": "Four bolts to the adjuster. Where fitted, keep the airbag lead in the specified path and use the separate cover clamp setting.",
+   "points": [
+    [
+     "RM000001A8Y000X",
+     "step",
+     "Step 7",
+     [
+      "43"
+     ]
+    ]
+   ]
+  },
+  "Front seat cushion": {
+   "torque": "21",
+   "source": "RM0010U RM000001A8Y000X · RM000001AAA000X · RM0000019Z6000X · RM000001FZ6000X",
+   "attachment": "Four cushion-to-adjuster bolts. Follow SRS precautions and protect seat wiring. Use the pre-January 2006 seat article.",
+   "points": [
+    [
+     "RM000001A8Y000X",
+     "step",
+     "Step 10",
+     [
+      "21"
+     ]
+    ]
+   ]
+  },
+  "Front seat cushion frame": {
+   "torque": "21",
+   "source": "RM0010U RM000001A8Y000X · RM000001AAA000X · RM0000019Z6000X · RM000001FZ6000X",
+   "attachment": "Four bolts to the adjuster plus wire clamps. These are separate from the four floor bolts.",
+   "points": [
+    [
+     "RM000001A8Y000X",
+     "step",
+     "Step 10",
+     [
+      "21"
+     ]
+    ]
+   ]
+  },
+  "Front seat inner belt": {
+   "torque": "42",
+   "source": "RM0010U RM0000018ZT001X · RM0000018ZV003X · RM000001A8Y000X · RM000001FDL000X",
+   "attachment": "Buckle bolt to front seat. Isolate SRS before removal. Refit the wire clamp and connector.",
+   "points": [
+    [
+     "RM0000018ZT001X",
+     "step",
+     "Step 1",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM000001A8Y000X",
+     "step",
+     "Step 14",
+     [
+      "42"
+     ]
+    ]
+   ]
+  },
+  "Front seat mounting bolts": {
+   "torque": "42",
+   "source": "RM0010U RM0000019Z4006X · RM0000019Z6000X · RM000001FZ6000X · RM0000018UO000X",
+   "attachment": "Four bolts into the floor. Connect all seat harnesses before tightening. Observe the SRS precautions.",
+   "points": [
+    [
+     "RM0000019Z4006X",
+     "step",
+     "Step 1",
+     [
+      "42"
+     ]
+    ]
+   ]
+  },
+  "Front seat outer belt": {
+   "torque": "upper retractor 5, lower retractor and shoulder anchor 42",
+   "source": "RM0010U RM0000018ZX001X · RM000001B22001X · RM0000018ZV002X · RM000001FDL000X",
+   "attachment": "SRS pretensioner. Isolate battery negative and wait at least 90 seconds. Never install a used or dropped unit. Keep wiring clear.",
+   "points": [
+    [
+     "RM0000018ZX001X",
+     "step",
+     "Step 1",
+     [
+      "5",
+      "42"
+     ]
+    ]
+   ]
+  },
+  "Front seatback frame": {
+   "torque": "43",
+   "source": "RM0010U RM000001A8Y000X · RM000001AAA000X · RM000001FZ6000X · RM0000019Z6000X",
+   "attachment": "Four bolts secure the complete seatback to the adjuster. Maintain the original restraint wiring path.",
+   "points": [
+    [
+     "RM000001A8Y000X",
+     "step",
+     "Step 7",
+     [
+      "43"
+     ]
+    ]
+   ]
+  },
+  "Front shock absorber": {
+   "torque": "top 78, bottom 135",
+   "source": "RM0010U RM000001ADV000X · RM000001ADW000X · RM000001ADT000X",
+   "attachment": "Hold cushion at upper nut. Lower through-bolt and nut at arm.",
+   "points": [
+    [
+     "RM000001ADW000X",
+     "step",
+     "Step 4",
+     [
+      "78",
+      "135"
+     ]
+    ]
+   ]
+  },
+  "Front shock lower bolt": {
+   "torque": "135",
+   "source": "RM0010U RM000001ADW000X",
+   "attachment": "Shock eye to lower arm, bolt and nut. One joint.",
+   "points": [
+    [
+     "RM000001ADW000X",
+     "step",
+     "Step 4",
+     [
+      "135"
+     ]
+    ]
+   ]
+  },
+  "Front shock lower nut": {
+   "torque": "135",
+   "source": "RM0010U RM000001ADW000X",
+   "attachment": "Shock eye to lower arm. Tighten this nut while holding the bolt.",
+   "points": [
+    [
+     "RM000001ADW000X",
+     "step",
+     "Step 4",
+     [
+      "135"
+     ]
+    ]
+   ]
+  },
+  "Front shock top nut": {
+   "torque": "78",
+   "source": "RM0010U RM000001ADV000X · RM000001ADW000X · RM000001ADT000X",
+   "attachment": "Support the shock and hold the cushion.",
+   "points": [
+    [
+     "RM000001ADW000X",
+     "step",
+     "Step 4",
+     [
+      "78"
+     ]
+    ]
+   ]
+  },
+  "Front speed sensor": {
+   "torque": "sensor 8.0, harness clamps 13, bolt C in knuckle diagram 28",
+   "source": "RM0010U RM000001B2H000X · RM0000018RX000X",
+   "attachment": "Sensor bolt and dedicated harness clamps. Follow knuckle drawing separately for joint clip C.",
+   "points": [
+    [
+     "RM000001B2H000X",
+     "step",
+     "Step 1",
+     [
+      "8",
+      "13"
+     ]
+    ],
+    [
+     "RM0000018RX000X",
+     "step",
+     "Step 3",
+     [
+      "8",
+      "13",
+      "28"
+     ]
+    ]
+   ]
+  },
+  "Front stabilizer bar": {
+   "torque": "brackets 18",
+   "source": "RM0010U RM000001AEC000X · RM000001AEB000X · RM000001EH4000X",
+   "attachment": "Two clamps to frame, two new bolts each. Link hardware has separate settings.",
+   "points": [
+    [
+     "RM000001AEC000X",
+     "step",
+     "Step 4",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Front stabilizer bar bracket": {
+   "torque": "18",
+   "source": "RM0010U RM000001AEC000X · RM000001AEB000X",
+   "attachment": "Use two new bolts per bracket. Toyota marks the bracket bolts non-reusable.",
+   "points": [
+    [
+     "RM000001AEC000X",
+     "step",
+     "Step 4",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Front stabilizer link": {
+   "torque": "nut 25, lower bolt 52",
+   "source": "RM0010U RM000001AEC000X · RM000001AEB000X · RM000001EH4000X",
+   "attachment": "Nut through the front cushions and bolt into lower arm.",
+   "points": [
+    [
+     "RM000001AEC000X",
+     "step",
+     "Step 2",
+     [
+      "25",
+      "52"
+     ]
+    ],
+    [
+     "RM000001EH4000X",
+     "table",
+     "Table · front link at bar",
+     [
+      "25"
+     ]
+    ],
+    [
+     "RM000001EH4000X",
+     "table",
+     "Table · front link at arm",
+     [
+      "52"
+     ]
+    ]
+   ]
+  },
+  "Front suspension crossmember": {
+   "torque": "frame nuts 68, support bolt 186",
+   "source": "RM0010U RM000001ADB000X · RM000001ADC000X · RM000001EH2000X",
+   "attachment": "No. 3 frame beam. Support the differential independently. Four nuts to frame and one transverse bolt through support.",
+   "points": [
+    [
+     "RM000001ADC000X",
+     "step",
+     "Step 6",
+     [
+      "68",
+      "186"
+     ]
+    ]
+   ]
+  },
+  "Front tire pressure valve and transmitter": {
+   "torque": "4.0",
+   "source": "RM0010U RM000001BJ8000X",
+   "attachment": "valve stem nut, recheck after inflation",
+   "points": [
+    [
+     "RM000001BJ8000X",
+     "step",
+     "Step 4",
+     [
+      "4"
+     ]
+    ]
+   ]
+  },
+  "Front upper ball joint nut and cotter pin": {
+   "torque": "110",
+   "source": "RM0010U RM0000018RX000X",
+   "attachment": "Castellated nut. Use a new cotter pin. If the holes do not align, tighten up to 60° further.",
+   "points": [
+    [
+     "RM0000018RX000X",
+     "step",
+     "Step 1",
+     [
+      "110"
+     ]
+    ]
+   ]
+  },
+  "Front upper suspension arm": {
+   "torque": "cam nuts 98, ball-joint nut 110",
+   "source": "RM0010U RM000001AE4000X · RM000001AE3000X · RM0000018RX000X · RM000001AE0000X",
+   "attachment": "Mark both cams. Torque their nuts after the suspension settles. Use a new cotter pin at the upper ball joint.",
+   "points": [
+    [
+     "RM000001AE4000X",
+     "step",
+     "Step 6",
+     [
+      "98"
+     ]
+    ],
+    [
+     "RM000001AE4000X",
+     "step",
+     "Step 5",
+     [
+      "110"
+     ]
+    ],
+    [
+     "RM0000018RX000X",
+     "step",
+     "Step 1",
+     [
+      "110"
+     ]
+    ]
+   ]
+  },
+  "Front wiper, driver": {
+   "torque": "20",
+   "source": "RM0010U RM0000019ZZ000X · RM000001A01000X",
+   "attachment": "One arm nut. Keep clear of the mechanism and confirm motor park before fitting arms. Use the step 6 diagram for A (about 40 mm) and B (16–26 mm). Resolve the power sequence first. The article lists reconnection after the powered check.",
+   "points": [
+    [
+     "RM0000019ZZ000X",
+     "step",
+     "Step 6",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Front wiper, passenger": {
+   "torque": "20",
+   "source": "RM0010U RM0000019ZZ000X · RM000001A01000X",
+   "attachment": "One arm nut. Keep clear of the mechanism and confirm motor park before fitting arms. Use the step 6 diagram for A (about 40 mm) and B (16–26 mm). Resolve the power sequence first. The article lists reconnection after the powered check.",
+   "points": [
+    [
+     "RM0000019ZZ000X",
+     "step",
+     "Step 6",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Fuel delivery pipe and injectors": {
+   "torque": "21",
+   "source": "RM0010U RM0000018R8000X",
+   "attachment": "2 nuts per rail after checking injector rotation",
+   "points": [
+    [
+     "RM0000018R8000X",
+     "step",
+     "Step 1",
+     [
+      "21"
+     ]
+    ]
+   ]
+  },
+  "Fuel filler pipe": {
+   "torque": "bolts 20, clamps 7.5",
+   "source": "RM0010U RM0000018YA000X",
+   "attachment": "3 inlet pipe bolts and 2 inlet hose clamps, plate 3",
+   "points": [
+    [
+     "RM0000018YA000X",
+     "drawing",
+     "Drawing 3 · filler pipe and hose",
+     [
+      "20",
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Fuel filter": {
+   "torque": "38 direct, 34 with SST",
+   "source": "RM0010U RM0000018R6000X",
+   "attachment": "line flare nut only, SST 09023-12701 with 30 cm wrench. Bracket torque unconfirmed",
+   "points": [
+    [
+     "RM0000018R6000X",
+     "step",
+     "Step 2",
+     [
+      "38",
+      "34"
+     ]
+    ]
+   ],
+   "note": "The line joint is identified. The filter bracket setting has no direct backing here."
+  },
+  "Fuel main hose": {
+   "torque": "39 direct, 33 with SST",
+   "source": "RM0010U RM0000018R8000X",
+   "attachment": "main hose eye with 2 new gaskets, SST 09612-24014 with 30 cm wrench",
+   "points": [
+    [
+     "RM0000018R8000X",
+     "step",
+     "Step 6",
+     [
+      "39",
+      "33"
+     ]
+    ]
+   ]
+  },
+  "Fuel main tube": {
+   "torque": "38 direct, 34 with SST",
+   "source": "RM0010U RM0000018R6000X",
+   "attachment": "Filter flare nut. SST 09023-12701 with 30 cm wrench",
+   "points": [
+    [
+     "RM0000018R6000X",
+     "step",
+     "Step 2",
+     [
+      "38",
+      "34"
+     ]
+    ]
+   ]
+  },
+  "Fuel pressure pulsation damper": {
+   "torque": "39 direct, 33 with SST",
+   "source": "RM0010U RM0000018R8000X",
+   "attachment": "2 new gaskets, SST 09612-24014 with 30 cm wrench",
+   "points": [
+    [
+     "RM0000018R8000X",
+     "step",
+     "Step 6",
+     [
+      "39",
+      "33"
+     ]
+    ]
+   ]
+  },
+  "Fuel pressure regulator": {
+   "torque": "7.5",
+   "source": "RM0010U RM0000018RC000X",
+   "attachment": "2 bolts and a new O-ring",
+   "points": [
+    [
+     "RM0000018RC000X",
+     "step",
+     "Step 1",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Fuel pump resistor": {
+   "torque": "12",
+   "source": "RM0010U RM0000018RK000X",
+   "attachment": "1 bolt to body",
+   "points": [
+    [
+     "RM0000018RK000X",
+     "step",
+     "Step 1",
+     [
+      "12"
+     ]
+    ]
+   ]
+  },
+  "Fuel return pipe": {
+   "torque": "7.5",
+   "source": "RM0010U RM000001EXZ000X",
+   "attachment": "3 bolts. Use metric value, see fuel torque table",
+   "points": [
+    [
+     "RM000001EXZ000X",
+     "table",
+     "Table · return pipe attachment",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Fuel tank band, aft": {
+   "torque": "40",
+   "source": "RM0010U RM0000018Y9000X",
+   "attachment": "band bolt",
+   "points": [
+    [
+     "RM0000018Y9000X",
+     "step",
+     "Step 4",
+     [
+      "40"
+     ]
+    ]
+   ]
+  },
+  "Fuel tank band, forward": {
+   "torque": "40",
+   "source": "RM0010U RM0000018Y9000X",
+   "attachment": "band bolt",
+   "points": [
+    [
+     "RM0000018Y9000X",
+     "step",
+     "Step 4",
+     [
+      "40"
+     ]
+    ]
+   ]
+  },
+  "Fuel tank vent tube set plate": {
+   "torque": "3.5",
+   "source": "RM0010U RM0000018Y4000X",
+   "attachment": "8 set-plate bolts",
+   "points": [
+    [
+     "RM0000018Y4000X",
+     "step",
+     "Step 4",
+     [
+      "3.5"
+     ]
+    ]
+   ]
+  },
+  "Hatch hinge": {
+   "torque": "at body 28, at hatch 31",
+   "source": "RM0010U RM000001BLG000X",
+   "attachment": "bolts",
+   "points": [
+    [
+     "RM000001BLG000X",
+     "drawing",
+     "Drawing 2 · liftgate hinges",
+     [
+      "28",
+      "31"
+     ]
+    ]
+   ]
+  },
+  "Hatch support (damper stay)": {
+   "torque": "at body 17.5, at hatch 13",
+   "source": "RM0010U RM0000018Q7000X",
+   "attachment": "1 body bolt and 2 door bolts",
+   "points": [
+    [
+     "RM0000018Q7000X",
+     "step",
+     "Step 1",
+     [
+      "17.5",
+      "13"
+     ]
+    ]
+   ]
+  },
+  "Hood lock": {
+   "torque": "8.0",
+   "source": "RM0010U RM0000018IK001X · RM0000018IM001X · RM000001FUZ000X · RM0000018UT000X",
+   "attachment": "Two bolts and one nut. Grease the sliding contact with MP grease. Check hood fit, latch and safety catch before driving.",
+   "points": [
+    [
+     "RM0000018IK001X",
+     "step",
+     "Step 2",
+     [
+      "8"
+     ]
+    ]
+   ]
+  },
+  "Hood support rod": {
+   "torque": "18",
+   "source": "RM0010U RM000001F96000X · RM000001BPU000X · RM000001BPT000X",
+   "attachment": "Lower body attachment only. Secure the hood independently. Install the body end before the hood end. Replace the complete support as a unit.",
+   "points": [
+    [
+     "RM000001F96000X",
+     "table",
+     "Table · hood damper at body",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Ignition coils": {
+   "torque": "7.5",
+   "source": "RM0010U RM0000017P3001X",
+   "attachment": "1 bolt per coil",
+   "points": [
+    [
+     "RM0000017P3001X",
+     "step",
+     "Step 1",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Input speed sensor (NT)": {
+   "torque": "5.4",
+   "source": "RM0010U RM0000013BV002X",
+   "attachment": "1 bolt, new O-ring",
+   "points": [
+    [
+     "RM0000013BV002X",
+     "step",
+     "Step 2",
+     [
+      "5.4"
+     ]
+    ]
+   ]
+  },
+  "Instrument panel": {
+   "torque": "airbag-to-beam bolts only 20",
+   "source": "RM0010U RM000001ATU001X · RM000001ATW001X · RM000001BGL001X · RM000001FPC000X",
+   "attachment": "Six bolts and two nuts for the safety pad. Two separate bolts secure the passenger airbag to the beam. Follow the SRS isolation and warning light checks.",
+   "points": [
+    [
+     "RM000001ATU001X",
+     "step",
+     "Step 8",
+     [
+      "20"
+     ]
+    ],
+    [
+     "RM000001BGL001X",
+     "step",
+     "Step 6",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Intake air connector": {
+   "torque": "5.0",
+   "source": "RM0010U RM0000017FJ001X",
+   "attachment": "2 clamp bolts and 2 mounting bolts, 3 hoses",
+   "points": [
+    [
+     "RM0000017FJ001X",
+     "step",
+     "Step 3",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Knock sensor": {
+   "torque": "20",
+   "source": "RM0010U RM0000017G4001X",
+   "attachment": "1 nut on stud per sensor. Face LH plug rearward and RH forward, within 10°",
+   "points": [
+    [
+     "RM0000017G4001X",
+     "step",
+     "Step 1",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Master cylinder pressure sensor": {
+   "torque": "81",
+   "source": "RM0010U RM0000019ZF000X · RM0000019ZC000X",
+   "attachment": "Non-reusable sensor. Toyota specifies 30 mm deep socket and replacement part 89637-30050.",
+   "points": [
+    [
+     "RM0000019ZF000X",
+     "step",
+     "Step 3",
+     [
+      "81"
+     ]
+    ]
+   ]
+  },
+  "Neutral start switch": {
+   "torque": "bolt 13, nut 7.0",
+   "source": "RM0010U RM0000010N9003X",
+   "attachment": "adjusting bolt and nut with new lock washer",
+   "points": [
+    [
+     "RM0000010N9003X",
+     "step",
+     "Step 1",
+     [
+      "13",
+      "7"
+     ]
+    ]
+   ]
+  },
+  "No.1 oil pan": {
+   "torque": "A / D 7.5, B / C and nuts 28",
+   "source": "RM0010U RM000000SJW002X",
+   "attachment": "Use step 3 for bolt types, lengths and sealant. Rear flushness within 0.2 mm. Tighten evenly in several passes.",
+   "points": [
+    [
+     "RM000000SJW002X",
+     "step",
+     "Step 3",
+     [
+      "7.5",
+      "28"
+     ]
+    ]
+   ]
+  },
+  "No.2 oil pan": {
+   "torque": "7.5 in several passes",
+   "source": "RM0010U RM000000SJW002X",
+   "attachment": "20 bolts and 2 nuts, seal packing",
+   "points": [
+    [
+     "RM000000SJW002X",
+     "step",
+     "Step 5",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Oil cooler pipe": {
+   "torque": "7.5",
+   "source": "RM0010U RM000000SLB004X",
+   "attachment": "3 water bypass hoses. Cap nut and bolt to cover",
+   "points": [
+    [
+     "RM000000SLB004X",
+     "step",
+     "Step 10",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Oil cooler union bolt": {
+   "torque": "68.6",
+   "source": "RM0010U RM00000110F001X",
+   "attachment": "oil the threads and underside of head",
+   "points": [
+    [
+     "RM00000110F001X",
+     "step",
+     "Step 1",
+     [
+      "68.6"
+     ]
+    ]
+   ]
+  },
+  "Oil dipstick guide": {
+   "torque": "15",
+   "source": "RM0010U RM000000SMR003X",
+   "attachment": "new O-ring, retaining bolt",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 25",
+     [
+      "15"
+     ]
+    ]
+   ]
+  },
+  "Oil filler cap housing": {
+   "torque": "7.5",
+   "source": "RM0010U RM000000SMR003X",
+   "attachment": "2 nuts, new gasket",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 19(f)",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Oil filter": {
+   "torque": "17.2, or 3/4 turn after contact if the torque wrench will not fit",
+   "source": "RM0010U RM000000PXT002X",
+   "attachment": "clean and oil gasket, spin on to contact",
+   "points": [
+    [
+     "RM000000PXT002X",
+     "step",
+     "Step 3",
+     [
+      "17.2"
+     ]
+    ]
+   ]
+  },
+  "Oil filter bracket": {
+   "torque": "18",
+   "source": "RM0010U RM000000SJW002X · RM000001F9W000X",
+   "attachment": "Fit a new gasket. Two bolts and one nut carry the filter bracket, cooler and compressor stay. Cooler center union is separate.",
+   "points": [
+    [
+     "RM000000SJW002X",
+     "step",
+     "Step 7",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Oil pan baffle plate": {
+   "torque": "7.5",
+   "source": "RM0010U RM000000SJW002X",
+   "attachment": "4 bolts and 2 nuts",
+   "points": [
+    [
+     "RM000000SJW002X",
+     "step",
+     "Step 4",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Oil pan drain plug": {
+   "torque": "39",
+   "source": "RM0010U RM000000PXT002X",
+   "attachment": "new gasket",
+   "points": [
+    [
+     "RM000000PXT002X",
+     "step",
+     "Step 4",
+     [
+      "39"
+     ]
+    ]
+   ]
+  },
+  "Oil pressure sender": {
+   "torque": "15",
+   "source": "RM0010U RM000000PX6002X",
+   "attachment": "check sender type, RM calls it a switch. 1344 on 2 or 3 threads",
+   "points": [
+    [
+     "RM000000PX6002X",
+     "step",
+     "Step 8",
+     [
+      "15"
+     ]
+    ]
+   ]
+  },
+  "Oil pump": {
+   "torque": "A / B / C / E 15.5, D 30.5",
+   "source": "RM0010U RM000000SJW002X",
+   "attachment": "8 fasteners. Step 1 shows locations. C is the stud. E uses a 6 mm hex key. Use seal packing and a new O-ring.",
+   "points": [
+    [
+     "RM000000SJW002X",
+     "step",
+     "Step 1",
+     [
+      "15.5",
+      "30.5"
+     ]
+    ]
+   ]
+  },
+  "Oil pump body cover": {
+   "torque": "10",
+   "source": "RM0010U RM000000PXS002X",
+   "attachment": "10 screws. Fit the rotor set with both marks facing the cover.",
+   "points": [
+    [
+     "RM000000PXS002X",
+     "step",
+     "Step 1",
+     [
+      "10"
+     ]
+    ]
+   ]
+  },
+  "Oil pump relief plug": {
+   "torque": "49",
+   "source": "RM0010U RM000000PXS002X · RM000000PXQ002X · RM000001F9W000X",
+   "attachment": "Threaded plug retaining the relief valve spring in the engine oil pump.",
+   "points": [
+    [
+     "RM000000PXS002X",
+     "step",
+     "Step 2",
+     [
+      "49"
+     ]
+    ]
+   ]
+  },
+  "Oil strainer": {
+   "torque": "7.5",
+   "source": "RM0010U RM000000SJW002X",
+   "attachment": "2 bolts and 2 nuts, new gasket",
+   "points": [
+    [
+     "RM000000SJW002X",
+     "step",
+     "Step 2",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Outer rear view mirror": {
+   "torque": "4.4",
+   "source": "RM0010U RM00000190B001X · RM00000190C001X · RM00000190A001X · RM000001909002X · RM000001FGB000X",
+   "attachment": "Support the mirror. On this TPWS vehicle disconnect both connectors and remove three bolts. EM0011U RCM variant A uses motor terminals 6, 4 and 5. Confirm the variant before testing. The illustrated 16-cavity motor test in the inspection section uses a different pin arrangement.",
+   "points": [
+    [
+     "RM00000190A001X",
+     "step",
+     "Step 1",
+     [
+      "4.4"
+     ]
+    ]
+   ]
+  },
+  "Output speed sensor (SP2)": {
+   "torque": "5.4",
+   "source": "RM0010U RM0000013BV002X",
+   "attachment": "1 bolt, new O-ring",
+   "points": [
+    [
+     "RM0000013BV002X",
+     "step",
+     "Step 2",
+     [
+      "5.4"
+     ]
+    ]
+   ]
+  },
+  "Oxygen sensor, between catalyst bricks": {
+   "torque": "44 without SST, 40 with specified SST setup",
+   "source": "RM0010U RM0000017SF001X",
+   "attachment": "threads into converter between the two cores. SST 09224-00010 with 30 cm torque wrench",
+   "points": [
+    [
+     "RM0000017SF001X",
+     "step",
+     "Step 1",
+     [
+      "44",
+      "40"
+     ]
+    ],
+    [
+     "RM0000017SF001X",
+     "step",
+     "Step 2",
+     [
+      "44",
+      "40"
+     ]
+    ]
+   ]
+  },
+  "Parking brake bellcrank": {
+   "torque": "bracket 13, stopper locknut 5.4",
+   "source": "RM0010U RM0000018DZ000X · RM0000018E1000X",
+   "attachment": "Two bracket bolts and a separate adjuster with locknut. Replace disturbed C-washers.",
+   "points": [
+    [
+     "RM0000018DZ000X",
+     "drawing",
+     "Drawing 1 · bellcrank bracket and stopper",
+     [
+      "13",
+      "5.4"
+     ]
+    ],
+    [
+     "RM0000018E1000X",
+     "step",
+     "Step 2",
+     [
+      "5.4"
+     ]
+    ]
+   ]
+  },
+  "Parking brake cable bracket at fuel tank": {
+   "torque": "15",
+   "source": "RM0010U RM0000018Y9000X",
+   "attachment": "bolt to band",
+   "points": [
+    [
+     "RM0000018Y9000X",
+     "step",
+     "Step 5",
+     [
+      "15"
+     ]
+    ]
+   ]
+  },
+  "Parking brake cable, front": {
+   "torque": "5.4 for turnbuckle locknut",
+   "source": "RM0010U RM0000018E2000X",
+   "attachment": "Turnbuckle immediately ahead of the equalizer. Adjust after the shoes and bellcranks.",
+   "points": [
+    [
+     "RM0000018E2000X",
+     "step",
+     "Step 2",
+     [
+      "5.4"
+     ]
+    ]
+   ]
+  },
+  "Parking brake lever": {
+   "torque": "5.4 for turnbuckle locknut only",
+   "source": "RM0010U RM0000018E2000X",
+   "attachment": "Three mounting bolts. Adjust only after setting both shoe clearances.",
+   "points": [
+    [
+     "RM0000018E2000X",
+     "step",
+     "Step 2",
+     [
+      "5.4"
+     ]
+    ]
+   ]
+  },
+  "Parking lock pawl": {
+   "torque": "7.4",
+   "source": "RM0010U RM0000013F0002X",
+   "attachment": "3 bracket bolts",
+   "points": [
+    [
+     "RM0000013F0002X",
+     "step",
+     "Step 38",
+     [
+      "7.4"
+     ]
+    ]
+   ]
+  },
+  "Positive battery cable": {
+   "torque": "S2 nut 9.8",
+   "source": "RM0010U RM00000188I000X",
+   "attachment": "Starter S2 cable nut at terminal 30 only. The battery-post clamp and fusible-link stud are separate.",
+   "points": [
+    [
+     "RM00000188I000X",
+     "step",
+     "Step 1",
+     [
+      "9.8"
+     ]
+    ]
+   ]
+  },
+  "Power steering oil cooler": {
+   "torque": "7.5",
+   "source": "RM0010U RM000001BZB000X",
+   "attachment": "2 body bolts",
+   "points": [
+    [
+     "RM000001BZB000X",
+     "step",
+     "Step 3",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Power steering pressure hose": {
+   "torque": "pump bolt 50, gear bolt 42",
+   "source": "RM0010U RM0000018NW000X · RM0000018NY000X · RM000001F8X000X · RM0000018O2000X",
+   "attachment": "Fresh seals. Seat stopper against pump body before tightening. Step 2 and pump diagram specify 50 at pump. Summary lists 56. Verify the installed tube before assembly.",
+   "points": [
+    [
+     "RM0000018NW000X",
+     "step",
+     "Step 2",
+     [
+      "50"
+     ]
+    ],
+    [
+     "RM0000018O2000X",
+     "step",
+     "Step 5",
+     [
+      "42"
+     ]
+    ]
+   ]
+  },
+  "Power steering pressure port union": {
+   "torque": "69",
+   "source": "RM0010U RM0000018O1000X",
+   "attachment": "seat the spring and valve first, new lubricated O-ring",
+   "points": [
+    [
+     "RM0000018O1000X",
+     "step",
+     "Step 8",
+     [
+      "69"
+     ]
+    ]
+   ]
+  },
+  "Power steering pump": {
+   "torque": "17",
+   "source": "RM0010U RM0000018NY000X · RM0000018NW000X",
+   "attachment": "Three through-bolts. Remove with pulley. Check rotating torque separately.",
+   "points": [
+    [
+     "RM0000018NW000X",
+     "step",
+     "Step 1",
+     [
+      "17"
+     ]
+    ]
+   ]
+  },
+  "Power steering pump rear housing": {
+   "torque": "22",
+   "source": "RM0010U RM0000018O0000X · RM0000018O1000X · RM000001F8W000X",
+   "attachment": "Four bolts. Coat fresh gasket in steering fluid. For rotating torque the bench text gives 0.3 N·m maximum, the table 0.28 N·m. Confirm before judging the pump.",
+   "points": [
+    [
+     "RM0000018O1000X",
+     "step",
+     "Step 7",
+     [
+      "22"
+     ]
+    ]
+   ]
+  },
+  "Power steering suction port union": {
+   "torque": "12",
+   "source": "RM0010U RM0000018NY000X · RM0000018O1000X",
+   "attachment": "One bolt. Fit a fresh O-ring lubricated with power steering fluid.",
+   "points": [
+    [
+     "RM0000018O1000X",
+     "step",
+     "Step 9",
+     [
+      "12"
+     ]
+    ]
+   ]
+  },
+  "Power steering tube clamp": {
+   "torque": "18",
+   "source": "RM0010U RM0000018O2000X",
+   "attachment": "One clamp bolt holds the feed and return lines to the gear housing. Verify the separate return union specification before assembly.",
+   "points": [
+    [
+     "RM0000018O2000X",
+     "step",
+     "Step 3",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Radiator": {
+   "torque": "upper nuts 20, lower bolts 12",
+   "source": "RM0010U RM000000V2H003X",
+   "attachment": "Upper collar nuts and lower collar bolts, two of each. See steps 1 and 2 for the separate side plates and brackets.",
+   "points": [
+    [
+     "RM000000V2H003X",
+     "step",
+     "Step 1",
+     [
+      "20",
+      "12"
+     ]
+    ]
+   ]
+  },
+  "Radiator lower bracket": {
+   "torque": "20",
+   "source": "RM0010U RM000000V2H003X",
+   "attachment": "No.3 bracket to radiator side plate, 2 nuts per side",
+   "points": [
+    [
+     "RM000000V2H003X",
+     "step",
+     "Step 1(b)",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Radiator lower collar": {
+   "torque": "12",
+   "source": "RM0010U RM000000V2H003X",
+   "attachment": "Vertical bolt through lower mount, one per side",
+   "points": [
+    [
+     "RM000000V2H003X",
+     "step",
+     "Step 1(e)",
+     [
+      "12"
+     ]
+    ]
+   ]
+  },
+  "Radiator reserve tank": {
+   "torque": "8.0",
+   "source": "RM0010U RM000000V2H003X",
+   "attachment": "2 bolts and grommet",
+   "points": [
+    [
+     "RM000000V2H003X",
+     "step",
+     "Step 3",
+     [
+      "8"
+     ]
+    ]
+   ]
+  },
+  "Radiator side plate": {
+   "torque": "12.7",
+   "source": "RM0010U RM000000V2H003X",
+   "attachment": "Four bolts per side. Toyota calls these side supports. The welded body support is separate.",
+   "points": [
+    [
+     "RM000000V2H003X",
+     "step",
+     "Step 1(a)",
+     [
+      "12.7"
+     ]
+    ]
+   ]
+  },
+  "Radiator upper collar": {
+   "torque": "20",
+   "source": "RM0010U RM000000V2H003X",
+   "attachment": "Nut at the upper insulator, one per side",
+   "points": [
+    [
+     "RM000000V2H003X",
+     "step",
+     "Step 1(d)",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Radiator wire brackets": {
+   "torque": "5.0",
+   "source": "RM0010U RM000001BKZ000X",
+   "attachment": "Two bolts to the radiator. Disconnect the discharge line clamps first.",
+   "points": [
+    [
+     "RM000001BKZ000X",
+     "step",
+     "Step 2(g)",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Rear No.1 seat back": {
+   "torque": "left 41, right 37",
+   "source": "RM0010U RM000001FZ6000X · RM000001A8U001X · RM000001A8U000X",
+   "attachment": "Four bolts to the reclining adjusters per seat section. Verify side before tightening.",
+   "points": [
+    [
+     "RM000001A8U001X",
+     "step",
+     "Step 11",
+     [
+      "41"
+     ]
+    ],
+    [
+     "RM000001A8U000X",
+     "step",
+     "Step 6",
+     [
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Rear No.1 seat center belt": {
+   "torque": "reel nuts and guide bolts 42, detector screws 3.9",
+   "source": "RM0010U RM000001A8U001X · RM000001904001X · RM000001DGU000X · RM000001A8N000X",
+   "attachment": "Integrated in LH seatback. Use step 11 for recline detector alignment. Confirm locking upright and folded as directed.",
+   "points": [
+    [
+     "RM000001A8U001X",
+     "step",
+     "Step 15(a–b)",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM000001A8U001X",
+     "step",
+     "Step 11(a)",
+     [
+      "3.9"
+     ]
+    ]
+   ]
+  },
+  "Rear No.1 seat cushion": {
+   "torque": "adjusters left 41, right 37",
+   "source": "RM0010U RM000001FZ6000X · RM000001A8N000X · RM000001A8S000X · RM000001A8U001X · RM000001A8U000X",
+   "attachment": "Two fasteners per reclining adjuster at the cushion frame. Hinge-to-floor bolts have their own specification.",
+   "points": [
+    [
+     "RM000001A8U001X",
+     "step",
+     "Step 18",
+     [
+      "41"
+     ]
+    ],
+    [
+     "RM000001A8U001X",
+     "step",
+     "Step 19",
+     [
+      "41"
+     ]
+    ],
+    [
+     "RM000001A8U000X",
+     "step",
+     "Step 17",
+     [
+      "37"
+     ]
+    ],
+    [
+     "RM000001A8U000X",
+     "step",
+     "Step 18",
+     [
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Rear No.1 seat hinge": {
+   "torque": "37",
+   "source": "RM0010U RM0000018Y5000X",
+   "attachment": "4 bolts per seat section, two each side",
+   "points": [
+    [
+     "RM0000018Y5000X",
+     "drawing",
+     "Drawing 1 · second-row hinge to floor",
+     [
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Rear No.1 seat inner belt": {
+   "torque": "left section only 42",
+   "source": "RM0010U RM000001A8U001X · RM000001904001X · RM000001FDL000X",
+   "attachment": "Second-row left section, buckle and anchor at seat lock. Verify the separate right-section bolt before service.",
+   "points": [
+    [
+     "RM000001A8U001X",
+     "step",
+     "Step 10(b)",
+     [
+      "42"
+     ]
+    ]
+   ],
+   "note": "Left section only. The right buckle uses a different installation and has a source conflict."
+  },
+  "Rear No.1 seat outer belt": {
+   "torque": "each 42",
+   "source": "RM0010U RM000001905001X · RM000001FDL000X · RM0000018ZZ002X · RM00000195D001X",
+   "attachment": "Second-row outboard belt. Check the reel, shoulder and floor anchors and the shoulder height adjuster. Verify locking after assembly.",
+   "points": [
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · second row retractor",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · second row shoulder adjuster",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · second row shoulder anchor",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · second row floor anchor",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM00000195D001X",
+     "step",
+     "Step 12",
+     [
+      "42"
+     ]
+    ]
+   ]
+  },
+  "Rear No.2 lap belt": {
+   "torque": "42",
+   "source": "RM0010U RM000001904001X · RM000001FDL000X · RM000001BSF000X",
+   "attachment": "Shared anchorage. One retaining nut at each third-row inner and center belt assembly.",
+   "points": [
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · third-row left inboard belt",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · third-row right inboard belt",
+     [
+      "42"
+     ]
+    ]
+   ]
+  },
+  "Rear No.2 seat back": {
+   "torque": "41",
+   "source": "RM0010U RM000001BSF000X · RM000001BSE000X · RM000001FZ6000X",
+   "attachment": "Four bolts at the seatback reclining adjusters per third-row section.",
+   "points": [
+    [
+     "RM000001BSF000X",
+     "step",
+     "Step 4",
+     [
+      "41"
+     ]
+    ]
+   ]
+  },
+  "Rear No.2 seat cushion": {
+   "torque": "reclining adjuster bolts 41",
+   "source": "RM0010U RM000001BSF000X · RM000001BSE000X · RM000001FZ6000X",
+   "attachment": "Two bolts per reclining adjuster at the cushion frame. The leg adjuster uses separate A and B values.",
+   "points": [
+    [
+     "RM000001BSF000X",
+     "step",
+     "Step 18",
+     [
+      "41"
+     ]
+    ],
+    [
+     "RM000001BSF000X",
+     "step",
+     "Step 19",
+     [
+      "41"
+     ]
+    ]
+   ]
+  },
+  "Rear No.2 seat inner belt": {
+   "torque": "42",
+   "source": "RM0010U RM000001904001X · RM000001FDL000X · RM000001BSF000X",
+   "attachment": "Shared anchorage. One retaining nut at each third-row inner and center belt assembly.",
+   "points": [
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · third-row left inboard belt",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · third-row right inboard belt",
+     [
+      "42"
+     ]
+    ]
+   ]
+  },
+  "Rear No.2 seat leg": {
+   "torque": "A 18, B 37",
+   "source": "RM0010U RM000001BSF000X · RM000001BSE000X · RM000001FZ6000X",
+   "attachment": "See step 10 illustration. Two bolts A and two B at the leg adjuster. The three adjacent nuts have no setting here.",
+   "points": [
+    [
+     "RM000001BSF000X",
+     "step",
+     "Step 10",
+     [
+      "18",
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Rear No.2 seat outer belt": {
+   "torque": "retractor, shoulder and floor anchors 42",
+   "source": "RM0010U RM000001905001X · RM000001FDL000X · RM0000018ZZ002X · RM00000195D001X",
+   "attachment": "Third-row outboard belt. Check locking after installation.",
+   "points": [
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · third row retractor",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · third row shoulder anchor",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM000001FDL000X",
+     "table",
+     "Table · third row floor anchor",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM00000195D001X",
+     "step",
+     "Step 13",
+     [
+      "42"
+     ]
+    ]
+   ]
+  },
+  "Rear No.2 seat outer leg": {
+   "torque": "A 18, B 37",
+   "source": "RM0010U RM000001BSF000X · RM000001BSE000X · RM000001FZ6000X",
+   "attachment": "See step 10 illustration. Two bolts A and two B at the leg adjuster. The three adjacent nuts have no setting here.",
+   "points": [
+    [
+     "RM000001BSF000X",
+     "step",
+     "Step 10",
+     [
+      "18",
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Rear No.2 seat reclining adjuster": {
+   "torque": "reclining adjuster bolts 41",
+   "source": "RM0010U RM000001BSF000X · RM000001BSE000X · RM000001FZ6000X",
+   "attachment": "Two bolts per reclining adjuster at the cushion frame. The leg adjuster uses separate A and B values.",
+   "points": [
+    [
+     "RM000001BSF000X",
+     "step",
+     "Step 18",
+     [
+      "41"
+     ]
+    ],
+    [
+     "RM000001BSF000X",
+     "step",
+     "Step 19",
+     [
+      "41"
+     ]
+    ]
+   ]
+  },
+  "Rear No.2 timing belt plate": {
+   "torque": "7.5",
+   "source": "RM0010U RM000000SMR003X",
+   "attachment": "2 bolts per side on the smaller plate. It comes off before the main rear plate.",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 11",
+     [
+      "7.5"
+     ]
+    ],
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 15",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Rear airbag sensor (if equipped)": {
+   "torque": "17.5",
+   "source": "RM0010U RM000001BHB001X",
+   "attachment": "2 bolts",
+   "points": [
+    [
+     "RM000001BHB001X",
+     "step",
+     "Step 1",
+     [
+      "17.5"
+     ]
+    ]
+   ]
+  },
+  "Rear axle brake tube": {
+   "torque": "15 direct, 14 with SST 09023-00101",
+   "source": "RM0010U RM0000018S4000X · RM0000018S3000X",
+   "attachment": "Brake line flare at the rear caliper hose bracket only. The adapter setting is specific to the illustrated tool.",
+   "points": [
+    [
+     "RM0000018S4000X",
+     "step",
+     "Step 2",
+     [
+      "15",
+      "14"
+     ]
+    ]
+   ]
+  },
+  "Rear axle brake tube L": {
+   "torque": "15 without SST, 14 with SST 09023-00101",
+   "source": "RM0010U RM0000018S4000X",
+   "attachment": "Brake line at the rear caliper hose bracket. Adapter setting only for the specified tool.",
+   "points": [
+    [
+     "RM0000018S4000X",
+     "step",
+     "Step 2",
+     [
+      "15",
+      "14"
+     ]
+    ]
+   ]
+  },
+  "Rear axle brake tube R": {
+   "torque": "15 without SST, 14 with SST 09023-00101",
+   "source": "RM0010U RM0000018S4000X",
+   "attachment": "Brake line at the rear caliper hose bracket. Adapter setting only for the specified tool.",
+   "points": [
+    [
+     "RM0000018S4000X",
+     "step",
+     "Step 2",
+     [
+      "15",
+      "14"
+     ]
+    ]
+   ]
+  },
+  "Rear axle hub": {
+   "torque": "123",
+   "source": "RM0010U RM0000018S4000X",
+   "attachment": "4 bearing case nuts at the axle housing. Use a new O-ring.",
+   "points": [
+    [
+     "RM0000018S4000X",
+     "step",
+     "Step 5",
+     [
+      "123"
+     ]
+    ]
+   ]
+  },
+  "Rear axle shaft": {
+   "torque": "123",
+   "source": "RM0010U RM0000018S4000X",
+   "attachment": "4 nuts hold the complete shaft and bearing case to the housing.",
+   "points": [
+    [
+     "RM0000018S4000X",
+     "step",
+     "Step 5",
+     [
+      "123"
+     ]
+    ]
+   ]
+  },
+  "Rear brake backing plate": {
+   "torque": "axle shaft assembly nuts 123",
+   "source": "RM0010U RM0000018S4000X · RM0000018S5000X · RM0000018S6000X",
+   "attachment": "Pressed onto the bearing case with four serrated studs. Axle shaft service is required.",
+   "points": [
+    [
+     "RM0000018S4000X",
+     "step",
+     "Step 5",
+     [
+      "123"
+     ]
+    ]
+   ]
+  },
+  "Rear brake bleeder plug": {
+   "torque": "11",
+   "source": "RM0010U RM0000018DF000X · RM0000018DO000X · RM0000018DQ000X · RM0000018DR000X",
+   "attachment": "Brake line bleed screw. Seat temporarily during caliper assembly. After bleeding, torque the screw and refit the cap.",
+   "points": [
+    [
+     "RM0000018DF000X",
+     "step",
+     "Step 4(e)",
+     [
+      "11"
+     ]
+    ]
+   ]
+  },
+  "Rear brake caliper": {
+   "torque": "bolts 26, bleeder 11",
+   "source": "RM0010U RM0000018DM000X · RM0000018DF000X",
+   "attachment": "Hold each slide while tightening the two mounting bolts. Bleed screw has its own torque.",
+   "points": [
+    [
+     "RM0000018DM000X",
+     "step",
+     "Step 5",
+     [
+      "26"
+     ]
+    ],
+    [
+     "RM0000018DF000X",
+     "step",
+     "Step 4",
+     [
+      "11"
+     ]
+    ]
+   ]
+  },
+  "Rear bumper cover": {
+   "torque": "side bolts 19, lower bolts 20",
+   "source": "RM0010U RM0000018W8000X · RM0000018W9000X · RM000001FUG000X",
+   "attachment": "Four side bolts at the extension brackets, then four lower bolts. Locate each group in installation step 1. Rear lamp nuts and receiver hardware are separate.",
+   "points": [
+    [
+     "RM0000018W8000X",
+     "step",
+     "Step 1",
+     [
+      "19",
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Rear bumper reinforcement": {
+   "torque": "20",
+   "source": "RM0010U RM0000018WC000X · RM0000018W9000X · RM000001FUG000X",
+   "attachment": "Two bolts at the reinforcement inside the cover. The step reinforcement and extension brackets use separate hardware.",
+   "points": [
+    [
+     "RM0000018WC000X",
+     "step",
+     "Step 6",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Rear caliper hose": {
+   "torque": "30 at caliper",
+   "source": "RM0010U RM0000018DM000X",
+   "attachment": "Union bolt with two new gaskets. Seat lock in caliper.",
+   "points": [
+    [
+     "RM0000018DM000X",
+     "step",
+     "Step 6",
+     [
+      "30"
+     ]
+    ]
+   ]
+  },
+  "Rear caliper sliding pins": {
+   "torque": "26 for each bolt",
+   "source": "RM0010U RM0000018DM000X",
+   "attachment": "Counterhold sliding pins for the two caliper bolts",
+   "points": [
+    [
+     "RM0000018DM000X",
+     "step",
+     "Step 5",
+     [
+      "26"
+     ]
+    ]
+   ]
+  },
+  "Rear caliper torque plate": {
+   "torque": "103",
+   "source": "RM0010U RM0000018DM000X · RM0000018DZ000X",
+   "attachment": "Two mounting bolts with washers at the backing plate",
+   "points": [
+    [
+     "RM0000018DM000X",
+     "step",
+     "Step 1",
+     [
+      "103"
+     ]
+    ]
+   ]
+  },
+  "Rear cooler floor tubes": {
+   "torque": "liquid 14, suction 32",
+   "source": "RM0010U RM0000018PU000X",
+   "attachment": "Internal union nuts inside rear unit. Hold the mating fitting with a second wrench. Two new lubricated O-rings.",
+   "points": [
+    [
+     "RM0000018PU000X",
+     "step",
+     "Step 5",
+     [
+      "14",
+      "32"
+     ]
+    ]
+   ]
+  },
+  "Rear cooler tube plate": {
+   "torque": "10",
+   "source": "RM0010U RM0000018PT000X",
+   "attachment": "At the floor below the rear unit. Slide the plate off both pipes after recovery. Lubricate and install new O-rings.",
+   "points": [
+    [
+     "RM0000018PT000X",
+     "step",
+     "Step 3",
+     [
+      "10"
+     ]
+    ]
+   ]
+  },
+  "Rear differential carrier": {
+   "torque": "72",
+   "source": "RM0010U RM000001ACW000X",
+   "attachment": "10 nuts to axle housing, new gasket",
+   "points": [
+    [
+     "RM000001ACW000X",
+     "step",
+     "Step 8",
+     [
+      "72"
+     ]
+    ]
+   ]
+  },
+  "Rear differential drain plug": {
+   "torque": "49",
+   "source": "RM0010U RM000001EH2000X",
+   "attachment": "New gasket",
+   "points": [
+    [
+     "RM000001EH2000X",
+     "table",
+     "Table · rear drain plug",
+     [
+      "49"
+     ]
+    ]
+   ]
+  },
+  "Rear differential filler plug": {
+   "torque": "49",
+   "source": "RM0010U RM000001EH2000X",
+   "attachment": "New gasket",
+   "points": [
+    [
+     "RM000001EH2000X",
+     "table",
+     "Table · rear filler plug",
+     [
+      "49"
+     ]
+    ]
+   ]
+  },
+  "Rear differential ring gear and case": {
+   "torque": "ring 137, case 47",
+   "source": "RM0010U RM000001ACY000X",
+   "attachment": "12 ring bolts, 8 case bolts. Follow heating, cooling and 1360K thread locking instructions.",
+   "points": [
+    [
+     "RM000001ACY000X",
+     "step",
+     "Step 4",
+     [
+      "137"
+     ]
+    ],
+    [
+     "RM000001ACY000X",
+     "step",
+     "Step 2",
+     [
+      "47"
+     ]
+    ]
+   ]
+  },
+  "Rear door check": {
+   "torque": "door nuts 5.0, body bolt 27",
+   "source": "RM0010U RM0000018PG000X · RM000001F8Y000X",
+   "attachment": "Arm with sliding check mechanism. Support the door and control its travel while the check is disconnected.",
+   "points": [
+    [
+     "RM000001F8Y000X",
+     "table",
+     "Table · rear door check at door",
+     [
+      "5"
+     ]
+    ],
+    [
+     "RM000001F8Y000X",
+     "table",
+     "Table · rear door check at body",
+     [
+      "27"
+     ]
+    ]
+   ]
+  },
+  "Rear door check bracket": {
+   "torque": "body bolt 27",
+   "source": "RM0010U RM0000018PG000X · RM000001F8Y000X",
+   "attachment": "Pivot attachment at body pillar. Keep the door supported. The two smaller nuts at the door are separate.",
+   "points": [
+    [
+     "RM000001F8Y000X",
+     "table",
+     "Table · rear door check at body",
+     [
+      "27"
+     ]
+    ]
+   ]
+  },
+  "Rear door check guide": {
+   "torque": "door nuts 5.0",
+   "source": "RM0010U RM0000018PG000X · RM000001F8Y000X",
+   "attachment": "Two flange nuts secure the sliding guide to the door. Inspect the panel around the studs for cracks. The single pillar bolt is separate.",
+   "points": [
+    [
+     "RM000001F8Y000X",
+     "table",
+     "Table · rear door check at door",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Rear door hinge leaf, lower": {
+   "torque": "door 26",
+   "source": "RM0010U RM0000018PF000X · RM0000018PG000X · RM000001F8Y000X",
+   "attachment": "Two door-side hinge bolts. Support and align the door and verify the latch. The body attachment has a separate setting.",
+   "points": [
+    [
+     "RM0000018PF000X",
+     "step",
+     "Step 1",
+     [
+      "26"
+     ]
+    ]
+   ]
+  },
+  "Rear door hinge leaf, upper": {
+   "torque": "door 26",
+   "source": "RM0010U RM0000018PF000X · RM0000018PG000X · RM000001F8Y000X",
+   "attachment": "Two door-side hinge bolts. Support and align the door and verify the latch. The body attachment has a separate setting.",
+   "points": [
+    [
+     "RM0000018PF000X",
+     "step",
+     "Step 1",
+     [
+      "26"
+     ]
+    ]
+   ]
+  },
+  "Rear door hinge, lower": {
+   "torque": "body 23",
+   "source": "RM0010U RM0000018PF000X · RM0000018PG000X · RM000001F8Y000X",
+   "attachment": "Two bolts on the body side. Support and align the door. Use the separate door-side specification for the leaf.",
+   "points": [
+    [
+     "RM0000018PF000X",
+     "step",
+     "Step 1",
+     [
+      "23"
+     ]
+    ]
+   ]
+  },
+  "Rear door hinge, upper": {
+   "torque": "body 23",
+   "source": "RM0010U RM0000018PF000X · RM0000018PG000X · RM000001F8Y000X",
+   "attachment": "Two nuts on the body side. Support and align the door. Use the separate door-side specification for the leaf.",
+   "points": [
+    [
+     "RM0000018PF000X",
+     "step",
+     "Step 1",
+     [
+      "23"
+     ]
+    ]
+   ]
+  },
+  "Rear door lock": {
+   "torque": "5.0",
+   "source": "RM0010U RM0000018PH000X · RM0000018PG000X · RM0000018PI000X · RM0000018UO000X",
+   "attachment": "The cable support has a separate screw. Release that screw, the connector and the outside handle link. Torque applies to the three T30 screws only. Follow the precoated fastener instructions with Toyota or ThreeBond 1324. Use MP grease on sliding and rotating parts.",
+   "points": [
+    [
+     "RM0000018PH000X",
+     "step",
+     "Step 16",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Rear door lock striker": {
+   "torque": "11",
+   "source": "RM0010U RM0000018PF000X · RM000001F8Y000X · RM0000018UT000X",
+   "attachment": "Check door fit and linkages first. Adjust the striker and secure both screws. Verify the latch.",
+   "points": [
+    [
+     "RM0000018PF000X",
+     "step",
+     "Step 2",
+     [
+      "11"
+     ]
+    ]
+   ]
+  },
+  "Rear door outside handle": {
+   "torque": "5.0",
+   "source": "RM0010U RM0000018PH000X · RM0000018PG000X · RM0000018PI000X",
+   "attachment": "Two bolts at the outer handle.",
+   "points": [
+    [
+     "RM0000018PH000X",
+     "step",
+     "Step 17",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Rear door window regulator": {
+   "torque": "8.0",
+   "source": "RM0010U RM0000018PH000X · RM0000018PG000X · RM0000018PI000X · RM000001F8Y000X",
+   "attachment": "One A and 3 B mounting bolts. Support the glass and control spring load. Apply MP grease to the mechanism and keep the spring dry.",
+   "points": [
+    [
+     "RM0000018PH000X",
+     "step",
+     "Step 15",
+     [
+      "8"
+     ]
+    ]
+   ]
+  },
+  "Rear expansion valve with magnetic valve": {
+   "torque": "5.4",
+   "source": "RM0010U RM0000018PU000X",
+   "attachment": "Two bolts securing the valve. Four new lubricated O-rings.",
+   "points": [
+    [
+     "RM0000018PU000X",
+     "step",
+     "Step 7",
+     [
+      "5.4"
+     ]
+    ]
+   ]
+  },
+  "Rear follow spring": {
+   "torque": "28",
+   "source": "RM0010U RM000001BI2000X · RM000001BI0000X",
+   "attachment": "Follow spring bolt at the frame. Support the axle and follow the AHC procedure.",
+   "points": [
+    [
+     "RM000001BI2000X",
+     "step",
+     "Step 8",
+     [
+      "28"
+     ]
+    ]
+   ]
+  },
+  "Rear hub nuts": {
+   "torque": "131",
+   "source": "RM0010U RM000001EH6000X · RM000001BI2000X",
+   "attachment": "Five wheel nuts per wheel, clean and dry. Tighten in a star pattern with a torque wrench.",
+   "points": [
+    [
+     "RM000001BI2000X",
+     "step",
+     "Step 2",
+     [
+      "131"
+     ]
+    ]
+   ]
+  },
+  "Rear lateral control rod": {
+   "torque": "frame nut 150, axle bolt 149",
+   "source": "RM0010U RM000001AEK000X · RM000001AEL000X · RM000001EH4000X",
+   "attachment": "The plate marks the frame nut and axle bolt for replacement. Torque with suspension settled.",
+   "points": [
+    [
+     "RM000001AEL000X",
+     "step",
+     "Step 2",
+     [
+      "150",
+      "149"
+     ]
+    ]
+   ]
+  },
+  "Rear lower control arm": {
+   "torque": "both 150",
+   "source": "RM0010U RM000001AER000X · RM000001AEQ000X",
+   "attachment": "Two new nuts at frame and axle. Torque after the suspension settles.",
+   "points": [
+    [
+     "RM000001AER000X",
+     "step",
+     "Step 3",
+     [
+      "150"
+     ]
+    ]
+   ]
+  },
+  "Rear oil seal retainer": {
+   "torque": "8.0",
+   "source": "RM0010U RM000000SMJ003X · RM000000SMI004X",
+   "attachment": "Seven bolts at engine reassembly step 13(d). New O-ring. On dry faces follow the illustrated 1207B bead, 3–4.5 mm. Assemble within three minutes and wait at least an hour before starting.",
+   "points": [
+    [
+     "RM000000SMJ003X",
+     "step",
+     "Step 13(d)",
+     [
+      "8.0"
+     ]
+    ]
+   ]
+  },
+  "Rear propeller shaft": {
+   "torque": "106",
+   "source": "RM0010U RM000001EQF000X",
+   "attachment": "4 flange nuts at each end. Leave the center nut alone.",
+   "points": [
+    [
+     "RM000001EQF000X",
+     "table",
+     "Table · rear shaft at transfer",
+     [
+      "106"
+     ]
+    ],
+    [
+     "RM000001EQF000X",
+     "table",
+     "Table · rear shaft at axle",
+     [
+      "106"
+     ]
+    ]
+   ]
+  },
+  "Rear propeller shaft flange yoke, front": {
+   "torque": "106",
+   "source": "RM0010U RM000001EQF000X",
+   "attachment": "4 flange nuts. Leave the center nut alone.",
+   "points": [
+    [
+     "RM000001EQF000X",
+     "table",
+     "Table · rear shaft at transfer",
+     [
+      "106"
+     ]
+    ]
+   ]
+  },
+  "Rear propeller shaft flange yoke, rear": {
+   "torque": "106",
+   "source": "RM0010U RM000001EQF000X",
+   "attachment": "4 flange nuts. Leave the center nut alone.",
+   "points": [
+    [
+     "RM000001EQF000X",
+     "table",
+     "Table · rear shaft at axle",
+     [
+      "106"
+     ]
+    ]
+   ]
+  },
+  "Rear reflex reflector": {
+   "torque": "4.9",
+   "source": "RM0010U RM0000018WC000X · RM0000018W9000X",
+   "attachment": "One nut each side securing the reflector to the cover.",
+   "points": [
+    [
+     "RM0000018WC000X",
+     "step",
+     "Step 4",
+     [
+      "4.9"
+     ]
+    ],
+    [
+     "RM0000018WC000X",
+     "step",
+     "Step 5",
+     [
+      "4.9"
+     ]
+    ]
+   ]
+  },
+  "Rear shock absorber": {
+   "torque": "top 68, bottom 98",
+   "source": "RM0010U RM000001AEH000X · RM000001AEI000X · RM000001AEE000X",
+   "attachment": "New upper nut and new lower bolt. Tighten lower bolt only after suspension has stabilized.",
+   "points": [
+    [
+     "RM000001AEI000X",
+     "step",
+     "Step 4",
+     [
+      "68",
+      "98"
+     ]
+    ]
+   ]
+  },
+  "Rear shock lower bolt": {
+   "torque": "98",
+   "source": "RM0010U RM000001AEI000X",
+   "attachment": "New bolt and washer on the axle mounting pin. Final tightening after stabilizing the suspension.",
+   "points": [
+    [
+     "RM000001AEI000X",
+     "step",
+     "Step 4",
+     [
+      "98"
+     ]
+    ]
+   ]
+  },
+  "Rear shock top nut": {
+   "torque": "68",
+   "source": "RM0010U RM000001AEH000X · RM000001AEI000X · RM000001AEE000X",
+   "attachment": "Fit a new nut. Hold the cushion and support the shock.",
+   "points": [
+    [
+     "RM000001AEI000X",
+     "step",
+     "Step 4",
+     [
+      "68"
+     ]
+    ]
+   ]
+  },
+  "Rear speed sensor": {
+   "torque": "sensor 8.0, clamp bolt 13",
+   "source": "RM0010U RM000001B2E000X",
+   "attachment": "Sensor bolt, harness clips and upper control bracket clamp bolt",
+   "points": [
+    [
+     "RM000001B2E000X",
+     "step",
+     "Step 1",
+     [
+      "8",
+      "13"
+     ]
+    ]
+   ]
+  },
+  "Rear stabilizer bar": {
+   "torque": "brackets 18",
+   "source": "RM0010U RM000001AEU000X · RM000001EH4000X",
+   "attachment": "Two clamps to axle, two bolts each. Link hardware has separate settings.",
+   "points": [
+    [
+     "RM000001AEU000X",
+     "step",
+     "Step 4",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Rear stabilizer bar bracket": {
+   "torque": "18",
+   "source": "RM0010U RM000001AEU000X · RM000001AET000X",
+   "attachment": "Two bolts per rear bar bushing bracket, four total.",
+   "points": [
+    [
+     "RM000001AEU000X",
+     "step",
+     "Step 4",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Rear stabilizer link": {
+   "torque": "upper 15, lower 26",
+   "source": "RM0010U RM000001AET000X · RM000001AEU000X · RM000001EH4000X",
+   "attachment": "Upper cushion and retainer stack and lower pivot through the bar. Fit new nuts as specified.",
+   "points": [
+    [
+     "RM000001AEU000X",
+     "step",
+     "Step 5",
+     [
+      "15",
+      "26"
+     ]
+    ],
+    [
+     "RM000001EH4000X",
+     "table",
+     "Table · rear link at bracket",
+     [
+      "15"
+     ]
+    ],
+    [
+     "RM000001EH4000X",
+     "table",
+     "Table · rear link at bar",
+     [
+      "26"
+     ]
+    ]
+   ]
+  },
+  "Rear stabilizer link bracket": {
+   "torque": "18",
+   "source": "RM0010U RM000001AET000X · RM000001AEU000X",
+   "attachment": "Rear link support on the body, two bolts each side.",
+   "points": [
+    [
+     "RM000001AEU000X",
+     "step",
+     "Step 3",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Rear timing belt plate": {
+   "torque": "bolt 7.5",
+   "source": "RM0010U RM000000SMR003X RM000000SMU003X",
+   "attachment": "1 bolt per side on the main stamping. See component drawing 8 for the separate RH stud. Keep the LH pickup stud with the sensor.",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 10",
+     [
+      "7.5"
+     ]
+    ],
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 14",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Rear tire pressure valve and transmitter": {
+   "torque": "4.0",
+   "source": "RM0010U RM000001BJ8000X",
+   "attachment": "valve stem nut, recheck after inflation",
+   "points": [
+    [
+     "RM000001BJ8000X",
+     "step",
+     "Step 4",
+     [
+      "4"
+     ]
+    ]
+   ]
+  },
+  "Rear upper control arm": {
+   "torque": "both 150",
+   "source": "RM0010U RM000001AEO000X · RM000001AEN000X",
+   "attachment": "Two new nuts at frame and axle. Torque after the suspension settles.",
+   "points": [
+    [
+     "RM000001AEO000X",
+     "step",
+     "Step 4",
+     [
+      "150"
+     ]
+    ]
+   ]
+  },
+  "Rear upper control arm heat insulator": {
+   "torque": "18",
+   "source": "RM0010U RM000001AEO000X",
+   "attachment": "One bolt to RH upper arm frame bracket",
+   "points": [
+    [
+     "RM000001AEO000X",
+     "step",
+     "Step 4",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Rear wiper": {
+   "torque": "5.4",
+   "source": "RM0010U RM000001A04000X",
+   "attachment": "1 arm nut",
+   "points": [
+    [
+     "RM000001A04000X",
+     "step",
+     "Step 7",
+     [
+      "5.4"
+     ]
+    ]
+   ]
+  },
+  "Rear wiper motor and link": {
+   "torque": "5.4",
+   "source": "RM0010U RM000001A04000X",
+   "attachment": "5 bolts",
+   "points": [
+    [
+     "RM000001A04000X",
+     "step",
+     "Step 1",
+     [
+      "5.4"
+     ]
+    ]
+   ]
+  },
+  "Roof rack mounting bolts": {
+   "torque": "18",
+   "source": "RM0010U RM000001B6U000X · RM000001FUG000X",
+   "attachment": "Factory carrier to roof only. On the illustrated rail, fit two bolts at each end and one through the center foot. Check cushions and seal.",
+   "points": [
+    [
+     "RM000001FUG000X",
+     "table",
+     "Table · roof carrier at body",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Roof rack side rail": {
+   "torque": "carrier to body 18",
+   "source": "RM0010U RM000001B6U000X · RM000001FUG000X",
+   "attachment": "Factory three-foot rail. Two front bolts, one center and two rear on each side. Preserve cushions and the center seal.",
+   "points": [
+    [
+     "RM000001FUG000X",
+     "table",
+     "Table · roof carrier at body",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Seat belt shoulder adjuster": {
+   "torque": "each 42",
+   "source": "RM0010U RM000001CM3000X · RM000001CM4000X · RM000001CM2000X",
+   "attachment": "Adjustable anchor behind upper center garnish. Two body bolts. Isolate SRS. Inspect belt and lock operation when complete.",
+   "points": [
+    [
+     "RM000001CM4000X",
+     "step",
+     "Step 42",
+     [
+      "42"
+     ]
+    ],
+    [
+     "RM000001CM4000X",
+     "step",
+     "Step 43",
+     [
+      "42"
+     ]
+    ]
+   ]
+  },
+  "Seat position sensor": {
+   "torque": "8.0",
+   "source": "RM0010U RM000001CDI001X",
+   "attachment": "1 new bolt",
+   "points": [
+    [
+     "RM000001CDI001X",
+     "step",
+     "Step 1",
+     [
+      "8"
+     ]
+    ]
+   ]
+  },
+  "Shift lever": {
+   "torque": "bolts 8.3, nut 13",
+   "source": "RM0010U RM0000018Z6000X",
+   "attachment": "6 bolts to body, swivel nut in N",
+   "points": [
+    [
+     "RM0000018Z6000X",
+     "step",
+     "Step 1",
+     [
+      "8.3"
+     ]
+    ],
+    [
+     "RM0000018Z6000X",
+     "step",
+     "Step 2",
+     [
+      "13"
+     ]
+    ]
+   ]
+  },
+  "Side airbag sensor (if equipped)": {
+   "torque": "20",
+   "source": "RM0010U RM000001BH7001X",
+   "attachment": "2 bolts",
+   "points": [
+    [
+     "RM000001BH7001X",
+     "step",
+     "Step 1",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Side step": {
+   "torque": "body bolts 18, body nuts 12, step bolts 5.0",
+   "source": "RM0010U RM000001B6T000X",
+   "attachment": "Full-cover type, plate 2. Four brackets per side. Identify body bolts, body nuts and step bolts before tightening.",
+   "points": [
+    [
+     "RM000001B6T000X",
+     "drawing",
+     "Drawing 1 and 2 · body side and step side fasteners",
+     [
+      "18",
+      "12",
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Skid control ECU": {
+   "torque": "5.0",
+   "source": "RM0010U RM0000019ZA000X",
+   "attachment": "Two nuts",
+   "points": [
+    [
+     "RM0000019ZA000X",
+     "step",
+     "Step 3",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Solenoid lock plate, SL1 and SLT": {
+   "torque": "6.4",
+   "source": "RM0010U RM0000013FH003X",
+   "attachment": "2 pins and 1 bolt",
+   "points": [
+    [
+     "RM0000013FH003X",
+     "step",
+     "Step 4(b)",
+     [
+      "6.4"
+     ]
+    ]
+   ]
+  },
+  "Solenoid lock plate, SL2 and SLU": {
+   "torque": "6.4",
+   "source": "RM0010U RM0000013FH003X",
+   "attachment": "2 pins and 1 bolt",
+   "points": [
+    [
+     "RM0000013FH003X",
+     "step",
+     "Step 6(b)",
+     [
+      "6.4"
+     ]
+    ]
+   ]
+  },
+  "Spare tire pressure valve and transmitter": {
+   "torque": "4.0",
+   "source": "RM0010U RM000001BJ8000X",
+   "attachment": "valve stem nut, recheck after inflation",
+   "points": [
+    [
+     "RM000001BJ8000X",
+     "step",
+     "Step 4",
+     [
+      "4"
+     ]
+    ]
+   ]
+  },
+  "Spark plugs": {
+   "torque": "17.5",
+   "source": "RM0010U RM0000017P7001X",
+   "attachment": "dry threads, 16 mm socket",
+   "points": [
+    [
+     "RM0000017P7001X",
+     "step",
+     "Step 1(d)",
+     [
+      "17.5"
+     ]
+    ]
+   ]
+  },
+  "Starter drive housing": {
+   "torque": "9.3",
+   "source": "RM0010U RM0000018AU000X",
+   "attachment": "2 screws to magnetic switch and new O-ring",
+   "points": [
+    [
+     "RM0000018AU000X",
+     "step",
+     "Step 1(f)",
+     [
+      "9.3"
+     ]
+    ]
+   ]
+  },
+  "Starter end cover": {
+   "torque": "screws 3.8, through-bolts 9.3",
+   "source": "RM0010U RM0000018AU000X",
+   "attachment": "2 screws with new O-rings. Through-bolts separate",
+   "points": [
+    [
+     "RM0000018AU000X",
+     "step",
+     "Step 3",
+     [
+      "3.8"
+     ]
+    ],
+    [
+     "RM0000018AU000X",
+     "step",
+     "Step 4",
+     [
+      "9.3"
+     ]
+    ]
+   ]
+  },
+  "Starter magnetic switch": {
+   "torque": "30 nut 9.8, C nut 5.9",
+   "source": "RM0010U RM000001EYP000X",
+   "attachment": "battery stud 30 and separate motor strap C",
+   "points": [
+    [
+     "RM000001EYP000X",
+     "table",
+     "Table · starter terminal 30",
+     [
+      "9.8"
+     ]
+    ],
+    [
+     "RM000001EYP000X",
+     "table",
+     "Table · starter terminal C",
+     [
+      "5.9"
+     ]
+    ]
+   ]
+  },
+  "Starter motor": {
+   "torque": "bolts 39, cable nut 9.8",
+   "source": "RM0010U RM00000188I000X",
+   "attachment": "2 mounting bolts. Battery cable at terminal 30",
+   "points": [
+    [
+     "RM00000188I000X",
+     "step",
+     "Step 1",
+     [
+      "39",
+      "9.8"
+     ]
+    ]
+   ]
+  },
+  "Steering column": {
+   "torque": "25",
+   "source": "RM0010U RM0000018NJ004X",
+   "attachment": "Four retaining nuts. Follow SRS precautions.",
+   "points": [
+    [
+     "RM0000018NJ004X",
+     "step",
+     "Step 4",
+     [
+      "25"
+     ]
+    ]
+   ]
+  },
+  "Steering column hole cover": {
+   "torque": "13",
+   "source": "RM0010U RM000001BYC002X · RM0000018NJ004X",
+   "attachment": "Four bolts",
+   "points": [
+    [
+     "RM0000018NJ004X",
+     "step",
+     "Step 5",
+     [
+      "13"
+     ]
+    ]
+   ]
+  },
+  "Steering control valve": {
+   "torque": "24.5",
+   "source": "RM0010U RM0000018O7000X",
+   "attachment": "Bearing guide nut with SST 09631-20060 and a new lubricated O-ring.",
+   "points": [
+    [
+     "RM0000018O7000X",
+     "step",
+     "Step 6",
+     [
+      "24.5"
+     ]
+    ]
+   ]
+  },
+  "Steering control valve housing": {
+   "torque": "18",
+   "source": "RM0010U RM0000018O7000X",
+   "attachment": "Two bolts. Align matchmarks and renew lubricated O-ring.",
+   "points": [
+    [
+     "RM0000018O7000X",
+     "step",
+     "Step 7",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Steering gear": {
+   "torque": "gear mounts 120, tube clamp 18",
+   "source": "RM0010U RM0000018O4000X · RM0000018O2000X",
+   "attachment": "Two new bolt, nut and washer sets. Tube clamp separately.",
+   "points": [
+    [
+     "RM0000018O2000X",
+     "step",
+     "Step 1",
+     [
+      "120"
+     ]
+    ],
+    [
+     "RM0000018O2000X",
+     "step",
+     "Step 3",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Steering gear bolts": {
+   "torque": "120",
+   "source": "RM0010U RM0000018O4000X · RM0000018O2000X",
+   "attachment": "Replace both mounting bolts, nuts and washers.",
+   "points": [
+    [
+     "RM0000018O2000X",
+     "step",
+     "Step 1",
+     [
+      "120"
+     ]
+    ]
+   ]
+  },
+  "Steering intermediate shaft": {
+   "torque": "34 each",
+   "source": "RM0010U RM0000018NM004X · RM0000018NJ004X",
+   "attachment": "No.2 shaft. Bolts C at yoke, B at valve, then A at yoke in Toyota’s illustration.",
+   "points": [
+    [
+     "RM0000018NJ004X",
+     "step",
+     "Step 7",
+     [
+      "34"
+     ]
+    ]
+   ]
+  },
+  "Steering knuckle": {
+   "torque": "upper 110, lower 159",
+   "source": "RM0010U RM0000018RX000X · RM0000018RH000X",
+   "attachment": "Ball-joint nuts with new cotter pins. Confirm joint seating before tightening.",
+   "points": [
+    [
+     "RM0000018RX000X",
+     "step",
+     "Step 1",
+     [
+      "110",
+      "159"
+     ]
+    ]
+   ]
+  },
+  "Steering knuckle arm": {
+   "torque": "147",
+   "source": "RM0010U RM0000018RX000X · RM0000018RH000X",
+   "attachment": "Clean both bolts and holes, apply Toyota or ThreeBond 1324 as specified.",
+   "points": [
+    [
+     "RM0000018RH000X",
+     "step",
+     "Step 5",
+     [
+      "147"
+     ]
+    ]
+   ]
+  },
+  "Steering main shaft": {
+   "torque": "34",
+   "source": "RM0010U RM000001BYF002X",
+   "attachment": "Upper intermediate shaft pinch bolt at the main shaft. Retain matchmarks.",
+   "points": [
+    [
+     "RM000001BYF002X",
+     "step",
+     "Step 20",
+     [
+      "34"
+     ]
+    ]
+   ]
+  },
+  "Steering rack end": {
+   "torque": "132 direct, 99 with specified SST setup",
+   "source": "RM0010U RM0000018O4000X · RM0000018O7000X",
+   "attachment": "Counterhold rack. Align and stake a new claw washer. Step 12 pairs 380 mm with an incorrect inch conversion. Confirm tool length and orientation before using SST 09922-10010.",
+   "points": [
+    [
+     "RM0000018O4000X",
+     "drawing",
+     "Drawing 3 · rack end and claw washer",
+     [
+      "132",
+      "99"
+     ]
+    ],
+    [
+     "RM0000018O7000X",
+     "step",
+     "Step 12",
+     [
+      "99"
+     ]
+    ]
+   ]
+  },
+  "Steering shaft lower joint": {
+   "torque": "34",
+   "source": "RM0010U RM0000018NM004X · RM0000018NJ004X",
+   "attachment": "No.2 intermediate shaft to valve shaft, pinch bolt B. Align marks.",
+   "points": [
+    [
+     "RM0000018NJ004X",
+     "step",
+     "Step 7",
+     [
+      "34"
+     ]
+    ]
+   ]
+  },
+  "Steering sliding yoke": {
+   "torque": "34 each",
+   "source": "RM0010U RM0000018NJ004X",
+   "attachment": "Pinch bolts C and A in Toyota’s No.2 shaft illustration.",
+   "points": [
+    [
+     "RM0000018NJ004X",
+     "step",
+     "Step 7",
+     [
+      "34"
+     ]
+    ]
+   ]
+  },
+  "Steering telescopic motor": {
+   "torque": "9.0",
+   "source": "RM0010U RM000001BYF002X · RM000001BYC002X · RM000001F82000X",
+   "attachment": "Two bolts. Reassembly step 12 and component sheet 4 list 9.0, summary 8.8. Both show 78 in·lbf.",
+   "points": [
+    [
+     "RM000001BYF002X",
+     "step",
+     "Step 12",
+     [
+      "9"
+     ]
+    ]
+   ]
+  },
+  "Steering tilt motor": {
+   "torque": "20",
+   "source": "RM0010U RM000001BYF002X · RM000001BYC002X",
+   "attachment": "Fit new support bushes and E-rings. Two tilt steering bolts.",
+   "points": [
+    [
+     "RM000001BYF002X",
+     "step",
+     "Step 14",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Steering turn pressure tubes": {
+   "torque": "24.5 direct, 23 with specified SST setup",
+   "source": "RM0010U RM0000018O4000X · RM0000018O7000X",
+   "attachment": "Two crossover tubes. Four unions, new seals. SST 09023-38201 parallel to a 300 mm wrench for the reduced value.",
+   "points": [
+    [
+     "RM0000018O4000X",
+     "drawing",
+     "Drawing 2 · tube union callouts, separate from the valve bearing nut",
+     [
+      "24.5",
+      "23"
+     ]
+    ],
+    [
+     "RM0000018O7000X",
+     "step",
+     "Step 14",
+     [
+      "23"
+     ]
+    ]
+   ],
+   "note": "Direct value from the drawing. Step 6 covers the control valve, not the tube unions."
+  },
+  "Steering upper intermediate shaft": {
+   "torque": "34",
+   "source": "RM0010U RM000001BYF002X",
+   "attachment": "Upper intermediate shaft pinch bolt at the main shaft. Retain matchmarks.",
+   "points": [
+    [
+     "RM000001BYF002X",
+     "step",
+     "Step 20",
+     [
+      "34"
+     ]
+    ]
+   ]
+  },
+  "Steering wheel": {
+   "torque": "50",
+   "source": "RM0010U RM0000018NJ004X · RM0000018O2000X",
+   "attachment": "Set nut with wheel and shaft marks aligned and spiral cable centered. Follow SRS precautions.",
+   "points": [
+    [
+     "RM0000018NJ004X",
+     "step",
+     "Step 19",
+     [
+      "50"
+     ]
+    ],
+    [
+     "RM0000018O2000X",
+     "step",
+     "Step 17",
+     [
+      "50"
+     ]
+    ]
+   ]
+  },
+  "Steering wheel nut": {
+   "torque": "50",
+   "source": "RM0010U RM0000018NJ004X · RM0000018O2000X",
+   "attachment": "Set nut with wheel and shaft marks aligned and spiral cable centered. Follow SRS precautions.",
+   "points": [
+    [
+     "RM0000018NJ004X",
+     "step",
+     "Step 19",
+     [
+      "50"
+     ]
+    ],
+    [
+     "RM0000018O2000X",
+     "step",
+     "Step 17",
+     [
+      "50"
+     ]
+    ]
+   ]
+  },
+  "Steering wheel pad (airbag)": {
+   "torque": "8.8",
+   "source": "RM0010U RM000001BGJ001X · RM000001BGG001X",
+   "attachment": "Two captive T30 screws. Use SRS procedures before any work on the pad.",
+   "points": [
+    [
+     "RM000001BGG001X",
+     "step",
+     "Step 1",
+     [
+      "8.8"
+     ]
+    ]
+   ]
+  },
+  "Steering wheel pad screw": {
+   "torque": "8.8",
+   "source": "RM0010U RM000001BGJ001X · RM000001BGG001X",
+   "attachment": "Two captive T30 screws. Use SRS procedures before any work on the pad.",
+   "points": [
+    [
+     "RM000001BGG001X",
+     "step",
+     "Step 1",
+     [
+      "8.8"
+     ]
+    ]
+   ]
+  },
+  "Tail gate hinge": {
+   "torque": "at body 28, at gate 31",
+   "source": "RM0010U RM000001BLG000X",
+   "attachment": "bolts",
+   "points": [
+    [
+     "RM000001BLG000X",
+     "drawing",
+     "Drawing 4 · tailgate hinges",
+     [
+      "28",
+      "31"
+     ]
+    ]
+   ]
+  },
+  "Tail gate key cylinder": {
+   "torque": "5.0",
+   "source": "RM0010U RM000001BLH000X",
+   "attachment": "2 bolts",
+   "points": [
+    [
+     "RM000001BLH000X",
+     "step",
+     "Step 22",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Tail gate lock": {
+   "torque": "5.0",
+   "source": "RM0010U RM000001BLH000X",
+   "attachment": "3 Torx screws",
+   "points": [
+    [
+     "RM000001BLH000X",
+     "step",
+     "Step 23",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Tail gate lock control": {
+   "torque": "5.0",
+   "source": "RM0010U RM000001BLH000X",
+   "attachment": "2 screws",
+   "points": [
+    [
+     "RM000001BLH000X",
+     "step",
+     "Step 20",
+     [
+      "5"
+     ]
+    ]
+   ]
+  },
+  "Tail gate stay": {
+   "torque": "18.5",
+   "source": "RM0010U RM000001BLH000X",
+   "attachment": "2 Torx screws",
+   "points": [
+    [
+     "RM000001BLH000X",
+     "step",
+     "Step 25",
+     [
+      "18.5"
+     ]
+    ]
+   ]
+  },
+  "Throttle body": {
+   "torque": "14",
+   "source": "RM0010U RM0000017FZ001X",
+   "attachment": "3 bolts and 1 nut, new gasket",
+   "points": [
+    [
+     "RM0000017FZ001X",
+     "step",
+     "Step 1",
+     [
+      "14"
+     ]
+    ]
+   ]
+  },
+  "Tie rod end": {
+   "torque": "castle nut 122, locknut 55",
+   "source": "RM0010U RM0000018RX000X · RM000001ADP000X · RM0000018O4000X · RM0000018O2000X",
+   "attachment": "Castle nut at knuckle arm. Advance up to 60° to align new cotter pin. Locknut after toe adjustment.",
+   "points": [
+    [
+     "RM0000018RX000X",
+     "step",
+     "Step 2",
+     [
+      "122"
+     ]
+    ],
+    [
+     "RM000001ADP000X",
+     "step",
+     "Step 6",
+     [
+      "55"
+     ]
+    ],
+    [
+     "RM0000018O2000X",
+     "step",
+     "Step 2",
+     [
+      "55"
+     ]
+    ]
+   ]
+  },
+  "Timing belt cover No.1": {
+   "torque": "7.5",
+   "source": "RM0010U RM000000SLB004X",
+   "attachment": "4 bolts",
+   "points": [
+    [
+     "RM000000SLB004X",
+     "step",
+     "Step 3",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Timing belt cover No.2": {
+   "torque": "16",
+   "source": "RM0010U RM000000SLB004X",
+   "attachment": "2 bolts, 106 mm",
+   "points": [
+    [
+     "RM000000SLB004X",
+     "step",
+     "Step 7",
+     [
+      "16"
+     ]
+    ]
+   ]
+  },
+  "Timing belt cover No.3": {
+   "torque": "7.5",
+   "source": "RM0010U RM000000SLB004X",
+   "attachment": "LH 4 bolts, RH cap nut and 3 bolts. Fit gaskets",
+   "points": [
+    [
+     "RM000000SLB004X",
+     "step",
+     "Step 9",
+     [
+      "7.5"
+     ]
+    ],
+    [
+     "RM000000SLB004X",
+     "step",
+     "Step 11",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Timing belt idler No.1": {
+   "torque": "34.5",
+   "source": "RM0010U RM000000SMJ003X",
+   "attachment": "10 mm hex pivot bolt and plate washer. Adhesive 1344 on 2–3 threads. Check bracket travel.",
+   "points": [
+    [
+     "RM000000SMJ003X",
+     "step",
+     "Step 24",
+     [
+      "34.5"
+     ]
+    ]
+   ]
+  },
+  "Timing belt idler No.2": {
+   "torque": "34.5",
+   "source": "RM0010U RM000000SMJ003X",
+   "attachment": "Idler bolt. Check for smooth rotation.",
+   "points": [
+    [
+     "RM000000SMJ003X",
+     "step",
+     "Step 23",
+     [
+      "34.5"
+     ]
+    ]
+   ]
+  },
+  "Timing belt tensioner": {
+   "torque": "26",
+   "source": "RM0010U RM000000SLB004X",
+   "attachment": "2 bolts, tighten evenly",
+   "points": [
+    [
+     "RM000000SLB004X",
+     "step",
+     "Step 1",
+     [
+      "26"
+     ]
+    ]
+   ]
+  },
+  "Torque converter": {
+   "torque": "48",
+   "source": "RM0010U RM0000018ZB000X · RM000000W6T003X · RM0000013F2002X",
+   "attachment": "Six bolts to the drive plate. Identify the single first bolt before fitting. A750F step 10(a) calls it green, engine step 29(b) black. The catalog lists both finishes for 90119-09026. Stop if its identity is uncertain.",
+   "points": [
+    [
+     "RM0000018ZB000X",
+     "step",
+     "Step 10(a)",
+     [
+      "48"
+     ]
+    ],
+    [
+     "RM000000W6T003X",
+     "step",
+     "Step 29(b)",
+     [
+      "48"
+     ]
+    ]
+   ]
+  },
+  "Torque converter setting bolts": {
+   "torque": "48",
+   "source": "RM0010U RM0000018ZB000X · RM000000W6T003X · RM0000013F2002X",
+   "attachment": "Six bolts to the drive plate. Identify the single first bolt before fitting. A750F step 10(a) calls it green, engine step 29(b) black. The catalog lists both finishes for 90119-09026. Stop if its identity is uncertain.",
+   "points": [
+    [
+     "RM0000018ZB000X",
+     "step",
+     "Step 10(a)",
+     [
+      "48"
+     ]
+    ],
+    [
+     "RM000000W6T003X",
+     "step",
+     "Step 29(b)",
+     [
+      "48"
+     ]
+    ]
+   ]
+  },
+  "Torsion bar torque arm": {
+   "torque": "225",
+   "source": "RM0010U RM000001ADX000X · RM000001ADY000X",
+   "attachment": "Front torque arm hardware, one bolt and two nuts. The height adjuster is a separate setting.",
+   "points": [
+    [
+     "RM000001ADX000X",
+     "step",
+     "Step 1",
+     [
+      "225"
+     ]
+    ]
+   ]
+  },
+  "Torsion bar torque arm bolt": {
+   "torque": "nuts 225",
+   "source": "RM0010U RM000001ADZ000X · RM000001ADX000X",
+   "attachment": "Unload and remove the torsion bar before the two nuts and long bolt. Tighten at the nuts.",
+   "points": [
+    [
+     "RM000001ADX000X",
+     "step",
+     "Step 1(a)",
+     [
+      "225"
+     ]
+    ]
+   ]
+  },
+  "Torsion bar torque arm nuts": {
+   "torque": "225",
+   "source": "RM0010U RM000001ADX000X · RM000001EH4000X",
+   "attachment": "Install the long bolt, torque arm and both nuts. The short bolt stays in the lower arm. Tighten both nuts.",
+   "points": [
+    [
+     "RM000001ADX000X",
+     "step",
+     "Step 1(a)",
+     [
+      "225"
+     ]
+    ]
+   ]
+  },
+  "Transfer L position switch": {
+   "torque": "37",
+   "source": "RM0010U RM0000018CZ000X",
+   "attachment": "new gasket",
+   "points": [
+    [
+     "RM0000018CZ000X",
+     "step",
+     "Step 21",
+     [
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Transfer case (HF2A)": {
+   "torque": "69",
+   "source": "RM0010U RM0000018CW000X",
+   "attachment": "6 bolts to adapter",
+   "points": [
+    [
+     "RM0000018CW000X",
+     "step",
+     "Step 15",
+     [
+      "69"
+     ]
+    ]
+   ]
+  },
+  "Transfer case cover": {
+   "torque": "37",
+   "source": "RM0010U RM0000018CZ000X",
+   "attachment": "5 bolts, specified sealer",
+   "points": [
+    [
+     "RM0000018CZ000X",
+     "step",
+     "Step 13",
+     [
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Transfer case protector": {
+   "torque": "HF2A 28",
+   "source": "RM0010U RM0000018CW000X · RM000001EZC000X · RM0000018ZB000X",
+   "attachment": "Three bolts to crossmember. HF2A gives 28 N·m and the transmission article 29. Both print 21 ft·lbf.",
+   "points": [
+    [
+     "RM0000018CW000X",
+     "step",
+     "Step 3",
+     [
+      "28"
+     ]
+    ]
+   ],
+   "note": "The transmission drawing gives 29 N·m. Both chapters print 21 ft·lbf. Verify the joint on the truck."
+  },
+  "Transfer drain plug": {
+   "torque": "37",
+   "source": "RM0010U RM000001EZC000X",
+   "attachment": "case plug, replace gasket",
+   "points": [
+    [
+     "RM000001EZC000X",
+     "table",
+     "Table · transfer case plug",
+     [
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Transfer filler plug": {
+   "torque": "37",
+   "source": "RM0010U RM0000018HG000X",
+   "attachment": "new gasket",
+   "points": [
+    [
+     "RM0000018HG000X",
+     "step",
+     "Step 1",
+     [
+      "37"
+     ]
+    ],
+    [
+     "RM0000018HG000X",
+     "step",
+     "Step 2",
+     [
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Transfer front extension housing": {
+   "torque": "37",
+   "source": "RM0010U RM0000018CZ000X",
+   "attachment": "6 bolts",
+   "points": [
+    [
+     "RM0000018CZ000X",
+     "step",
+     "Step 20",
+     [
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Transfer front output shaft": {
+   "torque": "flange nuts 80",
+   "source": "RM0010U RM0000018QQ000X · RM000001EQF000X",
+   "attachment": "Four nuts securing front propeller shaft at transfer, with washers. Align matchmarks. No central fastener setting here.",
+   "points": [
+    [
+     "RM0000018QQ000X",
+     "step",
+     "Step 1",
+     [
+      "80"
+     ]
+    ],
+    [
+     "RM000001EQF000X",
+     "table",
+     "Table · front shaft at transfer",
+     [
+      "80"
+     ]
+    ]
+   ]
+  },
+  "Transfer ground cable": {
+   "torque": "transfer side only 20",
+   "source": "RM0010U RM0000018ZC000X",
+   "attachment": "One eyelet bolt on the transfer. The body-side attachment is not illustrated.",
+   "points": [
+    [
+     "RM0000018ZC000X",
+     "drawing",
+     "Drawing 3 · ground at transfer",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Transfer neutral position switch": {
+   "torque": "37",
+   "source": "RM0010U RM0000018CZ000X",
+   "attachment": "new gasket",
+   "points": [
+    [
+     "RM0000018CZ000X",
+     "step",
+     "Step 21",
+     [
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Transfer oil pump cover": {
+   "torque": "4.9",
+   "source": "RM0010U RM0000018DC000X · RM0000018DD000X · RM0000018WU000X · RM0000018DE000X",
+   "attachment": "3 T30 screws. With the extension on the bench, remove the pump drive shaft and screws. Use the separate pair of removal holes as illustrated. Check body, tip and side clearances to the factory limits. Oil the rotors and align their marks. Align the housing oil hole with the end of the cover groove. Fit the drive shaft last. Cover, rotors and shaft are grouped in the model.",
+   "points": [
+    [
+     "RM0000018DE000X",
+     "step",
+     "Step 10",
+     [
+      "4.9"
+     ]
+    ]
+   ]
+  },
+  "Transfer oil pump plate": {
+   "torque": "4.9",
+   "source": "RM0010U RM0000018DC000X · RM0000018DD000X · RM0000018DE000X",
+   "attachment": "3 bolts at the larger annular plate around the output shaft. Follow Rear Extension Housing reassembly through the bearing, snap rings, seals and speedometer drive gear before fitting this plate. The nearby rotor cover uses three separate screws.",
+   "points": [
+    [
+     "RM0000018DE000X",
+     "step",
+     "Step 6",
+     [
+      "4.9"
+     ]
+    ]
+   ]
+  },
+  "Transfer oil pump relief plug": {
+   "torque": "29",
+   "source": "RM0010U RM0000018DC000X · RM0000018DD000X · RM0000018DE000X",
+   "attachment": "Hex socket on the rear extension. Control the spring when removing the plug. Recover the spring, ball and seat. On reassembly oil the ball, install seat, ball and spring in that order, and seal the screw plug threads with Toyota or Three Bond 1344. Distinguish this plug from the shift detent and oil service plugs.",
+   "points": [
+    [
+     "RM0000018DE000X",
+     "step",
+     "Step 7",
+     [
+      "29"
+     ]
+    ]
+   ]
+  },
+  "Transfer oil strainer": {
+   "torque": "4.9",
+   "source": "RM0010U RM0000018CX000X · RM0000018CY000X · RM0000018CZ000X",
+   "attachment": "2 bolts to the rear case below the output bore. This is the HF2A transfer strainer. Use the transfer case assembly illustration to identify it.",
+   "points": [
+    [
+     "RM0000018CZ000X",
+     "step",
+     "Step 14",
+     [
+      "4.9"
+     ]
+    ]
+   ]
+  },
+  "Transfer rear extension housing": {
+   "torque": "37",
+   "source": "RM0010U RM0000018CX000X · RM0000018CZ000X",
+   "attachment": "9 bolts. On the bench select the rear idler and output taper bearing shims by the two separate Toyota measurements before applying Toyota or Three Bond 1281 seal packing. Follow Transfer Assembly steps 15–17. The exploded view only illustrates access.",
+   "points": [
+    [
+     "RM0000018CZ000X",
+     "step",
+     "Step 17",
+     [
+      "37"
+     ]
+    ]
+   ]
+  },
+  "Transfer rear output flange": {
+   "torque": "flange nuts 106",
+   "source": "RM0010U RM000001AMC000X · RM000001EQF000X",
+   "attachment": "Four nuts securing rear propeller shaft at transfer, with washers. Align matchmarks. No central fastener setting here.",
+   "points": [
+    [
+     "RM000001AMC000X",
+     "step",
+     "Step 1",
+     [
+      "106"
+     ]
+    ],
+    [
+     "RM000001EQF000X",
+     "table",
+     "Table · rear shaft at transfer",
+     [
+      "106"
+     ]
+    ]
+   ]
+  },
+  "Transfer shift lever": {
+   "torque": "19",
+   "source": "RM0010U RM0000018CR000X",
+   "attachment": "4 retainer bolts, new gaskets",
+   "points": [
+    [
+     "RM0000018CR000X",
+     "drawing",
+     "Drawing 1 · retainer and harness bracket",
+     [
+      "19"
+     ]
+    ]
+   ]
+  },
+  "Transmission breather tube": {
+   "torque": "5.4",
+   "source": "RM0010U RM0000013F0002X",
+   "attachment": "3 bolts, new O-ring",
+   "points": [
+    [
+     "RM0000013F0002X",
+     "step",
+     "Step 54",
+     [
+      "5.4"
+     ]
+    ]
+   ]
+  },
+  "Transmission control shaft lever": {
+   "torque": "16",
+   "source": "RM0010U RM0000013F0002X",
+   "attachment": "LH shaft nut and washer",
+   "points": [
+    [
+     "RM0000013F0002X",
+     "step",
+     "Step 58",
+     [
+      "16"
+     ]
+    ]
+   ]
+  },
+  "Transmission crossmember": {
+   "torque": "bolts 50, nuts 74",
+   "source": "RM0010U RM0000018ZB000X · RM0000018CW000X · RM000000W6T003X",
+   "attachment": "Support the transmission first. Eight frame bolts and two mount nuts per A750F and HF2A articles. Engine page lists four nuts. Check installed hardware.",
+   "points": [
+    [
+     "RM0000018ZB000X",
+     "step",
+     "Step 7",
+     [
+      "50",
+      "74"
+     ]
+    ],
+    [
+     "RM0000018CW000X",
+     "step",
+     "Step 9",
+     [
+      "50",
+      "74"
+     ]
+    ]
+   ]
+  },
+  "Transmission drain plug": {
+   "torque": "20",
+   "source": "RM0010U RM0000013F0002X",
+   "attachment": "new gasket",
+   "points": [
+    [
+     "RM0000013F0002X",
+     "step",
+     "Step 50",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Transmission mount": {
+   "torque": "59",
+   "source": "RM0010U RM0000018ZB000X",
+   "attachment": "4 insulator bolts",
+   "points": [
+    [
+     "RM0000018ZB000X",
+     "step",
+     "Step 6",
+     [
+      "59"
+     ]
+    ]
+   ]
+  },
+  "Transmission oil cooler": {
+   "torque": "body 12, bracket and stay 4.9",
+   "source": "RM0010U RM000001BZB000X",
+   "attachment": "4 body bolts, 8 bracket and stay bolts",
+   "points": [
+    [
+     "RM000001BZB000X",
+     "step",
+     "Step 2",
+     [
+      "12",
+      "4.9"
+     ]
+    ]
+   ]
+  },
+  "Transmission oil cooler pipe bracket": {
+   "torque": "4.9",
+   "source": "RM0010U RM000001BZB000X",
+   "attachment": "2 bolts, 2 hose clips each side",
+   "points": [
+    [
+     "RM000001BZB000X",
+     "step",
+     "Step 1",
+     [
+      "4.9"
+     ]
+    ]
+   ]
+  },
+  "Transmission oil cooler pipe, from the cooler": {
+   "torque": "34 without SST, 31 with specified SST",
+   "source": "RM0010U RM0000018ZB000X",
+   "attachment": "One tube nut on the elbow at the transmission. Assembly installation step 9(c). The reduced setting applies only to SST 09023-12701 in the illustrated arrangement.",
+   "points": [
+    [
+     "RM0000018ZB000X",
+     "step",
+     "Step 9(c)",
+     [
+      "34",
+      "31"
+     ]
+    ]
+   ]
+  },
+  "Transmission oil cooler pipe, to the cooler": {
+   "torque": "34 without SST, 31 with specified SST",
+   "source": "RM0010U RM0000018ZB000X",
+   "attachment": "One tube nut on the elbow at the transmission. Assembly installation step 9(c). The reduced setting applies only to SST 09023-12701 in the illustrated arrangement.",
+   "points": [
+    [
+     "RM0000018ZB000X",
+     "step",
+     "Step 9(c)",
+     [
+      "34",
+      "31"
+     ]
+    ]
+   ]
+  },
+  "Transmission oil cooler tube clamp": {
+   "torque": "12",
+   "source": "RM0010U RM0000018ZB000X",
+   "attachment": "One clamp bolt at the two rigid tubes. Start the tube nuts by hand first. Assembly installation step 9(b).",
+   "points": [
+    [
+     "RM0000018ZB000X",
+     "step",
+     "Step 9(b)",
+     [
+      "12"
+     ]
+    ]
+   ]
+  },
+  "Transmission oil cooler tube unions": {
+   "torque": "29",
+   "source": "RM0010U RM0000013F0002X",
+   "attachment": "Two elbows at the case. Only if an elbow is removed, fit a new O-ring coated with ATF. Unit reassembly step 56. Separate from the tube nuts.",
+   "points": [
+    [
+     "RM0000013F0002X",
+     "step",
+     "Step 56(b)",
+     [
+      "29"
+     ]
+    ]
+   ]
+  },
+  "Transmission oil pan": {
+   "torque": "4.4",
+   "source": "RM0010U RM0000013CK003X",
+   "attachment": "20 bolts, new gasket",
+   "points": [
+    [
+     "RM0000013CK003X",
+     "step",
+     "Step 4",
+     [
+      "4.4"
+     ]
+    ]
+   ]
+  },
+  "Transmission oil pump": {
+   "torque": "21",
+   "source": "RM0010U RM0000013F0002X · RM0000013FA005X",
+   "attachment": "Ten pump-to-case bolts only, unit reassembly step 32(e). Fit the No. 1 thrust race and a new outer O-ring coated with ATF. Hold the input shaft and seat gently to protect the rings.",
+   "points": [
+    [
+     "RM0000013F0002X",
+     "step",
+     "Step 32(e)",
+     [
+      "21"
+     ]
+    ]
+   ]
+  },
+  "Transmission oil strainer": {
+   "torque": "10",
+   "source": "RM0010U RM0000013CK003X",
+   "attachment": "4 bolts, new O-ring",
+   "points": [
+    [
+     "RM0000013CK003X",
+     "step",
+     "Step 3",
+     [
+      "10"
+     ]
+    ]
+   ]
+  },
+  "Transmission overflow plug": {
+   "torque": "20",
+   "source": "RM0010U RM0000013CL002X",
+   "attachment": "overflow plug with new gasket",
+   "points": [
+    [
+     "RM0000013CL002X",
+     "drawing",
+     "Drawing 1 · pan plugs and two new gaskets",
+     [
+      "20"
+     ]
+    ]
+   ]
+  },
+  "Transmission pump stator shaft": {
+   "torque": "12",
+   "source": "RM0010U RM0000013FA005X · RM0000013F8004X",
+   "attachment": "Fourteen bolts to the pump body. Front pump reassembly step 6(b). New inner O-ring at step 5.",
+   "points": [
+    [
+     "RM0000013FA005X",
+     "step",
+     "Step 6(b)",
+     [
+      "12"
+     ]
+    ]
+   ]
+  },
+  "Transmission shift control rod": {
+   "torque": "13",
+   "source": "RM0010U RM0000018Z6000X",
+   "attachment": "nut at floor shift lever",
+   "points": [
+    [
+     "RM0000018Z6000X",
+     "step",
+     "Step 2(b)",
+     [
+      "13"
+     ]
+    ]
+   ]
+  },
+  "Transmission solenoid S1": {
+   "torque": "6.4",
+   "source": "RM0010U RM0000013FH003X",
+   "attachment": "1 bolt",
+   "points": [
+    [
+     "RM0000013FH003X",
+     "step",
+     "Step 2",
+     [
+      "6.4"
+     ]
+    ]
+   ]
+  },
+  "Transmission solenoid S2": {
+   "torque": "10",
+   "source": "RM0010U RM0000013FH003X",
+   "attachment": "1 bolt",
+   "points": [
+    [
+     "RM0000013FH003X",
+     "step",
+     "Step 1",
+     [
+      "10"
+     ]
+    ]
+   ]
+  },
+  "Transmission solenoid SR": {
+   "torque": "6.4",
+   "source": "RM0010U RM0000013FH003X",
+   "attachment": "2 bolts",
+   "points": [
+    [
+     "RM0000013FH003X",
+     "step",
+     "Step 7",
+     [
+      "6.4"
+     ]
+    ]
+   ]
+  },
+  "Transmission solenoid plug (E1)": {
+   "torque": "5.4",
+   "source": "RM0010U RM0000013BZ003X",
+   "attachment": "transmission wire retaining bolt, new O-ring",
+   "points": [
+    [
+     "RM0000013BZ003X",
+     "step",
+     "Step 1",
+     [
+      "5.4"
+     ]
+    ]
+   ]
+  },
+  "Transmission valve body": {
+   "torque": "11",
+   "source": "RM0010U RM0000013CK003X",
+   "attachment": "19 bolts in specific positions, 3 new drum seals",
+   "points": [
+    [
+     "RM0000013CK003X",
+     "step",
+     "Step 1",
+     [
+      "11"
+     ]
+    ]
+   ]
+  },
+  "Upper back door striker": {
+   "torque": "11.5",
+   "source": "RM0010U RM000001BLG000X",
+   "attachment": "2 bolts",
+   "points": [
+    [
+     "RM000001BLG000X",
+     "drawing",
+     "Drawing 3 · upper lock striker",
+     [
+      "11.5"
+     ]
+    ]
+   ]
+  },
+  "V-bank cover": {
+   "torque": "7.5",
+   "source": "RM0010U RM0000017FJ001X",
+   "attachment": "2 front bolts and 2 rear cap nuts to the brackets",
+   "points": [
+    [
+     "RM0000017FJ001X",
+     "step",
+     "Step 4(a)",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "V-bank cover bracket No.1": {
+   "torque": "7.5",
+   "source": "RM0010U RM0000019V4000X",
+   "attachment": "1 bracket bolt to the intake manifold",
+   "points": [
+    [
+     "RM0000019V4000X",
+     "table",
+     "Table · V-bank cover bracket and intake manifold",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "V-bank cover bracket No.2": {
+   "torque": "7.5",
+   "source": "RM0010U RM0000019V4000X",
+   "attachment": "1 bracket bolt to the intake manifold",
+   "points": [
+    [
+     "RM0000019V4000X",
+     "table",
+     "Table · V-bank cover bracket and intake manifold",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "V-bank cover bracket No.3": {
+   "torque": "7.5",
+   "source": "RM0010U RM0000019V4000X",
+   "attachment": "1 bracket bolt to the intake manifold",
+   "points": [
+    [
+     "RM0000019V4000X",
+     "table",
+     "Table · V-bank cover bracket and intake manifold",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "V-bank cover bracket No.4": {
+   "torque": "7.5",
+   "source": "RM0010U RM0000019V4000X",
+   "attachment": "1 bracket bolt to the intake manifold",
+   "points": [
+    [
+     "RM0000019V4000X",
+     "table",
+     "Table · V-bank cover bracket and intake manifold",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "VVT sensor": {
+   "torque": "7.5",
+   "source": "RM0010U RM0000018H6000X",
+   "attachment": "1 bolt per bank",
+   "points": [
+    [
+     "RM0000018H6000X",
+     "step",
+     "Step 1",
+     [
+      "7.5"
+     ]
+    ],
+    [
+     "RM0000018H6000X",
+     "step",
+     "Step 2",
+     [
+      "7.5"
+     ]
+    ]
+   ]
+  },
+  "Ventilation valve": {
+   "torque": "27",
+   "source": "RM0010U RM0000017SB001X",
+   "attachment": "1324 on 2 or 3 threads. Then clock the port clockwise per step 1",
+   "points": [
+    [
+     "RM0000017SB001X",
+     "step",
+     "Step 1",
+     [
+      "27"
+     ]
+    ]
+   ]
+  },
+  "Water bypass joint, front": {
+   "torque": "18",
+   "source": "RM0010U RM000000SMR003X",
+   "attachment": "4 nuts, tighten alternately. Fit two new gaskets and reconnect the coolant sensor.",
+   "points": [
+    [
+     "RM000000SMR003X",
+     "step",
+     "Step 28",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Water bypass joint, rear": {
+   "torque": "18",
+   "source": "RM0010U RM00000188I000X",
+   "attachment": "4 nuts to heads, alternate, 2 new gaskets",
+   "points": [
+    [
+     "RM00000188I000X",
+     "step",
+     "Step 4",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Water bypass pipe": {
+   "torque": "18",
+   "source": "RM0010U RM00000188I000X",
+   "attachment": "1 nut and wire clamp. New lubricated O-ring",
+   "points": [
+    [
+     "RM00000188I000X",
+     "step",
+     "Step 5",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Water inlet": {
+   "torque": "19",
+   "source": "RM0010U RM000000V29003X · RM000000V2A003X",
+   "attachment": "3 nuts over the thermostat and new gasket.",
+   "points": [
+    [
+     "RM000000V29003X",
+     "step",
+     "Step 2",
+     [
+      "19"
+     ]
+    ]
+   ]
+  },
+  "Water inlet housing": {
+   "torque": "18",
+   "source": "RM0010U RM000000V25003X · RM000000V27003X",
+   "attachment": "Tighten alternately. Bolt A is 76 mm and B is 22 mm. Check their positions in installation step 2(f).",
+   "points": [
+    [
+     "RM000000V25003X",
+     "step",
+     "Step 2",
+     [
+      "18"
+     ]
+    ]
+   ]
+  },
+  "Water pump": {
+   "torque": "bolts 21, stud bolts and nut 18",
+   "source": "RM0010U RM000000V25003X · RM000000V27003X",
+   "attachment": "5 bolts (35 mm), 2 stud bolts and 1 nut. Tighten in several passes. Use SI values on components plate 5. The alternate units at installation step 1 conflict with that plate.",
+   "points": [
+    [
+     "RM000000V25003X",
+     "step",
+     "Step 1",
+     [
+      "21",
+      "18"
+     ]
+    ]
+   ],
+   "note": "Use SI units from the pump drawing. The alternate units in installation conflict."
+  },
+  "Windshield wiper link": {
+   "torque": "5.4",
+   "source": "RM0010U RM0000019ZZ000X · RM000001A02000X",
+   "attachment": "Six bolts. Engage the linkage claw at the panel. Keep hands clear of the linkage whenever power is connected.",
+   "points": [
+    [
+     "RM0000019ZZ000X",
+     "step",
+     "Step 1",
+     [
+      "5.4"
+     ]
+    ]
+   ]
+  },
+  "Windshield wiper motor": {
+   "torque": "5.4",
+   "source": "RM0010U RM000001A02000X · RM000001A01000X",
+   "attachment": "Four motor bolts. Isolate battery negative and wait at least 90 seconds before removal. Keep clear of linkage during powered checks.",
+   "points": [
+    [
+     "RM000001A02000X",
+     "drawing",
+     "Drawing 1 · motor and link",
+     [
+      "5.4"
+     ]
+    ]
+   ]
+  }
+ },
+ "holds": {
+  "Drive plate and ring gear": {
+   "attachment": "Hold for confirmation. Leave the eight crankshaft bolts in place. Engine installation step 28 and transmission inspection step 2 disagree. Confirm the current Toyota procedure by VIN before removal. The six converter bolts are a separate joint.",
+   "source": "RM0010U RM000000W6T003X · RM0000013F2002X",
+   "comparison": "RM000000W6T003X step 28 and RM0000013F2002X step 2 specify different methods and values."
+  },
+  "Drive plate mounting bolts": {
+   "attachment": "Leave the eight crank bolts in place. Engine installation step 28 and transmission inspection step 2 disagree. Confirm the current Toyota instruction by VIN before disturbing this joint.",
+   "source": "RM0010U RM000000W6T003X · RM0000013F2002X",
+   "comparison": "RM000000W6T003X step 28 and RM0000013F2002X step 2 specify different methods and values."
+  },
+  "Hood hinge leaf": {
+   "attachment": "Hold for confirmation. The hood chapter gives 18 N·m on the hood side. The engine installation procedure gives 13 for those four bolts. Support the hood.",
+   "source": "RM0010U RM0000018O8000X · RM000001F8Y000X · RM000000W6T003X · RM000001F96000X"
+  },
+  "Lower arm pivot bolt, front": {
+   "attachment": "Stop and verify by VIN. The drawing shows 167 N·m and step 7(a) and the table give 230 N·m. No pivot setting is selected here.",
+   "source": "RM0010U RM000001AE8000X · RM000001AE9000X · RM000001AE5000X · RM000001EH4000X"
+  },
+  "Lower arm pivot bolt, rear": {
+   "attachment": "Stop and verify by VIN. The drawing shows 167 N·m and step 7(a) and the table give 230 N·m. No pivot setting is selected here.",
+   "source": "RM0010U RM000001AE8000X · RM000001AE9000X · RM000001AE5000X · RM000001EH4000X"
+  },
+  "No.1 vehicle speed sensor": {
+   "attachment": "Hold for confirmation. The speedometer sensor bolt differs between RM0000013BV002X (16 N·m) and the transfer section RM0000018CZ000X (11 N·m).",
+   "source": "RM0010U RM0000013BV002X · RM0000018CZ000X"
+  },
+  "Power steering return hose": {
+   "attachment": "Rack to cooler section. Stop and confirm Toyota SST setup before installation. Gear plate lists 44 direct and 40 with SST. Installation step 4 lists 50 with SST.",
+   "source": "RM0010U RM0000018O4000X · RM0000018O2000X · RM000001F8X000X"
+  },
+  "Purge valve (VSV for EVAP)": {
+   "attachment": "One manifold bolt. Withheld pending confirmation of the mount and current Toyota data. Both component drawings and the emission table show 18 N·m. The intake table lists 7.5 N·m. Installation step 1(a) gives no torque.",
+   "source": "RM0010U RM0000018C4000X · RM0000018RA000X · RM0000019V4000X · RM0000019V6000X · RM0000017S7001X"
+  },
+  "Rear No.1 seat inner belt R": {
+   "attachment": "Hold for confirmation. RH seat plate and step 19 show 43 N·m. The general belt page lists 42 without identifying this RH seat fastener.",
+   "source": "RM0010U RM000001A8S000X · RM000001A8U000X · RM000001FDL000X · RM000001904001X"
+  },
+  "Steering rack guide": {
+   "attachment": "Bench preload procedure only. 25 is initial, then return 19° and adjust by measured turning preload. Plate says 70 direct, 51 with SST. Step 11 says 52 and disagrees on wrench length. Confirm setup with Toyota.",
+   "source": "RM0010U RM0000018O4000X · RM0000018O7000X · RM000001F8X000X"
+  },
+  "Transfer shift lever rod": {
+   "attachment": "Hold for confirmation. Nut to outer lever differs between RM0000018ZB000X (12 N·m) and the transfer chart (14 N·m).",
+   "source": "RM0010U RM000001EZC000X · RM0000018ZB000X"
+  },
+  "Transmission refill plug": {
+   "attachment": "Hold for confirmation. The 2006 fluid article stops before final closure. Verify by VIN before opening the plug. The seal and torque in the earlier U.S. procedure are for comparison only.",
+   "source": "RM0010U RM0000013BU004X · AT05-fill · RM1071U AT-3",
+   "comparison": "RM1071U, AT-3, step 8 gives 39 N·m for the 2004 refill plug. The 2005 procedure calls for a new O-ring. Check the 2006 closure procedure by VIN."
+  }
+ }
+}

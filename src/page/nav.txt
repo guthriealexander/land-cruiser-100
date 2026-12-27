@@ -1,0 +1,155 @@
+// ---- finding the way: systems, tabs, repair list, symptom list and one search for everything
+let TB = 'learn', wkeepC = ''; const TABS = ['learn', 'fix', 'find', 'wire'], MK = (n, t, c) => { const e = document.createElement(n); if (t) e.textContent = t; if (c) e.className = c; return e; };
+const level0 = () => { if (SU || AH || (!H && !HT)) return; HT = H = 0; trip = null; height(); heightText(); };             // height belongs to AHC and suspension only, so other views show N
+let lastV = '';
+function chrome() {                                                      // which controls fit the view that is open
+  const b = document.body.classList, v = SY || (SU ? 'sus' : ''); b.toggle('sus', SU); if (lastV !== v) b.remove('part'); lastV = v; $('hgt').hidden = !RT || !(AH || SU);
+  $('t-wire').hidden = !WIR[SY];
+}
+function nav(k) { stopInspect(); viaS = ''; if (k === 'sus') { if (SU) return; mode(''); lookAt('all'); } else if (k === SY && SU) lookAt('car'); else mode(k); $$('aside').forEach(a => { a.scrollTop = 0; }); }
+function openTab(t, focus) {
+  if ($('t-'+t).hidden) t = 'learn'; const was = TB; TB = t; TABS.forEach(k => { $('t-'+k).setAttribute('aria-selected', k === t); $('t-'+k).tabIndex = k === t ? 0 : -1; $('p-'+k).hidden = k !== t; }); if (focus) $('t-'+t).focus({preventScroll: true});
+  document.body.classList.remove('part'); if (was === t) return; if (was === 'wire' && wc) { const c = wc; wireSet(''); wkeepC = c; } if (t === 'wire' && wkeepC && !wc) wireSet(wkeepC);
+  $('tabs').closest('aside').scrollTop = 0; const y = $('panes').getBoundingClientRect().top-$('tabs').getBoundingClientRect().bottom; if (y < -1) scrollBy(0, y);
+}
+const XTAB = t => /^(Check|Read your|Self test|Test |What the pressure)/.test(t) ? 'find' : /^(Torques|Replacement parts)/.test(t) ? 'fix' : 'learn';
+function extras(x) { TABS.slice(0, 3).forEach(k => $('x-'+k).replaceChildren()); const t = document.createElement('template'); t.innerHTML = x; [...t.content.children].forEach(s => { const h = s.querySelector('h2'), k = XTAB(h?.textContent || ''); if (k === 'learn' && h) { const d = MK('details', '', 'fold'), m = MK('summary'); m.append(h); d.append(m, ...s.childNodes); s.replaceChildren(d); } $('x-'+k).append(s); }); }
+const wheels = n => { const D = VW[SY], k = (D.side || {})[n]; return k ? WH.filter(c => c.startsWith(k)) : (D.wheel || []).includes(n) ? WH : []; };
+// Parent repairs keep the selected wheel and the current step. Keep this
+// stack local to a visit so a search never inherits an earlier repair.
+let jobTrail = [];
+function relatedRepair([sys,title,side]) {
+  const row={sys:SY,title:jobN,side:$('jc').value,step:ji};
+  const target={sys,title,side:side||row.side,step:0};
+  followRepair(target,jobTrail.concat(row));
+}
+function followRepair(target,trail) {
+  stopJob();
+  nav(target.sys);
+  openTab('fix');
+  startJob(target.title,target.side,target.step,trail);
+}
+function returnRepair() {
+  if(!jobTrail.length)return;
+  followRepair(jobTrail.at(-1), jobTrail.slice(0,-1));
+}
+function startJob(n, w, i = 0, trail = []) {
+  const D = VW[SY], l = wheels(n), sp = document.activeElement; end(); if (job) stopJob(); if (EC.on) crankPlay(false); if (TG.on) gearPlay(false); if (DG.on) drivePlay(false); if (CG.on) compPlay(false); if (AH && HT) go(0);
+  jobTrail = trail;
+  w = l.includes(w) ? w : l[0] || WH[0];
+  const picker=D.sideLabel;
+  $('jcb').querySelector('label').textContent=picker?.[0] || 'Wheel';
+  $('jc').replaceChildren(...l.map(c => new Option(
+    picker?.[c.endsWith(' R') ? 2 : 1] ||
+      (c[0].toUpperCase()+c.slice(1)).replace(' L',' left').replace(' R',' right'), c)));
+  if (l.length) $('jc').value=w;
+  if (D.beforeJob) D.beforeJob(n,w);
+  parts.forEach(p => { p.hid = p.hid0 = false; }); only = null; job = D.J[n](w); jobN = n; playing(); step(Math.min(i, job.length-1)); if (sp !== $('jc')) $('jn').focus({preventScroll: true});
+}
+function jobList(D) {
+  $('jb').replaceChildren(...Object.keys(D.J).map(n=>{
+    const l=MK('li'),b=MK('button'),w=D.side?.[n]==='rear'?'rear L':'front L';
+    const o=PROC[SY]?.[n];
+    b.type='button';
+    b.append(MK('b',n),MK('span',D.J[n](w).length+' steps · '+trustName(o)));
+    b.onclick=()=>startJob(n);l.append(b);return l;
+  }));
+}
+function symList(D) { $('sy').replaceChildren(...Object.entries(D.SYM).map(([n, l]) => { const d = MK('details'), o = MK('ol'); d.name = 'sym'; d.append(MK('summary', n), o); o.append(...l.map(t => MK('li', t))); return d; })); }
+// ---- search
+const SAME = {rotor: 'disc', rotors: 'disc', shock: 'absorber', shocks: 'absorber', sway: 'stabilizer', serpentine: 'belt', cv: 'shaft', gas: 'fuel', dash: 'instrument', ac: 'conditioning', 'a/c': 'conditioning', sphere: 'globe', spheres: 'globe', emergency: 'parking', smog: 'injection', ecm: 'ecu', pcm: 'ecu', windshield: 'glass', generator: 'alternator', cat: 'converter', o2: 'oxygen', gearbox: 'transmission', bulb: 'lamp', light: 'lamp', headlight: 'headlamp', change: 'replace', swap: 'replace', fix: 'replace'};
+const norm = t => t.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, ''), words = t => norm(t).split(/[^a-z0-9./-]+/).filter(Boolean), SKIP = new Set(['the', 'a', 'of', 'how', 'do', 'i', 'to', 'is', 'my', 'for', 'and', 'in', 'on']);
+let QX = [], qQR = [], qi = -1, qt = 0;
+function index() {
+  const add = (k, t, s, kw, f, b = 0) => QX.push({k, t, s, a: words(t), w: words(kw), f, b});
+  add('System', 'Whole truck', '', 'home overview', wholeTruck); add('System', 'Suspension', 'Arms, springs, shock absorbers', 'torsion bar height', () => nav('sus'));
+  for (const [k, D] of Object.entries(VW)) {
+    add('System', D.n, '', D.h, () => nav(k), 1);
+    for (const n in D.J) add('Repair', n, D.n, D.n+' '+D.J[n]((D.side || {})[n] === 'rear' ? 'rear L' : 'front L').flatMap(s => [...Object.keys(s.m || {}), ...s.s || []]).join(' '), () => { nav(k); openTab('fix'); startJob(n); }, 2);
+    for (const n in D.SYM) add('Symptom', n, D.n, D.n+' '+D.SYM[n].join(' '), () => { nav(k); openTab('find'); const d = [...$('sy').children].find(e => e.firstChild.textContent === n); d.open = true; d.scrollIntoView({block: 'nearest'}); d.firstChild.focus({preventScroll: true}); }, 1);
+    for (const c in D.CODE || {}) add('Trouble code', c, `${D.n}. ${D.CODE[c]}`, D.CODE[c], () => { nav(k); openTab('find'); $('co').value = c; $('co').onchange({target: $('co')}); $('co').scrollIntoView({block: 'center'}); });
+    for (const c in WIR[k] || {}) { const C = WIR[k][c]; add('Circuit', C.n, D.n, `${D.n} wiring wire ${C.l.map(w => [w.p, w.e, w.s, ...w.k, WU[w.a][0], WU[w.b][0]].join(' ')).join(' ')}`, () => { nav(k); openTab('wire'); wireSet(c, true); }); }
+  }
+  for (const a of AREAS) {
+    add('Area', a.name, a.groups.map(g => g.n).join(', '), a.kw, () => browse(a.id), 2);
+    for (const g of a.groups) { if (g.l.length > 1) add('Area', g.n, a.name+', '+g.l.length+' close-ups', a.name+' '+a.kw, () => browse(a.id, g.n)); for (const {k} of g.l) add('Close-up', inspectionViews[k][0], a.name+', '+g.n, a.name+' '+g.n+' '+a.kw+' '+(inspectionViews[k][5] || ''), () => closeUp(k), -.5); }
+  }
+  add('Reference','Connector pin locator','EM0011U','connector face diagram terminals wiring',()=>pinOpen());
+  for (const code of plugCodes) {
+    const records=PIN[code], title=records[0][0];
+    add('Connector',code,title,records.map(v=>v[1]+' '+v[0]).join(' '),()=>pinOpen(code),-.5);
+  }
+  for(const [id,zone] of fusePos){
+    const f=fuseRow(id);
+    add('Fuse map',fuseLabel(id),f.use+' · '+fuseBoxes[zone][0],f.name+' fuse '+f.use+' '+id+' '+f.amps+'A',()=>fuseOpen(id),.1);
+  }
+}
+function indexParts() {                                                  // the parts come with the 3D model, after the rest
+  const add = (k, t, s, kw, f, b = 0) => QX.push({k, t, s, a: words(t), w: words(kw), f, b});
+  const synonyms = {
+    'Solar sensor':'A18 sunload sun sensor solar radiation A/C code 21 windshield',
+    'Automatic light control sensor':'A31 automatic lights headlamp headlight sun sensor windshield',
+    'Defroster nozzle':'defrost demist windshield air outlet',
+    'Center register':'vent air heater navigation dash',
+    'Front axle hub':'front hub bearings and nuts wheel bearings',
+    'Camshaft timing tube':'camshaft phaser actuator variable valve timing controller',
+    'Camshaft oil seal':'cam seal radial lip timing tube',
+    'Camshaft timing oil control valve':'ocv solenoid vvt valve',
+    'Camshaft timing tube screw plug':'phaser center plug',
+    'Camshaft timing tube seal washer':'phaser sealing washer',
+    'ACIS vacuum valve (VSV)':'vacuum switching valve variable intake',
+    'Heater inlet tee':'heater tee T connector plastic fitting',
+    'Heater outlet tee':'heater tee T connector plastic fitting'
+  };
+  for(const p of parts) {
+    const n=pnOf(p), d=PN[p.d.part]||{};
+    // Alternative numbers include other colors, production periods,
+    // superseded numbers and mating plugs. Keep them distinguishable
+    // from the number selected for this part and side.
+    const alt=[...new Set(((d.none||'')+' '+(d.x||'')).match(/\b[A-Z0-9]{5}-[A-Z0-9]{5}(?:-[A-Z0-9]{2})?\b/g)||[])].filter(x=>x!==n);
+    const kw=[p.d.asm,n,n.replaceAll('-',''),synonyms[p.d.part]||'',...alt.flatMap(x=>[x,x.replaceAll('-','')])];
+    add('Part',label(p),[p.d.asm,n].filter(Boolean).join(', '),kw.join(' '),()=>{
+      goPart(p);
+      if(innerWidth>=900)$('part').scrollIntoView({block:'nearest'});
+    });
+    if(alt.length)QX[QX.length-1].also=new Set(alt.map(x=>x.toLowerCase().replaceAll('-','')));
+  }
+}
+const fits = (l, w) => { let b = 0; for (const x of l) { if (x === w) return 3; if (b < 2 && x.startsWith(w)) b = 2; } return b || (w.length > 3 && w.endsWith('s') && l.includes(w.slice(0, -1)) ? 2 : 0); };
+function lookup(t) {
+  const W = words(t).filter((w, i, l) => l.length < 2 || !SKIP.has(w)), o = []; if (!W.length) return {l: [], all: true};
+  for (const e of QX) { let s = 0, m = 0; for (const w of W) { const v = [w, SAME[w]].filter(Boolean), a = Math.max(...v.map(x => fits(e.a, x))), b = a ? 0 : Math.max(...v.map(x => fits(e.w, x))); if (a || b) m++; s += a*4+b; } if (m) o.push({e, m, s: s+e.b-e.a.length*.15}); }
+  const catalog=norm(t).replace(/[-\s]/g,'');
+  if(/^[a-z0-9]{10}(?:[a-z0-9]{2})?$/.test(catalog)){
+    for(const row of o)if(row.e.also?.has(catalog)){
+      row.e={...row.e,s:'Mentioned in part notes. Verify fit and side before ordering.'};
+      row.s-=1;
+    }
+  }
+  const pin=t.trim().match(/^([a-zA-Z0-9]+)-(\d+)$/);
+  if(pin){
+    const possible=hasPlug(pin[1])?[pin[1]]:plugCodes.filter(c=>c.toLowerCase()===pin[1].toLowerCase());
+    for(const code of possible)if(PIN[code].some(v=>v[2].some(z=>String(z[0])===pin[2]))){
+      const ref=code+'-'+pin[2];
+      o.push({e:{k:'Pin',t:ref,s:PIN[code][0][0],f:()=>pinOpen(ref)},m:W.length,s:11.4});
+    }
+  }
+  const n = Math.max(0, ...o.map(r => r.m)), l = o.filter(r => r.m === n && (n === W.length || n >= W.length/2)); return {l, all: n === W.length};
+}
+function results() {
+  const t = $('q').value.trim(), {l, all} = lookup(t), K = {}; l.forEach(r => { (K[r.e.k] ||= []).push(r); }); qQR = []; qi = -1; const box = [], best = g => Math.max(...g.map(r => r.s));
+  if (t && !l.length) box.push(MK('li', 'Nothing found. Try fewer words, a trouble code or a plug pin such as E5-21.', 'g')); else if (t && !all) box.push(MK('li', 'No result has all the words. These are close.', 'g'));
+  for (const [k, g] of Object.entries(K).sort((a, b) => best(b[1])-best(a[1]))) { g.sort((a, b) => b.s-a.s); const h = MK('li', k+(g.length > 6 ? `s, 6 of ${g.length}` : g.length > 1 ? 's' : ''), 'g'); h.setAttribute('role', 'presentation'); box.push(h); for (const {e} of g.slice(0, 6)) { const o = MK('li', e.t); o.setAttribute('role', 'option'); o.id = 'o'+qQR.length; o.setAttribute('aria-selected', false); if (e.s) o.append(MK('span', e.s.length > 110 ? e.s.slice(0, 108)+'\u2026' : e.s)); const i = qQR.push(e)-1; o.onpointerdown = v => v.preventDefault(); o.onclick = () => choose(i); box.push(o); } }
+  if (t && !parts.length) box.push(MK('li', 'Parts are added when the 3D model is ready.', 'g'));
+  $('ql').replaceChildren(...box); $('ql').scrollTop = 0; listOpen(!!t); if (qQR.length) mark(0); clearTimeout(qt); qt = setTimeout(() => { $('qs').textContent = t ? `${qQR.length} results` : ''; }, 700);
+}
+const listOpen = on => { $('ql').hidden = !on; $('q').setAttribute('aria-expanded', on); if (!on) $('q').removeAttribute('aria-activedescendant'); };
+function mark(i) { if (!qQR.length) return; qi = (i+qQR.length) % qQR.length; $$('#ql [role=option]').forEach((o, j) => o.setAttribute('aria-selected', j === qi)); $('q').setAttribute('aria-activedescendant', 'o'+qi); $('o'+qi).scrollIntoView({block: 'nearest'}); }
+function choose(i) { const e = qQR[i]; if (!e) return; listOpen(false); $('q').value = ''; $('q').blur(); scrollTo(0, 0); jump = true; e.f(); }
+function navUI() {
+  TABS.forEach(t => { $('t-'+t).onclick = () => openTab(t); }); $('tabs').onkeydown = e => { const l = TABS.filter(t => !$('t-'+t).hidden), i = l.indexOf(TB), n = {ArrowRight: i+1, ArrowLeft: i-1, Home: 0, End: l.length-1}[e.key]; if (n === undefined) return; e.preventDefault(); openTab(l[(n+l.length) % l.length], true); };
+  $('jc').onchange = () => startJob(jobN, $('jc').value, ji, jobTrail); $('pback').onclick = () => { document.body.classList.remove('part'); };
+  $('q').oninput = results; $('q').onfocus = () => { if ($('q').value.trim()) results(); }; $('q').onblur = () => listOpen(false);
+  $('q').onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); $('ql').hidden ? results() : mark(qi+(e.key === 'ArrowDown' ? 1 : -1)); } else if (e.key === 'Enter') { e.preventDefault(); if (!$('ql').hidden) choose(qi); } else if (e.key === 'Escape') { if (!$('ql').hidden) { e.preventDefault(); listOpen(false); } } };
+  trailUI(); index(); chrome();
+}

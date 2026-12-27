@@ -1,0 +1,22 @@
+# test output and generated files
+out/
+__pycache__/
+*.pyc
+*.log
+knowledge/index.db
+src/page/split.json
+viewer/_t.html
+viewer/_test*.js
+
+# large model files, see the release
+*.blend
+*.blend1
+*.glb
+
+# manuals are under copyright, so keep your own copies out of git
+manuals/
+knowledge/manual_text/
+
+.wrangler/
+node_modules/
+.claude/

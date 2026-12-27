@@ -1,0 +1,352 @@
+// Relative terminal positions from EM0011U (local folder EM0010U).
+// Positions come from the connector figures of EM0011U. Repeated letters are junction groups.
+// Cavity numbers alone never establish whether a terminal is populated.
+const PIN = @@PINS@@;
+const plugCodes = Object.keys(PIN).sort((a,b) => a.localeCompare(b,'en',{numeric:true}));
+const plugUnits = {
+  'Solar sensor':['A18'],'Automatic light control sensor':['A31'],'Instrument panel No.3 wire':['A31','IM2'],
+  'DVD automatic changer':['D26'],'Rear seat audio controls':['R39'],
+  'Rear console box wire':['IP3','R39','P5'],'Rear console power outlet':['P5'],
+  'Automatic antenna relay':['A30'], 'Glove box lamp':['G3'],
+  'Lamp wire':['IQ2','G3','T28'], 'Blower motor wire':['B1'],
+  'Blower motor controller':['B1'], 'Air inlet servomotor':['A24'],
+  'Evaporator temperature sensor':['A19'], 'Room temperature sensor, front':['R7'],
+  'Air mix servomotor':['A25'], 'Air outlet servomotor':['A26'],
+  'Integration control board':['C28'], 'A/C control assembly':['C28'],
+  'Center differential lock switch':['C28'],'Instrument panel wire, to C28':['C28'],
+  'Center cluster integration switch No.1':['C28'],'Antenna switch knob':['C28'],
+  'Hazard warning switch knob':['C28'],
+  'Camshaft position sensor':['C31'], 'Crankshaft position sensor':['C3'],
+  'A/C compressor lock sensor':['A5'], 'A/C clutch coil (stator)':['A5'],
+  'Oil pressure sender':['O2'],
+  'Ignition noise filter':['N1'], 'Ignition noise filter No.2':['N5'],
+  'Fuel pump plate and sender gauge':['F12'],'Fuel pump wire':['BB1','F12'],
+  'Fuel pump':['F12'],'Fuel pump resistor':['F14'],
+  'Accelerator pedal with position sensor':['A14'],
+  'Headlight dimmer switch':['C16'],'Wiper and washer switch':['C19'],
+  'Steering angle sensor':['C17'],'Tilt and telescopic switch':['C17'],
+  'Combination switch':['C16','C17','C18','C19'],
+  'Column wire':['II3','II5','IH2','C16','C17','C18','C19','II4','T9'],
+  'Brake master cylinder and booster':['A37','A38','A39'],
+  'Brake fluid reservoir':['A40'], 'Master cylinder pressure sensor':['M4'],
+  'AHC pump and motor':['A49'], 'AHC fluid pressure sensor':['F20'],
+  'AHC fluid temperature sensor':['T24'], 'Horn, high':['H9'], 'Horn, low':['H10'],
+  'Windshield wiper motor':['F5'], 'Washer wiring (W1)':['W1'],
+  'Remote control mirror switch':['R5'], 'Instrument panel rheostat':['R6'],
+  'Tire pressure warning reset switch':['T27'], 'Tire pressure warning select switch':['T28'],
+  'Tire pressure monitor ECU':['T25','T26'],
+  'Tire pressure antenna L':['T30','Ii1'], 'Tire pressure antenna R':['T31','Ij1'],
+  'Roll sensing curtain switch (if equipped)':['R40'],
+  'Power quarter window switch L':['P6'], 'Power quarter window switch R':['P7'],
+  'Front airbag sensor L':['A15'], 'Front airbag sensor R':['A16'],
+  'Seat position sensor':['S17'], 'Center airbag sensor assembly':['C25','C26','C27'],
+  'Side airbag sensor (if equipped) L':['S11'], 'Side airbag sensor (if equipped) R':['S12'],
+  'Rear airbag sensor (if equipped) L':['S13'], 'Rear airbag sensor (if equipped) R':['S14'],
+  'Front seat outer belt L':['P21'], 'Front seat outer belt R':['P22'],
+  'Seat side airbag (if equipped) L':['S18'], 'Seat side airbag (if equipped) R':['S19'],
+  'Curtain shield airbag (if equipped) L':['C29'], 'Curtain shield airbag (if equipped) R':['C30'],
+  'Steering wheel pad (airbag)':['A28'], 'Spiral cable':['II4'], 'Front passenger airbag':['A27'],
+  'Cowl side junction block, left':['2A', '2B', '2C', '2D', '2E', '2G', '2I', '2J', '2K', '2L', '2Q'],
+  'Cowl side junction block, right':['3A', '3B', '3C', '3D', '3E', '3F', '3G', '3H', '3I', '3J', '3K', '3M', '3N', '3P', '3Q'],
+  'Junction block No.4':['4A', '4B', '4C', '4D', '4E', '4F'],
+  'Junction block No.5':['5A', '5B', '5C', '5D'],
+  'Junction block No.6':['6A', '6B', '6C', '6D'],
+  'Junction block No.7':['7A', '7B', '7C', '7D'],
+  'High beam bulb (9005) L':['H1'], 'High beam bulb (9005) R':['H3'],
+  'Low beam bulb (9006) L':['H2'], 'Low beam bulb (9006) R':['H4'],
+  'Turn and parking bulb (1157NA) L':['F3'], 'Turn and parking bulb (1157NA) R':['F4'],
+  'Fog lamp bulb (9006) L':['F1'], 'Fog lamp bulb (9006) R':['F2'],
+  'Engine room No.4 wire':['EH1','F1','F2'],
+  'Engine room main wire':['H1','H2','H3','H4','F3','F4','H9','H10','W1','A15','A16','EH1','EF1','EE2','EA1','EA2'],
+  'Engine room No.2 wire, right':['3A','3B','3C','7D','EA1','EA2','D1','F5','A49','F20','T24'],
+  'Engine room No.2 wire, left':['F15','F16','F17','F18','IA2','2A','2B','2C','5D','ED2','EF1','EG1','A52','A53','A37','A38','A39','A40','M4','A41','A42','A43','A44','V8'],
+  'Starter magnetic switch':['S1','S2'], 'Starter motor':['S1','S2'],
+  'Positive battery cable':['S2'], 'Alternator':['G1','G2'],
+  'Fusible link block':['F15','F16','F17','F18','F19'],
+  'Alternator wire':['EE2','F19','G1','G2'],
+  'Engine No.2 wire':['ED2','EC1','EC2','S1','K1','K2','A54','A55','A56'],
+  'Pillar No.1 wire':['P10','D27','BY1','BP3','BP4','BH1','BH2','BH3','BH4'],
+  'Pillar No.1 wire, hatch section':['BH1','BH2','BH3','BH4'],
+  'Back door upper wire':['BH1','BH2','B2','B4','H11','R28','R29','T20','R30','R31','L1','L2','BH3','BH4'],
+  'Back door lower wire, body section':['BQ2'],
+  'Back door lower wire':['BQ2','R11','R12','B3'],
+  'High mounted stop light':['H11'], 'Television camera (rear)':['T20'],
+  'License plate light L':['L1'], 'License plate light R':['L2'],
+  'Rear wiper motor and link':['R30'], 'Rear wiper relay':['R31'],
+  'Rear window defogger':['R28','R29'], 'Rear window defogger terminal L':['R28'], 'Rear window defogger terminal R':['R29'],
+  'Back door lock control':['B4'], 'Back door lock':['B2'], 'Tail gate key cylinder':['B3'],
+  'Rear combination light, body L':['R10'], 'Rear combination light, body R':['R13'],
+  'Rear combination light, tail gate L':['R11'], 'Rear combination light, tail gate R':['R12'],
+  'Engine room R/B assembly wire' :['EG1','8A'],
+  'Multi-display (navigation)':['M5','M6','M7'],
+  'Television camera ECU':['T21','T22'], 'Navigation ECU':['N2','N3','N4'],
+  'Stereo component amplifier':['S6','S7'],
+  'Radio receiver':['R36','R38','R37'], 'Front A/C amplifier':['A47','A46','A45'],
+  'Combination meter':['C12','C13','C14','C15'],
+  'Instrument panel integration wire':['C12','C13','C14','C15','J6','IH2','J18','J19','J20','J21','S3','S4','2Q','3Q','A18','IM2','A47','A46','A45','M5','M6','M7','R36','R38','R37','IU1','IU2','IU3','IU4','IX1','IX2','IF2','IQ2','J12','J14'],
+  'Air-fuel ratio sensor L':['A50'], 'Air-fuel ratio sensor R':['A51'],
+  'Oxygen sensor, between catalyst bricks L':['H6'], 'Oxygen sensor, between catalyst bricks R':['H12'],
+  'Engine ECU':['E5','E6','E7','E8','E9'], 'Diagnostic connector (DLC3)':['D7'],
+  'Check connector':['D1'], 'CAN junction connector':['J29','J30','J31','J32'],
+  'AHC control unit (ECU)':['S20','S21','S22'], 'Skid control ECU':['A41','A42','A43','A44'], 'Stop light switch':['S5'],
+  'Tilt and telescopic ECU':['T7','T8'], 'Rear A/C amplifier':['A32','A33','A34'],
+  'Rear heater wire':['R9','R22','R25','R26'],
+  'Rear heater power transistor':['R25'], 'Rear heater blower motor':['R22'],
+  'Rear heater inlet temperature sensor':['R26'], 'Rear air mix servomotor':['R9'],
+  'Rear A/C control switch':['R8'], 'Room temperature sensor, rear':['R34'],
+  'Front seat wire L':['BM2','BM3','BN1','S17','B5','P23','L3','P25','P27','P28','P29','S9','S15'],
+  'Front seat wire R':['BO2','BO3','Ba1','B6','S8','P24','L4','P30','P31','P32','P33','S10','S16'],
+  'Seat No.2 wire L':['BN1','P26'], 'Seat No.2 wire R':['Ba1','P34'],
+  'Front seat inner belt L':['B5'], 'Front seat inner belt R':['B6'],
+  'Passenger seat belt reminder sensor':['S8'], 'Dash wire':['IE2','IC2','IY2','II3','II4','II5','I18','U1','T4','IP3','D26','Ig1','ID3','ID4','ID5','IV3','IV4','C26','A27','J1','J3','J4','J8','J11','J28','Ia3','Ia4','Ic2','Id1','Id3','R6','S5','E8','E9','IN2','IU1','IU2','IU3','IU4','IW3','Id4','IF2','T25','T26','T27','Ii1','Ij1'],
+  // IC2 (driver's door) and Ic2 (instrument panel) are different plugs.
+  // The lock subwire travels with the door harness in these group views.
+  'Front door wire L':['IC2','2I','2J','Ii1','T30','R32','D10','F8','T13','P12','P14','D18','BS1','D21'],
+  'Front door wire R':['IY2','3I','3J','Ij1','T31','R33','D11','F9','T14','P18','D20','P15','D19','BT1','D22'],
+  'Rear door wire L':['BA3','BA4','D12','R19','P19','P16','D23'],
+  'Rear door wire R':['BC3','BC4','D13','R20','P20','P17','D24'],
+  'Front door courtesy lamp L':['D10'], 'Front door courtesy lamp R':['D11'],
+  'Rear door courtesy lamp L':['D12'], 'Rear door courtesy lamp R':['D13'],
+  'Front door courtesy switch L':['D14'], 'Front door courtesy switch R':['D15'],
+  'Rear door courtesy switch L':['D16'], 'Rear door courtesy switch R':['D17'],
+  'Front door unlock switch L':['D18'], 'Front door unlock switch R':['D19'],
+  'Front door lock L':['D21','BS1'], 'Front door lock R':['D22','BT1'],
+  'Rear door lock L':['D23'], 'Rear door lock R':['D24'],
+  'Front door power window switch L':['P12'], 'Front door power window switch R':['P18','D20'],
+  'Rear door power window switch L':['P19'], 'Rear door power window switch R':['P20'],
+  'Front door window regulator L':['P14'], 'Front door window regulator R':['P15'],
+  'Rear door window regulator L':['P16'], 'Rear door window regulator R':['P17'],
+  'Front door speaker L':['F8'], 'Front door speaker R':['F9'],
+  'Front door tweeter L':['T13'], 'Front door tweeter R':['T14'],
+  'Rear door speaker L':['R19'], 'Rear door speaker R':['R20'],
+  'Outer rear view mirror L':['R32','T30'], 'Outer rear view mirror R':['R33','T31'],
+  'License plate light L':['L1'], 'License plate light R':['L2'],
+  'A/C sub wire':['BW1','R14','R15','R16','R17','R21'],
+  'Rear cooler blower motor':['R14'],'Rear expansion valve with magnetic valve':['R15'],
+  'Rear cooler power transistor':['R16'],'Rear cooler relay':['R17'],
+  'Rear evaporator temperature sensor':['R21'], 'Transmission wire':['EB1','EB2','EB3','T17','E1','H6'],
+  'Engine wire':['J17','J27','A50','A51','H12','EB1','EB2','EB3','EC1','EC2','C31','C3','C32','C33','C34','C35','T16','E2','A5','E5','E6','E7','IN2','IX1','IX2','P1','V3','D4'],
+  'Transfer wire':['C2','D5','D6','V2'],
+  'Transmission solenoid plug (E1)':['E1'], 'Transmission inner wire':['E1'],
+  'Input speed sensor (NT)':['T17'], 'Output speed sensor (SP2)':['V3'],
+  'Neutral start switch':['P1'], 'No.1 vehicle speed sensor':['V2'],
+  'Center differential lock motor':['C2'], 'Center differential lock indicator switch':['D4'],
+  'Transfer L position switch':['D5'], 'Transfer neutral position switch':['D6'],
+  'Roof No.1 wire':['2L','IE2','BR1','O5','F11','M3','M2','I22','V6','V7'],
+  'Roof No.2 wire':['BI1','P11'], 'Roof No.3 wire':['BR1','F10','R27'],
+  'Moon roof switch':['M3'],'Sliding roof drive gear':['M2'],
+  'Overhead junction block':['O5'],'Overhead microphone':['O5'],
+  'Front personal lamp':['F11'],'Inner rear view mirror':['I22'],
+  'Room lamp, center':['F10'],'Room lamp, rear':['R27'],
+  'Rear quarter window motor L':['P10'],'Rear quarter window motor R':['P11'],
+  'Floor No.1 wire':['D14','D16','BB1','C25','2K','IA2','ID3','ID4','ID5','BA3','BA4','P21','S11','BM2','BM3','BD2','BD3','BD4','BP3','BP4','BQ2','R10','J22'],
+  'Floor No.2 wire':['D15','D17','Ig1','N2','N3','N4','T21','T22','S6','S7','BZ1','J26','J25','C27','A32','A33','A34','R8','R34','3K','IV3','IV4','BC3','BC4','P22','S12','BO2','BO3','BI1','BW1','BL1','BL3','BL4','BL5','R13'],
+  'Frame wire':['BF2','BF3','BF4','Bb1','Bb2','Bc1','Bc2','A35','A36','H15'],
+  'Floor No.3 wire':['L5','BY1','BZ1','BD2','BD3','BD4','BF2','BF3','BF4','BL1','BL3','BL4','BL5']
+};
+// Include the device plug codes on selectable model parts, using only
+// explicit endpoints. Through connectors are indexed separately.
+for(const circuits of Object.values(WIR)) for(const C of Object.values(circuits)){
+  for(const w of C.l) for(const [key,ref] of [[w.a,w.p],[w.b,w.e]]){
+    const code=ref.split('-')[0], name=WU[key][1];
+    if(!name || !ref.includes('-') || !Object.hasOwn(PIN,code)) continue;
+    const codes=plugUnits[name] ||= [];
+    if(!codes.includes(code))codes.push(code);
+  }
+}
+for(const codes of Object.values(plugUnits)) codes.sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+const hasPlug = n => Object.hasOwn(PIN,n);
+const pinLinks = new Map();
+for(const [sys,circuits] of Object.entries(WIR)) for(const [c,C] of Object.entries(circuits)){
+  C.l.forEach((w,i)=>{
+    for(const ref of new Set([w.p,...w.k,w.e])){
+      const [code,n]=ref.split('-');
+      if(!hasPlug(code) || !n) continue;
+      if(!pinLinks.has(ref))pinLinks.set(ref,[]);
+      pinLinks.get(ref).push({sys,c,i,w,name:C.n});
+    }
+  });
+}
+function pinsButton(title,fn,active) {
+  const el=document.createElement('button');el.type='button';el.textContent=title;
+  if(active!=null)el.setAttribute('aria-pressed',active);
+  el.onclick=fn;return el;
+}
+function pinChoose(parent,list) {
+  const refs=[...new Set(list)].filter(r=>hasPlug(r.split('-')[0]));
+  const el=$(parent);
+  el.replaceChildren(...refs.map(r=>pinsButton(r,()=>pinOpen(r))));
+  el.hidden=!refs.length;
+}
+function partPins(p) {
+  const key=p?.d.part || '', codes=(p && plugUnits[pid(p)]) || plugUnits[key] ||
+    (/^Connector /.test(key)?[key.slice(10)]:[]);
+  pinChoose('partPlugs',codes);
+  $('partPlugTitle').hidden=$('partPlugs').hidden;
+}
+function wirePins(w) {fuseLinks(w);pinChoose('wirePlugs', w ? [w.p,...w.k,w.e] : []);}
+function pinOpen(id='D7') {
+  const [code,tag='']=id.split('-'); if(!hasPlug(code))return;
+  const d=$('pinDialog');
+  if(!$('pinCodes').children.length) {
+    $('pinCodes').replaceChildren(...plugCodes.map(k=>new Option(k+'  ·  '+PIN[k][0][0],k)));
+  }
+  $('pinCodes').value=code;
+  $('pinFilter').value='';
+  $('pinMessage').textContent='';
+  pinch(code,tag);
+  if(!d.open) d.showModal();
+  $('pinFilter').focus({preventScroll:true});
+  d.scrollTop=0;
+}
+function pinch(code,number=''){
+  const vv=$('pinVariant');
+  vv.replaceChildren(...PIN[code].map(([name,ref],i)=>new Option((/^C2[57]$/.test(code)?(i?'Without side airbags':'With side airbags'):'EWD')+'  ·  '+ref,''+i)));
+  vv.value='0';
+  $('pinOptions').hidden=PIN[code].length===1;
+  vv.onchange=()=>pinDraw(code,+vv.value,'');
+  pinDraw(code,0,number);
+}
+function pinDraw(code,i,n) {
+  const [name,ref,...sides]=PIN[code][i];
+  n=String(n);
+  // A component plug can be listed on both the device and the loom.
+  // An in-line connector wins first. Otherwise prefer the device.
+  const names=Object.keys(plugUnits).filter(k=>plugUnits[k].includes(code));
+  const linked=names.find(k=>!/(^| )wire( |$)/i.test(k)) || names[0];
+  const match=parts.find(p=>p.d.part==='Connector '+code) ||
+     parts.find(p=>linked && [p.d.part,pid(p)].includes(linked));
+  const special=/^(II4|IB1|IT1|EA1|EF1|B5|B6|B10|B11|B12|BM[234]|BO[234]|BN1|Ba1)$/.test(code) || /air ?bag|squib|pretension|SRS|seat|occupant|spiral cable/i.test(name);
+  $('pinInfo').textContent=name;
+  $('pinSource').textContent='Toyota wiring book EM0011U  /  figure '+ref;
+  $('pinTotal').textContent=code+'   ·   '+sides[0].length+' positions';
+  const early=/^(BM[23]|BO[23]|BN1|Ba1|B5|B6|S8)$/.test(code);
+  const late=/^(BM4|BO4|S23|S24|B10|B11|B12|O6|O7)$/.test(code);
+  const fit=late?'January 2006 onward. Excluded on this 2005 build.':
+    /^C2[57]$/.test(code)?(i?'Without side airbags. 12 numbered positions, plus A and B.':'With side airbags. 20 numbered positions, plus A and B.')+' Match the SRS-BE diagram to the vehicle.':
+    /^(S1[1-489]|C29|C30|R40)$/.test(code)?'With side airbags only. Confirm the option on the vehicle.':
+    code==='S17'?'Driver’s seat position sensor. Before January 2006.':
+    code==='S1'?'Single black/white starter relay lead. Verify ED2 on the vehicle. Overall sheet 2 shows ED2-2 while the Starting sheet labels ED2-1.':
+    code==='ED2'?'Overall sheets 2 and 4 put the black/white starter feed at 2 and red air pump feed at 1. The Starting sheet conflicts. Check colors and cavity numbers on both halves.':
+    code==='F19'?'Generator B output at the fusible link block. The cable runs to G2. Do not confuse 82675-60050 here with positive battery terminal 82675-60020. Isolate battery negative before service.':
+    /^F1[5-8]$/.test(code)?'See EM0011U Power Source sheet 1. The fusible link block connects to battery positive. The S2 starter cable takes a separate direct feed. Isolate battery negative before service.':
+    code==='S2'?'Ring terminal on the magnetic switch. The direct battery cable is live with the key out. Isolate battery negative before service.':
+    code==='G2'?'Alternator output stud and cable eye. Battery voltage is present with the key out. Isolate battery negative before service.':
+    code==='G1'?'The U.S. charging circuit uses positions 1, 2 and 4. Position 3 is unused.':
+    code==='EE2'?'The alternator’s IG, L and S signals use 1, 2 and 3. The separate output cable runs from G2 to F19. Both plug faces are shown here.':
+    code==='EC1'?'The brown conductor at 2 drains the shield. Knock sensor signals and returns use 4 and 5 on bank 1, 1 and 6 on bank 2. Match the numbered face before testing.':
+    code==='EC2'?'The air pressure sensor uses 1, 3 and 4. Pin 2 feeds the vacuum switching valves. Use the mating face to identify each cavity.':
+    code==='D27'?'White receiver connector at the left rear pillar. WDLC sheet 6 uses 1, 2, 3 and 5. Toyota sources disagree on the voltage for 5. See the remote circuit before testing.':
+    code==='BB1'?'Gray 8-way at the left rear seat. Pins 1, 5 and 6 serve the sender. Pins 2 and 8 serve the pump. Bb1 on the frame is a different connector.':
+    code==='F12'?'Dark gray connector on the assembled tank plate. Pins 1, 2 and 3 serve the sender. Pump pins are 4 and 5. Refer to the fuel safety steps and keep the system sealed for identification.':
+    /^C1[2345]$/.test(code)?'Four 20-way plugs at the combination meter. CM sheet 2 gives C15-2 and C15-12 where the terminal table lists C13. See the sender trace before testing. Do not apply power or ground.':
+    code==='U1'?'Two-terminal reminder switch at the steering lock. This lead is separate from the I18 ignition switch and the transponder ring.':
+    /^(2Q|3Q)$/.test(code)?'84 positions on the upper instrument panel loom. F33 and F45 show blue outside banks and a gray center. Match the cavity number even when adjacent wires share the same sky-blue color.':
+    /^(BS1|BT1)$/.test(code)?'Front door lock subwire. Motor pins 2 and 3, switch pins 4 and 8. Verify the connector face before unplugging.':
+    code==='A12'?'Front left speed sensor. The vehicle harness uses 2 (red) and 4 (green) in this four-position plug.':
+    code==='A13'?'Front right speed sensor. The vehicle harness uses 1 (blue) and 2 (pink) in this two-position plug.':
+    early?'Shown on the pre-January 2006 seat harness.':
+    PIN[code].length>1?'Multiple housings are listed. Match the figure to the vehicle first.':
+    code==='D7'?'D7 is shown with the wide edge below. Pin 1 is at the lower right.':
+    sides.length===2?'The mating halves face you. Their numbering is mirrored.':
+    /^J\d+$/.test(code)?'Repeated letters identify junction groups.':'';
+  $('pinFit').textContent=fit;$('pinFit').hidden=!fit;
+  $('pinFit').classList.toggle('warn',late || PIN[code].length>1);
+  $('pinCaution').hidden=!special;
+  $('pinPart').hidden=!match || !!job || !!steps;
+  if(match){
+    $('pinPart').textContent='Find '+label(match);
+    $('pinPart').onclick=()=>{$('pinDialog').close();goPart(match)};
+  }
+  // Preserve stagger, larger end cavities and unused keyed spaces as drawn.
+  const group=$('pinFaces');group.replaceChildren();
+  const buttons=[];
+  const unique=[...new Set(sides[0].map(a=>String(a[0])))];
+  function select(id,focus=false){
+    n=String(id);
+    const list=$('pinRelated'); list.replaceChildren();
+    let good=unique.includes(n);
+    $('pinCurrent').textContent=good?code+'-'+n:n?'No '+code+'-'+n+' in this figure':'Select a position';
+    for(const {tag,button} of buttons)button.setAttribute('aria-pressed',good && tag===n);
+    const links=good?pinLinks.get(code+'-'+n)||[]:[];
+    // Several systems share the same parsed row. Prefer the current system
+    // when following the link from here and list each shared row once.
+    const byWire=new Map();
+    for(const link of links)if(link.sys===SY||!byWire.has(link.w))byWire.set(link.w,link);
+    for(const {sys,c,i,w,name} of byWire.values()){
+      const b=pinsButton([w.s || w.p, wireCode(w,code+'-'+n) || '—', name].join('   ·   '),()=>{
+        $('pinDialog').close(); nav(sys);openTab('wire');wireSet(c,true);
+        ww=i;wire3d();wireText();wireLook();
+        $('wsay').scrollIntoView({block:'nearest'});
+      });
+      b.disabled=!!job||!!steps;
+      list.append(b);
+    }
+    if(good&&!links.length)list.textContent='No circuit indexed here. Check the full wiring diagram before drawing conclusions.';
+    if(focus&&good)buttons.find(v=>v.tag===n).button.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  for(let j=0;j<sides.length;j++){
+    const pins=sides[j];
+    const face=document.createElement('div');face.className='pinFace';
+    const names=document.createElement('h3');
+    names.textContent=sides.length===1?'Mating face':(j?'Right half':'Left half')+' in the EWD';
+    let min=Infinity;
+    for(let k=0;k<pins.length;k++)for(let q=k+1;q<pins.length;q++){
+      min=Math.min(min,Math.max(Math.abs(pins[k][1]-pins[q][1]),Math.abs(pins[k][2]-pins[q][2])));
+    }
+    if(!isFinite(min)) min=100;
+    const dx=44/min, dy=44/min;
+    const w=Math.max(...pins.map(q=>q[1]))*dx+66;
+    const h=Math.max(...pins.map(q=>q[2]))*dy+66;
+    const board=document.createElement('div');board.className='pinBoard';
+    board.style.width=w+'px';board.style.height=h+'px';
+    for(const [id,x,y] of pins) {
+      const tag=String(id), button=pinsButton(tag,()=>select(tag),false);
+      button.setAttribute('aria-label',code+' '+names.textContent+' position '+tag);
+      if(pinLinks.has(code+'-'+tag))button.className='indexed';
+      button.style.left=(13+x*dx)+'px';button.style.top=(13+y*dy)+'px';
+      buttons.push({button,tag});board.append(button);
+    }
+    const wrap=document.createElement('div');wrap.className='pinScroll';
+    wrap.append(board);face.append(names,wrap);group.append(face);
+  }
+  select(n);
+  if(n)requestAnimationFrame(()=>{
+    // A fast change of code must not reselect a pin on the preceding board.
+    if(!buttons[0]?.button.isConnected)return;
+    buttons.find(v=>v.tag===n)?.button.scrollIntoView({block:'nearest',inline:'nearest'});
+  });
+}
+function pinInit(){
+  $('pinCircuit').onclick=()=>pinOpen();
+  $('pinClose').onclick=()=>$('pinDialog').close();
+  const s=$('pinCodes'), q=$('pinFilter'), msg=$('pinMessage');
+  s.onchange=()=>{q.value='';msg.textContent='';pinch(s.value)};
+  function resolve(submit) {
+    const query=q.value.trim();
+    if(!query){msg.textContent='';return;}
+    const [k,n='']=query.split(/[-\s]+/);
+    const matches=hasPlug(k)?[k]:plugCodes.filter(c=>c.toLowerCase()===k.toLowerCase());
+    if(matches.length===1){
+      const code=matches[0];
+      s.value=code;msg.textContent='';
+      pinch(code,n.toUpperCase());return;
+    }
+    if(matches.length>1){
+      msg.replaceChildren(document.createTextNode('Select the exact code  '),...matches.map(c=>pinsButton(c,()=>{
+        q.value=c+(n?'-'+n:'');resolve(true);
+      })));return;
+    }
+    const found=plugCodes.filter(c=>c.toLowerCase().startsWith(query.toLowerCase()) ||
+      PIN[c][0][0].toLowerCase().includes(query.toLowerCase()));
+    if(found.length===1 && submit){
+      s.value=found[0];msg.textContent='';pinch(found[0]);return;
+    }
+    msg.replaceChildren(...found.slice(0,7).map(c=>pinsButton(c,()=>{q.value=c;resolve(true)})));
+    if(!found.length)msg.textContent='No matching connector in the U.S. wiring index.';
+  }
+  q.oninput=()=>resolve(false);
+  q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();resolve(true)}};
+  const deepLink=new URLSearchParams(window.location.search).get('pin');
+  if(deepLink&&hasPlug(deepLink.split('-')[0]))pinOpen(deepLink);
+}

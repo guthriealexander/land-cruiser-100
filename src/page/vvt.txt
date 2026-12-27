@@ -1,0 +1,375 @@
+// ---- variable valve timing (VVT-i) and the two path intake manifold (ACIS). VA: how far the intake camshafts are advanced, in degrees of the crankshaft
+const VV = {go: 0, sp: 0, show: 0}, polar = (r, a) => { const w = a*Math.PI/180; return `${(120+r*Math.sin(w)).toFixed(1)} ${(128-r*Math.cos(w)).toFixed(1)}`; };
+const sect = (a, b, r0, r1) => `M${polar(r0, a)}L${polar(r1, a)}A${r1} ${r1} 0 0 1 ${polar(r1, b)}L${polar(r0, b)}A${r0} ${r0} 0 0 0 ${polar(r0, a)}Z`;
+// Reuse the live housing mesh. The chamber walls start at the rear
+// face of the cover, X = -343 mm. A cam rotation is about this axis.
+// Keep original buffers for picking and restore them when we close it.
+function camSection(p,open) {
+  for(const [m] of p.m){
+    if(!open){
+      if(m.whole)m.geometry=m.whole;
+      continue;
+    }
+    if(!m.section){
+      m.whole=m.geometry;
+      const g=m.whole, pos=g.getAttribute('position'), I=g.index;
+      m.updateWorldMatrix(true,false);
+      const z=new Float32Array(pos.count), v=new THREE.Vector3();
+      const offset=p.home.z-p.o.position.z;
+      for(let i=0;i<pos.count;i++)
+        z[i]=v.fromBufferAttribute(pos,i).applyMatrix4(m.matrixWorld).z+offset;
+      const index=[];
+      for(let i=0,n=I?.count || pos.count;i<n;i+=3){
+        const a=I?I.getX(i):i, b=I?I.getX(i+1):i+1, c=I?I.getX(i+2):i+2;
+        if(Math.max(z[a],z[b],z[c])>.343015 || Math.min(z[a],z[b],z[c])>.342985)continue;
+        index.push(a,b,c);
+      }
+      const face=new THREE.BufferGeometry();
+      for(const [name,attr] of Object.entries(g.attributes))face.setAttribute(name,attr);
+      face.setIndex(index);
+      face.boundingBox=g.boundingBox;
+      face.boundingSphere=g.boundingSphere;
+      m.section=face;
+    }
+    m.geometry=m.section;
+  }
+}
+function vvtBank(side,open,look=true){
+  if(VV.focus)acisLook("",false);
+  if(VV.view) {
+    for(const p of find('Camshaft timing tube '+VV.view))camSection(p,false);
+    for(const [p,h] of VV.saved)p.hid=h;
+  }
+  VV.view=open?side:null;
+  VV.bank=side;
+  VV.saved=[];
+  const btn=$('vki');
+  if(btn) {
+    btn.setAttribute('aria-pressed',open);
+    btn.textContent=open?'Close cutaway':'Look inside the housing';
+  }
+  for(const el of $$('#dia .el[data-p]')){
+    el.dataset.p=el.dataset.p.replace(/ [LR]$/,' '+side);
+  }
+  if(!open) {
+    if(look){show();overview();}
+    return;
+  }
+  for(const p of find('Camshaft timing tube '+side))camSection(p,true);
+  for(const n of ['Camshaft timing tube screw plug','Camshaft timing tube seal washer',
+                  'Camshaft timing tube bolt','Camshaft timing pulley bolts','Camshaft timing pulley']){
+    for(const p of find(n+' '+side)){VV.saved.push([p,p.hid]);p.hid=true;}
+  }
+  show();
+  if(look)frameOn(find('VVT-i vane rotor '+side),[],[-1,side==='L'?.134:-.134,.088],.2);
+}
+function vvtReadout(){
+  const x=$('vevents');
+  if(!x)return;
+  const adv=EC.va;
+  const start=15-adv;
+  x.textContent='Intake opens '+(Math.abs(start)<.05?'at TDC':Math.abs(start).toFixed(1)+'° '+(start<0?'before':'after')+' TDC')+
+    ' and closes '+(59-adv).toFixed(1)+'° after BDC. Cam advance '+(adv*.5).toFixed(1)+'°.';
+}
+
+// The spindle and short crank turn as a unit. The rod swings slightly
+// in its guide. Match lc_acis.joint(), including the return stroke.
+function acisPose(angle){
+  VV.air=angle;
+  const rad=Math.PI/180, d=.40, h=Math.sqrt(1-d*d);
+  const r=19*Math.cos(43*rad), gy=-h*r-40*d, gz=d*r-40*h;
+  const pin=a=>{
+    const s=(a-43)*rad, x=19*Math.cos(s), y=19*Math.sin(s);
+    return [-h*x+d*y,d*x+h*y];
+  };
+  const [y,z]=pin(angle), [y0,z0]=pin(0);
+  const tilt=Math.atan2(y-gy,z-gz)-Math.atan2(d,h);
+  turnAx('Intake air control valves (ACIS)',angle,[218,0,1077],DIRX);
+  const q=QA(DIRX,tilt/rad);
+  for(const p of find('ACIS actuator rod')){
+    p.q0 ||= p.o.quaternion.clone();
+    p.sp=p.home.clone().sub(VT(218,y0,z0+1077)).applyQuaternion(q)
+        .add(VT(218,y,z+1077)).sub(p.home);
+    p.o.quaternion.copy(q).multiply(p.q0);
+  }
+  place();
+  draw();
+}
+function acis(open,instant=false){
+  VV.ac=open;
+  VV.airTarget=open?86:0;
+  if(instant||calm.matches||VV.air===undefined)acisPose(VV.airTarget);
+  for(const [id,on] of [['acl',!open],['acs',open]])
+    $(id)?.setAttribute('aria-pressed',on);
+  if($('act'))$('act').textContent=open?
+    'VSV off. The actuator vents and the rod extends. All eight bypasses open for a shorter path. This is also the spring-return position.':
+    'VSV on. Manifold vacuum retracts the rod. All eight bypasses close, so air follows the full length of each runner.';
+  draw();
+}
+function acisLook(k,look=true){
+  if(k){
+    if(VV.view)vvtBank(VV.bank,false,false);
+    crankPlay(false);
+  }
+  VV.focus=k;
+  for(const name of ['shaft','rod','under'])
+    $('ac'+name)?.setAttribute('aria-pressed',k===name);
+  if($('acall'))$('acall').hidden=!k;
+  if(!look)return;
+  pick(null);show();
+  if(k==='shaft')frameOn(find('Intake air control valves (ACIS)'),[],[.12,-.17,1],.45);
+  else if(k==='rod')frameOn(find('ACIS actuator'),find('ACIS actuator rod'),[1,.12,.03],.23);
+  else if(k==='under')frameOn(find('ACIS vacuum valve (VSV)'),find('ACIS VSV wire'),[.76,-.39,-1],.32);
+  else overview();
+}
+function vvtDraw() {
+  if (!$('vrot')) return;
+  vvtReadout();
+  const a = EC.va/2; for (let k = 0; k < 4; k++) { const c = 45+90*k; $('va'+k).setAttribute('d', a > .01 ? sect(c, c+a, 30, 66) : 'M0 0'); $('vr'+k).setAttribute('d', a < 22.49 ? sect(c+30+a, c+52.5, 30, 66) : 'M0 0'); $('vv'+k).setAttribute('d', sect(c+a, c+30+a, 28, 65)); }
+  $('vpin').setAttribute('transform', `rotate(${a} 120 128)`); $('vspl').setAttribute('transform', `translate(${(VV.sp*13).toFixed(1)} 0)`); $('vdeg').textContent = Math.round(EC.va)+'\u00b0'; if ($('vk')) { $('vk').value = Math.round(EC.va); $('vkv').textContent = Math.round(EC.va)+'\u00b0'; }
+}
+// Only translate explicitly sided keys in a templated repair. Preserve
+// cross-bank instructions and the C31 sync sensor, which exists at LH only.
+function chooseBank(w,rows) {
+  if(w!=='front R') return rows;
+  const flip=n=>n.replace(/ L$/,' R');
+  return rows.map(q=>{
+    const s={...q};
+    for(const key of ['s','v','r','o','context']) if(s[key]) s[key]=s[key].map(flip);
+    if(s.m)s.m=Object.fromEntries(Object.entries(s.m).map(([k,m])=>[flip(k),m]));
+    if(s.eye)s.eye=[s.eye[0],-s.eye[1],s.eye[2]];
+    return s;
+  });
+}
+VW.vvt = plain({
+  n: 'VVT-i valve timing and ACIS', h: 'How VVT-i works', i: 'Oil pressure moves four vanes inside each timing tube. The intake shaft turns relative to its pulley. Exhaust timing stays fixed because the housing drives the exhaust gear. Choose a bank, then open the cutaway to see the moving parts.',
+  key: [['--hi', 'Oil that turns the camshaft forward (advance)'], ['--lo', 'Oil that turns the camshaft back (retard)'], ['--md', 'Oil under pressure from the pump']], fc: 'One side of the engine, seen from the front and not to scale. The vanes turn with the intake camshaft. The housing turns with the belt. Click a part to find it on the truck.',
+  own: p => /^(Camshaft|VVT|Oil control valve filter|Intake valves|Exhaust valves|Valve springs|Rear (No\.2 )?timing belt plate|Timing belt$|Crankshaft (timing pulley|position)|ACIS|Intake air control|Oil pump$|Engine ECU)/.test(p.d.part), keep: /^Cylinder (block|head [LR]$|head$)|^Intake manifold$|^Crankshaft$/, veil: p => !/^(Oil strainer|Piston \d)/.test(p.d.part),
+  tg: [0, .92, .1], cm: [.62, .62, 1.0], mat: {hi: 0xc22b47, lo: 0x2f86c9, md: 0xe08a2c, gr: 0x8a969c, ro: 0xd9a441, st: 0xb9b6ae, co: 0x5b83b0, pl: 0x6f7b80}, H: 352, al: 'Oil control of one intake camshaft',
+  lines: {supL: [[-206,0,752],[-216,140,850],[-243,134,928],[-243,173,939]], supR: [[-206,0,752],[-216,-140,850],[-243,-134,928],[-243,-173,939]], camL: [[-243,173,939],[-262,214,934],[-290,225,929]], camR: [[-243,-173,939],[-262,-214,934],[-290,-225,929]], bakL: [[-298,232,950],[-262,232,944],[-243,186,926],[-236,196,880],[-230,210,840]], bakR: [[-298,-232,950],[-262,-232,944],[-243,-186,926],[-236,-196,880],[-230,-210,840]]},
+  map: {supL: 'p', supR: 'p', camL: 'w', camR: 'w', bakL: 'x', bakR: 'x'},
+  P: {p: 'M40 330V290H312V244', a: 'M266 196H226V128H188', r: 'M358 196H400V40H120V60', x: 'M288 244V276H376V330', w: 'M-60 -60h1'}, am: {p: .5, a: .3, r: .5, x: .75}, c0: {p: 'md', a: 'hi', r: 'lo', x: 'no', w: 'no'},
+  S: {
+    lock: {n: 'Engine off, start', on: ['lk'], va: 0, sp: -1, c: {p: 'no', a: 'no', r: 'no', x: 'no'}, t: 'At rest a spring seats the lock pin at full retard, limiting movement before oil pressure builds. The pin releases as oil pressure rises. A noise alone cannot identify a faulty controller.'},
+    idle: {n: 'Idle', on: [], va: 0, sp: -1, f: {p: 1, r: 1, x: 1}, c: {r: 'lo', a: 'no', x: 'no'}, t: 'The valve sends oil to the retard side. The intake valves open late, so almost no exhaust gas flows back into the intake. The idle stays even.'},
+    adv: {n: 'You accelerate', on: ['ma'], va: 40, sp: 1, f: {p: 1, a: 1, x: 1, w: 1}, c: {a: 'hi', r: 'no', x: 'no'}, t: 'The ECU sends more current to the valve. The oil goes to the advance side and pushes the vanes forward. The oil on the other side runs back to the pan. The intake valves now close earlier, so more air stays in the cylinder, and the torque rises.'},
+    hold: {n: 'Hold the angle', on: ['mh'], va: 24, sp: 0, f: {}, c: {a: 'hi', r: 'lo', x: 'no'}, t: 'The camshaft has the angle that the ECU wants. The valve closes both sides. The oil cannot leave, so the vanes stay in their place. The VVT sensor measures the angle, and the ECU corrects it again and again.'},
+    ret: {n: 'High engine speed', on: [], va: 8, sp: -1, f: {p: 1, r: 1, x: 1}, c: {r: 'lo', a: 'no', x: 'no'}, t: 'At high speed and full load, the air still flows in after the piston turns around. The ECU moves the camshaft back, so the intake valves close later and more air gets in.'},
+    fault: {n: 'Oil control valve stuck', on: ['wa'], va: 30, sp: 1, f: {p: 1, a: 1, w: 1}, c: {a: 'hi', r: 'no', x: 'no'}, t: 'Dirt holds the valve open to the advance side, so the camshaft stays forward at idle. The idle is rough, and the engine can stall. The ECU stores a code, for example P0011 for the left side or P0021 for the right side.'}
+  },
+  E: () => el('Camshaft timing tube L', 'Camshaft timing tube, the housing', '<circle class="bx" cx="120" cy="128" r="80"/><circle cx="120" cy="128" r="67" fill="var(--panel)" stroke="var(--ink)"/>'+[0, 1, 2, 3].map(k => `<path d="${sect(7.5+90*k, 45+90*k, 27, 72)}" fill="var(--btn)" stroke="var(--ink)" stroke-width="1.2"/>`).join(''))+
+    [0, 1, 2, 3].map(k => `<path id="va${k}" class="fhi" opacity=".75"/><path id="vr${k}" class="flo" opacity=".75"/>`).join('')+el('VVT-i vane rotor L', 'Vane rotor', `<g id="vrot"><circle cx="120" cy="128" r="28" fill="#d9a441" stroke="var(--ink)" stroke-width="1.4"/>${[0, 1, 2, 3].map(k => `<path id="vv${k}" fill="#d9a441" stroke="var(--ink)" stroke-width="1.2"/>`).join('')}<circle cx="120" cy="128" r="9" fill="var(--btn)" stroke="var(--ink)"/></g><g id="vpin"><circle data-on="lk" cx="${polar(48, 60).split(' ')[0]}" cy="${polar(48, 60).split(' ')[1]}" r="5" fill="var(--btn)" stroke="var(--ink)" stroke-width="1.4"/></g>`)+
+    tx(120, 228, 'Housing and 4 vanes', 'b')+tx(120, 243, 'Advance:', 'm', 'end')+`<text id="vdeg" x="126" y="243" class="b"></text>`+
+    el('Camshaft timing oil control valve L', 'Oil control valve', '<rect class="bx" x="266" y="166" width="92" height="78" rx="6"/><rect class="bx" x="358" y="214" width="66" height="30" rx="5"/><g id="vspl"><path d="M272 206H352" stroke="var(--ink)" stroke-width="4"/><rect x="284" y="184" width="18" height="44" fill="var(--soft)"/><rect x="322" y="184" width="18" height="44" fill="var(--soft)"/></g>')+tx(391, 233, 'Coil', 'b')+tx(312, 158, 'Oil control valve', 'b')+tx(240, 120, 'Advance', 'm', 'start')+tx(260, 32, 'Retard', 'm')+
+    el('Oil control valve filter L', 'Filter of the oil control valve', '<rect class="bx" x="180" y="279" width="44" height="22" rx="4"/>')+tx(202, 318, 'Filter', 'b')+tx(48, 326, 'From the oil pump', 'm', 'start')+tx(368, 326, 'Back to the pan', 'm', 'end')+tx(432, 206, 'ECU', 'm', 'end'),
+  partMask:p=>!VV.focus || !!job || (VV.focus==='under'?
+      /^ACIS (VSV wire|vacuum)/.test(p.d.part): /^(Intake air control|ACIS )/.test(p.d.part)),
+  showFlow:()=>!VV.focus,
+  set: (k, s) => {
+    if(VV.focus)acisLook('');
+    if(k==='lock'||k==='idle')acis(k==='lock');
+    VV.park=k==='lock';
+    if(VV.park)crankPlay(false);
+    VV.go=s.va;
+    VV.ts=s.sp;
+    if(calm.matches || job || VV.park){EC.va=s.va; VV.sp=s.sp;}
+    crankTo(EC.th);vvtDraw();
+  },
+  tick: (dt, s) => {
+    if(job)return;
+    if(Number.isFinite(VV.air)&&VV.airTarget!==VV.air){
+      const diff=VV.airTarget-VV.air;
+      acisPose(VV.air+Math.sign(diff)*Math.min(Math.abs(diff),dt*.115));
+    }
+    let ch = false; const m = Math.sign(VV.go-EC.va)*Math.min(Math.abs(VV.go-EC.va), dt*.022), n = Math.sign(VV.ts-VV.sp)*Math.min(Math.abs(VV.ts-VV.sp), dt*.006); if (m) { EC.va += m; ch = true; } if (n) { VV.sp += n; ch = true; }
+    if (EC.on || m) advanceEngine(EC.on ? dt*.03 : 0); if (ch) { vvtDraw(); draw(); }
+  },
+  tint: n => /vane rotor|lock pin/.test(n) ? 'ro' : /^Camshaft, intake|^Intake valves/.test(n) ? 'lo' : /^Camshaft, exhaust|^Exhaust valves|gear/.test(n) ? 'gr' : /oil control valve$|valve filter|^Oil pump/.test(n.replace(/ [LR]$/, '')) || /oil control valve/.test(n) ? 'md' : /sensor|ECU/.test(n) ? 'co' : /actuator rod|control valves \(ACIS\)/.test(n) ? 'ro' : /ACIS/.test(n) ? null : 'st',
+  x: `<section><h2>Turn the camshaft</h2><label for="vbank">Bank in diagram and cutaway</label>
+    <select id="vbank"><option value="L">Bank 1 · Left</option><option value="R">Bank 2 · Right</option></select>
+    <label for="vk">Advance in crank degrees <output id="vkv">0°</output></label>
+    <input id="vk" type="range" min="0" max="45" step="1" value="0">
+    <div class="row"><button id="vkp" type="button" aria-pressed="false">Turn the engine slowly</button><button id="vki" type="button" aria-pressed="false">Look inside the housing</button></div>
+    <p id="vevents"></p>
+    <p>At maximum advance the intake cam moves 22.5° relative to the pulley, equivalent to 45° at the crank. Exhaust opens 46° before bottom dead center and closes 3° after top dead center. The cutaway hides the pulley and front face for study. Never open the real timing tube.</p>
+    ${tab(['Driving', 'Intake camshaft'], [['Start, cold engine and idle', 'Most retarded'], ['Light load', 'Retarded'], ['Middle load', 'Advanced. Some exhaust gas stays in the cylinder, and the engine uses less fuel.'], ['High load, low and middle speed', 'Advanced, for more torque'], ['High load, high speed', 'Retarded, for more power']])}</section>
+  <section><h2>ACIS intake paths</h2><p>The intake has eight short passages on a single shaft. The vacuum switching valve (VSV) under the manifold controls the actuator at the rear. Choose a view to expose the linkage.</p>
+    <div class="row"><button id="acshaft" type="button">Eight valves</button><button id="acrod" type="button">Actuator</button><button id="acunder" type="button">VSV &amp; hoses</button></div>
+    <div class="row seg"><button id="acl" type="button">Long path</button><button id="acs" type="button">Short path</button></div><p id="act" role="status"></p>
+    <button id="acall" type="button" hidden>Return to valve timing</button>
+    <p>The chart shows the approximate changeover in NCF275U, p. 69. Watch the rod at idle using the repair procedure. Do not use high engine speed to test the linkage.</p>
+    ${tab(['Engine speed', 'Throttle', 'Path'], [['Below 4,200 rpm', 'Any', 'Long'], ['4,200 rpm or more', 'Open less than 60\u00b0', 'Long'], ['4,200 rpm or more', 'Open 60\u00b0 or more', 'Short']])}</section>
+  <section><h2>Torques</h2>${tab(['Joint', 'Toyota value'], [['Timing tube to camshaft', Nm(78, 58)], ['Screw plug of the timing tube', Nm(15, 11)], ['Pulley ring, 4 bolts', '8.1 N\u00b7m (72 in\u00b7lbf)'], ['Camshaft drive gear, 4 bolts', '7.5 N\u00b7m (66 in\u00b7lbf)'], ['Camshaft bearing caps, 1–20', Nm(16,12)], ['Cap bolts 21 and 22', '7.5 N·m (66 in·lbf)'], ['Head cover, 9 bolts each side', '6.0 N·m (53 in·lbf)'], ['VVT sensor or oil control valve, one bolt each', '7.5 N·m (66 in·lbf)'], ['Camshaft position sensor, bolt and stud', '7.5 N·m (66 in·lbf)']])}
+    <p>Use each bank’s bolt positions and order in RM000000SMR003X. The cap removal sequence differs. The two small cap bolts and the four rear drive gear bolts share a torque value. The front housing screws must stay untouched.</p></section>`,
+  init: () => {
+    EC.last='';
+    VV.bank='L';
+    VV.view=null;
+    VV.focus='';
+    VV.park=true;
+    VW.vvt.go('lock');
+    $('vk').oninput=e=>{
+      stopJob();
+      if(VV.focus)acisLook('');
+      VV.park=false;
+      VV.go=EC.va=+e.target.value;
+      VV.ts=VV.sp=0;
+      $$('#st button').forEach(b=>b.setAttribute('aria-pressed','false'));
+      $('cap').textContent='Manual advance. The housing continues to drive the exhaust cam at its original timing.';
+      crankTo(EC.th);vvtDraw();draw();
+    };
+    $('vkp').onclick=()=>{
+      stopJob();
+      if(VV.focus)acisLook('');
+      if(!EC.on && VV.park)VW.vvt.go('idle');
+      crankPlay(!EC.on);crankTo(EC.th);
+    };
+    $('vki').onclick=()=>{stopJob();vvtBank(VV.bank,!VV.view);};
+    $('vbank').onchange=e=>{stopJob();vvtBank(e.target.value,true);};
+    for(const name of ['shaft','rod','under']){
+      $('ac'+name).onclick=()=>{stopJob();acisLook(name);};
+    }
+    $('acall').onclick=()=>{stopJob();acisLook('');};
+    for(const [id,open] of [['acl',false],['acs',true]]){
+      $(id).onclick=()=>{stopJob();if(!VV.focus)acisLook('shaft');acis(open);};
+    }
+    acisLook('',false);acis(true,true);
+  },
+  beforeJob:(n,w)=>{
+    vvtBank(w.endsWith(' R')?'R':'L',false,false);
+    if($('vbank'))$('vbank').value=VV.bank;
+    VV.park=true;
+  },
+  leave: () => { VV.focus=''; vvtBank(VV.bank,false,false); turnBelt(0); EC.on=false; EC.va=0; unspin(); },
+  warn:'Keep clothing and tools clear of moving drive belts and the fan. Stop the engine before touching a valve, connector or hose.',
+  jobWarn:{
+    'Test an oil control valve':'Only use the tester with the engine running as specified. Keep clear of the fan and belts. Switch the ignition off before changing connections.',
+    'Replace a camshaft oil control valve':'Let the engine cool. Keep dirt out of the oil passage. Never turn the engine or energize the valve during removal.',
+    'Remove a camshaft timing tube':'Before releasing the belt verify No. 1 on compression, then turn the engaged engine by hand about 45° counterclockwise from TDC to 45° BTDC. Never repeat that offset after belt removal. Keep the four timing tube housing screws in place.',
+    'Test the ACIS valves':'Keep clear of the running engine and linkage. Disconnect V9 at idle only if the upper plug is safely accessible. Never reach under the manifold with the engine running. Switch off before bench work.'
+  },
+  sideLabel:['Engine bank','Bank 1 (left)','Bank 2 (right)'],
+  side:{'Test an oil control valve':'front','Replace a camshaft oil control valve':'front','Remove a camshaft timing tube':'front'},
+  J: {
+    'Test an oil control valve': w => chooseBank(w,[
+      {t: 'Record codes, pending codes and freeze-frame data before disconnecting power. Bank 1 is left (C32), bank 2 right (C33). P0010 and P0020 are circuit faults. Use the corresponding RM000000USA007X wiring checks. Use the following timing checks for P0011, P0012, P0021 or P0022.',see:'RM000000USA007X',section:'Codes and inspection · P0010 and P0020', s: ['Diagnostic connector (DLC3)', 'Engine ECU']},
+      {t: 'Check engine oil level and condition. Secure the truck in P with the parking brake applied. In a ventilated work area, connect a Toyota-capable tester to DLC3 before starting. Keep tools and hands away from the fan and belts.',see:'RM000000TSG008X',section:'Step 1(a) · oil checks in lubrication inspection 1–2', s: ['Engine oil dipstick', 'Oil filter', 'Diagnostic connector (DLC3)']},
+      {t: 'Warm the engine and let it idle. Select the VVT CTRL active test for bank 1 or 2. Command one bank at a time. Expect a normal idle with control off and rough running or a stall with it on. End the test. A stall is possible even with a good valve.',see:'RM000000TSG008X',section:'Steps 1(b)–(d) · VVT CTRL', s: ['Camshaft timing oil control valve L'], eye:[-.47,-.91,.83], close:.31},
+      {t: 'If the response is normal, follow Toyota step 2 to check for prompt, linear cam-angle changes. A pass leads to the recurrence test in step 3. Stop here if it passes. With an abnormal response or recurring code, switch off, let it cool and follow step 4. Correct any loose belt or timing error before proceeding.',see:'RM000000TSG008X',section:'Steps 2–4 · follow the result arrows', s: ['Timing belt', 'Camshaft timing pulley']},
+      {t: 'For component inspection, switch off and unplug the valve. Measure across the two valve terminals. The specification is 6.9–7.9 Ω at 20 °C (68 °F). Replace a valve that fails. For removal, follow Replace a camshaft oil control valve.',see:'RM000000TSG008X',section:'Steps 5(a)–(c)', s: ['Camshaft timing oil control valve L'], context:['Cylinder head L'], eye:[-.26,-.76,.8], close:.29},
+      {t: 'With the valve removed and away from fuel or vapors, apply battery positive to valve terminal 1 and negative to terminal 2 using protected test leads. Never energize the harness. Check for quick spool travel and return on release, then remove power. Replace a valve that sticks or fails to return.',see:'RM0000017FK001X',section:'Step 1(b) · terminal polarity and movement', s: ['Camshaft timing oil control valve L'], isolated:true, close:.21, eye:[-.31,-.89,.54]},
+      {t: 'Only if the timing diagnostic reaches step 6, inspect the screen for blockage. Access requires the head cover and camshaft bearing cap. Use Toyota’s cam support, timing, loosening, resealing and tightening instructions before disturbing a cap. The screen is not accessed through a plug by the valve. Step 7 addresses the timing tube if the screen is clear.',see:'RM000000TSG008X',section:'Steps 6–7 · screen and timing tube', s: ['Oil control valve filter L'], context:['Cylinder head L'], v:['Oil control valve filter L'], eye:[0,.7,.7], close:.19}]),
+    'Replace a camshaft oil control valve': w => chooseBank(w,[
+      {t: 'Choose the affected bank. Bank 1 is the left side, bank 2 the right. Keep the filter in place. Valve replacement does not open the cylinder head. Let the engine cool, record diagnostics and settings, switch the ignition off and disconnect the negative battery cable. Wait at least 90 seconds for SRS reserve power.',see:'RM0000017FM001X',section:'Step 1 · battery', s: ['Negative battery cable', 'Camshaft timing oil control valve L']},
+      {t: 'Remove the two nuts and two bolts from the V-bank cover. Lift the cover off.',see:'RM0000017FM001X',section:'Step 2(a)', m: {'V-bank cover': [0, 0, .3]}, o: ['V-bank cover']},
+      {t: 'Identify and disconnect the three hoses on the intake air connector. Remove the two mounting bolts and loosen both clamps. Remove the pipe and protect the open intake from dirt.',see:'RM0000017FM001X',section:'Steps 3(a)–(c)', m: {'Intake air connector': [0, 0, .2]}, o: ['V-bank cover', 'Intake air connector']},
+      {t: 'Disconnect C32 for the left bank or C33 for the right. Clean around the seat. Remove the single bolt and withdraw the valve. Remove its old O-ring and check that none remains in the bore.',see:'RM0000017FM001X',section:'Steps 4–5 · selected bank only', m: {'Camshaft timing oil control valve L': [0, -.071, .071]}, eye:[-.68,-.86,.54], close:.29, context:['Cylinder head L','Cylinder head cover L'], o: ['V-bank cover', 'Intake air connector', 'Camshaft timing oil control valve L']},
+      {t: 'Install a new O-ring. Toyota specifies a light coat of engine oil on the bank 1 ring. Seat the valve squarely, tighten its bolt to 7.5 N·m (66 in·lbf) and reconnect it. Both banks use the same bolt torque.',see:'RM0000017FJ001X',section:'Steps 1–2 · selected bank only', s: ['Camshaft timing oil control valve L'], eye:[-.65,-.85,.57], close:.31, context:['Cylinder head L','Cylinder head cover L'], b: 1, o: ['V-bank cover', 'Intake air connector']},
+      {t: 'Refit the intake connector with its two mounting bolts and two clamp bolts. Toyota lists 5.0 N·m (44 in·lbf) for this step. Reconnect all three hoses.',see:'RM0000017FJ001X',section:'Steps 3(a)–(b)', s: ['Intake air connector'], b: 1, o: ['V-bank cover']},
+      {t: 'Refit the V-bank cover with its two nuts and two bolts at 7.5 N·m (66 in·lbf). Reconnect the negative cable, perform required initialization and check for leaks and recurring codes.',see:'RM0000017FJ001X',section:'Steps 4–6', s: ['V-bank cover'], b: 1}]),
+    'Remove a camshaft timing tube': w => {
+      const right=w==='front R', bank=right?'RH bank 2':'LH bank 1';
+      const inlet=right?1:3, outlet=right?2:4;
+      return chooseBank(w,[
+      {t: 'Choose the bank. '+bank+' uses intake cam No. '+inlet+' and exhaust cam No. '+outlet+'. Record diagnostics first. Work cold. Stop if you cannot follow the complete cylinder head access procedure. Do not undo the housing screws.', s: ['Camshaft timing tube L'], 'see': 'RM000000SMV003X', 'section': 'Steps 1–28', 'eye': [-1, 0.37, 0.4], 'close': 0.52, 'context': ['Camshaft timing pulley L', 'Camshaft timing pulley bolts L', 'Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Rear timing belt plate L', 'Rear No.2 timing belt plate L', 'Cylinder head cover L', 'Cylinder head L']},
+      {t: 'Discharge fuel pressure by Toyota’s procedure before isolating the negative battery cable. Wait at least 90 seconds. Drain the engine oil. Follow the timing belt removal instructions, including the indexed crank position before releasing tension.', s: ['Negative battery cable', 'Oil pan drain plug', 'Timing belt'], 'see': 'RM000000SMV003X', 'section': 'Steps 1–4', 'eye': [-0.93, 0.05, 0.52], 'close': 0.19, 'context': ['Battery', 'Crankshaft timing pulley']},
+      {t: 'With the belt still engaged, confirm No. 1 compression TDC. Check the crank mark at the oil pump and both cam pulley marks against the rear plates. If a mark disagrees, stop and establish timing by the manual.', s: ['Crankshaft timing pulley', 'Camshaft timing pulley'], 'see': 'RM000000SLE004X', 'section': 'Step 27(a)', 'eye': [-1, 0, 0.04], 'close': 0.19, 'context': ['Oil pump', 'Rear timing belt plate', 'Rear No.2 timing belt plate', 'Camshaft timing pulley bolts', 'Camshaft timing tube', 'Camshaft timing tube screw plug', 'Timing belt'], a: 0},
+      {t: 'From verified compression TDC, turn the crank by hand about 45° counterclockwise to 45° BTDC. Confirm the illustrated cutout before releasing the belt. Finish belt removal as directed. Do not use the starter or rotate free shafts independently.', s: ['Crankshaft timing pulley'], 'see': 'RM000000SLE004X', 'section': 'Step 27(a)', 'eye': [-1, 0, 0.08], 'close': 0.29, 'context': ['Oil pump', 'Timing belt'], a: 675},
+      {t: 'Continue the head-removal chapter through step 28. Account for fuel pipes, front exhaust, intake, secondary air, sensors, starter, water piping, dipstick, coils and plugs. Keep dirt out. Save each bank’s nine cover bolts and washers in order.', s: ['Cylinder head cover L', 'Cylinder head cover fasteners L'], 'see': 'RM000000SMV003X', 'section': 'Steps 5–28', 'eye': [-0.12, 0.74, 1], 'close': 0.68, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Camshaft, intake L', 'Camshaft, exhaust L', 'Camshaft sub gear L', 'Camshaft bearing caps L', 'Camshaft oil feed pipe L', 'Camshaft bearing cap seal washers L', 'Oil control valve filter L', 'Camshaft housing plug L', 'Cylinder head L', 'Cylinder head cover gasket L']},
+      {t: 'Verify No. 1 at the same 45° BTDC position before camshaft work. Do not add another 45°. If the belt is off and crank position is uncertain, stop. Turning a shaft to hunt for a mark can bend valves.', s: ['Crankshaft timing pulley'], 'see': 'RM000000SMV003X', 'section': 'Step 29', 'eye': [-1, 0.09, 0.21], 'close': 0.29, 'context': ['Oil pump']},
+      {t: 'Hold the selected pulley with SST 09960-10010, 09962-01000 and 09963-01000. Remove the four outer pulley bolts. The four dark screws on the inner circle set the controller backlash. Leave them in place.', s: ['Camshaft timing pulley bolts L'], m: {'Camshaft timing pulley bolts L': [-0.032, 0, 0]}, 'see': 'RM000000SMV003X', 'section': 'Steps 30–31', 'eye': [-1, 0.12, 0.1], 'close': 0.221, 'context': ['Camshaft timing pulley L', 'Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Rear timing belt plate L', 'Rear No.2 timing belt plate L']},
+      {t: 'Draw the pulley forward off the locating pin. Keep LH and RH separate and protect the signal target on the back of the LH pulley. Never use the belt as a holding tool.', s: ['Camshaft timing pulley L'], m: {'Camshaft timing pulley L': [-0.079, 0, 0]}, 'see': 'RM000000SMV003X', 'section': 'Steps 30–31', 'eye': [-1, 0.7, 0.31], 'close': 0.32, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Rear timing belt plate L', 'Rear No.2 timing belt plate L']},
+      {t: 'Remove the two bolts and lift the narrow No. 2 rear plate clear. Record its position over the larger rear plate.', s: ['Rear No.2 timing belt plate L'], m: {'Rear No.2 timing belt plate L': [-0.108, 0, 0]}, 'see': 'RM000000SMV003X', 'section': 'Steps 32 and 34', 'eye': [-1, 0.67, 0.41], 'close': 0.363, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Rear timing belt plate L', 'Cylinder head L']},
+      {t: right ? 'Remove the bolt and stud bolt from the RH rear plate. Keep the stud identified for this bank. Lift the plate off.' : 'Remove the main LH rear plate bolt and take off the plate. The camshaft position sensor and its own stud came off in step 12.', s: ['Rear timing belt plate L'], m: {'Rear timing belt plate L': [-0.117, 0, 0]}, 'see': 'RM000000SMV003X', 'section': 'Steps 33 and 35', 'eye': [-1, 0.66, 0.27], 'close': 0.412, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Cylinder head L']},
+      {t: 'Keep the cams level throughout. Use the wrench flats of exhaust cam No. '+outlet+' to bring the service hole upward. Install the M6 × 1.0 service bolt, length 16–20 mm, to secure the sub-gear to the main gear. Verify the spring load is trapped before loosening caps.', s: ['Camshaft sub gear L'], 'see': 'RM000000SMV003X', 'section': 'Steps 36–37, a–b', 'eye': [1, 0.36, 0.25], 'close': 0.19, 'context': ['Camshaft, exhaust L', 'Camshaft drive gear L', 'Camshaft drive gear screws L']},
+      {t: right ? 'Use the No. 2 cam flats to move the single mark on the RH main gear by about 10° exactly as in step 37(c). Use the factory picture to determine direction.' : 'Use the No. 4 cam flats to align the double dots on the LH drive gear and driven main gear. Compare directly with step 36(c). Marks here are for gear identification only.', s: ['Camshaft drive gear L'], 'see': 'RM000000SMV003X', 'section': 'Steps 36–37, c', 'eye': [1, 0.36, 0.25], 'close': 0.23, 'context': ['Camshaft drive gear screws L', 'Camshaft, exhaust L', 'Camshaft sub gear L', 'Camshaft, intake L'], v: ['Camshaft drive gear L', 'Camshaft sub gear L']},
+      {t: 'Open the bank-specific loosening picture for '+bank+'. Loosen all 22 cap bolts evenly in several passes following that sequence. Protect the thrust surfaces. Never pry on a shaft or allow valve force to cock it.', s: ['Camshaft bearing caps L'], 'see': 'RM000000SMV003X', 'section': 'Steps 36–37, d', 'eye': [-0.12, 0.74, 1], 'close': 0.72, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Camshaft, intake L', 'Camshaft, exhaust L', 'Camshaft sub gear L', 'Camshaft bearing caps L', 'Camshaft oil feed pipe L', 'Camshaft bearing cap seal washers L', 'Oil control valve filter L', 'Camshaft housing plug L', 'Cylinder head L']},
+      {t: 'Keep parts in order by bank and position. Collect 22 bolts, four seal washers, the oil feed pipe, nine caps, housing plug and oil control valve filter. Record filter orientation. Keep each cap matched to its original bore.', s: ['Camshaft oil feed pipe L', 'Camshaft bearing cap seal washers L', 'Camshaft housing plug L', 'Oil control valve filter L'], m: {'Camshaft oil feed pipe L': [0, 0.064, 0.064], 'Camshaft bearing cap seal washers L': [0, 0.034, 0.034], 'Camshaft housing plug L': [-0.07, 0, 0]}, 'see': 'RM000000SMV003X', 'section': 'Steps 36–37, e', 'eye': [-0.75, 0.95, 0.55], 'close': 0.54, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Camshaft, intake L', 'Camshaft, exhaust L', 'Camshaft sub gear L', 'Camshaft bearing caps L', 'Camshaft oil feed pipe L', 'Camshaft bearing cap seal washers L', 'Oil control valve filter L', 'Camshaft housing plug L', 'Cylinder head L']},
+      {t: 'Lift the supported camshafts level and parallel to the head. Protect the journals. The exhaust sub-gear stays secured. The next steps are on the removed intake camshaft.', s: ['Camshaft, intake L', 'Camshaft, exhaust L'], m: {'Camshaft timing tube L': [0, 0.073, 0.073], 'VVT-i vane rotor L': [0, 0.073, 0.073], 'VVT-i lock pin L': [0, 0.073, 0.073], 'Camshaft drive gear L': [0, 0.073, 0.073], 'Camshaft drive gear screws L': [0, 0.073, 0.073], 'Camshaft oil seal L': [0, 0.073, 0.073], 'Camshaft timing tube screw plug L': [0, 0.073, 0.073], 'Camshaft timing tube seal washer L': [0, 0.073, 0.073], 'Camshaft timing tube bolt L': [0, 0.073, 0.073], 'Camshaft, intake L': [0, 0.073, 0.073], 'Camshaft, exhaust L': [0, 0.073, 0.073], 'Camshaft sub gear L': [0, 0.073, 0.073]}, 'see': 'RM000000SMV003X', 'section': 'Steps 36–37, e', 'eye': [-0.3, -0.72, 1.0], 'close': 0.76, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Camshaft sub gear L', 'Cylinder head L']},
+      {t: 'Support the removed intake camshaft by its hex flats in a vise. Protect machined surfaces. Never grip a lobe or the tube. If anyone removed one of the four housing screws that set backlash, replace the timing tube assembly.', s: ['Camshaft, intake L'], 'see': 'RM000000SM0004X', 'section': 'Step 5(a)', 'eye': [-0.22, 0.76, 0.55], 'close': 0.54, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L']},
+      {t: 'Locate the center screw plug and the washer below it. Remove both. Leave all four surrounding screws in place. The pulley bolts have already been removed.', s: ['Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L'], m: {'Camshaft timing tube screw plug L': [-0.061, 0, 0], 'Camshaft timing tube seal washer L': [-0.028, 0, 0]}, 'see': 'RM000000SM0004X', 'section': 'Step 5(b)', 'eye': [-0.83, 0.89, 0.51], 'close': 0.235, 'context': ['Camshaft, intake L', 'Camshaft timing tube bolt L', 'Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L'], v: ['Camshaft timing tube screw plug L', 'Camshaft timing tube L']},
+      {t: 'Use a 10 mm hexagon wrench in the recessed center bolt. Remove that bolt while supporting the camshaft at its hex.', s: ['Camshaft timing tube bolt L'], m: {'Camshaft timing tube bolt L': [-0.067, 0, 0]}, 'see': 'RM000000SM0004X', 'section': 'Step 5(c)', 'eye': [-0.71, 0.83, 0.32], 'close': 0.214, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft, intake L'], v: ['Camshaft timing tube bolt L', 'Camshaft timing tube L']},
+      {t: 'Withdraw the timing tube and drive gear together from the intake camshaft. Support the gear and keep the locating features free of damage.', s: ['Camshaft timing tube L'], m: {'Camshaft timing tube L': [-0.141, 0, 0], 'VVT-i vane rotor L': [-0.141, 0, 0], 'VVT-i lock pin L': [-0.141, 0, 0], 'Camshaft drive gear L': [-0.141, 0, 0], 'Camshaft drive gear screws L': [-0.141, 0, 0], 'Camshaft oil seal L': [-0.141, 0, 0]}, 'see': 'RM000000SM0004X', 'section': 'Step 5(d)', 'eye': [-0.34, 0.72, 0.58], 'close': 0.41, 'context': ['Camshaft, intake L', 'Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L'], v: ['Camshaft timing tube L', 'Camshaft drive gear L']},
+      {t: 'Turn to the rear face of the removed assembly. Hold it with 09960-10010, 09962-01000 and 09963-00500. Use a 5 mm hexagon wrench on the four drive gear screws. Protect the tube.', s: ['Camshaft drive gear screws L'], m: {'Camshaft drive gear screws L': [0.041, 0, 0]}, 'see': 'RM000000SM0004X', 'section': 'Step 5(e)', 'eye': [1, 0.3, 0.22], 'close': 0.198, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L'], v: ['Camshaft drive gear L']},
+      {t: 'Slide the drive gear off its locating pin, then remove the camshaft setting oil seal. Note which way the seal faces. Keep metal tools away from the journal and lip surfaces.', s: ['Camshaft oil seal L', 'Camshaft drive gear L'], m: {'Camshaft drive gear L': [0.088, 0, 0], 'Camshaft oil seal L': [0.049, 0, 0]}, 'see': 'RM000000SM0004X', 'section': 'Step 5(e)', 'eye': [0.48, 0.75, 0.5], 'close': 0.29, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L'], v: ['Camshaft oil seal L', 'Camshaft drive gear L', 'Camshaft timing tube L']},
+      {t: 'Inspect intake cam No. '+inlet+'. Use V-blocks and a dial indicator on the middle journal. Maximum runout is 0.03 mm. Micrometer lobe height is normally 42.61–42.71 mm, minimum 42.46. Replace a cam outside the service limits.', s: ['Camshaft, intake L'], 'see': 'RM000000SLX004X', 'section': 'Steps 12 and 14, a–d', 'eye': [-0.12, 0.74, 1], 'close': 0.67, 'context': []},
+      {t: 'Measure diameters with a micrometer. Main cam journals are 26.954–26.970 mm, cam to tube 30.984–31.000 mm, outer tube journal 39.955–39.964 mm. Check oil clearance if outside these ranges.', s: ['Camshaft timing tube L'], m: {'Camshaft timing tube L': [-0.128, 0, 0]}, 'see': 'RM000000SLX004X', 'section': 'Steps 12 and 14, c–d', 'eye': [-0.18, 0.79, 0.65], 'close': 0.396, 'context': ['Camshaft, intake L']},
+      {t: 'For inspection, temporarily refit the drive gear and place the tube on the intake cam. Check for smooth rotation as shown. Toyota calls for replacement of the tube and camshaft as necessary. Do not blow air into the tube or open the sealed housing.', s: ['Camshaft drive gear L'], 'see': 'RM000000SLX004X', 'section': 'Steps 12 and 14, d–e', 'eye': [-0.56, 0.95, 0.49], 'close': 0.36, 'context': ['Camshaft, intake L', 'Camshaft timing tube L', 'Camshaft drive gear screws L', 'VVT-i vane rotor L', 'VVT-i lock pin L'], v: ['Camshaft drive gear L', 'Camshaft timing tube L']},
+      {t: 'Clean journals and caps and look for scoring or flaking. A damaged bearing requires a matched head and cap set. Under the inspection setup only, place Plastigage across each journal, install the caps as directed and keep the cam still. Measure the widest strip after lifting each cap.', s: ['Camshaft bearing caps L'], 'see': 'RM000000SLX004X', 'section': 'Steps 12 and 14, f', 'eye': [-0.12, 0.74, 1], 'close': 0.69, 'context': ['Camshaft, intake L', 'Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Cylinder head L']},
+      {t: 'Cam oil clearance is normally 0.030–0.071 mm, maximum 0.100. The tube journal is 0.036–0.057 mm, maximum 0.075. Remove all gauge material. Excess clearance calls for a camshaft and tube, and the head with its matched caps if required.', s: ['Camshaft, intake L', 'Camshaft timing tube L'], 'see': 'RM000000SLX004X', 'section': 'Steps 12 and 14, f', 'eye': [-0.29, 0.96, 0.39], 'close': 0.54, 'context': ['Camshaft drive gear L', 'Camshaft drive gear screws L']},
+      {t: 'Use a dial indicator in the specified reinstalled test setup. Move the intake cam axially. Normal end play is 0–0.040 mm, maximum 0.12. Replace the cam if over the limit and the head and cap set if necessary.', s: ['Camshaft, intake L'], 'see': 'RM000000SLX004X', 'section': 'Steps 12 and 14, g', 'eye': [-0.38, 0.82, 0.51], 'close': 0.55, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Camshaft bearing caps L']},
+      {t: 'Backlash inspection requires the controlled sub-gear disassembly in SM0004X step 6. Use the specified holder to unload it. Never remove the service bolt under spring load. Follow the picture with the sub-gear and front bearing cap absent.', s: ['Camshaft drive gear L', 'Camshaft, exhaust L'], 'see': 'RM000000SLX004X', 'section': 'Steps 12 and 14, h–k', 'eye': [1, 0.36, 0.25], 'close': 0.23, 'context': ['Camshaft, intake L', 'Camshaft timing tube L', 'Camshaft drive gear screws L'], v: ['Camshaft drive gear L']},
+      {t: 'Measure gear backlash with a dial indicator. Standard is 0.020–0.200 mm, maximum 0.30. If over, replace the drive gear and exhaust cam No. '+outlet+'. Complete the inspection and remove the trial assembly per steps i–k. Check the exhaust cam under step 13 or 15 for its bank.', s: ['Camshaft drive gear L'], 'see': 'RM000000SLX004X', 'section': 'Steps 12 and 14, h–k', 'eye': [1, 0.36, 0.25], 'close': 0.287, 'context': ['Camshaft, exhaust L', 'Camshaft, intake L', 'Camshaft timing tube L', 'Camshaft drive gear screws L'], v: ['Camshaft drive gear L']},
+      {t: 'If disturbed, reassemble the exhaust gear exactly as shown. Engage the pins with the spring, install the sub-gear, wave washer and retaining ring. With the prescribed tool align the holes and teeth, and secure the preload with the service bolt. Keep it secured through cap tightening.', s: ['Camshaft sub gear L'], 'see': 'RM000000SM1004X', 'section': 'Step 1', 'eye': [-1, 0.31, 0.3], 'close': 0.18, 'context': ['Camshaft, exhaust L']},
+      {t: 'Install a new oil seal onto the timing tube. Confirm front direction in the figure. Slide it fully to the stop without folding the lip. This is a different seal from the center plug washer.', s: ['Camshaft oil seal L'], m: {'Camshaft oil seal L': [0.048, 0, 0]}, 'see': 'RM000000SM1004X', 'section': 'Step 2(a)', 'eye': [0.52, 0.85, 0.34], 'close': 0.25, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L'], v: ['Camshaft oil seal L', 'Camshaft timing tube L']},
+      {t: 'Align the knock pin on the tube with the drive gear groove. Start the four rear bolts by hand. Use 09960-10010 with 09962-01000 and 09963-00500 and a 5 mm hex. Tighten evenly in stages to 7.5 N·m (66 in·lbf).', s: ['Camshaft drive gear screws L'], 'see': 'RM000000SM1004X', 'section': 'Steps 2(b)–(c)', 'eye': [1, 0.36, 0.25], 'close': 0.186, 'context': ['Camshaft drive gear L', 'Camshaft oil seal L', 'Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L'], v: ['Camshaft drive gear L']},
+      {t: 'Secure the intake cam by its hex flats without damaging it. Match its locating pin to the groove in the tube. Slide the assembly home by hand. Do not draw it in using the bolt.', s: ['Camshaft timing tube L'], 'see': 'RM000000SM1004X', 'section': 'Steps 2(d)–(e)', 'eye': [-0.37, 0.76, 0.53], 'close': 0.391, 'context': ['Camshaft, intake L', 'Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L']},
+      {t: 'With the tube fully seated, torque the central bolt to 78 N·m (58 ft·lbf) using the 10 mm hex. Leave the four housing screws alone.', s: ['Camshaft timing tube bolt L'], 'see': 'RM000000SM1004X', 'section': 'Step 2(f)', 'eye': [-1, 0.14, 0.12], 'close': 0.185, 'context': ['Camshaft, intake L', 'Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L']},
+      {t: 'Place the seal washer under the screw plug. Install the plug at 15 N·m (11 ft·lbf). Never use the plug as a turning point for a camshaft.', s: ['Camshaft timing tube seal washer L', 'Camshaft timing tube screw plug L'], m: {'Camshaft timing tube screw plug L': [-0.02, 0, 0]}, 'see': 'RM000000SM1004X', 'section': 'Step 2(g)', 'eye': [-1, 0.63, 0.29], 'close': 0.177, 'context': ['Camshaft, intake L', 'Camshaft timing tube bolt L', 'Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L']},
+      {t: 'Before refitting cams, verify the safe crank position and the state of the head and lifters. If the head came off, complete the preceding head installation procedure. Clean and oil the cam surfaces, gears and head journals as directed. Keep shafts level.', s: ['Camshaft, intake L', 'Camshaft, exhaust L'], 'see': 'RM000000SMR003X', 'section': 'Steps 9 and 13', 'eye': [-0.12, 0.74, 1], 'close': 0.64, 'context': ['Cylinder head L', 'Camshaft sub gear L', 'Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L']},
+      {t: right ? 'Place No. 1 and No. 2 shafts with the single marks aligned, then set them to the illustrated angle of about 10° per step 13(c). Keep the service bolt in place.' : 'Place the No. 3 and No. 4 shafts with the double marks aligned as in step 9(b). Keep the exhaust service bolt in place.', s: ['Camshaft drive gear L'], 'see': 'RM000000SMR003X', 'section': 'Steps 9(b) and 13(b)–(c)', 'eye': [1, 0.36, 0.25], 'close': 0.24, 'context': ['Camshaft, exhaust L', 'Camshaft, intake L', 'Camshaft sub gear L', 'Camshaft drive gear screws L'], v: ['Camshaft drive gear L', 'Camshaft sub gear L']},
+      {t: 'Remove old sealant from the cam housing plug. Apply Toyota black seal packing or ThreeBond 1207B equivalent in the illustrated locations and seat the plug. Install the oil control valve screen in the correct direction.', s: ['Camshaft housing plug L', 'Oil control valve filter L'], 'see': 'RM000000SMR003X', 'section': 'Steps 9(c)–(e) and 13(d)–(f)', 'eye': [-0.71, 0.82, 0.72], 'close': 0.244, 'context': ['Cylinder head L']},
+      {t: 'Clean the front cap. Lay a 1.5–2.0 mm bead of the specified sealant along Toyota’s pattern. Keep the grooves clear. Fit the front cap to locate thrust, then the other caps in order with arrows forward. Press in the camshaft oil seal.', s: ['Camshaft bearing caps L'], 'see': 'RM000000SMR003X', 'section': 'Steps 9(f)–(i) and 13(g)–(j)', 'eye': [-0.12, 0.74, 1], 'close': 0.64, 'context': ['Cylinder head L', 'Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Camshaft, intake L', 'Camshaft, exhaust L', 'Camshaft sub gear L', 'Camshaft housing plug L', 'Oil control valve filter L']},
+      {t: 'Use four new seal washers under bolt heads 1–4. Keep oil off the undersides of those heads. Lightly oil threads and head contact faces on bolts 5–22. Install the oil feed pipe and all 22 bolts per head.', s: ['Camshaft bearing cap seal washers L', 'Camshaft oil feed pipe L'], 'see': 'RM000000SMR003X', 'section': 'Steps 9(j)–(l) and 13(k)–(m)', 'eye': [-0.61, 0.85, 0.68], 'close': 0.33, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Camshaft, intake L', 'Camshaft, exhaust L', 'Camshaft sub gear L', 'Camshaft bearing caps L', 'Camshaft oil feed pipe L', 'Camshaft bearing cap seal washers L', 'Oil control valve filter L', 'Camshaft housing plug L', 'Cylinder head L']},
+      {t: 'Use the installation sequence in the drawing for '+bank+'. Tighten evenly in several passes. Bolts 1–20 take 16 N·m (12 ft·lbf). Positions 21 and 22 take 7.5 N·m (66 in·lbf). Only then remove the service bolt. Check that none remain.', s: ['Camshaft bearing caps L'], 'see': 'RM000000SMR003X', 'section': 'Steps 9(m)–(n) and 13(n)–(o)', 'eye': [-0.12, 0.74, 1], 'close': 0.63, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Camshaft, intake L', 'Camshaft, exhaust L', 'Camshaft sub gear L', 'Camshaft bearing caps L', 'Camshaft oil feed pipe L', 'Camshaft bearing cap seal washers L', 'Oil control valve filter L', 'Camshaft housing plug L', 'Cylinder head L']},
+      {t: right ? 'Fit the RH rear plate. Tighten the bolt to 7.5 N·m (66 in·lbf). The component drawing also calls out the RH stud, omitted from the installation text. Verify its position and value on the drawing.' : 'Fit the LH rear plate. Tighten its bolt to 7.5 N·m (66 in·lbf). Leave the camshaft position sensor for step 36.', s: ['Rear timing belt plate L'], 'see': 'RM000000SMR003X', 'section': 'Steps 10 and 14 · see component drawing 8', 'eye': [-1, 0.49, 0.36], 'close': 0.371, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Cylinder head L']},
+      {t: 'Install the No. 2 rear plate on the main stamping. Tighten the two bolts to 7.5 N·m (66 in·lbf).', s: ['Rear No.2 timing belt plate L'], 'see': 'RM000000SMR003X', 'section': 'Steps 11 and 15', 'eye': [-1, 0.31, 0.3], 'close': 0.315, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Cylinder head L', 'Rear timing belt plate L']},
+      {t: 'Locate the pin on the controller flange. Align it with the open groove inside the timing pulley. Slide the pulley on without forcing it.', s: ['Camshaft timing pulley L'], m: {'Camshaft timing pulley L': [-0.057, 0, 0]}, 'see': 'RM000000SMR003X', 'section': 'Steps 12 and 16', 'eye': [-1, 0.54, 0.36], 'close': 0.283, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Rear timing belt plate L', 'Rear No.2 timing belt plate L']},
+      {t: 'Start all four outer bolts. Hold the pulley with 09960-10010, 09962-01000 and 09963-01000. Tighten the bolts to 8.1 N·m (72 in·lbf). Account for all tools and service bolts on both banks.', s: ['Camshaft timing pulley bolts L'], 'see': 'RM000000SMR003X', 'section': 'Steps 12 and 16', 'eye': [-1, 0.22, 0.16], 'close': 0.246, 'context': ['Camshaft timing tube L', 'VVT-i vane rotor L', 'VVT-i lock pin L', 'Camshaft drive gear L', 'Camshaft drive gear screws L', 'Camshaft oil seal L', 'Camshaft timing tube screw plug L', 'Camshaft timing tube seal washer L', 'Camshaft timing tube bolt L', 'Camshaft timing pulley L', 'Rear timing belt plate L', 'Rear No.2 timing belt plate L']},
+      {t: 'Use the belt installation procedure. With the crank still at the protected position, return the cams to their marks under control. Then bring the crank to its oil pump mark and verify timing before fitting the belt. Never restrain shafts with the belt.', s: ['Camshaft timing pulley'], 'see': 'RM000000SLB004X', 'section': 'Step 1', 'eye': [-1, 0.04, 0.1], 'close': 0.19, 'context': ['Crankshaft timing pulley', 'Rear timing belt plate', 'Rear No.2 timing belt plate', 'Camshaft timing pulley bolts', 'Camshaft timing tube', 'Camshaft timing tube screw plug', 'Oil pump'], a: 675, 'cam': 0},
+      {t: 'Complete belt installation and tensioning. Turn the crank slowly by hand two full revolutions clockwise and recheck the fixed marks at No. 1 compression TDC. Stop at any hard resistance. No starter use.', s: ['Timing belt'], 'see': 'RM000000SLB004X', 'section': 'Step 1', 'eye': [-1, 0.02, 0.1], 'close': 0.19, 'context': ['Crankshaft timing pulley', 'Rear timing belt plate', 'Rear No.2 timing belt plate', 'Camshaft timing pulley bolts', 'Camshaft timing tube', 'Camshaft timing tube screw plug', 'Camshaft timing pulley', 'Oil pump'], a: 0},
+      {t: 'Check cold valve clearance at the listed positions. Intake 0.15–0.25 mm. Exhaust 0.25–0.35 mm. Follow Toyota’s shim procedure where required. Confirm the result before closing the heads.', s: ['Camshaft, intake L', 'Camshaft, exhaust L'], 'see': 'RM000000SMC004X', 'section': 'Steps 13–17', 'eye': [-0.12, 0.74, 1], 'close': 0.635, 'context': ['Camshaft bearing caps L', 'Cylinder head L']},
+      {t: 'Remove old sealant. Clean and degrease the illustrated head joints. Apply 1207B or the specified equivalent. Use new cover gaskets and install the nine seal washers per side. Fit promptly within five minutes. Tighten the nine bolts evenly in passes to 6.0 N·m (53 in·lbf).', s: ['Cylinder head cover fasteners L'], 'see': 'RM000000SMR003X', 'section': 'Steps 19–20', 'eye': [-0.12, 0.74, 1], 'close': 0.609, 'context': ['Cylinder head L', 'Cylinder head cover L', 'Cylinder head cover gasket L']},
+      {t: 'If removed, install the LH oil filler housing with a new gasket and two nuts at 7.5 N·m (66 in·lbf). Complete the cited installation sequence. Check fluids including fresh engine oil, fuel fittings and every connector. Restore power and initialization per Toyota.', s: ['Cylinder head cover L', 'Oil filler cap'], 'see': 'RM000000SMR003X', 'section': 'Steps 19–46', 'eye': [-0.12, 0.74, 1], 'close': 0.56, 'context': ['Cylinder head L', 'Camshaft timing pulley L']},
+      {t: 'Wait at least two hours after applying cover seal packing before starting. Verify oil and coolant levels and a dry fuel system. Stop immediately for oil warning, fuel or coolant leakage, abnormal noise or overheating. Recheck codes and leaks.', s: ['Cylinder head cover L', 'Engine oil dipstick'], 'see': 'RM000000SMR003X', 'section': 'Steps 19–20 and 44–46', 'eye': [-0.12, 0.74, 1], 'close': 0.72, 'context': ['Cylinder head']}]);
+    },
+    'Test the ACIS valves': () => [
+      {t: 'Work outdoors on level ground in Park, parking brake on and wheels chocked. Save fault codes and freeze-frame data. Leave fuel and coolant sealed for the idle check. With the engine off and cool, remove the two V-bank cover nuts and two bolts, then lift the cover.', s: ['V-bank cover'], m: {'V-bank cover': [0, 0, 0.22]}, o: ['V-bank cover'], 'eye': [-0.61, 0.54, 0.95], 'see': 'RM0000018IV000X', 'section': 'Drawing 1'},
+      {t: 'From above, locate the actuator at the rear of the manifold. Trace the ACIS wire to the two-pin V9 connection at its upper support. The valve itself sits underneath. Plan a safe view of the rod and access to the connector before starting.', s: ['ACIS VSV wire'], 'see': 'RM0000018IV000X', 'section': 'Drawing 3', 'eye': [0.82, -0.56, 0.35], 'close': 0.317, 'context': ['Intake manifold', 'ACIS actuator', 'Intake air control valves (ACIS)', 'ACIS actuator rod', 'Intake air control valve seats (ACIS)', 'ACIS vacuum valve (VSV)', 'ACIS vacuum hose, to the actuator', 'ACIS vacuum hose, supply']},
+      {t: 'Stand clear of the fan, belts and exhaust. Have a helper start the engine and leave it idling. Watch the rod retract toward the vacuum housing. If access or visibility is unsafe, shut down and use a qualified shop.', s: ['ACIS actuator rod'], 'see': 'RM0000018IX000X', 'section': 'Step 1 a–b', 'eye': [1, 0.09, 0.11], 'close': 0.205, 'context': ['Intake manifold', 'ACIS actuator', 'Intake air control valves (ACIS)', 'Intake air control valve seats (ACIS)', 'ACIS vacuum hose, to the actuator', 'ACIS VSV wire'], 'acis': 'vacuum'},
+      {t: 'At idle, release the accessible ACIS connector at V9 by its housing. The rod should return as the valve loses power. Keep well away from moving and hot parts. Never reach under the intake with the engine running.', s: ['ACIS actuator rod'], 'see': 'RM0000018IX000X', 'section': 'Step 1 c', 'eye': [1, 0.09, 0.11], 'close': 0.229, 'context': ['ACIS actuator', 'Intake air control valves (ACIS)', 'Intake air control valve seats (ACIS)', 'ACIS vacuum hose, to the actuator', 'ACIS vacuum hose, supply', 'ACIS VSV wire', 'ACIS vacuum valve (VSV)']},
+      {t: 'Switch off and wait for all motion to stop. Reconnect V9 and check its lock. Record any test-induced codes. If both checks passed, refit the cover with its two bolts and two nuts at 7.5 N·m (66 in·lbf) and finish here.', s: ['ACIS VSV wire'], 'see': 'RM0000018IX000X', 'section': 'Step 1 c', 'eye': [0.82, -0.56, 0.35], 'close': 0.314, 'context': ['Intake manifold', 'ACIS actuator', 'Intake air control valves (ACIS)', 'ACIS actuator rod', 'ACIS vacuum hose, to the actuator', 'ACIS vacuum hose, supply', 'ACIS vacuum valve (VSV)']},
+      {t: 'If the test failed, inspect the lead, hose ends and vacuum supply first. Check the ECM circuit in Wiring → ACIS. The EFI No. 2 feed goes to V9-1. V9-2 runs to E5-33. Keep battery jumpers off the loom. Diagnose faults before removing parts.', s: ['ACIS VSV wire'], 'see': 'RM000000SXP005X', 'section': 'ACIS and E1', 'eye': [0.82, -0.56, 0.35], 'close': 0.312, 'context': ['ACIS actuator', 'ACIS actuator rod', 'ACIS vacuum valve (VSV)', 'ACIS vacuum hose, to the actuator', 'ACIS vacuum hose, supply']},
+      {t: 'Continue only for bench diagnosis. The engine must be off and the truck fully cool. Review fuel precautions, obtain new intake and fuel seals and arrange suitable testing equipment before opening any line. Leave the cover off.', s: ['Intake manifold'], 'see': 'RM0000018IW000X', 'section': 'Steps 1–9', 'eye': [-0.3, 0.62, 1], 'close': 0.61, 'context': ['ACIS actuator', 'ACIS actuator rod', 'Intake air control valves (ACIS)', 'Intake air control valve seats (ACIS)', 'ACIS vacuum hose, to the actuator', 'ACIS vacuum hose, supply', 'ACIS VSV wire', 'ACIS vacuum valve (VSV)']},
+      ...liftIntake(true),
+      {t: 'On a clean support, protect the throttle, rails, injectors and mating faces from load and debris. Photograph and tag both hoses. Disconnect the actuator hose and fit a leak-free hand vacuum pump directly to the actuator.', s: ['ACIS vacuum hose, to the actuator'], r: ['Intake manifold', 'Throttle body', 'Throttle body gasket', 'Fuel pressure regulator', 'Front fuel pipe', 'Fuel return pipe', 'Fuel return hose', 'Fuel delivery pipe and injectors', 'Injector insulators', 'Ventilation hose', 'ACIS actuator', 'ACIS actuator rod', 'Intake air control valves (ACIS)', 'Intake air control valve seats (ACIS)', 'ACIS vacuum hose, to the actuator', 'ACIS vacuum hose, supply', 'ACIS VSV wire', 'ACIS vacuum valve (VSV)', 'Purge valve (VSV)', 'EVAP hose, purge valve to manifold', 'Air injection vacuum valve (VSV)', 'Air injection vacuum hose, supply'], 'see': 'RM0000018IV000X', 'section': 'Drawing 3', 'eye': [1, 0.09, 0.11], 'close': 0.231, 'context': ['ACIS actuator', 'ACIS actuator rod', 'Intake manifold', 'Intake air control valves (ACIS)', 'Intake air control valve seats (ACIS)', 'ACIS vacuum hose, supply', 'ACIS VSV wire', 'ACIS vacuum valve (VSV)']},
+      {t: 'Apply 39.9 kPa (300 mmHg or 11.8 inHg) of vacuum. Verify rod movement. Isolate the pump and check again after one minute. The rod must stay displaced. Rule out a test hose leak. Toyota specifies replacing the intake manifold if the actuator test fails.', s: ['ACIS actuator rod'], 'see': 'RM0000018IU000X', 'section': 'Step 1 a–b', 'eye': [1, 0.09, 0.11], 'close': 0.184, 'context': ['Intake manifold', 'ACIS actuator', 'Intake air control valves (ACIS)', 'Intake air control valve seats (ACIS)', 'ACIS VSV wire'], 'acis': 'vacuum'},
+      {t: 'Release the vacuum. To test the switching valve, unplug the short lead at the valve itself. Label and detach both hoses at the valve. Leave the vent filter in place. Do not mix this lower valve with the purge or air injection valves.', s: ['ACIS vacuum valve (VSV)'], 'see': 'RM0000018IW000X', 'section': 'Step 9 and component drawing 3', 'eye': [0.74, -0.24, -1], 'close': 0.183, 'context': ['ACIS vacuum hose, supply', 'ACIS vacuum hose, to the actuator', 'Intake manifold', 'ACIS VSV wire']},
+      {t: 'Support the valve. Remove its single underside bolt and lift it clear. If the lead also needs service, release the separate upper support bolt. Keep both fasteners identified.', s: ['ACIS vacuum valve (VSV)'], m: {'ACIS vacuum valve (VSV)': [0, 0, -0.059]}, 'see': 'RM0000018IW000X', 'section': 'Step 9', 'eye': [0.74, -0.24, -1], 'close': 0.232, 'context': ['ACIS VSV wire', 'Intake manifold']},
+      {t: 'On the isolated, unpowered valve, measure between terminals 1 and 2. Expect 26–30 Ω at 20 °C (68 °F). Measure each pin separately to the valve body. Each must read at least 10 MΩ. Replace the valve if it fails either check.', s: ['ACIS vacuum valve (VSV)'], original:true, 'see': 'RM0000018IU000X', 'section': 'Step 2 a', 'eye': [1, -.085, .09], 'close': 0.15, 'context': []},
+      {t: 'Identify E and F using Toyota’s drawing. With the valve unpowered, introduce clean air gently at E. It must not pass to F. Keep the vent clear. Do not use shop line pressure.', s: ['ACIS vacuum valve (VSV)'], original:true, 'see': 'RM0000018IU000X', 'section': 'Step 2 b · no power', 'eye': [.94, -.47, -.28], 'close': 0.19, 'context': []},
+      {t: 'Only on the disconnected valve, well away from fuel or fumes, apply battery voltage briefly using protected fused leads as illustrated. Positive goes to 1 and negative to 2. Air should flow from E to F. Remove power. Replace a valve that fails either flow check.', s: ['ACIS vacuum valve (VSV)'], original:true, 'see': 'RM0000018IU000X', 'section': 'Step 2 b · powered', 'eye': [1, .18, -.16], 'close': 0.19, 'context': []},
+      {t: 'Mount the ACIS valve under the intake. Tighten its one bolt to 7.5 N·m (66 in·lbf). Seat the two hoses exactly as tagged. Reconnect the actuator hose and the valve plug. Keep the vent unobstructed.', s: ['ACIS vacuum valve (VSV)'], 'see': 'RM0000018IT000X', 'section': 'Step 1', 'eye': [0.74, -0.24, -1], 'close': 0.203, 'context': ['Intake manifold', 'ACIS vacuum hose, supply', 'ACIS vacuum hose, to the actuator', 'ACIS VSV wire']},
+      {t: 'If you removed the wire support, refit its separate bolt at 7.5 N·m (66 in·lbf). Keep the lead clear of runners, sealing surfaces and linkage. Check hose routing, wire locks and rod clearance.', s: ['ACIS VSV wire'], 'see': 'RM0000018IV000X', 'section': 'Drawing 3', 'eye': [0.82, -0.56, 0.35], 'close': 0.257, 'context': ['ACIS vacuum valve (VSV)', 'Intake manifold', 'ACIS actuator', 'ACIS vacuum hose, to the actuator', 'ACIS vacuum hose, supply', 'ACIS actuator rod']},
+      ...installIntake(),
+      {t: 'For an ACIS repair, repeat steps 1–5 on the cool vehicle, including cover removal and installation. Check for leaks and fault codes. If movement is still wrong with good vacuum, linkage and valve, diagnose the circuit and ECM using the Toyota test points.', s: ['ACIS actuator rod'], 'context': ['Intake manifold', 'ACIS actuator', 'Intake air control valves (ACIS)', 'Intake air control valve seats (ACIS)', 'ACIS VSV wire'], 'eye': [1, 0.09, 0.11], 'close': 0.208, 'see': 'RM0000018IX000X', 'section': 'Step 1'}]
+  },
+  SYM: {
+    'The idle is rough or stalls':['Save freeze-frame data. Check oil level and condition.','For P0010 or P0020, follow the electrical branch. For P0011, P0012, P0021 or P0022, follow the bank-specific timing and control checks.','Check for other codes before replacing hardware.'],
+    'There is a short rattle at a cold start':['Check oil level and the warning light. Stop the engine for persistent mechanical noise or low oil pressure.','Check the service history, oil and filter specification. Inspect the accessory and timing drives when safe.','A noise alone cannot identify a cam timing tube fault. Use measured oil pressure and the Toyota diagnostic path.'],
+    'The engine has little power at low speed':['Record codes and check oil level. Follow the VVT timing diagnostic for the affected bank.','Test ACIS operation. Verify the actuator moves at idle and returns when commanded.','If needed follow the oil pressure check.'],
+    'The engine has little power at high speed':['Check intake ducting and vacuum hose routing. Use the ACIS test.','Check fuel supply and other recorded faults. Do not try to reproduce full-load switching by free-revving.'],
+    'A code came after belt work':['Stop and verify timing if there is any doubt. P0016 and P0018 report cam-to-crank correlation.','Use the mechanical belt check in RM000000USU008X first. If timing is correct, follow Toyota’s ECM branch.']
+  },
+  CODE: {
+    P0010:'Bank 1 oil control circuit. Check C32 and its wiring under RM000000USA007X.',
+    P0020:'Bank 2 oil control circuit. Check C33 and its wiring under RM000000USA007X.',
+    P0011:'Left intake timing too advanced or performance fault. Follow RM000000TSG008X for bank 1.',
+    P0012:'Left intake timing too retarded. Follow RM000000TSG008X for bank 1.',
+    P0021:'Right intake timing too advanced or performance fault. Follow RM000000TSG008X for bank 2.',
+    P0022:'Right intake timing too retarded. Follow RM000000TSG008X for bank 2.',
+    P0016:'Bank 1 cam-to-crank correlation. Check belt installation first under RM000000USU008X.',
+    P0018:'Bank 2 cam-to-crank correlation. Check belt installation first under RM000000USU008X.',
+    P0340:'Left VVT sensor signal fault, C34. Follow RM000000YE1005X.',
+    P0341:'Left VVT sensor range or performance, C34. Compare to the crank signal.',
+    P0345:'Right VVT sensor signal fault, C35. Follow RM000000YE1005X.',
+    P0346:'Right VVT sensor range or performance, C35. Compare to the crank signal.',
+    P1340:'G2 signal range or alignment, powered camshaft position sensor C31 on the left. See RM000000TMH005X and the hot restart bulletin EG052-06.',
+    P1341:'Missing or abnormal G2 signal at C31. Check the powered pickup, wiring and left pulley target per RM000000TMH005X.'
+  },
+  CP: {P0010: 'Camshaft timing oil control valve L', P0011: 'Camshaft timing oil control valve L', P0012: 'Camshaft timing oil control valve L', P0016: 'Camshaft timing pulley L', P0018: 'Camshaft timing pulley R', P0020: 'Camshaft timing oil control valve R', P0021: 'Camshaft timing oil control valve R', P0022: 'Camshaft timing oil control valve R', P0340: 'VVT sensor L', P0341: 'VVT sensor L', P0345: 'VVT sensor R', P0346: 'VVT sensor R', P1340: 'Camshaft position sensor', P1341: 'Camshaft position sensor'},
+  src: `<section><details><summary>Sources and limits</summary><p>Toyota’s U.S. 2006 New Car Features book NCF275U, pp. 42 and 64–69, covers valve events, the controller and ACIS. Only the endpoints describe the published range. Intermediate angles, chambers, spring shapes, lobe lift and oil paths are illustrations.</p>
+    <p>See the repair steps for individual RM0010U links. The camshaft procedure uses head removal and installation, disassembly, inspection and reassembly. Bank 1 is the left side. Bank 2 is the right. The lock pin and rotor are visible for explanation only.</p>
+    <p>ACIS has a separate short lead between V9 and the valve. RM0010U component drawing 3 shows the two fasteners. Disc travel, hose routing and rod stroke illustrate the mechanism. Use the inspection illustration to identify E and F and terminal polarity.</p>
+    <p>Sensor labels follow EM0011U and the U.S. engine diagnostics. Suggestions for a noise or a loss of power are starting points. Follow the diagnostic chart for the actual code.</p></details></section>`
+});
