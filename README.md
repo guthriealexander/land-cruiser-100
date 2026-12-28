@@ -27,6 +27,12 @@ There is nothing to download or install. The first load is about 30 MB.
 
 ### Use it without internet
 
+**[Download the manual as one file](https://github.com/guthriealexander/land-cruiser-100/releases/latest/download/land-cruiser-100-manual.html)** (42 MB)
+
+Double-click the file, and it opens in your browser. It needs no installation and no internet connection, so you can copy it to any computer.
+
+### Open it from the project folder
+
 You need [Python](https://www.python.org/downloads/) and a copy of this project. Click the green **Code** button at the top of this page, click **Download ZIP**, and unzip the file.
 
 **Windows:** Double-click `Open manual.cmd` in the project folder. If Python is not found, install it again and select **Add python.exe to PATH**.
@@ -41,13 +47,15 @@ You need [Python](https://www.python.org/downloads/) and a copy of this project.
 
 The manual opens in your browser. Keep the terminal window open while you use it.
 
-### Make one file that opens with a double-click
+### Make the single file yourself
+
+If you change the page or the model, run this command in the project folder to make the single file again:
 
 ```
 python3 src/tools/make_single_file.py
 ```
 
-On Windows, use `python` instead of `python3`. This packs the finished page, the model and the 3D library into `land-cruiser-100-manual.html` (about 42 MB). The file needs no Python, terminal or internet connection, so you can copy it to any computer.
+On Windows, use `python` instead of `python3`. The command packs the finished page, the model and the 3D library into `land-cruiser-100-manual.html`.
 
 ## How accurate it is
 
