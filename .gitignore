@@ -20,3 +20,6 @@ knowledge/manual_text/
 .wrangler/
 node_modules/
 .claude/
+
+# single-file copy of the page, made by src/tools/make_single_file.py
+land-cruiser-100-manual.html

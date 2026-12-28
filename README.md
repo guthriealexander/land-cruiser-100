@@ -19,15 +19,35 @@ On the page, you can take a part apart, remove it step by step, read what each w
 
 This is an independent project. It is not connected with Toyota.
 
-## Open the page
+## Open the manual
 
-On Windows, install Python and double-click `Open manual.cmd`. On other systems, run this command in the project folder:
+**[Open the 3D manual in your browser](https://land-cruiser-100.guthriealexander.workers.dev/)**
+
+There is nothing to download or install. The first load is about 30 MB.
+
+### Use it without internet
+
+You need [Python](https://www.python.org/downloads/) and a copy of this project. Click the green **Code** button at the top of this page, click **Download ZIP**, and unzip the file.
+
+**Windows:** Double-click `Open manual.cmd` in the project folder. If Python is not found, install it again and select **Add python.exe to PATH**.
+
+**Mac:**
+
+1. Open the **Terminal** app. Type `python3` and a space, but do not press Return yet.
+2. In Finder, open the project folder, then `src`, then `tools`. Drag `open_manual.py` into the Terminal window.
+3. Click the Terminal window and press Return.
+
+**Linux:** Run `python3 src/tools/open_manual.py` in the project folder.
+
+The manual opens in your browser. Keep the terminal window open while you use it.
+
+### Make one file that opens with a double-click
 
 ```
-python src/tools/open_manual.py
+python3 src/tools/make_single_file.py
 ```
 
-The page then opens in your browser. The model and the repair texts work without an internet connection.
+On Windows, use `python` instead of `python3`. This packs the finished page, the model and the 3D library into `land-cruiser-100-manual.html` (about 42 MB). The file needs no Python, terminal or internet connection, so you can copy it to any computer.
 
 ## How accurate it is
 
