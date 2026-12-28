@@ -24,7 +24,7 @@ function partLinks(p) {
 function seenPart() { const r = $('part').getBoundingClientRect(), top = innerWidth < 900 ? stage.getBoundingClientRect().bottom : $('part').closest('aside').getBoundingClientRect().top; stage.classList.toggle('seen', r.height > 0 && r.bottom > top+60 && r.top < innerHeight-8); }
 // ---- the toolbar on the picture: each button opens one small panel
 const TOOL = {tOpen: 'oOpen', tShow: 'oShow', tMeas: 'oMeas', tLight: 'oLight'};
-function toolsOpen(id) { for (const [b, o] of Object.entries(TOOL)) { $(o).hidden = b !== id; $(b).setAttribute('aria-expanded', b === id); } }
+function toolsOpen(id) { $('oOpen').classList.remove('seats'); for (const [b, o] of Object.entries(TOOL)) { $(o).hidden = b !== id; $(b).setAttribute('aria-expanded', b === id); } }
 function toolUI() {
   const bar = $('bar'), off3 = () => { if (ms) $('meas').click(); if (ptG.visible) $('mpts').click(); };
   for (const [b, o] of Object.entries(TOOL)) {

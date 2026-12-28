@@ -13,6 +13,8 @@ The truck in the model has the 4.7 L 2UZ-FE engine with VVT-i, the A750F automat
 | Repairs, step by step in 3D | 85 |
 | Electrical circuits | 92 |
 
+On the page, you can take a part apart, remove it step by step, read what each wire does, and move, fold or take out the seats. The removal directions come from the shapes in the model and from workshop practice, not from Toyota. When a view shows only some parts, the rest of the truck stays in gray around them. A slider sets how strong it is.
+
 > **Warning:** Before you work on a truck, compare each step, torque and pin with the Toyota manual for your VIN. Wrong values can cause injury or damage. Airbags, brake pressure, AHC pressure, fuel and refrigerant are dangerous.
 
 This is an independent project. It is not connected with Toyota.

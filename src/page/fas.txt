@@ -89,13 +89,28 @@ function fastText(f, withTorque=true) {
     if (!f.l.length) info.push('Locations are unmarked.');
     else if (f.l.length < f.count) info.push('The model marks '+f.l.length+' of '+f.count+' locations.');
   }
-  if (withTorque && f.est) info.push('Dashed marks are estimates.');
+  if (withTorque && f.est) info.push('Light blue places are estimates.');
   return info.join(' ');
 }
-function fastClear() { FM.children.forEach(s => { s.material.map.dispose(); s.material.dispose(); }); FM.clear(); $('jf').hidden = true; $('jf').replaceChildren(); draw(); }
+// Each fastener is a small bolt, nut, screw, clip or clamp in its true place and direction. It turns out first, then the part moves and takes it along.
+// A fastener behind another part shows as a pale shape, so that it does not seem to float in front.
+const joinG = l => { const g = new THREE.BufferGeometry(), a = l.map(q => q.index ? q.toNonIndexed() : q); for (const [k, n] of [['position', 3], ['normal', 3]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a.flatMap(q => [...q.getAttribute(k).array]), n)); return g; };
+const cylG = (r, h, y, n, r2 = r) => new THREE.CylinderGeometry(r, r2, h, n).translate(0, y, 0);
+const nutG = (r, h) => { const s = new THREE.Shape(Array.from({length: 6}, (_, i) => new THREE.Vector2(r*Math.cos(i*Math.PI/3), r*Math.sin(i*Math.PI/3)))); s.holes.push(new THREE.Path().absarc(0, 0, r*.52, 0, 7, true)); return new THREE.ExtrudeGeometry(s, {depth: h, bevelEnabled: false, curveSegments: 10}).translate(0, 0, -h/2).rotateX(-Math.PI/2); };
+const FG = {}, FL = [3, 3.4, .5, 3, 0, 1.9, 0, .6], fastG = k => FG[k] ||= {                 // sizes in head radii. FL = length below the head
+  1: () => joinG([cylG(1, .75, 0, 6), cylG(1.22, .16, -.4, 20), cylG(.5, 3, -1.9, 12)]), 2: () => nutG(1, .85), 4: () => cylG(.5, 4, .6, 12), 5: () => joinG([new THREE.BoxGeometry(1.7, .4, 1.7), cylG(.45, 1.6, -1, 10, .15)]),
+  6: () => new THREE.TorusGeometry(1, .16, 8, 24).rotateX(Math.PI/2), 7: () => nutG(1.1, 1.4)
+}[k]?.() || joinG([cylG(.95, .55, 0, 18, 1), cylG(.42, 2.6, -1.5, 12, .12)]);
+const fastM = [0x2b7fc7, 0x8fc1ea].map(c => [new THREE.MeshStandardMaterial({color: c, roughness: .45, metalness: .25, emissive: c, emissiveIntensity: .35}), new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: .3, depthFunc: THREE.GreaterDepth, depthWrite: false})]), fastLM = new THREE.LineBasicMaterial({color: 0x2b7fc7, transparent: true, opacity: .75});
+let FX = 1; const FBARE = new Set(), UPY = new THREE.Vector3(0, 1, 0);
+function fastBare(rows) {                                                // the model already has many bolt heads in the part. Hide those while the moving bolt stands for them
+  const by = new Map(); for (const [p, q] of rows) { if (p.bend || p.o.isInstancedMesh) continue; const s = loose(p).filter(e => e.d < q[7]*8 && Math.hypot(e.c[0]-q[1], e.c[1]-q[2], e.c[2]-q[3]) < Math.max(4, q[7]*1.1)); if (s.length) { if (!by.has(p)) by.set(p, new Set()); s.forEach(e => by.get(p).add(e)); } }
+  for (const [p, s] of by) if (s.size < p.shells.length) { without(p, s); FBARE.add(p); }
+}
+function fastClear() { FX = 1; FBARE.forEach(p => without(p, new Set())); FBARE.clear(); FM.traverse(s => { if (s.isSprite) { s.material.map.dispose(); s.material.dispose(); } if (s.isLine) s.geometry.dispose(); }); FM.clear(); $('jf').hidden = true; $('jf').replaceChildren(); draw(); }
 function fastShow(box, ps, quiet) {
   fastClear();
-  const seen = new Set(), rows = [], none = [];
+  const seen = new Set(), rows = [], none = [], bare = [];
   for (const p of [...ps,...quiet]) {
     const f = fastOf(p), k = pid(f.of || p);
     if (seen.has(k)) continue;
@@ -126,14 +141,17 @@ function fastShow(box, ps, quiet) {
       b.title = 'Turn the model to these fasteners';
       b.append(im,tx);
       li.append(b);
+      bare.push(...f.l.map((q,j) => [f.owner[j] || f.p, q]));
       const ms = f.l.map((q,j) => {
-        const s = new THREE.Sprite(new THREE.SpriteMaterial({
-          map:new THREE.CanvasTexture(fastTex(q[0],!!f.est,no)),
-          depthTest:false, depthWrite:false, sizeAttenuation:false, transparent:true
-        }));
-        s.material.map.colorSpace = THREE.SRGBColorSpace;
-        s.renderOrder = 10;
-        s.userData = {p:f.owner[j] || f.p, v:V(q[1],q[2],q[3]).multiplyScalar(.001), a:V(q[4],q[5],q[6])};
+        const s = new THREE.Group(), g = fastG(q[0]), [solid,pale] = fastM[+!!f.est], bolt = new THREE.Group();
+        for (const m of [solid,pale]) { const e = new THREE.Mesh(g,m); e.renderOrder = m === pale ? 7 : 0; bolt.add(e); }
+        const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),UPY]),fastLM);
+        s.add(bolt,line);
+        if (no && (f.l.length < 13 || !j)) {
+          const n = new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(fastTex(q[0],!!f.est,no)),depthTest:false,depthWrite:false,sizeAttenuation:false,transparent:true}));
+          n.material.map.colorSpace = THREE.SRGBColorSpace; n.renderOrder = 10; s.add(n);
+        }
+        s.userData = {p:f.owner[j] || f.p, q:p, v:V(q[1],q[2],q[3]).multiplyScalar(.001), a:V(q[4],q[5],q[6]), k:q[0], r:q[7]/1000};
         FM.add(s);
         return s;
       });
@@ -155,16 +173,23 @@ function fastShow(box, ps, quiet) {
   if (rows.length) $(box).append(ul);
   if (none.length) $(box).append(E('p','No fastener details on file for '+none.join(', ')+'.','soft'));
   if (rows.some(r => r.f.l.length)) {
-    $(box).append(E('p','Marks stay at the installed positions. Solid marks follow the model. Dashed marks are estimated. Check the article diagrams for bolt types and tightening order.','soft'));
+    $(box).append(E('p','The blue bolts come out first and then stay with the part. A thin line leads from each one to its hole. A pale bolt is behind another part. Light blue places are estimated. Check the article diagrams for bolt types and tightening order.','soft'));
   }
+  if (bare.length) { fastBare(bare); FX = calm.matches ? 1 : 0; }
   $(box).hidden = false;
   fastMove();
   draw();
 }
-function fastMove() {                                                    // where the fastener is while the part is still fitted, also with an open hood or a turned wheel
-  const h = stage.clientHeight || 600, z = 25/h*2*Math.tan(cam.fov*Math.PI/360); for (const s of FM.children) { const {p, v} = s.userData, w = bent(p, v).clone();
+function fastMove() {                                                    // the place of each fastener now, also with an open hood, a turned wheel or a part that is on its way out
+  const h = stage.clientHeight || 600, px = 2*Math.tan(cam.fov*Math.PI/360)/h, d = new THREE.Vector3();
+  for (const s of FM.children) {
+    const {p, q, v, a, k, r} = s.userData, w = bent(p, v).clone(), [bolt, line, no] = s.children;
     if(p.stay && v.distanceToSquared(p.strut[1])<v.distanceToSquared(p.strut[0]))w.applyMatrix4(p.stay.gate);
-    if (p.sp) w.add(p.sp); p.o.parent.updateWorldMatrix(true, false); s.position.copy(p.o.parent.localToWorld(w)); s.scale.setScalar(z); }
+    if (p.sp) w.add(p.sp); w.add(went(q)); p.o.parent.updateWorldMatrix(true, false); s.position.copy(p.o.parent.localToWorld(w));
+    const z = Math.max(r, Math.min(r*2.6, 5.5*px*cam.position.distanceTo(s.position))), up = a.lengthSq() > .1 && k !== 6 && k !== 4 ? FX*(z*FL[k]+.022+z*1.2) : 0;
+    s.quaternion.setFromUnitVectors(UPY, a.lengthSq() > .1 ? d.copy(a).transformDirection(p.o.parent.matrixWorld) : UPY);
+    bolt.scale.setScalar(z); bolt.position.y = up; line.visible = up > .004; line.scale.set(1, up || 1, 1); if (no) { no.position.y = up+z*1.5; no.scale.setScalar(19*px); }
+  }
 }
 function fastLook(ms, p) {
   scene.updateMatrixWorld(true); fastMove(); const b = new THREE.Box3(); ms.forEach(s => b.expandByPoint(s.position)); const c = b.getCenter(new THREE.Vector3()), r = Math.max(.12, b.getSize(new THREE.Vector3()).length()), d = ms[0].userData.a.clone().transformDirection(ms[0].userData.p.o.parent.matrixWorld); if (d.lengthSq() < .1) d.copy(p.out);

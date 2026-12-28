@@ -1489,7 +1489,7 @@ function wireRuns(w,selected=false) {
   return {runs,missing};
 }
 let WG = null, wc = '', ww = -1;
-function wireOff() { if (WG) { scene.remove(WG); car.remove(WG); WG.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); WG = null; } }
+function wireOff() { $('wplain').hidden = true; if (WG) { scene.remove(WG); car.remove(WG); WG.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); WG = null; } }
 function wire3d() {
   wireOff();
   const C=SY && WIR[SY] && WIR[SY][wc];
@@ -1543,7 +1543,7 @@ function wire3d() {
       g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
       g.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));g.setIndex(ix);
       const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,depthTest:ww<0,transparent:ww>=0}));
-      m.renderOrder=5;WG.add(m);
+      m.userData.w=i;m.renderOrder=5;WG.add(m);
       if(ww>=0){
         const c=new THREE.CatmullRomCurve3(Q,false,'catmullrom',0);
         const h=new THREE.Mesh(new THREE.TubeGeometry(c,Math.min(600,Q.length*4),.021,6),new THREE.MeshBasicMaterial({color:0xf08a24,depthTest:false,transparent:true}));
@@ -1551,7 +1551,7 @@ function wire3d() {
       }
     });
   });
-  car.add(WG); draw();
+  car.add(WG); labelsNow(); draw();
 }
 const wname = c => { if (!c) return 'color not given'; const [a, b] = c.split('-'); return WC[a][0]+(b && b !== a ? ` with a ${WC[b][0]} stripe` : ''); };
 const wlong = k => /^\d/.test(k) ? `junction block ${{1: 'in the engine bay', 2: 'in the left side panel', 3: 'in the right side panel', 4: 'No.4', 5: 'No.5', 6: 'No.6', 7: 'No.7', 8: 'No.8 in the engine bay'}[k[0]]}, pin ${k}` : /^J/.test(k) ? `junction connector ${k}` : `connector ${k.replace('-', ', pin ')}`;
@@ -1563,7 +1563,7 @@ const wirePart = ref => ({
 }[wireBlock(ref)] || 'Connector '+ref.split('-')[0]);
 function wireText() {
   const C=WIR[SY][wc],w=C.l[ww];
-  let text='Click a wire to trace the approximate loom route. The letters follow the wire colors from left to right. Gray dashes show an internal connection or an unspecified color. Click a unit or connector to locate it.';
+  let text='Click a wire in the diagram, in the list or in the picture. The list says what each one does. The orange line shows the approximate route. The letters follow the wire colors from left to right. Gray dashes show an internal connection or an unspecified color. Click a unit or connector to locate it.';
   if(w) {
     const colors=wireSwatches(w).map(c=>wname(c)+' ('+c+')').join(' → ')||'Color not specified';
     const path=w.k.length?' through '+w.k.map(wlong).join(', '):'';
@@ -1571,7 +1571,9 @@ function wireText() {
     const location=missing?' Part of this route has no modeled loom.':!runs.length?' Both ends are at this block. The orange marker locates the block.':'';
     text=(w.s?w.s+' · ':'')+colors+'. From '+WU[w.a][0]+', '+w.p+path+' to '+WU[w.b][0]+', '+w.e+'.'+(w.note?' '+w.note:'')+location;
   }
-  $('wsay').textContent=text;
+  $('wplain').hidden=!w; $('wplain').textContent=w?plainWire(w):'';
+  $('wsay').textContent=text; $('wsay').classList.toggle('soft',!!w);
+  $$('#wlist button, #wlist2 button').forEach((b,i)=>{b.setAttribute('aria-current',i===ww);if(i===ww&&b.closest('#wlist2'))$('wmore').open=true;});
   wirePins(w); $('wall').hidden = ww < 0; $$('#wdia .wr').forEach((g,i)=>g.classList.toggle('on',i===ww));
 }
 function wireDia() {
@@ -1591,10 +1593,11 @@ function wireDia() {
     s+=`<g class="wr" data-i="${i}" tabindex="0" role="button" aria-label="Wire ${w.s || w.p}, ${wireSwatches(w).map(wname).join(' then ')||'no color'}"><rect x="${xa}" y="${y-18}" width="${xb-xa}" height="${rh}" class="hit"/><path d="M${xa} ${y}H${xb}" class="wo"/>${strokes}<text x="${xa+6}" y="${y-6}" class="b">${w.s}</text><text x="${xb-6}" y="${y-6}" class="m" text-anchor="end">${label}</text></g><text x="94" y="${y+4}" text-anchor="end">${w.p}</text><text x="${xb+5}" y="${y+4}">${w.e}</text>`;
     w.k.forEach((k, j) => { const x = xa+(xb-xa)*(j+1)/(n+1), id = wirePart(k), has = parts.some(p => p.d.part === id); s += `<g ${has ? `class="el" data-p="${id}" tabindex="0" role="button"` : ''} aria-label="${wlong(k)}"><rect class="bx" x="${x-3.5}" y="${y-5}" width="7" height="10" rx="1.5"/><text x="${x}" y="${y+16}" text-anchor="middle" class="cn">${k}</text></g>`; });
   });
-  $('wdia').innerHTML = `<svg viewBox="0 0 ${W} ${y+8}" role="group" aria-label="Wiring diagram, ${C.n}">${s}</svg>`; units('#wdia'); $$('#wdia .wr').forEach(g => { const f = () => { ww = ww === +g.dataset.i ? -1 : +g.dataset.i; wire3d(); wireText(); }; g.onclick = f; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
+  $('wdia').innerHTML = `<svg viewBox="0 0 ${W} ${y+8}" role="group" aria-label="Wiring diagram, ${C.n}">${s}</svg>`; units('#wdia'); $$('#wdia .wr').forEach(g => { const f = () => wirePick(+g.dataset.i); g.onclick = f; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
+  { const r = L.map((w, i) => wireRow({w}, () => wirePick(i))), n = L.length > 7 ? 5 : L.length; $('wlist').replaceChildren(...r.slice(0, n)); $('wlist2').replaceChildren(...r.slice(n)); $('wmore').hidden = n === L.length; $('wmore').open = false; $('wmore').firstChild.textContent = `${L.length-n} more wires`; }
   $('wt').textContent = C.t; $('whv').hidden = !C.hv; $('wtest').innerHTML = `<caption class="sr">Tests for this circuit</caption><thead><tr><th>Measure at</th><th>Condition</th><th>Correct value</th></tr></thead><tbody>${C.c.map(r => `<tr>${r.map(t => `<td>${t}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }
-function wireSet(k, look3d) { wc = k; ww = -1; $('wsel').value = k; $('wcir').hidden = !k; ghosts(); if (!k) { wireOff(); draw(); return; } wireDia(); wireText(); wire3d(); if (look3d) wireLook(); }
+function wireSet(k, look3d) { wc = k; ww = -1; $('wsel').value = k; $('wcir').hidden = !k; ghosts(); if (!k) { wireOff(); labelsNow(); draw(); return; } wireDia(); wireText(); wire3d(); if (look3d) wireLook(); }
 function wireUI(k) { wireOff(); wc = ''; ww = -1; $('wbox').hidden = !WIR[k]; $('wcir').hidden = true; $('wsel').replaceChildren(new Option('Choose a circuit', ''), ...Object.entries(WIR[k] || {}).map(([c, C]) => new Option(C.n, c))); }
 function wireLook() { if (!WG) return; const b = new THREE.Box3().setFromObject(WG); if (b.isEmpty()) return; const s = b.getBoundingSphere(new THREE.Sphere()), d = Math.max(.5, s.radius)*2.5*Math.max(1, 1.1/cam.aspect), v = new THREE.Vector3(.62, .62, .48).normalize(); ctl.target.copy(s.center); cam.position.copy(s.center).addScaledVector(v, d); ctl.update(); draw(); }
 // while a circuit is open, its bundles and connectors show, and its units are solid

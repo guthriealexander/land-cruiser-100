@@ -74,11 +74,11 @@ const obscures = (() => {
 function obstructionMask(q,list) {
   const box=new THREE.Box3().setFromObject(q.o);
   const size=box.getSize(new THREE.Vector3()), center=box.getCenter(new THREE.Vector3());
-  const travel=q.aim-q.pull, offsets=travel?[0,travel]:[0];
+  const travel=q.aim-q.pull, zero=new THREE.Vector3(), offsets=travel?[zero,trav(q,q.aim).sub(trav(q,q.pull))]:[zero];
   const samples=[], extent=new THREE.Box3().expandByPoint(cam.position);
   for(const x of [-.45,0,.45]) for(const y of [-.45,0,.45]) for(const z of [-.45,0,.45]){
     for(const d of offsets) {
-      const p=new THREE.Vector3(x*size.x,y*size.y,z*size.z).add(center).addScaledVector(q.out,d);
+      const p=new THREE.Vector3(x*size.x,y*size.y,z*size.z).add(center).add(d);
       samples.push(p);extent.expandByPoint(p);
     }
   }

@@ -1,0 +1,65 @@
+
+// ---- seats that slide, recline, fold and tumble. The rear hinges come from the shapes. Travel and angles of the front seats are estimates
+// s = slide in mm (+ is rearward), r = recline in degrees (+ is back), f = back folded, t = seat tumbled forward, u = seat stowed at the side
+const SEATS = {L1: "Driver's seat", R1: 'Front passenger seat', L2: 'Second row, left', R2: 'Second row, right', L3: 'Third row, left', R3: 'Third row, right'};
+const SG = {}, SN = {}; for (const k in SEATS) { SG[k] = {s: 0, r: 0, f: 0, t: 0, u: 0}; SN[k] = {...SG[k]}; }
+const SLID = /^(Front seat (cushion|cushion frame|cushion shield|inner shields|heater mat|front lift motor|rear lift motor|slide motor|recline motor|power drive|inner belt|wire)|Power seat switch( knobs)?|Lumbar support switch|Passenger seat belt reminder sensor)$/, LEAN = /^(Front seat (back|back board|headrest|armrest|lumbar adjuster)|Front seatback (frame|heater)|Seat side airbag.*|Seat No\.2 wire)$/;
+const ROW2B = /^Rear No\.1 seat (back|back board|headrest|armrest bushings|armrest hinge|armrest hinge covers|center armrest|center belt)$/, ROW2C = /^Rear No\.1 seat (cushion|hook cover (inner|outer)|inner belt|lock|lock cover|lower anchor(s| cover))$/, ROW2F = /^Rear No\.1 seat (hinge|leg cover)$/;
+const seatOf = p => { const n = p.d.part, s = p.d.side === 'right' || n.startsWith('Passenger') ? 'R' : 'L'; return SLID.test(n) || LEAN.test(n) || n === 'Front seat adjuster' || n === 'Front seat track covers' ? s+1 : ROW2B.test(n) || ROW2C.test(n) || ROW2F.test(n) ? s+2 : rowThree(p) ? s+3 : ''; };
+// The third row can also be out of the truck. The outer belts and the floor hooks belong to the body and stay
+const OUT3 = {L: false, R: false}, side3 = p => p.d.side === 'right' ? 'R' : 'L', gone = p => (OUT3.L || OUT3.R) && !SY && !SU && !job && !inspection && rowThree(p) && OUT3[side3(p)];
+function rowOut(l, r) {
+  OUT3.L = l; OUT3.R = r; if (sel && gone(sel)) pick(null); show(); if (seek && gone(seek)) seek = null; clear();
+  seatDraw(l && r ? 'The third row is out of the truck. Its outer belts and floor hooks stay.' : l || r ? `The ${l ? 'left' : 'right'} half of the third row is out of the truck.` : 'The third row is back in the truck.');
+}
+const rowIn = p => { if (p && rowThree(p) && OUT3[side3(p)]) { OUT3[side3(p)] = false; seatDraw(''); } };       // a part that you open must be there
+const seatTr = (x, y, z) => new THREE.Matrix4().makeTranslation(V(x, y, z).multiplyScalar(.001)), seatHinge = (deg, x, z) => seatTr(x, 0, z).multiply(new THREE.Matrix4().makeRotationAxis(V(0, 1, 0), -deg*Math.PI/180)).multiply(seatTr(-x, 0, -z));
+function seatWrap(p) { if (!p.seatPose) { p.seatPose = new THREE.Group(); p.seatPose.matrixAutoUpdate = false; p.o.parent.add(p.seatPose); p.seatPose.add(p.o); } p.seatPose.matrixWorldNeedsUpdate = true; return p.seatPose.matrix; }
+const atRest = v => !v.s && !v.r && !v.f && !v.t && !v.u;
+function seatLimit(k) {                                                  // the room that the seat has in the model
+  const rear = SG[k[0]+2], room = k[1] === '1' && (rear.f || rear.t); return {s0: k === 'L1' ? -90 : -120, s1: room ? -80 : 120, r0: -20, r1: s => room ? 0 : Math.min(45, Math.round(36-.14*s))};
+}
+function seatApply(on) {                                                 // front and second row. third.txt does the third row
+  for (const p of parts) {
+    const n = p.d.part, a = SLID.test(n), b = !a && LEAN.test(n), c = ROW2B.test(n), e = !c && ROW2C.test(n); if (!a && !b && !c && !e) continue;
+    const k = seatOf(p), v = SN[k]; if (!on || atRest(v)) { if (on && p.seatPose) seatWrap(p).identity(); else if (p.seatPose && (a || b || c && n !== 'Rear No.1 seat center armrest' || n === 'Rear No.1 seat lock cover')) seatWrap(p).identity(); continue; }
+    const M = seatWrap(p).identity();
+    if (a || b) { M.copy(seatTr(v.s, 0, 0)); if (b) M.multiply(seatHinge(v.r, 1765, 833)); continue; }
+    M.copy(seatHinge(-70*v.t, 2132, 761)); if (c) { M.multiply(seatHinge(-108*v.f, 2540, 1020)); if (n.endsWith('headrest')) M.multiply(seatTr(-23*v.f, 0, -55*v.f)); }
+  }
+}
+function advanceSeats(k) { let m = false; for (const q in SG) for (const a in SG[q]) if (SN[q][a] !== SG[q][a]) { const d = Math.abs(SG[q][a]-SN[q][a]) < (a === 's' || a === 'r' ? .3 : .003); SN[q][a] = d ? SG[q][a] : SN[q][a]+(SG[q][a]-SN[q][a])*k*.6; m = true; } if (m && !inspection) { setThirdPose(''); draw(); if (seek && !Object.keys(SG).some(q => Object.keys(SG[q]).some(a => SN[q][a] !== SG[q][a]))) clear(); } return m; }
+let seatNow = 'L1', seatUse = true;
+function seatMode() { const on = !SY && !SU && !job && !steps; if (on === seatUse || !parts.length) return; seatUse = on; if (!inspection && Object.values(SN).some(v => !atRest(v))) setThirdPose(''); }      // a system page or a repair shows all seats in place
+function seatSet(k, v) {
+  Object.assign(SG[k], v); let say = '';
+  if (k[1] === '2') { if (SG[k].t) SG[k].f = 1; const q = k[0]+1, g = SG[q], l = seatLimit(q); if ((SG[k].f || SG[k].t) && (g.s > l.s1 || g.r > 0)) { g.s = Math.min(g.s, l.s1); g.r = Math.min(g.r, 0); say = 'The front seat moves forward to make room.'; } }
+  if (k[1] === '1') { const l = seatLimit(k), g = SG[k], s = g.s, r = g.r; g.s = Math.max(l.s0, Math.min(l.s1, g.s)); g.r = Math.max(l.r0, Math.min(l.r1(g.s), g.r)); if (g.s < s && l.s1 < 0) say = 'The folded seat behind limits the travel.'; else if (g.r < r) say = 'The seat behind limits the angle.'; }
+  if (calm.matches) advanceSeats(9); draw(); seatDraw(say);
+}
+function seatView(k) {                                                   // look at the seat from its own side and fade what is in the way
+  if (inspection) return; const p = find({1: 'Front seat cushion', 2: 'Rear No.1 seat cushion', 3: OUT3[k[0]] ? 'Rear seat lock striker' : 'Rear No.2 seat cushion'}[k[1]]+' '+k[0])[0]; if (!p) return; scene.updateMatrixWorld(true);
+  const c = new THREE.Box3().setFromObject(p.o).getCenter(new THREE.Vector3()).add(V(0, 0, 200).multiplyScalar(.001)); ctl.target.copy(c); cam.position.copy(c).add(V(-.75, k[0] === 'L' ? 1.75 : -1.75, .85).multiplyScalar(stage.clientWidth < 600 ? 1.5 : 1.1)); ctl.update(); seek = p; clear();
+}
+function seatPick(k) { seatNow = k; $('seatSel').value = k; seatDraw(''); }
+function seatDraw(say = '') {
+  const k = seatNow, g = SG[k], row = k[1]; $('seatF').hidden = row !== '1'; $('seatB').hidden = row === '1';
+  if (row === '1') {
+    const l = seatLimit(k), put = (id, v, a, b, t) => { const e = $(id); e.min = a; e.max = b; e.value = v; e.setAttribute('aria-valuetext', t); $(id+'V').textContent = t; };
+    put('seatS', g.s, l.s0, l.s1, g.s ? `${Math.abs(g.s)} mm ${g.s < 0 ? 'forward' : 'back'}` : 'As modeled'); put('seatR', g.r, l.r0, l.r1(g.s), g.r ? `${Math.abs(g.r)}\u00b0 ${g.r < 0 ? 'forward' : 'back'}` : 'As modeled');
+  } else {
+    const now = row === '2' ? g.t ? 2 : g.f ? 1 : 0 : OUT3[k[0]] ? 3 : g.u ? 2 : g.f ? 1 : 0, T = row === '2' ? ['Up', 'Back folded', 'Tumbled forward'] : ['Up', 'Back folded', 'Up at the side', 'Taken out'];
+    $$('#seatB button').forEach((b, i) => { b.hidden = !T[i]; b.textContent = T[i] || ''; b.setAttribute('aria-pressed', i === now); });
+  }
+  $('seatOut').textContent = OUT3.L && OUT3.R ? 'Put the third row back' : 'Take out the third row'; $('seatSay').textContent = say;
+}
+function seatOpen(k) { nav(''); seatPick(k); toolsOpen('tOpen'); $('oOpen').classList.add('seats'); seatView(k); $('seatSel').focus({preventScroll: true}); if (innerWidth < 900) scrollTo(0, 0); }
+function seatUI() {
+  $('seatSel').replaceChildren(...Object.entries(SEATS).map(([k, n]) => new Option(n, k))); $('seatSel').onchange = e => { seatPick(e.target.value); seatView(seatNow); };
+  $('seatS').oninput = e => seatSet(seatNow, {s: +e.target.value}); $('seatR').oninput = e => seatSet(seatNow, {r: +e.target.value});
+  $$('#seatB button').forEach((b, i) => { b.onclick = () => { const h = seatNow[0]; if (seatNow[1] === '3' && (i === 3) !== OUT3[h]) { rowOut(h === 'L' ? i === 3 : OUT3.L, h === 'R' ? i === 3 : OUT3.R); if (i !== 3) seatView(seatNow); } if (i < 3) seatSet(seatNow, seatNow[1] === '2' ? {f: +(i > 0), t: +(i === 2)} : {f: +(i > 0), u: +(i === 2)}); }; });
+  $('seatOut').onclick = () => { const on = !(OUT3.L && OUT3.R); stopApart(); if (seatNow[1] !== '3') seatPick('L3'); rowOut(on, on); seatView(seatNow); };
+  $('seatAll').onclick = () => { for (const k of ['L2', 'R2', 'L3', 'R3']) seatSet(k, k[1] === '2' ? {f: 1, t: 1} : {f: 1, u: 1}); seatDraw('All rear seats are folded. The front seats moved forward.'); };
+  $('seat0').onclick = () => { if (OUT3.L || OUT3.R) rowOut(false, false); for (const k in SG) SG[k] = {s: 0, r: 0, f: 0, t: 0, u: 0}; if (calm.matches) advanceSeats(9); draw(); seatDraw('All seats are back in place.'); };
+  $('seatGo').onclick = () => { if (sel) seatOpen(seatOf(sel) || 'L1'); }; seatDraw('');
+}

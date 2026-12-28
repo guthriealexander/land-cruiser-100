@@ -1,0 +1,24 @@
+// ---- the rest of the truck as a ghost. One rule for all views: when the page singles out parts, the parts that it leaves out stay around them in gray
+// The ghost is drawn first, as one muted layer. The parts of the view come on top, so nothing covers them. Clicks, measuring and search do not see the ghost
+const GHOST = {k: 1, shown: false, layer: 5, set: new Set(), mat: new THREE.ShaderMaterial({
+  blending: THREE.NoBlending, side: THREE.DoubleSide, uniforms: {tint: {value: new THREE.Color(0x9fb0b9)}, cut: {value: 0}, k: {value: 1}},
+  vertexShader: 'varying vec3 n, v; void main() { vec4 m = modelViewMatrix*vec4(position, 1.); n = normalMatrix*normal; v = -m.xyz; gl_Position = projectionMatrix*m; }',
+  // what stands between you and the parts is cut away. Light comes from the upper left of the picture
+  fragmentShader: 'uniform vec3 tint; uniform float cut, k; varying vec3 n, v; void main() { if (v.z < cut) discard; vec3 N = normalize(n)*(gl_FrontFacing ? 1. : -1.); float f = 1.-abs(dot(N, normalize(v))), a = .08+.34*max(0., dot(N, normalize(vec3(-.35, .75, .55))))+.18*f*f*f; a = 1.-exp(-1.7*k*a); gl_FragColor = vec4(tint*a, a); }'
+})};
+const ghosted = p => p.d.asm !== 'Wiring' && !gone(p) && !(p.hid && !trainHidden.has(p)) && !(!SY && !SU && off.has(p.sys)) && !(AP && (p === AP.p || AP.kit.has(p))) &&
+  !(p.dim && p.o.visible) && (!p.o.visible || p.gh && p !== sel && !p.lit && !p.companion);
+const standBack = () => { if (GHOST.k) { cam.position.sub(ctl.target).multiplyScalar(1.7).add(ctl.target); ctl.update(); draw(); } };          // room to see where the part sits
+function render3() {
+  const set = GHOST.set, on = [];
+  for (const p of parts) { const g = ghosted(p); if (g !== set.has(p)) { g ? set.add(p) : set.delete(p); for (const [m] of p.m) g ? m.layers.enable(GHOST.layer) : m.layers.disable(GHOST.layer); } if (g && !p.o.visible) { p.o.visible = true; on.push(p); } }
+  if (GHOST.shown !== set.size > 0) $('gbox').hidden = !(GHOST.shown = set.size > 0);                                       // the slider is there only when it does something
+  if (!GHOST.k || !set.size) { for (const p of on) p.o.visible = false; R.render(scene, cam); return; }
+  const mask = cam.layers.mask; GHOST.mat.uniforms.k.value = GHOST.k; GHOST.mat.uniforms.cut.value = cam.position.distanceTo(ctl.target)*(only ? .82 : .55);
+  cam.layers.set(GHOST.layer); scene.overrideMaterial = GHOST.mat; unseen.visible = true;
+  try { R.render(scene, cam); } finally { scene.overrideMaterial = null; unseen.visible = false; cam.layers.mask = mask; for (const p of on) p.o.visible = false; }
+  R.autoClear = scene.matrixWorldAutoUpdate = false; R.clearDepth(); try { R.render(scene, cam); } finally { R.autoClear = scene.matrixWorldAutoUpdate = true; }
+}
+// 0 hides the rest of the truck, the middle is the normal gray, and the end is almost solid
+$('ghost').oninput = e => { const v = +e.target.value; GHOST.k = v ? (v/50)**1.8 : 0; e.target.setAttribute('aria-valuetext', v ? v < 40 ? 'Faint' : v < 65 ? 'Medium' : 'Strong' : 'Hidden'); draw(); };
+new ResizeObserver(() => stage.style.setProperty('--bar', $('bar').offsetHeight+'px')).observe($('bar'));

@@ -29,6 +29,8 @@ The command puts `src/page/shell.html` and the `.txt` file of each system togeth
 
 The model on the page has three files. `outside.glb.gz` comes first, so the truck can turn early. The other two follow. To make them again after a model change, put `parts.glb` and `parts2.glb` in `viewer`. The release has both files.
 
+The files `motion.json`, `pieces.json` and `fast_dir.json` in `src/page` hold the removal directions, the loose pieces and the bolt sides. If you change the shape of a part, make them again as described in `src/tools/motion/README.md`.
+
 ## Build the tables
 
 You need Node.js and Python. Make the `out` folder first if it is not there.

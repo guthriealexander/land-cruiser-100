@@ -28,7 +28,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:0;border-
 @media (prefers-reduced-motion:reduce){#busy i{animation-duration:8s}}
 body.loading #bar,body.filling #bar{display:none}body.loading #stage canvas{visibility:hidden}
 #tag{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:2px 8px;font-size:.875rem;transform:translate(-50%,-140%);white-space:nowrap}
-#bar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}#bar>*{pointer-events:auto}#bar button:not([aria-pressed=true]){background:var(--panel)}
+#bar{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap-reverse;gap:6px;pointer-events:none}#bar>*{pointer-events:auto}#bar button:not([aria-pressed=true]){background:var(--panel)}
+#gbox{display:flex;align-items:center;gap:8px;margin:0 0 0 auto;padding:0 12px;min-height:44px;background:var(--btn);border:1px solid var(--line);border-radius:6px;pointer-events:auto}#gbox[hidden]{display:none}#gbox input{width:120px}
 #note{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);margin:0;padding:6px 12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:.9375rem;pointer-events:none}#stage.pin canvas{cursor:crosshair}
 aside{overflow:auto;background:var(--panel);border-left:1px solid var(--line)}
 section{padding:14px 16px;border-bottom:1px solid var(--line)}
@@ -67,7 +68,7 @@ table{border-collapse:collapse;width:100%;font-size:.9375rem;margin:6px 0 10px}t
 aside{position:relative}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
 @media (max-width:520px){#hgt{grid-template-columns:auto auto;gap:6px;padding:6px}#hb{gap:4px}#hgt :is(label,#hb span){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#hmm{display:none}}
 .pi.md{stroke:var(--md)}.pi.md2{stroke:var(--md2)}.pi.fa{stroke:var(--fa)}.pi.no{stroke:var(--pipe);stroke-width:4}.fmd{fill:var(--md)}.lampon{fill:var(--md)!important}.scr{overflow-x:auto}
-#pl{position:absolute;left:12px;bottom:68px;z-index:2;max-width:min(340px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-left:4px solid #e8842c;border-radius:6px;padding:8px 12px}#pl b{display:block;font-size:1.0625rem}#pl p{margin:2px 0 0;font-size:.9375rem}#pl .num{font-variant-numeric:tabular-nums;user-select:all}#pl button{margin-top:8px}
+#pl{position:absolute;left:12px;bottom:calc(var(--bar,44px) + 24px);z-index:2;max-width:min(340px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-left:4px solid #e8842c;border-radius:6px;padding:8px 12px}#pl b{display:block;font-size:1.0625rem}#pl p{margin:2px 0 0;font-size:.9375rem}#pl .num{font-variant-numeric:tabular-nums;user-select:all}#pl button{margin-top:8px}
 @media (max-width:899px){#pl:not([hidden]){display:grid;grid-template-columns:1fr auto;column-gap:10px;align-items:center;padding:6px 10px;max-width:calc(100% - 24px)}#pl b{font-size:1rem}#pls{display:none}#plp{grid-column:1}#pl button{grid-column:2;grid-row:1/3;margin:0}}
 #wdia svg{max-width:560px}#wdia svg text{font-size:11.5px}#wdia .cn{font-size:10px}#wdia .wo{stroke:var(--ink);stroke-width:7;fill:none}#wdia .wr{cursor:pointer}#wdia .wr:focus{outline:none}#wdia .hit{fill:transparent}#wdia .wr:hover .hit,#wdia .wr:focus-visible .hit{fill:var(--line);fill-opacity:.5}#wdia .wr.on .wo{stroke:#e8842c;stroke-width:11}
 .ph{display:inline-block;padding:1px 8px;border-radius:4px;border-left:5px solid var(--soft);background:var(--btn);white-space:nowrap}.p0{border-color:var(--hi)}.p2{border-color:var(--lo)}.p3{border-color:var(--md)}
@@ -96,11 +97,18 @@ body:is(.sys,.sus):not(.part) #part,body.part :is(#panes,.su),body:not(.sys,.sus
 .th{display:flex;justify-content:space-between;align-items:start;gap:12px}.th h2{margin:0}.th button{flex:none}
 .list,.sv .list{list-style:none;margin:0;padding:0}.list li+li{margin-top:8px}.list button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center}.list span{color:var(--soft);font-size:.875rem;white-space:nowrap}#jb button{flex-direction:column;align-items:flex-start;gap:2px}#jb span{white-space:normal}
 #sy details{border-bottom:1px solid var(--line)}#sy summary{font-weight:400}#sy ol{margin:0 0 12px}#cob{margin-top:22px}
-.tool{position:absolute;left:8px;bottom:60px;z-index:3;width:max-content;max-width:min(420px,calc(100% - 16px));max-height:calc(100% - 72px);overflow:auto;overscroll-behavior:contain;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px}.tool h3{font-size:.9375rem;font-weight:600;margin:14px 0 4px}.tool label[for=spread]{margin-top:12px}#sys{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:12px}#sys h3{grid-column:1/-1}#oShow{width:380px}
-#plinks h3{font-size:.9375rem;margin:16px 0 8px}#plinks .list button{display:block;text-align:left}#plinks .list :is(b,span){display:block}#plinks .list span{color:var(--soft);font-size:.875rem}#plinks+#acts{margin-top:16px}
+.tool{position:absolute;left:8px;bottom:calc(var(--bar,44px) + 16px);z-index:3;width:max-content;max-width:min(420px,calc(100% - 16px));max-height:calc(100% - var(--bar,44px) - 28px);overflow:auto;overscroll-behavior:contain;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px}.tool h3{font-size:.9375rem;font-weight:600;margin:14px 0 4px}.tool label[for=spread]{margin-top:12px}#sys{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:12px}#sys h3{grid-column:1/-1}#oShow{width:380px}
+#plinks h3{font-size:.9375rem;margin:16px 0 8px}#plinks .list button{display:block;text-align:left}#plinks .list :is(b,span){display:block}#plinks .list span{color:var(--soft);font-size:.875rem}#acts{margin:12px 0 4px}
 #x-learn section,#svs section{padding-block:4px}.fold>summary h2{margin:0}.fold[open]{padding-bottom:12px}
 #bar button[aria-expanded=true]{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}#bar button.on{background:var(--act);color:var(--acton);border-color:var(--act)}#stage:has(.tool:not([hidden])) #pl,#stage.seen #pl{display:none}
 body.play header,body.play aside>:not(#play),body.play :is(#hgt,#pl,.tool,#bar button:not(#home)){display:none}
+#wlab{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}#wlab button{position:absolute;left:0;top:0;pointer-events:auto;min-height:0;padding:3px 8px;font-size:.8125rem;line-height:1.3;white-space:nowrap;background:var(--panel);border:1px solid var(--act);border-radius:5px;will-change:transform}#wlab button::before{content:"";position:absolute;inset:-9px 0}#wlab button::after{content:"";position:absolute;left:var(--x);top:100%;width:9px;height:9px;margin-left:-5px;border-radius:50%;background:var(--act);box-shadow:0 0 0 2px var(--panel);translate:0 4px}#wlab .on{background:#e8842c;border-color:#e8842c;color:#1b1108;font-weight:600}#wlab .on::after{background:#e8842c}
+.wl button{display:grid!important;grid-template-columns:14px 1fr;gap:10px;align-items:start;font-weight:400;padding:8px 10px}.list.wl span{white-space:normal;color:inherit;font-size:.9375rem}.wl small{display:block;color:var(--soft);font-size:.8125rem}.sw{width:14px;height:24px;border-radius:3px;border:1px solid var(--soft)}.sw.no{background:repeating-linear-gradient(var(--soft) 0 3px,transparent 3px 7px)}#wplain{position:absolute;z-index:2;left:10px;top:10px;max-width:min(30rem,calc(100% - 20px));margin:0;padding:8px 12px;border-radius:6px;border:1px solid var(--line);border-left:4px solid #e8842c;background:var(--panel);pointer-events:none}body.play #wplain,#stage:has(#note:not([hidden])) #wplain{display:none}#wmore{margin-top:8px}.wl button[aria-current=true]{box-shadow:inset 4px 0 0 #e8842c}#pwires h3{font-size:.9375rem;margin:16px 0 8px}#pwires details{margin-top:8px}#pwires+#plinks{margin-top:4px}
+.rng{display:flex;justify-content:space-between;gap:12px;margin-top:8px}.rng output{color:var(--soft);font-variant-numeric:tabular-nums}#oOpen{width:min(400px,calc(100% - 16px))}#seatSel{width:100%}#seatB{margin-top:10px}#seatB button{flex:1 1 auto}#seatSay:empty{display:none}#oOpen>p{margin:8px 0}#oApart{width:min(420px,calc(100% - 16px))}#oApart p{margin:0}#oApart .th{align-items:center}#seatB button[aria-pressed=true]{background:var(--act);color:var(--acton);border-color:var(--act)}
+@media (max-width:599px){#oOpen.seats #seatB,#oOpen.seats #seatB+p+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}#oOpen.seats #seatB[hidden]{display:none}#oOpen.seats #seatB button,#oOpen.seats #seatB+p+.row button{padding:4px;font-size:.8125rem;line-height:1.25;white-space:normal}#oOpen.seats #seatSay{margin:6px 0;font-size:.8125rem;line-height:1.35}}
+#stage:has(.tool:not([hidden],#oApart)) #oApart{display:none}
+#oOpen.seats #open,#oOpen.seats h3{display:none}
+@media (max-width:520px){#aps{display:none}#oApart{padding:6px 10px}#oApart button{min-height:36px;padding-block:4px}#oOpen.seats{max-height:none}#oOpen.seats>p:last-child{display:none}}
 #jo{border-top:1px solid var(--line);margin:8px 0 16px;padding-top:10px;overflow-wrap:anywhere;line-height:1.45}
 #jo p{margin:0 0 10px}#jo p:last-child{margin:10px 0 0}
 #jo details{font-size:.9375rem}#jo summary{cursor:pointer;color:var(--ink);font-weight:650;padding:6px 0}
@@ -120,7 +128,7 @@ body.play main{grid-template-columns:minmax(0,1fr) minmax(400px,460px)}
 }
 #shotHint{position:absolute;left:10px;top:10px;max-width:min(24rem,calc(100% - 20px));pointer-events:none;font-size:.875rem;line-height:1.4;margin:0;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 92%,transparent)}
 body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{display:none}
-@media(max-width:525px){#bar{flex-wrap:nowrap;gap:4px}#bar .w{display:none}#bar button{white-space:nowrap;padding-inline:9px}#shotHint{font-size:.8125rem;padding:5px 8px}}
+@media(max-width:525px){#bar{flex-wrap:nowrap;gap:4px}#gbox{position:absolute;right:0;bottom:calc(100% + 6px)}body.play #gbox{bottom:0}#stage:has(#gbox:not([hidden])){--bar:94px!important}#bar .w{display:none}#bar button{white-space:nowrap;padding-inline:9px}#shotHint{font-size:.8125rem;padding:5px 8px}}
 #fuseDialog .fuseInner{padding:0 16px 16px}
 #fuseDialog .fuseInner p{margin:8px 0}
 #fuseDialog .fuseBar{display:grid;gap:8px;grid-template-columns:1.1fr 1fr 1.55fr}
@@ -252,11 +260,19 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
     <img id="poster" alt="2006 Land Cruiser 100, still picture" fetchpriority="high" src="data:image/webp;base64,@@POSTER@@">
     <div id="wait"><div class="wl"><label for="prog" id="msg">Loading the 3D model</label><span id="mb"></span></div><progress id="prog" max="100" value="0"></progress><div id="busy" aria-hidden="true" hidden><i></i></div><p id="amt">You can already browse and search.</p><p id="later" role="status" hidden></p></div>
   </div>
+  <div id="wlab" role="group" aria-label="Labels at the connectors"></div>
   <div id="tag" hidden></div>
   <div id="hgt" hidden><div id="hb" role="group" aria-label="Truck height"><span>Height</span></div><p id="hmm"></p><p id="hsay" class="sr" role="status"></p></div>
   <p id="note" role="status" hidden></p>
   <div id="pl" role="status" hidden><b id="pln"></b><p id="pls"></p><p id="plp"></p><button id="pld" type="button">Part details</button></div>
-  <div class="tool" id="oOpen" role="group" aria-label="Open" hidden><div class="row" id="open"></div></div>
+  <div class="tool" id="oOpen" role="group" aria-label="Open" hidden><div class="row" id="open"></div>
+    <h3><label for="seatSel">Seats</label></h3><select id="seatSel"></select>
+    <div id="seatF"><label class="rng" for="seatS"><span>Slide</span><output id="seatSV" for="seatS"></output></label><input type="range" id="seatS" step="5"><label class="rng" for="seatR"><span>Backrest</span><output id="seatRV" for="seatR"></output></label><input type="range" id="seatR" step="1"></div>
+    <div id="seatB" class="row" role="group" aria-label="Seat position" hidden><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></div>
+    <p class="soft" id="seatSay" role="status"></p>
+    <div class="row"><button id="seatAll" type="button">Fold all rear seats</button><button id="seatOut" type="button">Take out the third row</button><button id="seat0" type="button">All seats back in place</button></div>
+    <p class="soft">The travel and the angles of the front seats are estimates.</p></div>
+  <div class="tool" id="oApart" role="group" aria-label="Take apart" hidden><div class="th"><b id="apn"></b><button id="apc" type="button">Put together</button></div><label class="sr" for="apr">Apart</label><input type="range" id="apr" min="0" max="100" value="0"><p class="soft" id="aps"></p></div>
   <div class="tool" id="oShow" role="group" aria-label="Show or hide" hidden>
     <button id="all" type="button">Show all parts</button>
     <div class="truck"><label for="spread">Spread the parts</label><input id="spread" type="range" min="0" max="100" value="0">
@@ -269,7 +285,8 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
     <div class="row"><button type="button" value="auto" aria-pressed="true">Automatic, under the truck</button><button type="button" value="on" aria-pressed="false">On</button><button type="button" value="off" aria-pressed="false">Off</button></div>
   </div>
   <p id="shotHint" role="status" hidden></p>
-  <div id="bar" role="toolbar" focusgroup="toolbar wrap" aria-label="View"><button id="home" type="button">Reset<span class="w"> view</span></button><button id="tOpen" type="button" class="truck" aria-expanded="false" aria-controls="oOpen">Open</button><button id="tShow" type="button" aria-expanded="false" aria-controls="oShow">Show/hide</button><button id="tMeas" type="button" aria-expanded="false" aria-controls="oMeas">Measure</button><button id="tLight" type="button" aria-expanded="false" aria-controls="oLight">Light</button></div>
+  <p id="wplain" role="status" hidden></p>
+  <div id="bar" role="toolbar" focusgroup="toolbar wrap" aria-label="View"><button id="home" type="button">Reset<span class="w"> view</span></button><button id="tOpen" type="button" class="truck" aria-expanded="false" aria-controls="oOpen">Open</button><button id="tShow" type="button" aria-expanded="false" aria-controls="oShow">Show/hide</button><button id="tMeas" type="button" aria-expanded="false" aria-controls="oMeas">Measure</button><button id="tLight" type="button" aria-expanded="false" aria-controls="oLight">Light</button><label id="gbox" hidden><span>Rest of truck</span><input id="ghost" type="range" min="0" max="100" step="5" value="50" aria-valuetext="Medium"></label></div>
 </div>
 <aside aria-label="Details">
   <section id="play" aria-label="Repair steps">
@@ -291,14 +308,15 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
     <p class="soft" id="hint">Drag to turn the truck, and scroll or pinch to zoom. Click a part to see its data. Click a door, the hood or another cover to open or close it.</p>
     <p id="what"></p>
     <p id="srsNotice" class="warn" hidden>Restraint system. Use the factory precautions before working in this area. Never probe an airbag or pretensioner. The exploded view only shows part locations.</p>
+    <div class="row" id="acts" hidden>
+      <button id="rem" type="button">Remove step by step</button><button id="apx" type="button" aria-pressed="false">Take apart</button><button id="seatGo" type="button">Move this seat</button><button id="only" type="button">Show only this</button><button id="hide" type="button">Hide</button><button id="cmt" type="button" hidden>Comment on this part</button>
+    </div>
+    <div id="pwires" hidden></div>
     <h3 id="partPlugTitle" hidden>Connector faces</h3>
     <button id="partFuse" type="button" aria-haspopup="dialog" hidden>Fuse map</button>
     <div id="partPlugs" class="plugList" hidden></div>
     <dl id="info" hidden></dl>
     <div id="plinks" hidden></div>
-    <div class="row" id="acts" hidden>
-      <button id="rem" type="button">Explode to part</button><button id="only" type="button">Show only this</button><button id="hide" type="button">Hide</button><button id="cmt" type="button" hidden>Comment on this part</button>
-    </div>
   </section>
   <div id="panes" class="sv">
   <div role="tabpanel" id="p-learn" aria-labelledby="t-learn">
@@ -392,10 +410,14 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
     <button id="pinCircuit" type="button" aria-haspopup="dialog">Pin locator</button>
     <button id="fuseCircuit" type="button" aria-haspopup="dialog">Fuse map</button>
     <div id="wcir" hidden>
-      <p id="wt" style="margin-top:12px"></p>
       <p class="warn" id="whv" hidden>Before you unplug or touch the motor wires, turn the ignition off. The motor uses up to 230 V AC while it runs, and this voltage can hurt you.</p>
+      <h3>What each wire does</h3>
+      <ul id="wlist" class="list wl"></ul><details id="wmore" hidden><summary></summary><ul id="wlist2" class="list wl"></ul></details>
+      <h3>Wiring diagram</h3>
       <figure><div id="wdia"></div><figcaption>Numbers at the ends identify terminals. Each small box marks a connector or junction block. Read color changes left to right. The center line shows a stripe. Gray dashes mark an internal connection or an unspecified color. The 3D harness follows estimated paths between known points.</figcaption></figure>
-      <p id="wsay" aria-live="polite" style="margin-top:12px"></p>
+      <p id="wsay" style="margin-top:12px"></p>
+      <h3>Technical notes</h3>
+      <p id="wt"></p>
       <div id="wireFuses" class="plugList" hidden></div>
       <div id="wirePlugs" class="plugList" aria-label="Locate a terminal on this wire" hidden></div>
       <div class="row"><button id="wsee" type="button">See the wires in the truck</button><button id="wall" type="button" hidden>Show all wires</button></div>
@@ -504,9 +526,11 @@ const ray = new THREE.Raycaster(), parts = [], byName = new Map(), groups = {}, 
 const off = new Set(); const ptG = new THREE.Group(); ptG.visible = false; car.add(ptG);
 const hot = new THREE.MeshStandardMaterial({color: 0xe8842c, roughness: .5, metalness: .1, emissive: 0x7a3300, emissiveIntensity: .5, side: THREE.DoubleSide});
 const label = p => p.d.part + (p.d.side ? ', ' + p.d.side : '');
-const faint = new THREE.MeshBasicMaterial({color: 0x8a969c, transparent: true, opacity: .05, depthWrite: false});
-const ghostW = new THREE.MeshBasicMaterial({color: 0x59646a, transparent: true, opacity: .13, depthWrite: false});
-const paint = (p, on) => p.m.forEach(([m, k]) => { m.material = on || (p.lit && !p.original) ? hot : (p.companion || p.original) ? k : p.dim ? faint : p.gh ? (/wheel and tire/.test(p.d.part) ? ghostW : faint) : (SY || SU) && p.tint || k; });
+// faint: a part in front of the one you look at. Only its outline stays. unseen: ghost.txt draws these parts
+const unseen = new THREE.MeshBasicMaterial({visible: false}), faint = new THREE.ShaderMaterial({transparent: true, depthWrite: false,
+  vertexShader: 'varying vec3 n, v; void main() { vec4 m = modelViewMatrix*vec4(position, 1.); n = normalMatrix*normal; v = -m.xyz; gl_Position = projectionMatrix*m; }',
+  fragmentShader: 'varying vec3 n, v; void main() { float f = 1.-abs(dot(normalize(n), normalize(v))); gl_FragColor = vec4(.6, .68, .73, .02+.16*f*f*f); }'});
+const paint = (p, on) => p.m.forEach(([m, k]) => { m.material = on || (p.lit && !p.original) ? hot : (p.companion || p.original) ? k : p.dim ? faint : p.gh ? unseen : (SY || SU) && p.tint || k; });
 const nm = t => {
   t=String(t);
   if (/N·m|^by hand|^hand tight|turn$/.test(t))return t;
@@ -638,7 +662,7 @@ function tailStay(p,fraction) {
 function place() {
   for (const g in groups) { groups[g].matrix.copy(turn(g, open[g])); groups[g].matrixWorldNeedsUpdate = true; }
   for (const p of parts) {
-    const s = p.pull + spread*p.far; p.o.position.copy(p.home).addScaledVector(p.out, s); if (p.mc) p.o.position.add(p.mc); if (p.sp) p.o.position.add(p.sp); if (p.cutMove) p.o.position.add(p.cutMove);
+    p.o.position.copy(p.home).add(went(p)); if (spread) p.o.position.addScaledVector(p.out0, spread*p.far); if (p.sp) p.o.position.add(p.sp); if (p.cutMove) p.o.position.add(p.cutMove);
     if (p.spring) {
       // Compress only along the spring axis, measured from the fixed
       // seat. Keep the wire radius and explosion offset independent.
@@ -667,16 +691,16 @@ function place() {
   }
   draw();
 }
-function show() { if (document.body.dataset.area !== inspection+viaS) { document.body.dataset.area = inspection+viaS; areaPanel(); } ground.visible = !inspection && !only && !SY && !SU && !job && !steps && !off.size && !spread; const filter = inspectionViews[inspection]?.[4];
+function show() { seatMode(); $('only').textContent = only ? 'Show the whole truck' : 'Show only this'; if (document.body.dataset.area !== inspection+viaS) { document.body.dataset.area = inspection+viaS; areaPanel(); } ground.visible = !inspection && !only && !SY && !SU && !job && !steps && !off.size && !spread; const filter = inspectionViews[inspection]?.[4];
   const mask = SY && !steps && !wc && VW[SY].partMask;
   const isolated=job && (job[ji]?.isolated || job[ji]?.context);
-  for (const p of parts) p.o.visible = only ? p === only :
-    !p.hid && (!filter || filter(p)) && (!isolated || p.lit || p.companion) &&
+  for (const p of parts) p.o.visible = only ? p === only || !!AP && AP.kit.has(p) :
+    !p.hid && !gone(p) && (!filter || filter(p)) && (!isolated || p.lit || p.companion) &&
     (!mask || p.lit || p.companion || p===sel || mask(p)) && (SY || SU ? !p.veil || !!p.lit || !!p.companion : !off.has(p.sys));
   draw();
 }
 function pick(p) {
-  selAt = null; if (p !== seek) unseek();
+  selAt = null; if (AP && p !== AP.p && !AP.kit.has(p)) stopApart(); if (p !== seek) unseek();
   if (sel) paint(sel, false); sel = p; $('info').hidden = $('acts').hidden = !p; $('hint').hidden = !!p; $('pname').textContent = p ? label(p) : 'No part selected'; $('what').textContent = p ? what(p.d.part) : ''; if (!p) document.body.classList.remove('part'); $$('#dia .el, #wdia .el').forEach(g => g.classList.toggle('on', !!p && (g.dataset.p === pid(p))));
   if (p) {
     paint(p, true); const d = p.d, joint = fastOf(p), jd = joint.p.d, rows = [['Part number', pnText(p)], ['Group', d.asm], ['Shape source', d.src[0].toUpperCase()+d.src.slice(1)], ['Tolerance', `\u00b1${d.tol} mm`], ['Fasteners', fastText(joint,false) || 'None on file'], ['Torque', jointValue(joint.p)]];
@@ -689,7 +713,7 @@ function pick(p) {
       return [t, e]; }));
   }
   $('srsNotice').hidden=!p || !(p.d.asm==='Airbag' || /^(Seat position sensor|Spiral cable|Front seat outer belt|Steering wheel|Center pillar garnish|Front seat back|Roof headlining)/.test(p.d.part));
-  partPins(p); fusePart(p); card(p); partLinks(p); draw();
+  $('apx').hidden = !p || !canApart(p); $('seatGo').hidden = !p || !!SY || !!SU || !seatOf(p); partPins(p); fusePart(p); card(p); wirePanel(p); partLinks(p); labelsNow(); draw();
 }
 const PN = /*@@DATA:pn.json*/;
 // the source of each repair: A = 2006 US book, B = 2004 US manual or 4Runner manual, C = Toyota manual for other markets, D = no Toyota procedure on file
@@ -703,7 +727,7 @@ const PROC = /*@@DATA:proc.json*/, PRO = {
 function plan(p) {
   const out=[],seen=new Set();
   function add(q){
-    if(seen.has(q))return;
+    if(seen.has(q) || gone(q))return;
     seen.add(q);
     for(const name of (q.d.first||'').split(';').map(x=>x.trim()).filter(Boolean)){
       for(const child of find(name)){
@@ -717,11 +741,12 @@ function plan(p) {
 }
 function walk(n) {
   si = n; parts.forEach(p => { p.aim = 0; p.hid = p.hid0; });
-  steps.forEach((q, i) => { if (i < si) { q.hid = true; if (/^AHC damping act/.test(q.d.part)) find(pid(q).replace("damping actuator", "bleeder plug")).forEach(r => { r.hid = true; }); } if (i === si) q.aim = q.far*1.3; }); const q = steps[si]; q.hid = false; only = null;
-  off.delete(q.sys); boxes(); pick(q); show(); const f = q.d.fix, t = q.d.tq, last = steps.at(-1);
+  parts.forEach(p => { if (p.lead && steps.indexOf(p.lead) < si) p.hid = true; });
+  steps.forEach((q, i) => { if (i < si) { q.hid = true; if (/^AHC damping act/.test(q.d.part)) find(pid(q).replace("damping actuator", "bleeder plug")).forEach(r => { r.hid = true; }); } if (i === si) q.aim = reach(q); }); const q = steps[si]; q.hid = false; only = null;
+  off.delete(q.sys); boxes(); pick(q); show(); const last = steps.at(-1), f = fastOf(q), inside = parts.filter(p => p.lead === q).length; wayOf = q;
   player(`Exploded view · ${label(last)}`, si, steps.length,
-    `${label(q)}`+(si+1<steps.length?' moves aside in the model.':' is the selected part.'),
-    'Illustration only. Visibility determines the order. Do not use this animation to remove parts. Choose a repair for the service sequence and safety precautions.');
+    `${label(q)}. ${loosen(f.l)}${pathWords(q)}${inside ? ` ${inside} smaller part${inside > 1 ? 's' : ''} on it come${inside > 1 ? '' : 's'} along.` : ''}`+(q === last ? ' This is the selected part.' : ''),
+    'Illustration only. The order and the directions come from the shapes in the model, not from Toyota. Do not use this animation to remove parts. Choose a repair for the service sequence and safety precautions.');
   look(q, true); clear(); fastShow('jf', [q], []);
 }
 // repair mode: only the model, the step, its fasteners and the buttons
@@ -744,18 +769,18 @@ function clear() {                                                       // fade
   list.forEach(p => { if (p.dim) paint(p, false); }); draw();
 }
 ctl.addEventListener('end', clear);
-function look(p, fromOut) { scene.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(p.o), c = b.getCenter(new THREE.Vector3()).addScaledVector(p.out, (p.aim-p.pull)*.5), r = Math.max(.35, b.getSize(new THREE.Vector3()).length()), d = cam.position.clone().sub(ctl.target).normalize(); if (fromOut) { d.multiplyScalar(.35).add(p.out).add(new THREE.Vector3(.35*(c.x < 0 ? -1 : 1), .45, 0)); if (d.y < 0 && p.out.y > -.5) d.y = .3; d.normalize(); } ctl.target.copy(c); cam.position.copy(c).addScaledVector(d, Math.max(.9, r*2.2)); ctl.update(); draw(); }
-function end() { if (!steps) return; steps = null; fastClear(); parts.forEach(p => { p.aim = 0; p.hid = p.hid0; if (p.dim) { p.dim = false; paint(p, p === sel); } }); show(); playing(); }
+function look(p, fromOut) { scene.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(p.o), c = b.getCenter(new THREE.Vector3()).add(trav(p, p.aim).sub(trav(p, p.pull)).multiplyScalar(.5)), r = Math.max(.35, b.getSize(new THREE.Vector3()).length(), p.aim > p.pull ? p.aim*.9 : 0), d = cam.position.clone().sub(ctl.target).normalize(); if (fromOut) { const e = p.leg ? p.leg[1] : p.out, m = c.x < 0 ? -1 : 1; d.multiplyScalar(e.x*m < -.5 ? .1 : .35).add(e).add(new THREE.Vector3(e.x*m < -.5 ? 0 : .35*m, .45, 0)); if (d.y < 0 && e.y > -.5) d.y = .3; d.normalize(); if (d.y > .7) { d.y = 0; if (d.length() < .25) d.set(m*.8, 0, c.z > -1.2 ? 1 : -1); d.normalize().multiplyScalar(.74).setY(.67); } d.normalize(); } ctl.target.copy(c); cam.position.copy(c).addScaledVector(d, Math.max(.9, r*2.2)); ctl.update(); draw(); }
+function end() { if (AP) stopApart(); if (!steps) return; steps = null; wayOf = null; fastClear(); parts.forEach(p => { p.aim = 0; p.hid = p.hid0; if (p.dim) { p.dim = false; paint(p, p === sel); } }); show(); playing(); }
 const boxes = () => document.querySelectorAll('#sys input').forEach(i => { i.checked = !off.has(i.value); });
 SYS.forEach(([n]) => { const l = document.createElement('label'), i = document.createElement('input'); i.type = 'checkbox'; i.checked = true; i.value = n; i.onchange = () => { i.checked ? off.delete(n) : off.add(n); only = null; show(); }; l.append(i, n); $('sys').append(l); });
 $('hide').onclick = () => { end(); sel.hid = sel.hid0 = true; only = null; pick(null); show(); };
-$('only').onclick = () => { end(); only = only === sel ? null : sel; show(); if (only) look(sel); };
-function explode() { stopInspect(); end(); const s = sel; if ((SY || SU) && plan(s).some(q => q.gh)) { SY ? mode('') : lookAt('car'); pick(s); } parts.forEach(p => { p.hid0 = p.hid; }); steps = plan(sel); playing(); walk(0); $('jn').focus({preventScroll: true}); };
+$('only').onclick = () => { end(); only = only === sel ? null : sel; show(); if (only) { look(sel); standBack(); } };
+function explode() { stopInspect(); end(); const s = sel; rowIn(s); if ((SY || SU) && plan(s).some(q => q.gh)) { SY ? mode('') : lookAt('car'); pick(s); } parts.forEach(p => { p.hid0 = p.hid; }); steps = plan(sel); parts.forEach(p => { p.lead = null; }); const line = new Set(steps); steps.forEach(q => kit(q).forEach(r => { if (!line.has(r) && !r.lead) r.lead = q; })); playing(); walk(0); $('jn').focus({preventScroll: true}); };
 $('jp').onclick = () => job ? step(ji-1) : walk(si-1); $('jn').onclick = () => job ? (ji < job.length-1 ? step(ji+1) : closePlay()) : si < steps.length-1 ? walk(si+1) : closePlay(); $('je').onclick = closePlay;
 $('all').onclick = () => { stopInspect(); end(); unseek(); only = null; off.clear(); parts.forEach(p => { p.hid = p.hid0 = false; }); boxes(); show(); };
 $('rem').onclick = explode;
 $('home').onclick = () => inspection ? inspectView(inspection) : job ? step(ji) : steps ? walk(si) : lookAt(SU ? 'all' : 'car'); $('spread').oninput = e => { spread = e.target.value/100; place(); };
-function goPart(p) { end(); nav(''); only = null; p.hid = p.hid0 = false; off.delete(p.sys); boxes(); show(); pick(p); look(p); seek = p; clear(); }
+function goPart(p) { end(); nav(''); rowIn(p); only = null; p.hid = p.hid0 = false; off.delete(p.sys); boxes(); show(); pick(p); look(p); seek = p; clear(); }
 $('mpts').onclick = e => { ptG.visible = !ptG.visible; e.currentTarget.setAttribute('aria-pressed', ptG.visible); tag(null); chat(ptG.visible ? 'Click a point to see its size data.' : ''); draw(); };
 // measuring: two clicks give the straight distance and the distance along each axis
 const mk = new THREE.Group(); scene.add(mk); let ms = false, a0 = null, tagAt = null;
@@ -777,8 +802,9 @@ R.domElement.addEventListener('pointerup', e => {
   if (pinning) { const h = hit(); if (h) comment(h.object.userData.p, h.point); else $('note').textContent = 'There is no part at that place. Click on the model.'; return; }
   if (ptG.visible) { const h = ray.intersectObjects(ptG.children, false)[0]; if (h) { const d = h.object.userData, at = h.object.getWorldPosition(new THREE.Vector3()), c = mm(at); if (!ms) { tag(d.pt, at); pick(null); chat(`${d.pt}. ${c[0]} back from the front axle, ${Math.abs(c[1])} ${c[1] < 0 ? 'right' : 'left'} of center, ${c[2]} above the ground. ${d.hole ? d.hole + '. ' : ''}Tolerance \u00b1${d.tol} mm.`); return; } return measure(at); } }
   const h = hit(); if (ms) { if (h) measure(h.point); return; }
+  if (!ptG.visible && !job && !steps && loomClick(h)) return;
   if (job || steps) { h ? tag(label(h.object.userData.p), h.point.clone()) : tag(null); return; }                     // in repair mode a click only names the part
-  tag(null); if (!ptG.visible) chat(''); pick(h ? h.object.userData.p : null); selAt = h ? rest(sel, h.point) : null; if (h) coverClick(sel);
+  tag(null); if (!ptG.visible) chat(''); pick(h ? h.object.userData.p : null); selAt = h ? rest(sel, h.point) : null; if (h && isLoom(sel)) { wirePanel(sel); labelsNow(); } if (h) coverClick(sel);
 });
 function measure(at) {
   if (!a0) { mk.clear(); tag(null); a0 = at.clone(); dot(at); draw(); return; }
@@ -794,6 +820,8 @@ function measure(at) {
 
 //@@FILE:wir.txt
 //@@FILE:pins.txt
+//@@FILE:plain.txt
+//@@FILE:wtag.txt
 //@@FILE:fuse.txt
 
 //@@FILE:brk.txt
@@ -826,6 +854,9 @@ function measure(at) {
 //@@FILE:body.txt
 
 //@@FILE:fas.txt
+//@@FILE:take.txt
+//@@FILE:seats.txt
+//@@FILE:ghost.txt
 
 //@@FILE:nav.txt
 //@@FILE:trail.txt
@@ -908,11 +939,14 @@ function advanceDoors(k) {
   return moved;
 }
 R.setAnimationLoop(now => {
-  const k = calm.matches ? 1 : 1-Math.exp(-(now-last)/110); { const dt = Math.min(250, now-last); if (parts.length) run(dt); } last = now; let mv = false;
+  const dt = Math.min(250, now-last), k = calm.matches ? 1 : 1-Math.exp(-(now-last)/110), k2 = calm.matches ? 1 : 1-Math.exp(-dt/230); if (parts.length) run(dt); last = now; let mv = false;
+  const hold = FX < .85 && FM.children.length > 0; if (FX < 1 && FM.children.length) { FX = calm.matches ? 1 : Math.min(1, FX+dt/600); mv = true; }          // first the bolts, then the part
+  if (AP?.go) { AP.t = Math.min(1, AP.t+dt/Math.min(4200, 1300+AP.items.length*70)); if (AP.t === 1) AP.go = false; apartAt(AP.t); }
+  if (parts.length && advanceSeats(k)) mv = true;
   if (advanceDoors(k)) mv=true;
-  for (const p of parts) if (p.pull !== p.aim) { p.pull = ease(p.pull, p.aim, k); mv = true; }
-  if (slide(k)) mv = true;
-  if (mv) place(); sight(now); if (!dirty) return; dirty = false; if (FM.children.length) fastMove(); aimLight(); R.render(scene, cam);
+  for (const p of parts) if (p.pull !== p.aim && !(hold && p.aim > p.pull)) { p.pull = ease(p.pull, p.aim, p.aim ? k2 : k); mv = true; }
+  if (!(hold && job) && slide(k)) mv = true;
+  if (mv) place(); sight(now); if (!dirty) return; dirty = false; if (FM.children.length) fastMove(); wayDraw(); aimLight(); render3(); labPlace();
   if (CA && (threads.length || draft)) { still = now; todo = [...threads]; pins(); }
   if (tagAt) { const q = tagAt.clone().project(cam); $('tag').style.left = (q.x+1)/2*stage.clientWidth+'px'; $('tag').style.top = (1-q.y)/2*stage.clientHeight+'px'; }
 });
@@ -967,7 +1001,7 @@ try {
     if (d.pt) { const m = new THREE.Mesh(new THREE.SphereGeometry(.013, 12, 8), new THREE.MeshBasicMaterial({color: d.src === 'Toyota' ? 0x1f7a4d : 0xc26a12, depthTest: false})); m.renderOrder = 8; m.position.copy(o.position); m.userData = d; ptG.add(m); return; }
     if (!d.part) return;
     const s = SYS.find(q => q[1].includes(d.asm)), p = {o, d, m: [], sys: s ? s[0] : SYS[0][0], home: o.position.clone(), out: new THREE.Vector3(0, 1, 0), pull: 0, aim: 0, hid: false, hid0: false};
-    if (d.out) { const v = JSON.parse(d.out); if (Math.hypot(...v) > 0) p.out = V(...v).normalize(); }
+    if (d.out) { const v = JSON.parse(d.out); if (Math.hypot(...v) > 0) p.out = V(...v).normalize(); } motionOf(p);
     o.traverse(m => { if (m.isMesh) { m.userData.p = p; p.m.push([m, m.material]); } }); const z = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).length(); p.far = .2+.45*Math.min(z, 1.6);
     if (d.spring) {
       p.spring=JSON.parse(d.spring).map(q=>V(...q).multiplyScalar(.001));
@@ -1019,7 +1053,7 @@ try {
     b.keys.forEach(k=>{goal[k]=shut?0:1;});
     b.setAttribute('aria-pressed',String(!shut));
   };
-  rigUp(g.scene.userData.rig || g.parser.json.scenes[0].extras.rig); height(); place(); show(); wake(); inspectInit(); sync();
+  rigUp(g.scene.userData.rig || g.parser.json.scenes[0].extras.rig); height(); place(); show(); wake(); inspectInit(); seatUI(); sync();
   aimLight(); R.render(scene, cam); document.body.classList.remove('filling'); $('load').remove(); $('tsay').textContent = 'The 3D model is ready.'; draw(); setTimeout(useMap, 1500);
 } catch (e) { console.error(e); unpack.stop(); $('msg').textContent = $('poster') ? 'The 3D model did not load' : 'Some 3D parts did not load'; $('mb').textContent = ''; $('amt').textContent = 'The repairs and diagrams still work. Reload the page to try again.'; $('prog').remove(); $('busy').remove(); }
 comments().catch(e => console.warn('Comments are not available', e));

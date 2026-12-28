@@ -1,0 +1,76 @@
+
+// ---- wires in plain words: labels at the connectors, and what each wire, plug and harness does
+const isLoom = p => p.d.asm === 'Wiring' && / wire(,|$)/.test(p.d.part);
+let XW = null;
+function wireIndex() {                                                   // plug code -> wires, part -> wires. One wire can stand in more than one circuit and counts once
+  if (XW) return XW; XW = {code: new Map(), part: new Map(), at: new Map(), all: []}; const seen = new Set(), put = (m, k, e) => { if (!m.has(k)) m.set(k, []); if (!m.get(k).includes(e)) m.get(k).push(e); };
+  for (const k in WIR) for (const c in WIR[k]) WIR[k][c].l.forEach((w, i) => {
+    const id = [w.a, w.p, w.b, w.e].join(); if (seen.has(id)) return; seen.add(id); const e = {w, k, c, i}; XW.all.push(e);
+    for (const r of [w.p, ...w.k, w.e]) put(XW.code, r.split('-')[0], e);
+    for (const [u, r] of [[w.a, w.p], [w.b, w.e]]) { if (WU[u][1]) put(XW.part, WU[u][1], e); const q = r.split('-')[0]; if (!XW.at.has(q)) XW.at.set(q, [u, wadj[wireEndPlace(u, r)]?.[0]?.[2][0]]); }
+    w.k.forEach(r => { const q = r.split('-')[0]; if (!XW.at.has(q)) XW.at.set(q, ['', wadj[wireMidPlace(r)]?.[0]?.[2][0]]); });
+  });
+  return XW;
+}
+const plugWords = code => {                                              // the name of a plug from the wiring book, in plain words
+  const t = PIN[code]?.[0][0]; if (!t) return ''; const f = s => s.replace(/Grove Box/g, 'Glove Box').replace(/\bJ\/B\b/g, 'junction block').replace(/\bR\/B\b/g, 'relay block').replace(/\bLH\b/g, 'left').replace(/\bRH\b/g, 'right').replace(/\bTemp\./g, 'Temperature').replace(/\bECU\b/g, 'computer').trim(), low = s => f(s).split(' ').map(q => /^(A\/C|ABS|AHC|EFI|No\.\d+|VSC|SRS|O2)$/.test(q) ? q : q.toLowerCase()).join(' ');
+  const m = /^(.+?) and (.+?)(?: \((.+)\))?$/.exec(t); return m ? `Joins the ${low(m[1])} and the ${low(m[2])}.${m[3] ? ` You find it here: ${low(m[3])}.` : ''}` : `Plug of the ${low(t)}.`;
+};
+const swatch = w => { const s = MK('i', '', 'sw'), l = wireSwatches(w)[0]; if (l) { const [a, b] = l.split('-').map(q => (WC[q] || WC.GR)[1]); s.style.background = b ? `linear-gradient(${a} 0 34%,${b} 34% 66%,${a} 66%)` : a; } else s.classList.add('no'); s.setAttribute('aria-hidden', 'true'); return s; };
+const wireRow = (e, f) => { const l = MK('li'), b = MK('button'), t = MK('span', plainWire(e.w)); b.type = 'button'; const c = wireSwatches(e.w)[0]; if (c) t.append(MK('small', cap(wname(c)))); b.append(swatch(e.w), t); b.onclick = f || (() => wireOpen(e)); l.append(b); return l; };
+function wireOpen(e) { jump = true; stopApart(); nav(e.k); openTab('wire'); wireSet(e.c, true); wirePick(e.i); if (innerWidth < 900) scrollTo(0, 0); }
+function wirePick(i) { ww = ww === i ? -1 : i; wire3d(); wireText(); }
+function wireList(h, l, note) {                                          // a short list, the rest folded
+  const o = [MK('h3', h)]; if (note) o.push(MK('p', note, 'soft')); const u = MK('ul', '', 'list wl'); u.append(...l.slice(0, 5).map(e => wireRow(e))); o.push(u);
+  if (l.length > 5) { const d = MK('details'), v = MK('ul', '', 'list wl'); v.append(...l.slice(5).map(e => wireRow(e))); d.append(MK('summary', `${l.length-5} more`), v); o.push(d); } return o;
+}
+const byUse = l => [...l].sort((a, b) => /^(Ground|Shared|Return|Dash light|Test)/.test(plainWire(a.w))-/^(Ground|Shared|Return|Dash light|Test)/.test(plainWire(b.w)));
+let runAt = null;
+function wiresNear(at, d = .05) {                                        // the wires that run past a place on a harness
+  runAt ||= wireIndex().all.map(e => [e, wireRuns(e.w).runs.map(r => r.P)]); const s = new THREE.Line3(), q = new THREE.Vector3();
+  return runAt.map(([e, l]) => { let m = 9; for (const P of l) for (let i = 1; i < P.length; i++) { s.set(P[i-1], P[i]); s.closestPointToPoint(at, true, q); m = Math.min(m, q.distanceTo(at)); } return [m, e]; }).filter(a => a[0] < d).sort((a, b) => a[0]-b[0]).map(a => a[1]);
+}
+const partWires = p => { const X = wireIndex(), l = new Set([...X.part.get(pid(p)) || [], ...X.part.get(p.d.part) || []]); if (/^Connector /.test(p.d.part)) (X.code.get(p.d.part.slice(10)) || []).forEach(e => l.add(e)); return byUse(l); };
+function wirePanel(p) {                                                  // the wire part of the part panel
+  const box = $('pwires'); box.replaceChildren(); box.hidden = true; if (!p || job || steps) return;
+  if (isLoom(p)) {
+    const near = selAt ? wiresNear(selAt) : []; box.hidden = false;
+    if (near.length) box.append(...wireList(`Wires at this place (${near.length})`, byUse(near), 'This harness holds many wires. These ones run through the place that you clicked.')); else box.append(MK('p', selAt ? 'No wire from the diagrams runs through this place. Click another place on the harness.' : 'Click a place on this harness to see which wires run there.', 'soft'));
+    return;
+  }
+  const l = partWires(p), code = /^Connector /.test(p.d.part) ? p.d.part.slice(10) : ''; if (code) box.append(MK('p', plugWords(code))); if (l.length) box.append(...wireList(code ? `Wires through this plug (${l.length})` : `What its wires do (${l.length})`, l)); box.hidden = !box.childElementCount;
+}
+// Labels at the connectors. They are real buttons on the picture and move with it. If two would overlap, the less important one waits until you come closer
+let LAB = [];
+function labels(l) {
+  LAB = l.filter(q => q.at).map(q => { const b = MK('button', q.t); b.type = 'button'; b.onclick = q.f; if (q.on) b.classList.add('on'); return {...q, b}; }); $('wlab').replaceChildren(...LAB.map(q => q.b)); LAB.forEach(q => { q.w = q.b.offsetWidth; q.h = q.b.offsetHeight; q.b.hidden = true; }); draw();
+}
+function labPlace() {
+  if (!LAB.length) return; const W = stage.clientWidth, H = stage.clientHeight, used = [], most = W < 600 ? 7 : 16, v = new THREE.Vector3(); let n = 0; car.updateWorldMatrix(true, false);
+  for (const q of LAB) {
+    v.copy(q.at).applyMatrix4(car.matrixWorld).project(cam); const x = (v.x+1)/2*W, y = (1-v.y)/2*H, l = Math.min(W-q.w-4, Math.max(4, x-q.w/2)), t = y-q.h-10;
+    const ok = n < most && v.z < 1 && x > 0 && x < W && t > 4 && y < H-56 && !used.some(r => l < r[2]+4 && l+q.w > r[0]-4 && t < r[3]+12 && t+q.h+10 > r[1]-2);
+    q.b.hidden = !ok; if (!ok) continue; n++; used.push([l, t, l+q.w, t+q.h]); q.b.style.transform = `translate(${l}px,${t}px)`; q.b.style.setProperty('--x', x-l+'px');
+  }
+}
+const unitPart = u => WU[u][1] && find(WU[u][1])[0];
+function labelsNow() {                                                   // which labels fit the thing on screen
+  if (job || steps || AP || ms || pinning || !parts.length) return LAB.length ? labels([]) : undefined;
+  const C = SY && wc && WIR[SY]?.[wc], out = [], done = new Set(), add = (u, r, f, on) => { const pl = wireEndPlace(u, r), k = u+pl; if (done.has(k)) return; done.add(k); out.push({t: cap(uname(u)), at: wadj[pl]?.[0]?.[2][0], f, on}); };
+  const choose = u => () => { const p = unitPart(u); if (p) { pick(p); if (SY && innerWidth >= 900) document.body.classList.toggle('part', false); } };
+  if (C && !(sel && isLoom(sel))) {
+    const w = C.l[ww]; if (w) { add(w.a, w.p, choose(w.a), true); add(w.b, w.e, choose(w.b), true); w.k.forEach(r => { const c = r.split('-')[0]; out.push({t: wireBlock(r) ? cap(wirePart(r).replace(/ \(R\/B\)/, '')) : 'Plug '+c, at: wadj[wireMidPlace(r)]?.[0]?.[2][0], f: () => { const p = find(wirePart(r))[0]; if (p) pick(p); }}); }); }
+    else C.l.forEach(w => { add(w.a, w.p, choose(w.a)); add(w.b, w.e, choose(w.b)); });
+  } else if (sel && !inspection && (isLoom(sel) || /^Connector /.test(sel.d.part) || partWires(sel).length)) {
+    const X = wireIndex(), codes = plugUnits[pid(sel)] || plugUnits[sel.d.part] || [];
+    if (isLoom(sel)) for (const c of codes) { const a = X.at.get(c); if (!a?.[1]) continue; const u = a[0]; if (u) { if (!done.has(u)) { done.add(u); out.push({t: 'To '+the(u), at: a[1], f: choose(u)}); } } else out.push({t: 'Plug '+c, low: 1, at: a[1], f: () => { const p = find('Connector '+c)[0]; if (p) pick(p); else pinOpen(c); }}); }
+    else { const l = partWires(sel), me = pid(sel); for (const {w} of l) for (const [u, r] of [[w.a, w.p], [w.b, w.e]]) if (WU[u][1] !== me && WU[u][1] !== sel.d.part && kindOf(u) !== 'g') add(u, r, choose(u)); }
+    if (selAt) out.sort((a, b) => (a.low || 0)-(b.low || 0) || a.at?.distanceTo(selAt)-b.at?.distanceTo(selAt)); else out.sort((a, b) => (a.low || 0)-(b.low || 0));
+  }
+  if (out.length || LAB.length) labels(out);
+}
+function loomClick(h) {                                                  // in an open circuit, a click on a colored wire or its harness selects the wire
+  const C = SY && wc && WIR[SY]?.[wc]; if (!C || !WG) return false; const t = ray.intersectObjects(WG.children.filter(m => m.userData.w !== undefined), false)[0]; if (t) { wirePick(t.object.userData.w); return true; }
+  if (!h || !isLoom(h.object.userData.p)) return false; const at = rest(h.object.userData.p, h.point), l = C.l.map((w, i) => { let m = 9; const s = new THREE.Line3(), q = new THREE.Vector3(); for (const {P} of wireRuns(w).runs) for (let j = 1; j < P.length; j++) { s.set(P[j-1], P[j]); s.closestPointToPoint(at, true, q); m = Math.min(m, q.distanceTo(at)); } return [m, i]; }).sort((a, b) => a[0]-b[0]);
+  if (l[0]?.[0] > .05) return false; const near = l.filter(a => a[0] < l[0][0]+.012).map(a => a[1]); wirePick(near[(near.indexOf(ww)+1) % near.length]); return true;
+}

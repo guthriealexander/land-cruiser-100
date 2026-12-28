@@ -6,7 +6,7 @@ function chrome() {                                                      // whic
   const b = document.body.classList, v = SY || (SU ? 'sus' : ''); b.toggle('sus', SU); if (lastV !== v) b.remove('part'); lastV = v; $('hgt').hidden = !RT || !(AH || SU);
   $('t-wire').hidden = !WIR[SY];
 }
-function nav(k) { stopInspect(); viaS = ''; if (k === 'sus') { if (SU) return; mode(''); lookAt('all'); } else if (k === SY && SU) lookAt('car'); else mode(k); $$('aside').forEach(a => { a.scrollTop = 0; }); }
+function nav(k) { stopApart(); if (!$('oOpen').hidden) toolsOpen(''); stopInspect(); viaS = ''; if (k === 'sus') { if (SU) return; mode(''); lookAt('all'); } else if (k === SY && SU) lookAt('car'); else mode(k); $$('aside').forEach(a => { a.scrollTop = 0; }); }
 function openTab(t, focus) {
   if ($('t-'+t).hidden) t = 'learn'; const was = TB; TB = t; TABS.forEach(k => { $('t-'+k).setAttribute('aria-selected', k === t); $('t-'+k).tabIndex = k === t ? 0 : -1; $('p-'+k).hidden = k !== t; }); if (focus) $('t-'+t).focus({preventScroll: true});
   document.body.classList.remove('part'); if (was === t) return; if (was === 'wire' && wc) { const c = wc; wireSet(''); wkeepC = c; } if (t === 'wire' && wkeepC && !wc) wireSet(wkeepC);
@@ -74,6 +74,7 @@ function index() {
     add('Area', a.name, a.groups.map(g => g.n).join(', '), a.kw, () => browse(a.id), 2);
     for (const g of a.groups) { if (g.l.length > 1) add('Area', g.n, a.name+', '+g.l.length+' close-ups', a.name+' '+a.kw, () => browse(a.id, g.n)); for (const {k} of g.l) add('Close-up', inspectionViews[k][0], a.name+', '+g.n, a.name+' '+g.n+' '+a.kw+' '+(inspectionViews[k][5] || ''), () => closeUp(k), -.5); }
   }
+  add('Reference','Move, fold or take out the seats','Front, second and third row','3rd row remove delete fold tumble slide recline cargo space',()=>seatOpen('L3'));
   add('Reference','Connector pin locator','EM0011U','connector face diagram terminals wiring',()=>pinOpen());
   for (const code of plugCodes) {
     const records=PIN[code], title=records[0][0];

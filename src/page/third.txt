@@ -8,20 +8,24 @@ function loadOpening(p) {
 }
 const rowThree = p => /^Rear No\.2 (seat (?!outer belt)|lap belt)/.test(p.d.part);
 function setThirdPose(k) {
-  const up=k==='stowed',down=k==='seatfold',stored=up || k==='emptycargo';
   const M=()=>new THREE.Matrix4(),v=(x,y,z)=>V(x,y,z).multiplyScalar(.001);
   const tr=(...p)=>M().makeTranslation(v(...p));
   function hinge(axis,deg,...p) {
     return tr(...p).multiply(M().makeRotationAxis(V(...axis),-deg*Math.PI/180))
       .multiply(tr(...p.map(a=>-a)));
   }
+  const user=!k && !inspection && seatUse;
   for(const p of parts) {
+    // f = back folded, u = seat stowed at the side. The seat controls move both between 0 and 1.
+    const own=user && rowThree(p) ? SN[p.d.side==='right'?'R3':'L3'] : null;
+    const u=own?own.u:+(k==='stowed'), f=own?own.f:+(k==='stowed'||k==='seatfold');
+    const up=u>0,down=!up&&f>0,stored=u>.5 || k==='emptycargo';
     const two=/^Rear No\.1 seat (cushion|hook cover (inner|outer)|lock|inner belt|lower anchor(s| cover))$/.test(p.d.part);
     const tumble=k==='row2up';
     const arm=p.d.part==='Rear No.1 seat center armrest';
     const lowerArm=k==='armdown' && arm;
     if(!rowThree(p)&&!two&&!arm)continue;
-    if(!p.seatPose && !(lowerArm || down && !arm || stored && !arm || tumble&&two)) continue;
+    if(!p.seatPose && !(lowerArm || (down || up) && !arm || stored && !arm || tumble&&two)) continue;
     if(!p.seatPose){
       p.seatPose=new THREE.Group();
       p.seatPose.matrixAutoUpdate=false;
@@ -59,16 +63,16 @@ function setThirdPose(k) {
     }
     if(!down&&!up)continue;
     if(name.endsWith('outer leg')) continue;
-    const slide=tr(up?187:157,0,up?43:0);
-    const carry=up ? slide.multiply(hinge([1,0,0],-105*s,0,350*s,960)) : slide;
+    const slide=tr(157*f+30*u,0,43*u);
+    const carry=up ? slide.multiply(hinge([1,0,0],-105*s*u,0,350*s,960)) : slide;
     pose.copy(carry);
     if(/seat (back|headrest)$/.test(name)){
-      pose.multiply(hinge([0,1,0],-109.8,3179,0,1005));
-      if(name.endsWith('headrest'))pose.multiply(tr(-4,0,-11));
+      pose.multiply(hinge([0,1,0],-109.8*f,3179,0,1005));
+      if(name.endsWith('headrest'))pose.multiply(tr(-4*f,0,-11*f));
     }else if(/inner belt|lap belt/.test(name)){
-      pose.multiply(tr(-5,0,-36));
+      pose.multiply(tr(-5*f,0,-36*f));
     }else if(up && name.endsWith('seat leg')){
-      pose.multiply(hinge([1,0,0],86*s,0,105*s,822));
+      pose.multiply(hinge([1,0,0],86*s*u,0,105*s,822));
     }else if(up && name.endsWith('stopper strap')){
       // Extend only the webbing between the seat and the assist grip.
       const base=v(2901.5,129*s,815),at=base.clone().applyMatrix4(carry);
@@ -78,4 +82,5 @@ function setThirdPose(k) {
         .multiply(M().makeScale(l/.083,1,1)).multiply(M().makeTranslation(base.negate()));
     }
   }
+  seatApply(user);
 }

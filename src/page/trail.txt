@@ -63,7 +63,7 @@ function crumbs(h) {
     l.push([inspectionViews[h.a][0], () => { const via = h.via; closeUp(h.a, via); }]);
   }
   if (h.j) l.push([h.j.n]);
-  const p = (h.x || h.p) && find(h.x || h.p)[0]; if (p) l.push([h.x ? 'Explode to '+label(p) : label(p)]);
+  const p = (h.x || h.p) && find(h.x || h.p)[0]; if (p) l.push([h.x ? 'Remove '+label(p) : label(p)]);
   return l;
 }
 function trailDraw() {
