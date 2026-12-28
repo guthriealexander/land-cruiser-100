@@ -83,10 +83,16 @@ def work(i):
     for x,(c,sg) in sorted(D.items(),key=lambda e:e[1][1]):
         pl.append([C[c].round(3).tolist(),int(sg),float(np.ptp(pts[x]@C[c])),[ctr[j].round().astype(int).tolist()+[int(round(float(np.linalg.norm(sz[j]))))] for j in np.where(g==x)[0]],bool(x in ax)])
     return i,dict(k=int(k),n=len(D)+1,stuck=len(st),p=pl)
+def compact(out):
+    # The page reads this short form: direction, stage, travel, axis flag,
+    # then x, y, z and size of each piece in one flat list.
+    num=lambda v:int(round(v)) if abs(v-round(v))<1e-9 else round(v,2)
+    return {k:[[[num(round(c,2)) for c in d],st,int(round(run)),int(ax),[v for box in boxes for v in box]]
+               for d,st,run,boxes,ax in r['p']] for k,r in out.items()}
 if __name__=='__main__':
     t0=time.time(); only=[i for i in range(n) if not SKIP.search(meta[i]['part'])]
     with Pool(8) as po: res=dict(po.imap_unordered(work,sorted(only,key=lambda i:-(to[i+1]-to[i])),chunksize=2))
-    out={pid[i]:r for i,r in res.items() if r}; json.dump(out,open('pieces.json','w')); s=len(json.dumps(out))
+    out={pid[i]:r for i,r in res.items() if r}; short=compact(out); json.dump(short,open('pieces.json','w'),separators=(',',':')); s=len(json.dumps(short))
     print(round(time.time()-t0),'s; parts that come apart',len(out),'of',len(only),'; pieces',sum(r['n'] for r in out.values()),'; stuck',sum(r['stuck'] for r in out.values()),'; size',s)
     for k in('Battery L','Battery','Alternator','A/C compressor','Water pump','Front brake caliper L','Starter motor','Throttle body','Front door trim board L','Front seat cushion L','Brake master cylinder and booster','Front wheel and tire L','Radiator'):
         r=out.get(k); print(k,r and (r['k'],r['n'],r['stuck'],[(p[0],p[1],round(p[2]),len(p[3]),p[4]) for p in r['p'][:6]]))

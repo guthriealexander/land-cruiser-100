@@ -158,7 +158,9 @@ def service(nm,hx,Y,side_panel):
             tweeter_mount()
             speaker(800,Y(hx,995)-54,1220,22.8,False,True)
     with part(asm+' service hole cover',asm,'estimated',38,'sealant','',(0,-1,0),trim):
-        edge=[(hx+78,729),(hx+(393 if rear else 510),729),(hx+(518 if rear else 574),861),
+        # The rear film stays about 30 mm inside the curved edge of the trim.
+        edge=[(hx+78,729),(hx+(377 if rear else 510),729),*([(hx+418,795)] if rear else []),
+              (hx+(480 if rear else 574),861),
               (hx+(528 if rear else 594),967),(hx+(664 if rear else 658),1027),
               (hx+(669 if rear else 650),1118),(hx+68,1131),(hx+68,1035),(hx-64,1018),(hx-63,906),(hx+58,875)]
         pass_x=2384 if rear else 1497

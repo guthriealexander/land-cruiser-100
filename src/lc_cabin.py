@@ -135,7 +135,11 @@ def floor():
                 np.linspace(1320,1970,10),np.linspace(1990,2355,22),np.linspace(2400,2580,7)]
         Y=np.array(sorted({*np.linspace(-774,774,61),*np.arange(-322,-123,12)}))
         m=len(Y)
-        V=leading([(x,y,zfloor(x,y)-14) for x in X for y in Y*fw(x,774)/774],False)
+        # Beside the cowl the sheet ends inside the wall of the kick trim.
+        def edge(x,y):
+            lim=774-19*float(smooth(742,768,x)*(1-smooth(862,890,x)))
+            return float(np.clip(y,-lim,lim))
+        V=leading([(x,edge(x,y),zfloor(x,y)-14) for x in X for y in Y*fw(x,774)/774],False)
         import lc_pump
         lc_pump.floor_opening(V,m,zfloor,FOAM)
     import lc_dash_support

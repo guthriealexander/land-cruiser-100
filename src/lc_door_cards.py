@@ -55,9 +55,27 @@ LOW=[
  (1133,723,1667,1813,2583,761),(1146,723,1668,1813,2584,750),
  (1151,726,1668,1814,2584,748),(1151,726,1668,1814,2584,765)]
 
+# Trailing edge by height. It follows the door weatherstrip (see
+# lc_door_seals.track) about 12 mm inside the bulb. Above the arch it stops
+# short of the body-side seal and pillar trim. The lock striker sets the limit
+# from 900 to 1000 mm, because the edge passes it as the door opens.
+TAIL_R=[(582,2236),(585,2252),(589,2268),(595,2284),(604,2297),(612,2305),
+ (629,2316),(671,2339),(698,2352),(727,2364),(760,2380),(804,2408),(849,2452),
+ (874,2489),(888,2523),(898,2550),(911,2576),(931,2590),(956,2594),
+ (1001,2597),(1034,2602),(1087,2604),(1121,2600),(1151,2596)]
+TAIL_F=[(582,1545),(585,1563),(589,1578),(595,1600),(604,1612),(612,1620),
+ (629,1631),(671,1649),(698,1656),(727,1661),(760,1666),(804,1675),(849,1679),
+ (911,1681),(1001,1683),(1151,1684)]
+def kick_relief(x,z):
+    """Shallow hollow of the front card beside the cowl junction block. The
+    outer wall of the kick panel passes here when the door is closed."""
+    return 14*smooth(828,852,x)*(1-smooth(930,992,x))*smooth(738,776,z)*(1-smooth(900,945,z))
+def tail_edge(rear,z):
+    return float(np.interp(z,*zip(*(TAIL_R if rear else TAIL_F))))
+
 def line(rear,i):
     z,f0,f1,r0,r1,y=LOW[i]
-    a,b=(r0,r1) if rear else (f0,f1)
+    a,b=r0 if rear else f0,tail_edge(rear,z)
     ts=np.r_[0,3,9,18,31,np.linspace(50,b-a-52,34 if rear else 41),b-a-np.array([31,18,9,3,0])]
     def point(x):
         H=z
@@ -124,6 +142,7 @@ def line(rear,i):
             wrap=(1-ramp(852,915,x))*ramp(1106,1145,z)
             Y=blend(Y,788+2*ramp(1146,1151,z),wrap)
             H-=27*wrap
+        if not rear:Y+=float(kick_relief(x,H))
         return (x,Y,H)
     return [point(a+d) for d in ts]
 
@@ -140,11 +159,12 @@ def lining(rear):
             if rear:
                 end=809 if side<0 else 821-20*ramp(926,989,z)
                 end-=24*ramp(1050,1140,z)
+                if side>0:end+=12*(1-ramp(880,930,z))+5*ramp(750,790,z)*(1-ramp(860,885,z))
             else:
                 end=800
                 end-=14*ramp(1020,1144,z)
                 if side>0:
-                    end+=13*(1-ramp(802,858,z))
+                    end+=13*(1-ramp(802,858,z))+9*(1-ramp(760,800,z))
             end=max(y+1.7,blend(842,end,ramp(585,627,z)))
             # Return around the edge on the lead and latch faces.
             edge.append([(x,y,z),(x+side*1.2,y+.47*(end-y),z),(x+side*1.2,end,z)])
@@ -313,10 +333,10 @@ def acoustic(rear,face,Y):
         d=3.4+3.6*np.clip(1-a*a-b*b,0,1)
         q=surface(p,d)
         env=745+10*np.maximum(-a,0)**2+14*np.maximum(-b,0)**3
-        if not rear:env+=4-17*a+5*b
+        if not rear:env+=4-17*a+5*b+kick_relief(p[:,0],p[:,1])
         q[:,1]=blend(q[:,1],env,.88*(1-smooth(.45,1,a*a+b*b)))
         if not rear:
-            lim=780-36*smooth(824,949,p[:,0])-28*(1-smooth(635,865,p[:,1]))
+            lim=780-36*smooth(824,949,p[:,0])-28*(1-smooth(635,865,p[:,1]))+kick_relief(p[:,0],p[:,1])
             q[:,1]=np.maximum(q[:,1],lim)
         return q
     loft('speaker grille',[fabric(k*np.cos(t),k*np.sin(t)) for k in (1,.982,.92,.84,.77,.68,.55,.42,.26,.12)],
@@ -338,13 +358,13 @@ def rail(rear):
     if rear:
         guide=[(1813,773,1164),(1815,760,1180),(1822,744,1194),(1837,738,1198),
                (1902,733,1199),(2072,731,1199),(2341,730,1200),(2506,733,1200),
-               (2562,735,1200),(2577,741,1197),(2584,749,1191),(2586,758,1172)]
+               (2574,735,1200),(2589,741,1197),(2596,749,1191),(2598,758,1172)]
     else:
         guide=[(723,787,1146),(726,783,1153),(737,778,1156),(754,775,1156),(780,772,1156),(798,769,1156),
                (824,764,1156),(846,760,1156),(852,757,1159),(857,754,1165),
                (865,747,1178),(873,742,1186),(890,737,1192),
                (935,733,1195),(1134,731,1196),(1388,730,1196),(1608,733,1196),
-               (1654,736,1195),(1664,741,1192),(1669,753,1181),(1670,761,1166)]
+               (1668,736,1195),(1678,741,1192),(1683,753,1181),(1684,761,1166)]
     rings=[]
     for x,y,h in guide:
         base=1147 if rear else 1122+25*ramp(852,915,x)

@@ -8,7 +8,7 @@ contours, lead grouping, colors, mounting angles and distances are estimates.
 from pathlib import Path
 import json
 import numpy as np
-from lc_lib import box,loft,fillet,prism,part,tube,lathe,bolt,mesh,triangulate,curve
+from lc_lib import box,loft,fillet,prism,part,tube,lathe,bolt,mesh,triangulate,curve,smooth
 from lc_mat import STEEL,BLACK,BRASS,RUBBER,DASH,RESERV,SATIN,mat
 from lc_controls import label
 from lc_bay_fuses import COLOR,MARK,SLOT,TAB
@@ -34,11 +34,95 @@ def blk(n,p,w,d,h,m,b=0,g=J):
 def fuse_name(item):
     return 'Fuse '+item['name']+' '+str(item['amps'])+' A'
 
+# Inner face of the closed front door card beside the kick panel, y in mm.
+# Rows: height from 620 to 1000 by 20. Columns: x from 720 to 940 by 20.
+# Smallest value of both sides within 11 mm, measured on the model.
+CARD=np.array([
+ [785,785,785,785,785,784,781,774,773,773,774,778],
+ [784,784,784,780,780,778,767,760,756,755,754,755],
+ [788,788,781,778,778,777,766,758,753,750,747,746],
+ [788,788,780,778,778,775,766,758,753,749,746,743],
+ [789,789,783,782,782,777,765,758,753,749,746,743],
+ [797,789,785,785,785,779,766,759,753,749,746,743],
+ [796,788,786,786,786,779,766,760,754,750,747,744],
+ [795,788,786,786,786,780,767,761,755,752,749,746],
+ [794,788,786,786,786,781,769,761,756,752,750,748],
+ [794,787,786,786,786,783,772,762,757,753,751,749],
+ [794,787,786,786,786,786,777,766,759,755,754,754],
+ [794,787,786,786,786,786,784,775,768,765,766,770],
+ [794,787,786,786,786,786,786,783,779,777,775,775],
+ [794,787,786,786,786,786,784,778,766,756,747,744],
+ [794,787,786,786,786,786,784,774,758,744,735,731],
+ [794,787,786,786,786,786,784,774,759,739,727,725],
+ [794,787,786,786,786,786,785,774,759,739,726,722],
+ [794,787,787,787,787,787,786,779,762,740,726,722],
+ [794,787,787,787,787,787,786,781,765,742,727,723],
+ [794,787,787,787,787,787,786,783,769,747,730,726]],float)
+
+def card_room(x,z):
+    from lc_door_cards import kick_relief
+    u=np.clip((x-720)/20,0,10.999);v=np.clip((z-620)/20,0,18.999)
+    i,j=int(v),int(u);a,b=v-i,u-j
+    q=CARD[i:i+2,j:j+2]
+    return (1-a)*((1-b)*q[0,0]+b*q[0,1])+a*((1-b)*q[1,0]+b*q[1,1])+float(kick_relief(x,z))
+
+def kick_wall(lining):
+    """Outer and rear wall. It closes the space between the inner face of the
+    kick trim and the door seal, around the junction block and its plugs."""
+    # Even out the clearance, so the molding has one gentle bulge over the
+    # block and no small dents. The result stays inside the door card.
+    zz=np.arange(540,1101,5.);xx=np.arange(700,961,5.)
+    room=np.array([[card_room(x,z) for x in xx] for z in zz])
+    low=np.array([room[max(0,i-3):i+4].min(0) for i in range(len(zz))])
+    def blur(a,w):
+        k=np.exp(-.5*(np.arange(-12,13)*5/w)**2);k/=k.sum()
+        return np.apply_along_axis(lambda v:np.convolve(np.pad(v,12,mode='edge'),k,'valid'),0,a)
+    even=np.minimum(blur(blur(low,17).T,8).T,room)
+    def wall(x,z):
+        u=np.array([np.interp(x,xx,r) for r in even[np.clip([int((z-540)//5),int((z-540)//5)+1],0,len(zz)-1)]])
+        return min(782.5,float(u[0]+(u[1]-u[0])*((z-540)/5%1))-3)
+    def section(z):
+        # Forward edge beside the door seal, along the closed door card,
+        # around the rear corner and in to the inner face. Above the lower
+        # edge of the dash the wall ends beside the dash end.
+        rear=float(np.interp(z,[640,700,745,800,830,890,908],[929,933,941,941,944,944,927]))
+        yin=float(np.interp(z,[640,745,800,830,888,908],[680,686,686,698,700,722]))
+        # Fixed stations: 27 along the door, 8 around the corner, 11 inward.
+        xe=rear-9
+        p=[(x,wall(x,z)-5*(1-min(1,(x-703)/32))**2) for x in np.linspace(703,xe,27)]
+        y=p[-1][1];yin=min(yin,y-3);r=min(9.,.75*(y-yin))
+        p+=[(xe+9*np.sin(a),y-r+r*np.cos(a)) for a in np.radians(np.linspace(11.25,90,8))]
+        p+=[(rear,v) for v in np.linspace(y-r,yin,12)[1:]]
+        return np.array(p)
+    grid=[]
+    heights=np.linspace(0,1,27)
+    levels=np.linspace(550,1070,105)
+    table=np.stack([section(z) for z in levels])
+    for i in range(46):
+        # The washer hose and floor loom leave below the rear corner.
+        # Beside the scuff plate the front of the wall reaches the sill.
+        x=float(np.interp(i,[0,26,34,45],[703,869,878,937]))
+        low=556+56*float(smooth(732,748,x))+28*float(smooth(823,838,x))
+        # The top edge laps the lower edge of the dash end.
+        high=float(np.interp(x,[770,786,806,830,928],[1062,1056,1030,1000,926]))
+        z=low+heights*(high-low)
+        grid.append(np.stack([np.interp(z,levels,table[:,i,0]),np.interp(z,levels,table[:,i,1]),z],axis=-1))
+    G=np.array(grid)
+    du=np.gradient(G,axis=0);dv=np.gradient(G,axis=1)
+    n=np.cross(du,dv);n/=np.maximum(1e-6,np.linalg.norm(n,axis=-1,keepdims=True))
+    if n[4,10,1]>0:n=-n
+    # One closed ring for each vertical station: outer skin, then inner.
+    rings=[np.vstack([a,(a+m)[::-1]]) for a,m in zip(G,n)]
+    loft('kick outer wall',rings,lining,'Cabin',mirror=True,sharp=48)
+    for path in (G[:,-1],G[0]):
+        tube('kick wall bead',path+.5*(n[:,-1] if len(path)==46 else n[0]),1.5,lining,'Cabin',7,True,transport=True)
+
 def kickpanel(lining):
     """Raised kick trim turns into the sill. Access lid is its own part."""
     panel='Cowl side trim'
-    with part(panel,'Trim','estimated',36,'nut and retaining clips','',(0,-1,0),'Front door scuff plate'):
-        outline=fillet(np.array([(705,864),(710,803),(754,754),(864,625),(922,625),(927,731),
+    with part(panel,'Trim','estimated',36,'nut and retaining clips','',(1,0,0),'Front door scuff plate'):
+        kick_wall(lining)
+        outline=fillet(np.array([(705,864),(710,803),(754,754),(864,625),(922,625),(929,700),(937,745),(933,797),
                           (893,819),(842,870),(785,872),(717,869)],float),17,5)
         aperture=fillet(np.array([(749,785),(843,785),(843,851),(749,851)],float),5.8,5)
         def y(x,z):
