@@ -37,6 +37,8 @@ def main():
     files = json.loads(re.search(r'self\.MODEL = (\[.*?\]);', h)[1])
     data = ''.join('<script type="application/octet-stream" id="file:%s">%s</script>\n'
                    % (m['f'], base64.b64encode((VIEW/m['f']).read_bytes()).decode()) for m in files)
+    # 4. The license text of three.js must stay with the library.
+    h = once(h, '</head>', '<!--\nthree.js\n\n' + (THREE/'LICENSE').read_text(encoding='utf-8').strip() + '\n-->\n</head>')
     end = h.rindex('</body>')
     h = h[:end] + data + h[end:]
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f: f.write(h)
