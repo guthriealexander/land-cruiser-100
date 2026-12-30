@@ -8,9 +8,9 @@ const THREE = require(path.resolve('viewer/vendor/three/build/three.core.js'));
 const page = name => fs.readFileSync('src/page/'+name,'utf8');
 const code = [
   page('shell.html').match(/const V = [^;]*;/)[0],
-  "const draw=()=>{}, car=new THREE.Group(), scene=new THREE.Scene(); let SY='';",
+  "const $=()=>({hidden:true}),draw=()=>{}, labelsNow=()=>{}, car=new THREE.Group(), scene=new THREE.Scene(); let SY='';",
   page('wir.txt').replace('@@WIR@@',page('wir_lines.json')),
-  page('pins.txt').replace('@@PINS@@',page('connectors.json')),
+  page('pins.txt').replace('@@PINS@@',page('connectors.json')).replace('@@HOUSINGS@@',page('housing_refs.json')),
   page('fuse.txt').split('function fuseLinks')[0].replace('@@FUSES@@',page('fuses.json')),
   "return {WIR,WC,PIN,WPL,fuseIds,pinLinks,wireChanges,wireKey,wireCode,wireRefs,wireSections,wireRuns,wplaces,wway,wireGates,make(s,c,i){SY=s;wc=c;ww=i;wire3d();return WG},wireOff};"
 ];
@@ -63,7 +63,7 @@ for(const [sys,list] of Object.entries(WIR))for(const [key,c] of Object.entries(
       separated++;
     }
     for(const [ix,p] of path.entries()){
-      if(!/^(?:BD[234]|BF[234]|BL[1345]|BW1|Ia[34]|Ic2|Ig1|Id[13]|IX[12]|IU[1-4]|IM2|If1|IN2|IW3|Id4|IF2|Ii1|Ij1|IQ2|IA2|ID[345]|IV[34]|II[345]|IH2|IC2|IY2|BS1|BT1|BA[34]|BC[34])$/.test(p))continue;
+      if(!/^(?:BD[234]|BF[234]|BL[1345]|BW1|IP3|Ia[234]|Ib1|Ic2|Ig1|Id[13]|IX[12]|IU[1-4]|IM2|If1|IN2|IW3|Id4|IF2|Ii1|Ij1|IQ2|IA2|ID[345]|IV[34]|II[345]|IH2|IC2|IY2|BS1|BT1|BA[34]|BC[34])$/.test(p))continue;
       assert(ix>0 && ix+1<path.length && path[ix-1]!==path[ix+1],id+' returned through same side of '+p);
     }
     assert(!missing,id+' incomplete');
@@ -112,7 +112,7 @@ for(const [pin,n,color] of [[6,3,'R'],[4,4,'Y'],[21,6,'BR']]){
 }
 through('BD:B9-3>LSW:C16-12','II5','CC','COL16');
 through('LSW:C16-16>G2:II','COL16','CC','II3','JC3','JR');
-const declaredJoints=["J1","J3","J4","J6","J8","J11","J12","J14","J17","J18","J19","J20","J21","J25","J26","J27","J28","Ia3","Ia4","Ic2","Id1","Id3"];
+const declaredJoints=["J1","J3","J4","J6","J8","J11","J12","J14","J17","J18","J19","J20","J21","J25","J26","J27","J28","Ia2","Ib1","IP3","Ia3","Ia4","Ic2","Id1","Id3"];
 for(const plug of declaredJoints){
   const expected=(/^(J18|J19)$/.test(plug)?'JC18':/^(J20|J21)$/.test(plug)?'JC20':plug.replace(/^J/,'JC'));
   assert.equal(WPL[plug],expected,plug+' mapped to another branch');
@@ -293,5 +293,42 @@ for(const [id,{w,path}] of rows){
     assert(path.includes('IPQC'),id+' missing upper integration run');
   }
 }
+// 2006 POS, CIL and ILL. Same offset housing, different fuses.
+// The console feed and return go through different inline pairs.
+assert.equal(WIR.body.woofer.l.length,4);
+assert.equal(WIR.body.speakers.l.length,14);
+for(const [a,b,c,d] of [[6,33,41,2],[15,34,42,4],[5,35,39,1],[14,36,40,3]]){
+  const id='AUP:S6-'+a+'>SUBW:W4-'+d;
+  through(id,'S6','IV4','ID4','JC22','W4');
+  const wire=WIR.body.woofer.l.find(w=>w.p==='S6-'+a);
+  assert.deepEqual([...wire.k],['IV4-'+b,'ID4-'+c]);
+}
+through('AUP:S6-2>NAV:N2-1','S6','N2');
+through('NAV:N2-2>TWL:T13-2','N2','IV3','IC2','FDaudioL','T13');
+through('AUP:S6-1>FSR:F9-1','S6','IV3','IY2','FDaudioR','F9');
+through('AUP:S6-4>RSL:R19-1','S6','IV4','ID4','BA3','DWL','R19');
+through('AUP:S6-3>RSR:R20-1','S6','BC3','DWR','R20');
+for(const [src,join,dest,from,to] of [['3','3','1','R','B'],['10','2','2','W','Y']]){
+  const id='AUP:S6-'+src+'>RSR:R20-'+dest;
+  color(id,'S6-'+src,from);
+  color(id,'BC3-'+join,from+' → '+to);
+  color(id,'R20-'+dest,to);
+}
+assert.equal(WIR.body.sockets.l.length,8);
+assert.equal(WIR.body.traylamp.l.length,4);
+for(const [unit,id,ground] of [['POF','P4','G1:IF'],['POC','P5','G2:II'],['POL','P9','G4:BM'],['CIG','C10','G1:IF']]){
+  const cig=id==='C10',key='JL:'+(cig?'CIG':'PWR-OUTLET')+'-15A>'+unit+':'+id+'-2';
+  assert.deepEqual(fuseIds(row(key).w),[cig?30:29]);
+  assert.equal(wireCode(row(key).w),cig?'GR':'G-R');
+  assert.equal(wireCode(row(unit+':'+id+'-1>'+ground).w),'W-B');
+}
+through('JL:PWR-OUTLET-15A>POF:P4-2','JL','DRA','IGC','CigTap','P4');
+through('CIG:C10-1>G1:IF','C10','JC11','JL','IN1');
+through('JL:PWR-OUTLET-15A>POC:P5-2','JL','DJ','Ia2','DLB','CLA','IP3','CLB','P5');
+through('POC:P5-1>G2:II','P5','CLB','IP3','CLA','IGC','Ib1','DRA','JR','INR');
+through('JL:PWR-OUTLET-15A>POL:P9-2','BMs','P9Tap','P9');
+through('POL:P9-1>G4:BM','P9','BMs','BM');
+for(const key of ['JBC:4A-13>LRG:C11-2','JBC:4D-3>ALS:A29-1'])assert.equal(wireCode(row(key).w),'G');
+for(const key of ['LRG:C11-1>JBC:4A-11','ALS:A29-2>JBC:4D-7'])assert.equal(wireCode(row(key).w),'W-G');
 assert(separated>0 && separated<transitions,'expected overlapping and separate color transitions');
 console.log(jobs.size+' circuits, '+wires+' rows, '+transitions+' multi-color paths, '+terminalColors.size+' terminal links, '+meshes+' meshes verified, '+separated+' selected leads separated.');

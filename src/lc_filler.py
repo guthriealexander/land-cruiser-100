@@ -76,6 +76,9 @@ def liner(P,faces,g):
                     (66,59,-37),(63,56,-43),(59,53,-47),(51,49,-48)]:
         x=x0+rx*U;z=z0+rz*V
         layers.append(np.c_[x,y(x,z)+h if h>-47 else np.full_like(x,839 if h==-47 else 838),z])
+    from lc_panels import CAB,FUEL,CAB_SIDE,s_poly
+    from lc_lib import fillet
+    surround(CAB,s_poly(CAB,fillet(np.array(FUEL,float),6),-4.5,CAB_SIDE),layers[0])
     loft('inset',layers,LIP,g,caps=False,mirror='L')
     turn('gasket seat',(x0,838,z0),(0,1,0),[(-1,48),(-1,52),
          (1,52),(1,48)],DARK,44,mirror='L')
@@ -150,3 +153,136 @@ def build():
              (3210,897,1037),(3201,898,1047)],1.65,BLACK,G,9,step=3)
         turn('tether eye',(3201,898,1047),(0,1,0),[(-1,.1),(-1,4),
              (2,4),(2,2),(8,2),(8,.1)],BLACK,12)
+
+
+# U.S. UZJ100 fuel lid. The 77-01 catalog lists hinge spring 77366
+# and lid lock 77037 (the latter changes at 09/2005). The shape of the
+# return, hinge axis and latch are illustrative. All dimensions in mm.
+AXIS=normal([0.,-.21,1.])
+ORIGIN=np.array([3180,917.5,1009.])
+PIN=ORIGIN+AXIS*((1060-ORIGIN[2])/AXIS[2])
+X=np.array([1.,0.,0.])
+Y=np.cross(AXIS,X)
+def hinge_point(x,y,z):
+    return PIN+x*X+y*Y+z*AXIS
+
+def door_return(cab,profile):
+    """Fold the door hem back into its pressing, leaving the skin intact."""
+    from lc_lib import resample,ccw,offset
+    from lc_mat import PAINT
+    p=resample(ccw(profile),9)
+    rings=[]
+    for w,d in ((0,12),(1,12.35),(2.6,12.35),(4,11.95),(5.3,10.4),
+                (7.4,5.6),(8.7,3.7),(10.6,2.8),(11.5,2.75)):
+        q=offset(p,w) if w else p
+        rings.append(cab(q)-d*cab.normal(q,1))
+    loft('lid return',rings,PAINT,'Body',caps=False,sharp=38)
+    # Shallow pressed face, rolled into a stiffening bead. Follow the
+    # varying crown of the quarter panel, including its lower corner.
+    path=offset(p,11.5)
+    q,f=triangulate([path],8)
+    sheet=cab(q)-2.75*cab.normal(q,1)
+    mesh('lid inner',sheet,[tuple(reversed(t)) for t in f],PAINT,'Body',42)
+    # Concealed swan-neck arm. The crank passes behind the painted lip
+    # before swinging through the cutout. Axis matches the viewer.
+    outline=[(-2,-.1),(-16,-2.35),(-17.6,-4.4),(-17.3,-8.3),(-15.3,-12),(-11.85,-15.1),
+             (-6.6,-17.55),(-1,-18.7),(4,-18.35),(10,-16.65),
+             (14,-14.2),(17.8,-10.8),(20.2,-7.5),(23,-1.7),(28,-.18),
+             (43,-.42),(43,1.1),(28,1.3),(22.3,-.05),(19,-6.35),
+             (16.5,-9.7),(13,-12.9),(9.2,-15.1),(3.5,-16.9),
+             (-1,-17.05),(-6.1,-16),(-11.3,-13.6),(-14.1,-10.95),(-15.7,-7.9),(-16,-4.8),(-14.9,-3.85),(-1.25,-1.7)]
+    loft('hinge leaf',[[hinge_point(x,y,z) for x,y in outline]
+                      for z in (-5,5)],PAINT,'Body',sharp=35)
+    turn('hinge barrel',PIN,AXIS,[(-5.2,1.24),(-5.2,2.35),(5.2,2.35),(5.2,1.24)],LIP,18)
+    for x in (29,39):
+        turn('spot weld',hinge_point(x,1.72-.015*x,0),-Y,
+             [(-.5,.1),(-.5,2.75),(1.9,2.75),(2.2,2.3),(2.35,.7)],LIP,14)
+    # Short spring clip folded around the lower margin of the leaf.
+    loft('lid spring',[[hinge_point(x,y,z) for y,z in
+          ((-.35,1),(-1.05,1),(-1.05,-4.65),(-2,-7.7),(-4.4,-11.7),
+           (-5.75,-15.7),(-5.9,-19.7),(-5.25,-21.5),(-4.7,-21.2),
+           (-5.2,-19.55),(-5.1,-15.9),(-3.8,-12),(-1.4,-8),(-.35,-5))]
+          for x in (31.3,36.7)],DARK,'Body',sharp=37)
+    # The stamped striker has an actual opening for the lock plunger.
+    def strike(z,points):
+        return [(x,y-.067*z,1008+z) for x,y in points]
+    rim=[(3340,909.72),(3355,909.55),(3357,908.2),(3357,897.5),
+         (3358.2,896.6),(3360,896.6),(3360,895.25),(3357,895.25),
+         (3355.65,896.9),(3355.65,907.5),(3354.9,908.2),(3340,908.37)]
+    for v in (-1,1):
+        loft('striker', [strike(z*v,rim) for z in (4.9,10.3)],PAINT,'Body',sharp=40)
+    for a in (rim[:2]+rim[-2:],rim[3:9]):
+        loft('striker', [strike(z,a) for z in (-4.9,4.9)],PAINT,'Body',sharp=42)
+
+def surround(cab,profile,throat):
+    """Painted filler well, hinge pin, released lock and rubber stops."""
+    from lc_lib import resample,ccw
+    from lc_mat import PAINT
+    p=resample(ccw(profile),9)
+    rim=cab(p)-14*cab.normal(p,1)
+    cen=np.array([3282.,0.,1006.])
+    def angle(a):
+        return np.arctan2(a[:,2]-cen[2],a[:,0]-cen[0])
+    u=angle(rim)
+    a=np.stack([np.interp(u,angle(throat),col,period=2*math.pi) for col in throat.T],axis=1)
+    # The margin steps inward to meet the paint on the neck opening.
+    # Keep a passage at the upper front edge for the moving leaf.
+    def band(t,h):
+        return rim*(1-t)+a*t-[0,h,0]
+    rings=[rim,band(.055,1.1),band(.14,1.5),band(.4,.55),band(.79,-1.1),
+           band(.95,-.62),a+[0,.4,0]]
+    layers=np.array(rings).transpose(1,0,2)
+    # The opening for the gooseneck has square shoulders. Clip just
+    # the leading corner rather than omitting the whole radial strip.
+    # Keep the outer margin continuous at the quarter panel hem.
+    x,y,z=layers.transpose(2,0,1)
+    y+=1.55*np.clip((x-3340)/16,0,1)*np.clip((3372-x)/8,0,1)*np.clip((37-abs(z-1009))/13,0,1)
+    vertices=[];indices={};faces=[]
+    def ix(p):
+        k=tuple(np.round(p,4))
+        if k not in indices:
+            indices[k]=len(vertices)
+            vertices.append(p)
+        return indices[k]
+    def clip(poly,j,edge):
+        keep=[];omit=[]
+        for a,b in zip(poly,poly[1:]+poly[:1]):
+            lo=a[j]<edge
+            (keep if lo else omit).append(a)
+            if lo!=(b[j]<edge):
+                q=a+(b-a)*((edge-a[j])/(b[j]-a[j]))
+                keep.append(q);omit.append(q)
+        return keep,omit
+    def face(poly):
+        f=tuple(dict.fromkeys(ix(p) for p in poly))
+        if len(f)>=3:faces.append(f)
+    n,k=layers.shape[:2]
+    for i in range(n):
+        j=(i+1)%n
+        for e in range(k-1):
+            q=[layers[i,e],layers[i,e+1],layers[j,e+1],layers[j,e]]
+            if min(p[0] for p in q)>3206 or min(p[2] for p in q)>1070 or max(p[2] for p in q)<1041:
+                face(q)
+            else:
+                q,r=clip(q,0,3205.8);face(r)
+                low,q=clip(q,2,1041.4);face(low)
+                _,top=clip(q,2,1069.7);face(top)
+    mesh('fuel recess',vertices,faces,PAINT,'Body',42,'L',recalc=True)
+    # Fixed hinge cradle and captive hinge pin.
+    turn('pin',PIN,AXIS,[(-9,.1),(-9,1.65),(-8.2,1.65),(-8.2,1.1),
+         (8.1,1.1),(8.1,1.65),(8.9,1.65),(8.9,.1)],STEEL,16,'L')
+    for sign in (-1,1):
+        turn('ear',PIN,AXIS,[(sign*z,r)for z,r in ((5.5,1.22),(5.5,2.55),(8,2.55),(8,1.22))],LIP,16,'L')
+        back=-20.89 if sign>0 else -22.31
+        loft('cradle',[[hinge_point(x,y,z*sign) for x,y in
+             ((-1,1.42),(-2,2.55),(-15,2.55),(-17,1.55),(-17,back),(-15.3,back),(-15.3,.8),(-2,.8))] for z in (5.8,7.6)],
+             LIP,'Body',mirror='L',sharp=40)
+    # Cable-operated pin in its released position. The lock itself
+    # stays on the body as the folded striker passes beside it.
+    turn('lock sleeve',(3364,895.25,1008),X,[(-1,.1),(-1,3.2),(.5,3.25),
+         (3,3.38),(5,3.2),(6.5,3.3),(6.5,.1)],BLACK,20,'L')
+    turn('plunger',(3364,895.8,1008),X,[(-3,.1),(-3,1.6),(-2,2.35),
+         (-.8,2.35),(-.8,.1)],RESERV,16,'L')
+    for z,y,back in ((950,896,-2),(1060,890,-3.95)):
+        turn('lid cushion',(3360,y,z),(0,1,0),[(back,.1),(back,3.5),(0,4.5),(1.1,5.2),
+             (2,4),(5.6,3.8),(6.3,3.3),(6.5,.1)],BLACK,16,'L')

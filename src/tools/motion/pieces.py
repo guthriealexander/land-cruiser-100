@@ -91,7 +91,7 @@ def compact(out):
                for d,st,run,boxes,ax in r['p']] for k,r in out.items()}
 if __name__=='__main__':
     t0=time.time(); only=[i for i in range(n) if not SKIP.search(meta[i]['part'])]
-    with Pool(8) as po: res=dict(po.imap_unordered(work,sorted(only,key=lambda i:-(to[i+1]-to[i])),chunksize=2))
+    with Pool(motion_jobs(8)) as po: res=dict(po.imap_unordered(work,sorted(only,key=lambda i:-(to[i+1]-to[i])),chunksize=2))
     out={pid[i]:r for i,r in res.items() if r}; short=compact(out); json.dump(short,open('pieces.json','w'),separators=(',',':')); s=len(json.dumps(short))
     print(round(time.time()-t0),'s; parts that come apart',len(out),'of',len(only),'; pieces',sum(r['n'] for r in out.values()),'; stuck',sum(r['stuck'] for r in out.values()),'; size',s)
     for k in('Battery L','Battery','Alternator','A/C compressor','Water pump','Front brake caliper L','Starter motor','Throttle body','Front door trim board L','Front seat cushion L','Brake master cylinder and booster','Front wheel and tire L','Radiator'):

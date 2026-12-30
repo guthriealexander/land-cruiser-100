@@ -53,7 +53,7 @@ function without(p, gone) {                                              // draw
 // ---- take one part apart: its own pieces and the parts inside it, each in the direction in which it comes off
 let AP = null; const canApart = p => !!(PCS[pid(p)]?.length || kit(p).length);
 function apart(p) {
-  stopInspect(); end(); if (AP) stopApart(); const shells = loose(p), used = new Set(), items = [], G = new THREE.Group(), own = PCS[pid(p)] || [];
+  stopInspect(); end(); refitPart(p); if (AP) stopApart(); const shells = loose(p), used = new Set(), items = [], G = new THREE.Group(), own = PCS[pid(p)] || [];
   for (const [d, stage, , bolt, l] of own) {
     const s = [], take = f => { for (let i = 0; i < l.length; i += 4) for (const q of shells) if (!used.has(q) && f(q, l[i+3], Math.hypot(q.c[0]-l[i], q.c[1]-l[i+1], q.c[2]-l[i+2]))) { used.add(q); s.push(q); } };
     take((q, d, far) => Math.abs(q.d-d) < 2+d*.02 && far < 1.8); if (!s.length) take((q, d, far) => far+q.d/2 < d/2+5);    // the second search finds a piece that is split here

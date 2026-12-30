@@ -95,11 +95,13 @@ def main():
         for name in ('src/lc_belt.py','src/lc_camprofile.py',
                      'src/vendor/meshoptimizer/meshopt_decoder_reference.mjs',
                      'src/vendor/meshoptimizer/LICENSE.md','src/knowledge/dump_page.mjs',
-                     'src/knowledge/build_index.py','src/knowledge/torque_checks.json','model/parts.csv','knowledge/WIRING.md'):
+                     'src/knowledge/build_index.py','src/knowledge/torque_checks.json','model/parts.csv',
+                     'knowledge/manual_pages.csv','knowledge/drivetrain_files.csv','knowledge/WIRING.md'):
             copy(name)
         # assemble.py reads file sizes, never the model geometry.
         (root/'viewer').mkdir()
-        for name in ('parts.glb','parts2.glb'):
+        # Use the packaged path. Empty build inputs trigger a geometry split.
+        for name in ('outside.glb.gz','inside.glb.gz','inside2.glb.gz'):
             (root/'viewer'/name).touch()
         run(root,sys.executable,'-I','-X','utf8','src/page/assemble.py')
         run(root,'node','src/knowledge/dump_page.mjs','dump.json')

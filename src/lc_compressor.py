@@ -206,8 +206,8 @@ def housing():
     # Smooth outboard casting pad below the manifold.
     box('casting pad',(-289,268.6,693),(-248,273,713),ALU,G,2.3)
     box('label',(-285,273,695),(-251,273.24,711),TAG,G,.1)
-    label('10PA20C',(-268,273.32,706),5.2,28,BLACK,(-1,0,0),Z,G)
-    label('HFC 134a',(-268,273.32,700),3.6,27,BLACK,(-1,0,0),Z,G)
+    label('10PA20C',(-268,273.32,706),5.2,28,BLACK,(1,0,0),Z,G)
+    label('HFC 134a',(-268,273.32,700),3.6,27,BLACK,(1,0,0),Z,G)
 
 
 def mounts():
@@ -403,7 +403,7 @@ def manifold():
                 sleeve('socket cap',p,Z,783,786.9,2.55,4.22,BOLT,16)
                 sleeve('drive recess',p,Z,783,786.5,.1,2.87,DARK,6)
         box('plate',(-301,248,764),(-267,248.28,776),TAG,G,.12)
-        label('ND-OIL 8',(-284,248.38,770),4.6,28,BLACK,(-1,0,0),Z,G)
+        label('ND-OIL 8',(-284,248.38,770),4.6,28,BLACK,(1,0,0),Z,G)
 
 
 def build():
@@ -657,7 +657,7 @@ def service_port(high):
         for t in np.linspace(0,TAU,26,endpoint=False):
             q = p+(r+3.1)*(math.cos(t)*X+math.sin(t)*Y)
             tube('grip',[q+20.5*Z,q+33.8*Z],.49,TAG,G,5)
-        label(char,p+36.15*Z,9,10,GRAPHITE,-Y,X,G)
+        label(char,p+36.15*Z,9,10,GRAPHITE,Y,X,G)
 
 
 def lines():

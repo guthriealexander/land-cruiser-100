@@ -154,24 +154,7 @@ def belts(strap,belt):
 
 
 def quarter(yq,pill):
-    # The upper garnish wraps around both D pillars. Inboard returns
-    # cover the fixed harnesses and join the rear edge of the headliner.
-    with part('Quarter trim panel, upper','Trim','estimated',35,'clips','',(0,-1,0),'Roof headlining rear trim'):
-        def profile(z,x0,x1,y0,y1):
-            return [(x0,y0+20,z),(x0+8,y0+1,z),(x0+28,y0-8,z),
-                    (x1-55,y1+14,z),(x1-25,y1+5,z),(x1-8,y1,z),
-                    (x1,y1+2,z),(x1+4,y1+14,z)]
-        sections=[(1227,3398,3679,711,668),(1285,3401,3661,720,665),
-                  (1390,3398,3608,714,639),(1500,3378,3559,685,611),
-                  (1590,3340,3503,652,587),(1650,3308,3471,632,557),
-                  (1705,3272,3438,626,547),(1722,3245,3406,627,546)]
-        loft('D pillar garnish',[profile(*p) for p in sections],pill,G,mirror=True,closed=False,caps=False,sharp=55)
-        # Return along the trailing edge of the quarter glass.
-        loft('glass frame',[[(a+dx,b+dy,z) for dx,dy in ((-12,3),(-9,-1),(2,-3),(4,9))]
-             for z,a,_,b,_ in sections],TRIM,G,mirror=True,closed=False,caps=False)
-        for x,y,z in ((3444,624,1578),(3565,665,1361)):
-            lathe('trim clip',[(.1,-5),(7,-5),(9,-1),(9,4)],TRIM,(x,y,z),G,14,True)
-    with part('Quarter trim panel','Trim','estimated',35,'clips and retainers','',(0,-1,0),'Rear No.2 seat cushion; Quarter trim panel, upper'):
+    with part('Quarter trim panel','Trim','estimated',35,'clips and retainers','',(0,-1,0),'Rear No.2 seat cushion; Rear door opening trim (seal)'):
         loft('cargo sill',[[(x,yq(x,1232)+a,1232+b) for a,b in
              ((0,-2),(-2,4),(4,10),(43,11),(58,6),(66,2))]
              for x in np.linspace(2620,3630,24)],pill,G,mirror=True,sharp=46)
@@ -181,13 +164,10 @@ def quarter(yq,pill):
         loft('edge',[[(x-d,yq(x,z)+a,z) for d,a in ((22,-1),(0,-2),(-6,4),(-9,24))]
             for z,x in ((778,3772),(896,3774),(978,3773),(1100,3717),(1236,3642))],
             pill,G,mirror=True,closed=False,caps=False)
-        for x,z in ((3678,1001),(3506,1189)):
-            y=yq(x,z)
-            lathe('mount',[(.1,-5),(8,-5),(11,-1),(11,1)],SATIN,(x,y,z),G,16,True)
     import lc_gate_shell
     lc_gate_shell.trim_duct()
     with part('Rear cup holder','Trim','estimated',42,'clips','',(0,-1,0)):
-        # Molded tray with two open tapered wells, rolled edges, bottom
+        # RH molded tray with two open tapered wells, rolled edges, bottom
         # liners and retaining fingers below the window sill.
         from lc_lib import mesh,triangulate,resample
         def body(x,y):return yq(float(x),1200)+y
@@ -198,24 +178,24 @@ def quarter(yq,pill):
             loop=[(x+37*math.cos(a),y+37*math.sin(a)) for a in np.linspace(0,math.tau,36,endpoint=False)]
             holes.append(loop)
             lathe_v('well',(x,y,1243),[(.1,-58),(31,-58),(34,-55),(37,-4),(40,-2),
-                    (41,0),(40.6,1.3),(38,2),(36.4,1),(35,-4),(31,-53),(28,-55),(.1,-55)],TRIM,G,36,True)
-            lathe_v('liner',(x,y,1243),[(.1,-54.8),(29,-54.8),(29,-54),(.1,-54)],RECESS,G,32,True)
+                    (41,0),(40.6,1.3),(38,2),(36.4,1),(35,-4),(31,-53),(28,-55),(.1,-55)],TRIM,G,36,'R')
+            lathe_v('liner',(x,y,1243),[(.1,-54.8),(29,-54.8),(29,-54),(.1,-54)],RECESS,G,32,'R')
             for a in np.arange(0,math.tau-.1,math.pi*2/3):
                 finger=[]
                 for z,r in ((1197,31),(1201,28),(1210,28),(1223,32),(1231,35)):
                     finger.append([(x+(r+t)*math.cos(a+u),y+(r+t)*math.sin(a+u),z)
                          for u,t in ((-.17,3),(-.17,1),(-.12,0),(.12,0),(.17,1),(.17,3))])
-                loft('tab',finger,TRIM,G,mirror=True)
+                loft('tab',finger,TRIM,G,mirror='R')
         edge=resample(fillet([(2726,-5),(2726,-86),(2736,-100),(2942,-100),
                              (2957,-88),(2957,-5)],12),7)
         rim=np.array([(x,body(x,y)) for x,y in edge])
         v,f=triangulate([rim]+holes,12)
-        mesh('tray',np.c_[v,np.full(len(v),1242)],f,pill,G,mirror=True)
+        mesh('tray',np.c_[v,np.full(len(v),1242)],f,pill,G,mirror='R')
         rings=[]
         for k,h,i in [(1,1242,0),(1,1239,-1),(.98,1216,0),(.95,1191,4),(.84,1179,8)]:
             rings.append([(2841+k*(x-2841),y+i,h) for x,y in rim])
-        loft('tray shell',rings,pill,G,mirror=True,caps=False,sharp=44)
-        mesh('bottom',rings[-1],[tuple(range(len(rim)))[::-1]],pill,G,mirror=True)
+        loft('tray shell',rings,pill,G,mirror='R',caps=False,sharp=44)
+        mesh('bottom',rings[-1],[tuple(range(len(rim)))[::-1]],pill,G,mirror='R')
     with part('Rear cooler intake grille','Trim','estimated',38,'clips','',(0,1,0),'Quarter trim panel R'):
         grille(yq,3524,3671,810,987,-1,pill)
     with part('Jack storage cover','Trim','estimated',40,'latch','',(0,-1,0)):
@@ -230,26 +210,80 @@ def quarter(yq,pill):
         y=yq(3581,1099)
         lathe('latch',[(.1,-13),(10,-13),(14,-9),(14,-2)],DARK,(3581,y,1099),G,16)
         box('thumb',(3575,y-18,1091),(3587,y-12,1107),TRIM,G,2)
-        loft('label',[[edge(x,964,-7),edge(x,1059,-7)]
-              for x in np.linspace(3524,3638,11)],PRINT,G,caps=False,closed=False)
-        ctl.label('JACK',edge(3580,1044,-8.5),9,66,INK,(1,0,0))
+        # Approximate locator graphic, not a reproduction of the jacking
+        # instructions. The cabin face is toward -Y. Follow the dogleg
+        # behind the quarter glass so the plate doesn't disappear into it.
+        stations=sorted({*np.linspace(3520,3640,16),3530,3610,*np.linspace(3496,3664,14)[2:-2]})
+        # Keep both ink and substrate on the moulded front of the door.
+        # Mesh coordinates use the swapped XY order in lc_lib.to_b.
+        base=np.array([yq(x,933)-7.6 for x in stations])
+        top=np.array([yq(x,1061)-7.6 for x in stations])
+        def paper(x,z):
+            a=(z-933)/128
+            return np.interp(x,stations,(1-a)*base+a*top)
+        loft('label',[[(x,y,z) for y,z in ((b,933),(t,1061))]
+             for x,b,t in zip(stations,base,top)],PRINT,G,caps=False,closed=False)
+        for text,z,h,w in [('JACK',1044,10,56),("SEE OWNER'S MANUAL",950,5,83)]:
+            ink=ctl.label(text,edge(3578,z,-8),h,w,INK,(-1,0,0))
+            for v in ink.data.vertices:
+                v.co.x=.001*(paper(v.co.y*1000,v.co.z*1000)-.43)
+            ink.data.update()
+        def mark(path,r=.62):
+            points=[]
+            for a,b in zip(path,path[1:]):
+                for u,z in np.linspace(a,b,max(1,math.ceil(abs(a[0]-b[0])/4)),endpoint=False):
+                    points.append((3578-u,paper(3578-u,z)-.59,z))
+            u,z=path[-1]
+            points.append((3578-u,paper(3578-u,z)-.59,z))
+            tube('locating symbol',points,r,INK,G,6)
+        mark([(-36,1032),(36,1032)],.42)
+        mark([(-36,962),(36,962)],.42)
+        mark([(-14,972),(-14,976),(-10,976),(-8,981),(-8,1006),(-6,1008),
+              (6,1008),(8,1006),(8,981),(10,976),(14,976),(14,972),(-14,972)])
+        mark([(-5,1008),(-5,1015),(-3,1015),(-3,1020),(-8,1020),(-8,1023),
+              (8,1023),(8,1020),(3,1020),(3,1015),(5,1015),(5,1008)])
+        mark([(-8,982),(-15,982),(-15,986),(-8,986)])
+        mark([(-10,976),(10,976)])
+        mark([(-3,991),(-3,1000),(3,1000),(3,991),(-3,991)],.45)
     with part('Jack storage lining','Trim','estimated',35,'formed in quarter trim','',(0,-1,0),'Jack storage cover'):
-        # Recessed return around the access door and shaded back of the well.
-        for x in (3505,3654):
-            loft('lip', [[(x,yq(x,z),z),(x,704,z)] for z in np.linspace(803,1114,18)],
-                pill,G,caps=False,closed=False)
-        for z in (803,1114):
-            loft('edge', [[(x,yq(x,z),z),(x,704,z)] for x in np.linspace(3505,3654,13)],
-                pill,G,caps=False,closed=False)
-        loft('well', [[(x,707,798),(x,818,796),(x,818,1032),(x,816,1110),(x,810,1156),(x,702,1156)]
-              for x in (3500,3659)],RECESS,G,caps=True,closed=False)
+        # Turn all four edges into the well. The top rises behind P9
+        # above the tool handle and the front wall jogs around the BP4
+        # branch. The back wall separates the jack from the tail lamp.
+        xs=sorted({3503.,3655.,3530.,3610.,*np.linspace(3503,3655,21)})
+        zs=sorted({802.,1116.,*np.linspace(802,1116,18)})
+        edge=([(x,802.) for x in xs[:-1]]+[(3655.,z) for z in zs[:-1]]+
+              [(x,1116.) for x in xs[:0:-1]]+[(3503.,z) for z in zs[:0:-1]])
+        lip=[[(x,yq(x,z)+.42,z) for x,z in edge]]
+        rings=[]
+        for y,b,t in ((681,802,1116),(693,802,1116),(702,801,1119),
+               (708,794,1126),(713,790,1137),(721,790,1146),(731,790,1152),
+               (740,790,1156),(746,790,1157),(753,790,1157),(782,790,1157),
+               (812,790,1157),(818,796,1150)):
+            def wall(x,z):
+                h=b+(z-802.)/314*(t-b)
+                h+=7*max(0,1-(x-3503)/15)*max(0,1-(z-802)/18)*np.interp(y,[677,683,694,701],[0,1,1,0])
+                k=np.interp(y,[709,721,740,746],[0,1,1,0])
+                k*=np.interp(h,[935,963,1021,1045],[0,1,1,0])
+                return (x+10*k*np.clip((3520-x)/17,0,1),y,h)
+            rings.append([wall(x,z) for x,z in edge])
+        loft('folded lip',lip+rings[:3],pill,G,caps=False,sharp=40)
+        loft('well',rings[2:],RECESS,G,caps=False,sharp=45)
+        box('lining back',(3503,818,796),(3655,819.7,1150),RECESS,G)
     jack()
-    with part('Rear power outlet','Trim','estimated',40,'clips','',(0,-1,0),'Quarter trim panel L'):
-        x,z=3645,1164
-        y=yq(x,z)
-        lathe('body',[(.1,23),(14,23),(15,-5),(21,-5),(22,0)],DARK,(x,y,z),G,22)
-        lathe('cap',[(.1,-11),(16,-11),(19,-8),(19,-4)],TRIM,(x,y,z),G,22)
-        ctl.label('12V',(x,y-11.5,z),4,21,INK,(1,0,0))
+    import lc_accessory_wire as aux
+    import lc_small_trim as trim06
+    x,z=3629,1164
+    y=yq(x,z)
+    with part('Rear power outlet','Trim','estimated',40,'retainer and P9','',(0,-1,0),'Quarter trim panel L'):
+        lathe('rear outlet sleeve',[(.1,27),(11.6,27),(12.4,24),(12.4,-3),
+            (13.2,-3),(13.2,-5.5),(11,-5.5),(10.35,-4),(10.35,21),(.1,21)],SATIN,(x,y,z),G,26)
+        lathe('bezel',[(12.6,2),(16.6,2),(17.6,-2),(16.2,-5.3),
+              (13.3,-5.3),(12.6,2)],TRIM,(x,y,z),G,26)
+        lathe('contact',[(.1,21),(4.2,21),(4.2,20),(.1,20)],trim06.BRASS,(x,y,z),G,16)
+        aux.socket('P9')
+    with part('Rear power outlet cover','Trim','traced',36,'hinge','',(0,-1,0)):
+        trim06.cap((x,y-5.4,z),-trim06.Y,-trim06.X)
+
 
 def grille(yq,a,b,z0,z1,s,pill):
     # Narrow slats follow the quarter contour, offset toward the cabin.

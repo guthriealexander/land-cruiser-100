@@ -1,6 +1,131 @@
 // Repair sources are data, separate from the geometry. Article IDs
 // name the article in the Toyota repair manual.
 const DOCS = @@DOCS@@;
+const manualIndex = @@PDFPAGES@@;
+const ewdPages = @@EWDPAGES@@;
+// Related system drawings, not pin-level citations. Cross-system copies
+// use the same source sheet. Page numbers are in the combined 611-page PDF.
+const circuitSheets = {
+  body:{locks:'DLC',actuators:'DLC WDLC',courtesy:'DLC IL WDLC',remote:'WDLC',
+        woofer:'AS-NS',speakers:'AS-NS',sockets:'POS CIL',traylamp:'ILL'},
+  ahc:{main:'AHCS',sig:'AHCS MPX-CAN',power:'AHCS GP PS',pump:'AHCS PS',sw:'AHCS CDL'},
+  brk:{main:'ABS',link:'ABS MPX-CAN',can:'MPX-CAN ABS CM',tpws:'TPWS MPX-BEA',power:'ABS PS',lamp:'ABS CDL'},
+  str:{main:'PTPT'},coo:{main:'ECS'},
+  fue:{main:'ECS',sender:'CM ECS',power:'ECS PS GP'},
+  vvt:{main:'ECS'},inj:{main:'ECS GP'},
+  ign:{main:'ECS',coilp:'IS ECS',coill:'IS ECS',coilr:'IS ECS'},
+  sta:{charge:'CS PS'},trn:{main:'ECT',camera:'NS BL GP'},
+  drv:{main:'CDL',low:'CDL ECT AHCS'},
+  air:{main:'AC-FRO',alc:'ALC GP',rcool:'AC-REA',rheat:'AC-REA',rctl:'AC-REA',
+       center:'AC-FRO ILL',nav:'AC-FRO NS MPX-AVC'},
+  seat:{main:'PST',seatfeed:'PST PS',heatL:'SH',heatR:'SH',seatlight:'ILL SH'},exh:{main:'ECS'}
+};
+const sharedSheets={dlc:'ECS MPX-CAN AHCS',start:'SS ECS',stp:'SL ECT SLS',vss:'CM ECT',oxl:'ECS',oxr:'ECS'};
+function circuitDrawings(sys,key) {
+  const group=circuitSheets[sys]||{};
+  const list=group[key]||sharedSheets[key]||(sys==='sta'&&key==='power'?'ECS PS GP':group.main);
+  if(!list)return [];
+  return list.split(' ').map(id=>{
+    const [a,b,title]=ewdPages[id];
+    return {id,title,pages:a===b?String(a):a+'–'+b};
+  });
+}
+// Optional private file build. Keep the online source next to the
+// companion PDF link. The HTTP viewer never serves the PDF library.
+function localPdf(label,book,first) {
+  const file=window.LC_BOOKS?.[book];
+  if(!file||location.protocol!=='file:'||!Number.isInteger(first)||first<1)
+    return document.createTextNode(label);
+  const a=MK('a',label);
+  a.href='../'+encodeURIComponent(file)+'#page='+first;
+  a.target='_blank';a.rel='noopener noreferrer';
+  a.title='Open '+file+' at PDF page '+first;
+  a.setAttribute('aria-label',a.title);
+  return a;
+}
+function showDrawings(sys,key) {
+  const box=$('drawingPages'),drawings=circuitDrawings(sys,key);
+  box.hidden=!drawings.length;
+  if(box.hidden)return;
+  const book=evidenceLink('IH8-EWD06');
+  book.textContent='EM0011U';
+  book.title='The 2006 US wiring book. The page numbers count the pages of the complete PDF with 611 pages.';
+  box.replaceChildren(book,' · PDF pages ');
+  for(const [i,{id,title,pages}] of drawings.entries()){
+    const a=MK('span',id+' '+pages);
+    a.title=title;
+    if(i)box.append(' · ');
+    if(window.LC_BOOKS?.EM0011U && location.protocol==='file:'){
+      a.textContent=id;
+      box.append(a,' ',localPdf(pages,'EM0011U',ewdPages[id][0]));
+    }else box.append(a);
+  }
+  if(sys==='body'&&key==='speakers'){
+    for(const id of ['RM000001D1N000X','RM000001AI3000X']){
+      const a=evidenceLink(id);
+      a.textContent=id==='RM000001D1N000X'?'Left speaker diagnosis':'Harness tests';
+      box.append(document.createElement('br'),a);showPage(box,id);
+    }
+  }
+}
+const ewdRefs = @@EWDREFS@@;
+// PDF page numbers in the local editions. For DENSO the printed
+// English pp. 4–6 begin on leaf 3. Only the first eight pages of the
+// NHTSA file are Toyota's air-injection bulletin.
+const extraBooks = {
+  'AT05-fill':['2004 comparison · RM1071U',10,'10','RM1071U'],
+  'T-SB-0230-12-R1':['T-SB-0230-12 Rev1',8],
+  'EG052-06':['EG052-06',3],
+  'DENSO-oil':['DENSO',5,'3–5'],
+  'EPA-brakes':['EPA brake dust',2,'1–2']
+};
+function manualPage(id,section=''){
+  if(Object.hasOwn(extraBooks,id)){
+    const [label,last,fixed]=extraBooks[id];
+    const pages=fixed||section.match(/^Pages? (\d+(?:[–-]\d+)?(?: and page \d+)?)/i)?.[1].replace(/ and page /i,', ')||'1–'+last;
+    if(pages.match(/\d+/g).some(n=>Number(n)<1||Number(n)>last))return '';
+    return label+' · PDF '+(/^\d+$/.test(pages)?'p. ':'pp. ')+pages;
+  }
+  if(id==='OM60B63U'){
+    // This edition has ten preliminary PDF pages before printed page 1.
+    const list=section.match(/\b(?:pages?|pp?\.)\s*(\d+(?:[–-]\d+)?(?:(?:,\s*|\s+and\s+)\d+(?:[–-]\d+)?)*)/i);
+    if(!list)return '';
+    const numbers=list[1].match(/\d+/g).map(Number);
+    if(numbers.some(n=>n<1||n>354))return '';
+    const pages=list[1].replace(/\d+/g,x=>String(Number(x)+10));
+    return 'OM60B63U · PDF '+(numbers.length>1?'pp. ':'p. ')+pages;
+  }
+  if(ewdRefs[id]){
+    const [a,b]=ewdRefs[id], sheet=Number(section.match(/^Sheet (\d+)/i)?.[1]);
+    if(sheet>0&&a+sheet-1<=b)return 'EM0011U · PDF p. '+(a+sheet-1);
+    return 'EM0011U · PDF '+(a===b?'p. '+a:'pp. '+a+'–'+b);
+  }
+  const hit=manualIndex.pages[id];
+  if(!hit)return '';
+  const [vol,first,last]=hit;
+  const volume=manualIndex.volumes[vol].replace('EngineHybridSystem','Engine').replace('AudioVisual-Telematics','Audio / Visual').replace('PowerSource-Network','Power Source / Network');
+  return 'RM0010U · '+volume+' · PDF '+(first===last?'p. '+first:'pp. '+first+'–'+last);
+}
+function showPage(node,id,section){
+  const page=manualPage(id,section);
+  if(!page){
+    const local=window.LC_ARTICLES?.[id];
+    if(!local||location.protocol!=='file:')return;
+    const row=MK('small','','pdfpage'),a=MK('a','RM0010U · Local drivetrain article');
+    a.href='../'+local;
+    a.rel='noopener noreferrer';a.target='_blank';
+    a.title='Open '+id+' from the local drivetrain folder';
+    a.setAttribute('aria-label',a.title);
+    row.append(a);
+    node.append(row);
+    return;
+  }
+  const row=MK('small','','pdfpage');
+  const book=Object.hasOwn(extraBooks,id)?(extraBooks[id][3]||id):id==='OM60B63U'?id:ewdRefs[id]?'EM0011U':manualIndex.volumes[manualIndex.pages[id][0]];
+  const first=Number(page.match(/PDF pp?\. (\d+)/)?.[1]);
+  row.append(localPdf(page,book,first));
+  node.append(row);
+}
 const articleBase = '';
 const safetyNotes = {
   jack: ['Lifting a truck with AHC', 'Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162.', ['RM0000018UP000X','OM60B63U']],
@@ -29,11 +154,25 @@ function evidenceLink(id,short=false){
   a.href=url||(articleBase+encodeURIComponent(id)+'.html');
   a.target='_blank';a.rel='noopener noreferrer';
   a.title=(what||'2006 US RM0010U')+' · '+(title||id);
+  if(manualPage(id))a.title+='\n'+manualPage(id);
   if(!short && !url && title)a.append(MK('small',id));
   return a;
 }
 function trustName(o){
   return o?o[0]+' · '+PRO[o[0]]:'Source pending';
+}
+// A removal article can refer to an installation drawing, a separate
+// torque table or an owner’s manual page. Keep those links on the step.
+function stepCrossRefs(node,active) {
+  const primary=active.see, section=active.section||'';
+  for(const id of new Set(section.match(/\b(?:RM[A-Z0-9]{13}|OM60B63U)\b/g)||[])){
+    if(id===primary || !Object.hasOwn(DOCS,id))continue;
+    const item=MK('div','','stepref');
+    item.dataset.doc=id;
+    item.append('Also cited · ',evidenceLink(id,true));
+    showPage(item,id,section.slice(section.indexOf(id)+id.length));
+    node.append(item);
+  }
 }
 function citeStep(o,i,warn){
   const box=$('jo');
@@ -58,6 +197,8 @@ function citeStep(o,i,warn){
     a.title=active.see+' · '+a.textContent;
     a.className='stepdoc';
     box.append(a);
+    showPage(box,active.see,active.section);
+    stepCrossRefs(box,active);
   }
   const details=MK('details');
   const summary=MK('summary','Sources & precautions · '+grade);
@@ -82,7 +223,7 @@ function citeStep(o,i,warn){
   if(data.docs?.length){
     const ul=MK('ul');
     for(const id of data.docs){
-      const li=MK('li');li.append(evidenceLink(id));ul.append(li);
+      const li=MK('li');li.append(evidenceLink(id));showPage(li,id);ul.append(li);
     }
     details.append(ul);
   }
@@ -95,7 +236,7 @@ function citeStep(o,i,warn){
   details.append(MK('p','For the 2006 U.S. Land Cruiser built in 2005. The illustrations show approximate positions. Use the article diagrams for sequences and tool orientation.'));
   const a=MK('a','Toyota Technical Information System');
   a.href='https://techinfo.toyota.com/';a.rel='noopener noreferrer';a.target='_blank';
-  details.append(a,MK('p','The numbers that start with RM are article numbers in the Toyota repair manual RM0010U. Look them up in the Toyota Technical Information System. Check Toyota for updates and VIN applicability.'));
+  details.append(a,MK('p','The page numbers count the pages of each PDF section of RM0010U. The numbers that start with RM are article numbers in the Toyota repair manual RM0010U. Look them up in the Toyota Technical Information System. Check Toyota for updates and VIN applicability.'));
   box.append(details);
 }
 // Only use a numerical setting on the same part, attachment and document
@@ -134,7 +275,7 @@ function citeJoint(node,p){
       a.textContent=id+' · '+refs.join(', ');
       a.title+='\n'+hit.map(([,kind,at,v])=>at+' · '+v.join(' / ')+' N·m').join('\n');
     }
-    node.append(' ',a);
+    node.append(' ',a);showPage(node,id,id==='OM60B63U'?p.d.fix||'':'');
   }
   if(q.note)node.append(' '+q.note);
   if(q.hold){

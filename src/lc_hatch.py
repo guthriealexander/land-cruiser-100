@@ -175,35 +175,25 @@ def defogger(pill):
         x,y,z=hp(663,1322,14)
         box('tab',(x-6,y-6,z-13),(x+4,y+10,z+13),BRASS,G,1,True)
         box('spade',(x-14,y,z-11),(x-3,y+19,z+10),BLACK,G,3,True)
-    with part('Center back door garnish',H,'estimated',25,out=(-1,0,0),move='Hatch trim panel'):
-        sides=[(685,1224),(709,1254),(715,1303),(707,1385),(690,1464),
-               (664,1571),(640,1633),(608,1684),(571,1723),(518,1743),
-               (388,1749),(194,1744),(0,1744)]
-        rings=[]
-        for i,(y,z) in enumerate(sides):
-            t=np.array(sides[min(i+1,len(sides)-1)],float)-sides[max(i-1,0)]
-            a,b=np.array([t[1],-t[0]])/np.linalg.norm(t)
-            rings.append([hp(y+a*w,z+b*w,d) for w,d in
-                  ((-23,51),(-21,59),(-13,64),(6,66),(18,63),(20,53))])
-        loft('window surround',rings,pill,G,mirror=True,sharp=37)
-
-def prisms(rows):
-    # Prismatic ridges in the clear section of the rear lens.
-    for y0,y1,z0,z1 in rows:
-        yz=[(y,z) for z in np.arange(z0,z1,6) for y in np.linspace(y0,y1,12)]
-        q=REAR.inv(yz,(1,2))
-        P=REAR(q)+REAR.normal(q)*7.9
-        for path in P.reshape(-1,12,3):
-            tube('lens ribs',path,.94,LAMP,G,5,True)
+    import lc_gate_trim
+    lc_gate_trim.surround(pill)
 
 def lights():
     import lc_gate_locks as locks
     locks.license_lights()
     locks.camera()
     with part('High mounted stop light',H,'traced',20,out=(1,0,0)):
+        # Non-spoiler lamp. The curved rail lands on top of the sheet,
+        # with a raised optical lens and a thin black perimeter gasket.
+        from lc_lib import panel, fillet, ccw, resample
+        from lc_mat import RED
+        for r,off,depth,material in [(0,4.1,2.65,SEAL),(3,10.8,6.2,RED)]:
+            st=fillet(np.array([(-274+r,1764+r),(274-r,1764+r),
+                  (282-r,1778),(268-r,1788-r),(-268+r,1788-r),(-282+r,1778)],float),8)
+            panel('lamp',REAR,[REAR.inv(resample(ccw(st),6),(1,2))],material,
+                  'Lights',mirror=False,off=off,spacing=11,hem=depth,r=2.2,crown=2 if r else 0)
         box('socket',(3541,18,1754),(3558,47,1776),DARK,G,3)
     with part('Rear combination light, tail gate',T,'traced',22,out=(1,0,0),move='Tail gate service hole cover #'):
-        prisms([(577,738,946,999)])
         # The inner clear band is a lens feature. Both service bulbs
         # are in the outer body lamp. R11/R12 are two-terminal LED feeds.
         # The side latch is behind the inner lamp. Shallow the shell and
@@ -223,7 +213,6 @@ def lights():
         box('tail socket',(x-44,591,855),(x-13,619,877),SHOE,G,3,True)
         box('latch',(x-44,594,874),(x-24,616,881),TAB,G,1,True)
     with part('Rear combination light, body','Lights','traced',23,out=(1,0,0)):
-        prisms([(770,850,946,999)])
         loft('back shell',[[hp(y,z,d) for z,d in
             ((836,15),(868,38),(1012,39),(1059,28),(1077,14))]
             for y in (767,785,808,830,852,870)],SHOE,G,mirror=True)

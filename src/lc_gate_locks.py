@@ -248,10 +248,10 @@ def inside(pill):
     with part('Back door inside handle',H,'estimated',32,out=(-1,0,0),
               move='Hatch trim panel'):
         x,y,z=hp(-201,1108,65)
-        box('bezel',(x-9,y-67,z-23),(x+7,y+67,z+22),RIM,G,7)
-        box('recess',(x-11,y-58,z-16),(x-7,y+58,z+16),PRINT,G,4)
+        box('handle chassis',(x-5,y-65,z-21),(x+7,y+65,z+21),RIM,G,6)
+        box('recess',(x-10,y-58,z-16),(x-4,y+58,z+16),PRINT,G,4)
         box('lever',(x-18,y-48,z-4),(x-10,y+41,z+6),pill,G,3)
-        lathe_x('pivot',(x,y-48,z),[(.1,-17),(8,-17),(10,-12),(8,14),(.2,14)],pill,G,14)
+        lathe_x('pivot',(x,y-46,z),[(.1,-16),(7,-16),(8,-12),(7,14),(.2,14)],pill,G,14)
         # The two short links pass behind the trim to separate pivots.
         for h in (-1,1):
             z0=1092+9*h
@@ -317,7 +317,10 @@ def garnish():
 
 
 def trim(pill,carpet,fc):
-    with part('Hatch trim panel','Hatch','estimated',28,'clips','',(-1,0,0)):
+    import lc_gate_trim
+    lc_gate_trim.handle_bezel(pill)
+    with part('Hatch trim panel','Hatch','estimated',28,'clips','',(-1,0,0),
+              'Hatch assist grip; Back door inside handle bezel; Center back door garnish'):
         def shape(y):
             rise=84*float(smooth(554,649,abs(y)))
             shoulder=1.-float(smooth(45.,126.,abs(y)))
@@ -331,28 +334,9 @@ def trim(pill,carpet,fc):
         q=loft('ht',[shape(y)for y in np.linspace(-661,661,73)],pill,G,
                closed=False,caps=False)
         shell.passage(q,hp(-201,1108,68),(67.75,23.6),37,corners=7)
-    with part('Tail gate trim panel','Tail gate','estimated',29,'clips','',(-1,0,0)):
-
-        def base(y):
-            x=backing(y)
-            return [(x+d,y,z)for z,d in ((fc+8,16),(fc+8.5,9),
-                (fc+10,4),(fc+13,1.2),(fc+17,0),(979,0),(986,.8),
-                (991,3.),(994,7.2),(995.45,11.),(996.,14.5))]
-        for y in (-380.,380.):
-            x=backing(y)
-            tip=rx(y,900)-45.55-x
-            lathe_x('retention',(x,y,900),[(.2,1.6),(6.8,1.6),(7.,2.6),
-                    (4.,4.),(4.,tip),(.1,tip)],DARK,G,14)
-        # A broad carpeted insert, flat where it meets the rear mat.
-        span=np.linspace(-640,640,73)
-        loft('tt',[base(y)for y in span],carpet,G,closed=False,caps=False)
-        for z in (fc+12,991.):
-            tube('welt',[(backing(y)+2.,y,z) for y in span],
-                 1.75,carpet,G,8,transport=True)
-        for s in (-1,1):
-            p=base(640*s)
-            loft('carpet edge',[p,[(x+4,y+2*s,z)for x,y,z in p]],
-                  carpet,G,closed=False,caps=False)
+        lc_gate_trim.lower(shape,pill)
+    with part('Tail gate trim panel','Tail gate','estimated',29,'clips','',(-1,0,0),'Tail gate scuff plate'):
+        lc_gate_trim.tail_mat(carpet,fc)
 
 # Gate cable lengths are inferred from the anchors on the opened door.
 # The illustrated unloaded bow is a smooth curve of that length. The
@@ -414,7 +398,12 @@ def quarter(v):
     # Preserve the feed opening below the striker pocket.
     x,y,z=v.T
     k=smooth(751.,786.,z)*(1-smooth(1030.,1088.,z))
-    x-=25.6*k*smooth(3728.,3780.,x)
+    # Return the visible face ahead of the pinch weld. Maintain room
+    # at the lower harness exit and keep the cabin socket land flat.
+    x-=31.5*k*smooth(3690.,3780.,x)
+    x-=17*smooth(3625.,3688.,x)*smooth(1110.,1206.,z)
+    x-=9*smooth(3530.,3614.,x)*smooth(1185.,1215.,z)
+    x-=12*smooth(3610.,3690.,x)*(1-smooth(777.,811.,z))
 
 def side_pockets(obj):
     # Apertures in the returns. The lamp and painted outer lens stay
@@ -422,6 +411,24 @@ def side_pockets(obj):
     for s in (-1,1):
         shell.passage(obj,(3775,732*s,981),(24,39.5),23,lateral=True,corners=5)
         shell.passage(obj,(3774,744*s,986),(13,31),11,lateral=True,corners=4)
+
+
+def lamp_return(fold):
+    """Relieve only the buried, outer leg of the lower door return.
+
+    The lens has a 22 mm wrap. Its upper and lower corners cross the
+    straight -8 mm return on both sides of the door. Draw those seats
+    back along the existing 30 mm folds, leaving the exterior pressing,
+    lens and inner lining where they are. Depths are estimated.
+    """
+    def recess(v):
+        outer,bend,_=v.reshape(3,-1,3)
+        y,z=outer[:,1],outer[:,2]
+        edge=smooth(707.,735.,np.abs(y))
+        foot=16.5*(1-smooth(9.,33.,np.abs(z-808.)))
+        head=15.5*(1-smooth(8.,30.,np.abs(z-1088.)))
+        outer+=(bend-outer)*(edge*(foot+head)/30.)[:,None]
+    shell.coordinates(fold,recess)
 
 def lower_cut(obj):
     side_pockets(obj)
@@ -461,14 +468,21 @@ def lower_seats():
         x=backing(y)
         d=rx(y,900)
         lip=d-26.+max(0.,min(14.,(325.-abs(y))*.125))
+        # A scallop in each end of the flange clears the lamp housing
+        # and the deeper molded mounting foot centered at |y|=616.
+        u=abs(y)
+        lip-=5.*smooth(567.,604.,u)+10.*smooth(592.,608.,u)*(1.-smooth(623.,640.,u))
         return [(x+15.5,y,987.),(x+16.5,y,995.2),(x+17,y,997.1),
               (x+21,y,998.45),(d-50,y,999.2),(lip-5.,y,999.34),
               (lip,y,999.2),(lip,y,997.27),
               (lip-5.,y,997.59),(d-50,y,997.2),(x+21,y,996.52),
               (x+18.5,y,995.),(x+17.5,y,987.)]
-    q=loft('upper flange',[row(y)for y in np.linspace(-640,640,81)],PAINT,G)
+    ends=np.arange(580.,641.,4.)
+    stations=np.r_[-ends[::-1],np.arange(-576.,577.,16.),ends]
+    q=loft('upper flange',[row(y)for y in stations],PAINT,G)
     for dx,r in ((0,10.62),(-15,3.51),(15,3.51)):
         shell.passage(q,(3878+dx,-77,998),(r,r),5.,vertical=True)
+    shell.split_seal()
     # A doubled flange inside the aperture supports the lower assembly.
     for s in (-1,1):
         y0,y1=sorted((s*679.5,s*684.42))

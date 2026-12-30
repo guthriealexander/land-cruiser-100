@@ -205,19 +205,32 @@ def belts(pill,cloth):
 
 def threshold(z,plastic):
     with part('Tail gate scuff plate','Cargo','estimated',30,out=(0,0,1)):
-        edge=[(3768,1),(3769,4),(3772,5),(3798,5),(3801,4),(3804,0),
-              (3806,-8),(3803,-8),(3800,1),(3799,2),(3773,2),(3770,1)]
-        loft('sill',[[(x,y,z+h) for x,h in edge] for y in np.linspace(-640,640,9)],plastic,G)
-        for x in (3774,3778,3782,3786,3790,3794,3798):
-            for i in range(6):
-                y0=(-627,-564,-278,10,298,584)[i]
-                y1=(-584,-298,-10,278,564,627)[i]
+        import lc_gate_trim
+        # The rear set plate has a fixed strip and a separate folding leaf.
+        plastic=lc_gate_trim.SILL
+        edge=[(3768,.65),(3769,3.7),(3772,5),(3791.7,5),(3792.3,3.5),
+              (3793.6,1.5),(3796,.1),(3798.7,-1.1),(3801,-6.8),
+              (3797,-6.8),(3796,-3.5),(3790.2,1.9),(3773,2),(3770,.65)]
+        # Shallow end returns clear the inner stamping throughout the
+        # swing. The end screws remain on top, beyond the leaf hinges.
+        rows=[]
+        for y in (-590,-584,-565,-540,-500,-470,-320,0,320,470,500,540,565,584,590):
+            relief=np.interp(abs(y),[470,500,540,565,590],[0,.35,.8,1,1])
+            rows.append([(x-.80*max(0,x-3790)*relief,y,
+                          z+h+.89*max(0,4.25-h)*relief) for x,h in edge])
+        loft('sill',rows,plastic,G)
+        for x in (3774,3778,3782,3786,3790):
+            for i in range(4):
+                y0=(-564,-278,10,298)[i]
+                y1=(-298,-10,278,564)[i]
                 box('rib',(x-1,y0,z+4.7),(x+1,y1,z+6.3),plastic,G,.72)
         for y in (-574,-288,0,288,574):
             lathe_v('well',(3786,y,z+4.9),[(5,0),(6.5,0),(7.3,1.1),(7.3,1.9),(6.7,2.3),(6,2.3),(5,0)],DARK,G,20)
             lathe_v('screw',(3786,y,z+4.9),[(.2,0),(5.4,0),(5.2,1),(4.7,1.5),(.2,1.5)],ALLOY,G,20)
             for a,b in ((.67,3.1),(3.1,.67)):
                 box('recess',(3786-a,y-b,z+6.2),(3786+a,y+b,z+6.53),DARK,G,.09)
+
+        lc_gate_trim.bridge(z)
 
 def hatch(pill,hp):
     with part('Hatch assist grip','Hatch','estimated',34,out=(-1,0,0)):

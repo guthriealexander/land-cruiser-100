@@ -54,6 +54,8 @@ def front_x(z):
 def liner(dash):
     # The opening in the lower pad is real. The tapered side liners
     # sit outside both the moving tray and the damper clip.
+    import lc_footwell
+    lc_footwell.passenger_finish(dash)
     for y,sg in ((-584,-1),(-231,1)):
         def surf(t,z):
             xx=float(np.interp(z,[872,899,954,999,1035],[1004,929,1005,1051,1070]))
@@ -99,19 +101,28 @@ def door(dash):
                   (-5-k,y1-k),(-9,y1-k),(-11,y1-6),(-11,y0+6))])
         loft('pad',buf,dash,G,sharp=42)
         cut(box('handle recess',(1052,-453,972),(1090,-365,1011),BLACK,G,4))
-        # Split lock barrel and paddle in one recessed escutcheon.
-        box('handle pocket',(1058,-453.6,971.8),(1066,-364.4,1011.2),KBL,G,3)
-        box('finger well',(1065,-450,975),(1069,-369,998),BLACK,G,3)
-        box('recess face',(1064,-450,996),(1075,-368,1008),dash,G,2)
-        box('key bezel',(1062,-450,976),(1077,-422,1008),dash,G,3)
-        box('lever',(1066,-420,985),(1078,-369,1008),dash,G,3.5)
-        for i in range(3):
-            box('grip',(1071,-414,984-i*.93),(1075,-375,985-i*.93),KBL,G,.45)
+        # The cover, paddle and key cylinder are distinct service parts.
+        box('handle pocket',(1058,-453.6,971.8),(1065.7,-364.4,1011.2),KBL,G,3)
+        box('finger well',(1064,-450,975),(1068,-369,997),BLACK,G,3)
+        box('seat',(1064,-450,997),(1068,-368,1008),KBL,G,2)
         p=P(1077,-436,994)
-        turn('barrel',p,X,[(-21,.1),(-21,8.5),(-2,8.5),(-1,10),(1,10),(2,8.6),
-             (2,7.8),(2.6,7.6),(2.6,.1)],SATIN,36)
-        turn('lock face',p,X,[(2.62,.1),(2.62,5.6),(3,5.6),(3,.1)],BOLT,24)
-        box('keyway',p+[2.92,-4.8,-.9],p+[3.25,4.8,.9],BLACK,G,.25)
+        with part('Glove compartment lock cover',A,'estimated',32,out=X,move=D):
+            bezel=box('key bezel',(1068.15,-450,977),(1077,-422,1008),dash,G,2.55)
+            cut(tube('cylinder seat',[p-11*X,p+4*X],10.4,BLACK,G,36),[bezel])
+            for y in (-448,-424):
+                box('catch',(1066.1,y-.7,979),(1070,y+.7,986),KBL,G,.57)
+        with part('Glove compartment lock handle',A,'estimated',32,out=X,move=D):
+            box('lever',(1068.15,-420.7,985),(1078,-369,1008),dash,G,3)
+            for i in range(3):
+                box('grip',(1070,-414,984.8-i*.92),(1075,-375,985.13-i*.92),KBL,G,.38)
+            turn('pivot',(1071,-420,1003),Y,[(-.8,.1),(-.8,1.9),(51.8,1.9),(51.8,.1)],KBL,12)
+        with part('Glove compartment lock cylinder',A,'estimated',32,out=X,
+                  move=D+'; Glove compartment lock cover'):
+            turn('barrel',p,X,[(-21,.1),(-21,8.5),(-2,8.5),(-1,10),(1,10),(2,8.6),
+                 (2,7.8),(2.6,7.6),(2.6,.1)],SATIN,36)
+            turn('lock face',p,X,[(2.62,.1),(2.62,5.6),(3,5.6),(3,.1)],BOLT,24)
+            box('keyway',p+[2.92,-.92,-4.85],p+[3.25,.92,4.85],BLACK,G,.25)
+        # Bore the inside lining once its walls have been created.
         # Black backing and bin. Leave the opening above the rim clear.
         rim=[(1032,886),(1037,888),(1058,944),(1055,959),(1046,958),
              (1033,955),(1003,950),(981,942),(973,933),(969,898),(979,887)]
@@ -145,6 +156,8 @@ def door(dash):
         turn('post',END,Y,[(-16,.1),(-16,5),(-2,5),(-1,3),(4,3),(4,5),(6,5),(6,.1)],BLACK,16)
         box('pad',(1024,-261,937),(1036,-255,951),BLACK,G,1.6)
         turn('clip',END,Y,[(-1,3),(-1,5),(2,6),(3,6),(3,3)],BRASS,12)
+
+        cut(tube('cylinder bore',[p-29*X,p-X],8.92,BLACK,G,36))
 
 def damper():
     # The cylinder stays on the panel. Only the exposed string changes

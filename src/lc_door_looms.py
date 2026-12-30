@@ -125,12 +125,14 @@ def breakout(tag,path,r):
     start=np.asarray(path[-1])
     center=np.asarray(c)+direction*9.1
     for side,col in zip(('L','R'),COLORS[tag]):
-        # Mirroring a door should not reverse a keyed connector.
-        right=u*sign*(1 if k!=1 else -1)*(1 if side=='L' else -1)
+        # COLORS is in Toyota's mating-face order. From the harness
+        # the order reverses. Account separately for the RH door mirror.
+        # T13/T14 pin 2 is left at the face, right at the wire entry.
+        face_right=-u*sign*(1 if k!=1 else -1)*(1 if side=='L' else -1)
         terms=iter(col.split())
         for j,n in enumerate(rows):
             for i in range(n):
-                off=right*3.05*(i-(n-1)/2)+v*3.6*((len(rows)-1)*.5-j)
+                off=face_right*3.05*(i-(n-1)/2)+v*3.6*((len(rows)-1)*.5-j)
                 entry=start+off*.46
                 a=entry+direction
                 b=center+off
@@ -189,6 +191,13 @@ def front_lock(start):
         finally:
             CUR.pop()
 
+AUDIO={
+    'Fspeaker':[(1038,811,979),(1002,811,938),(980,807,922),(967,806,905),(946,815,871)],
+    'Ftweeter':[(1038,811,979),(988,806.7,1019),(921,805,1039),(875,806,1084),
+             (840,799,1103),(816,796,1105)],
+    'Rspeaker':[(1960,814,949),(1942,800,919),(1937,801,888),(1936,817,859)],
+}
+
 def wire(nm):
     """Sleeve → lock trunk, service-cover breakout, device connectors."""
     import lc_checks as jc
@@ -211,9 +220,8 @@ def wire(nm):
         run([(1056,811,976),(1050,810,980),(1045,799,984)],3.65,'R')
         breakout('Fcourtesy',[(1064,812,981),(1170,812,962),(1240,813,929),(1328,815,911),
              (1370,815,897)],2.25)
-        breakout('Fspeaker',[(1038,811,979),(1002,811,938),(980,807,922),(967,806,905),(946,815,871)],2.55)
-        breakout('Ftweeter',[(1038,811,979),(988,806.7,1019),(921,805,1039),(875,806,1084),
-             (840,799,1103),(816,796,1105)],2.55)
+        breakout('Fspeaker',AUDIO['Fspeaker'],2.55)
+        breakout('Ftweeter',AUDIO['Ftweeter'],2.55)
         run([start,(803,842,990),(825,838,1064),(824,835,1103)],3.65)
     else:
         breakout('Rlock',[start,(1912,843,969),(1972,836,1030),
@@ -225,7 +233,7 @@ def wire(nm):
         run([(2268,814,938),(2202,814,938),(2132,813,945),(2042,813,947),
              (1960,814,949),(1920,813,972),(1904,808,984),(1904,797,984)],4.)
         breakout('Rcourtesy',[(2202,814,938),(2210,814,916),(2190,816,897)],2.25)
-        breakout('Rspeaker',[(1960,814,949),(1942,800,919),(1937,801,888),(1936,817,859)],2.55)
+        breakout('Rspeaker',AUDIO['Rspeaker'],2.55)
     for tag in PINS:
         if tag.startswith(key):socket(tag,True)
     x,z=(2268,938) if rear else (1064,981)

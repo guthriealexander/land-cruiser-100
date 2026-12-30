@@ -176,12 +176,12 @@ def rearwash():
             c=np.array(a)+(np.array(b)-a)*f
             tube('grommet',[c,c+[7,0,0]],6.7,BLACK,G,12)
     p=gate.hp(-281,1748,0)
-    with part('Rear washer hose, hatch',J,'estimated',52,out=(-1,0,0),move='Center back door garnish L'):
+    with part('Rear washer hose, hatch',J,'estimated',52,out=(-1,0,0),move='Center back door garnish'):
         pipe('feed',[b,(3525,197,1773),(3547,178,1767),(3558,158,1756),
             gate.hp(120,1753,41),gate.hp(-42,1754,38),gate.hp(-201,1757,30),
             gate.hp(-281,1748,25),gate.hp(-281,1748,12)],3.25,HOSE,G,9,False,10)
         lathe_x('fitting',p,[(.1,-18),(5,-18),(5,-10),(.1,-10)],INK,G,12)
-    with part('Rear washer nozzle',J,'estimated',47,out=(1,0,0),move='Center back door garnish R'):
+    with part('Rear washer nozzle',J,'estimated',47,out=(1,0,0),move='Center back door garnish'):
         lathe_x('jet',p,[(.1,-14),(4,-14),(4,-3),(10,-1),(10,4),(6,8),(.1,8)],BLACK,G,16)
         q=np.array(p)+[5,0,-4]
         tube('spray head',[q,q+[2,0,-4]],3.4,DARK,G,12)

@@ -69,7 +69,83 @@ def rear():
             box('slot',(2663,y-1.4,h-12.4),(2697,y+1.4,h-10),DARKP,G,.7)
     import lc_seat_heater_unit
     lc_seat_heater_unit.build(core,fan)
-    with part('Rear heater duct', A, 'estimated', 80, 'bolts', '', (0, 0, 1), 'Front floor carpet; Rear console box'): R = [[(x+u*h[0]*a, y+u*h[1]*a, z+b*22) for a, b in ((-1,-.7),(-.8,-1),(.8,-1),(1,-.7),(1,.7),(.8,1),(-.8,1),(-1,.7)) for u in (1,)] for x, y, z, u, h in ((1718,355,658,46,(0,1)),(1790,350,650,42,(.3,.95)),(1868,280,646,40,(.75,.66)),(1888,150,644,40,(1,.05)),(1890,-60,644,40,(1,0)))]; loft('d', R, CASE_, G)
+    rear_heat_duct()
+
+
+def rear_heat_duct():
+    """RM0010U 18PY and removal step 14, twin rear-facing outlets.
+
+    The bend starts at the foam flange in lc_seat_heater_unit. It goes
+    behind the inboard seat runner and climbs the carpeted tunnel. The
+    two openings match the heel of the console in lc_console_audio.
+    Duct sections, tabs, wrap and bends are illustrative.
+    """
+    from lc_lib import fillet
+    from lc_cabin import zfloor
+    from lc_mat import CARPET
+    with part('Rear heater duct', A, 'estimated', 80, '1 bolt and 1 screw',
+              '', (0, 0, 1), 'Front floor carpet; Rear console box'):
+        # x,y,z, section half width in x and y, half height.
+        stations=[
+            (1718.15,355,660,0,55,29.6),(1728,355,660,0,55,29.6),
+            (1759,355,655,3,51,26),(1796,349,647,12,43,23),
+            (1833,333,639,24,34,22),(1865,307,632,29,22,22),
+            (1889,277,630,31,12,22),(1899,243,629,31,3,21),
+            (1900,217,630,30,0,20),(1899,198,636,29,-1,19),
+            (1898,180,650,28,-2,17),(1896,161,664,28,-3,14),
+            (1892,146,673,27,-4,12),(1881,132,677,23,-6,11),
+            (1868,113,677,23,-3,11),(1866,95,677,26,-3,11),
+            (1866,79,677,26,0,11),(1866,-85,677,26,0,11)]
+        def section(i,wall):
+            x,y,z,dx,dy,h=stations[i]
+            w=math.hypot(dx,dy)
+            a,b=w-wall,h-wall
+            return [(x+u*dx/w,y+u*dy/w,z+v) for u,v in
+                    fillet([(-a,-b),(a,-b),(a,b),(-a,b)],min(b*.51,6),3)]
+        outside=[section(i,0) for i in range(len(stations))]
+        inner=[section(i,2.35) for i in reversed(range(len(stations)))]
+        trunk=loft('console supply duct',outside+inner+[outside[0]],CASE_,G,caps=False,sharp=49)
+        loft('end cap',[[(x,y-d,z) for x,y,z in outside[-1]] for d in (-.2,2.3)],CASE_,G)
+        for y in (-40,40):
+            cut(box('branch opening',(1887,y-27,668.6),(1897,y+27,685.4),
+                    CASE_,G,1.6),[trunk])
+            def mouth(x,r,h):
+                return [(x,u+y,v+677) for u,v in
+                        fillet([(-r,-h),(r,-h),(r,h),(-r,h)],2.6,3)]
+            loft('outlet collar',[mouth(*q) for q in (
+                (1891.8,29,10.9),(1894,29,10.9),(1903,30,10.7),
+                (1906.6,30,10.7),(1906.6,27,8.4),(1891.8,27,8.4),
+                (1891.8,29,10.9))],CASE_,G,caps=False)
+        # Two different retainers at the flanges of the duct.
+        for x,y,z in ((1748,355,684),(1869,-67,688)):
+            if y>0:
+                bolt((x,y,z),6,'z',1,G,STEEL,'heater bolt')
+            else:
+                lathe_v('heater screw',(x,y,z),[(.1,0),(5,0),(5,1.2),
+                        (3.8,2.7),(.1,2.7)],STEEL,G,16)
+                for d in ((1,0,0),(0,1,0)):
+                    a=np.array([x,y,z+2.63])
+                    tube('recess',[a-np.array(d)*2,a+np.array(d)*2],.4,BLACK,G,6)
+        # Carpet finish over the rising section. Leave the clamped inlet
+        # and both outlet necks visible in the under-seat inspection.
+        wrap=[]
+        for i in range(2,14):
+            x,y,z,dx,dy,h=stations[i]
+            dx*=1.16
+            dy*=1.16
+            def wrap_side(u,b):
+                a=x+u*dx
+                v=y+u*dy
+                base=zfloor(a,v)
+                return (a,v,max(base+2,z+b))
+            top=[wrap_side(u,b) for u,b in
+                 ((-1.02,-h+2),(-1,1),(-.965,h-1),(-.87,h+3.1),
+                  (-.64,h+4.5),(0,h+4.5),(.64,h+4.5),(.87,h+3.1),
+                  (.965,h-1),(1,1),(1.02,-h+2))]
+            wrap.append(top+[(a,v,w-1.8) for a,v,w in reversed(top)])
+        loft('console duct wrap',wrap,CARPET,G,sharp=48)
+
+
 import lc_refrigerant as ac_pipes
 
 

@@ -52,8 +52,58 @@ def url(key):
     return d['articleBase'] + key + '.html' if d['articleBase'] else ''
 
 
+# Paths in the CSVs are relative to knowledge/. The offline article
+# archive lives beside the private project and remains separate from PDFs.
+article_files = {}
+article_titles = {}
+# The public copy has neither the library lists nor the books.
+def listed(name):
+    if not (K/name).exists():
+        return []
+    with (K/name).open(encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(f))
+
+
+library = (K/'manual_pages.csv').exists()
+if article_list := listed("drivetrain_files.csv"):
+    for entry in article_list:
+        if not entry['Article']:
+            continue
+        key = entry['Article']
+        if not re.fullmatch('RM[A-Z0-9]{13}',key) or entry['Path']!=key+'.html':
+            raise ValueError('Check local drivetrain file '+entry['Path'])
+        article_files[key] = '../../RM0010U-2006-Drivetrain/'+entry['Path']
+        article_titles[key] = entry['Title']
+local_pages = {
+    'AT05-fill':'2004 comparison only · RM1071U Automatic Transmission PDF p. 10',
+    'DENSO-oil':'A/C compressor installation PDF pp. 3–5',
+    'EG052-06':'Toyota EG052-06 PDF pp. 1–3',
+    'T-SB-0230-12-R1':'T-SB-0230-12 Rev1 PDF pp. 1–8',
+    'EPA-brakes':'EPA brake and clutch dust PDF pp. 1–2',
+    'OM60B63U':'2006 owner’s manual PDF · add 10 to the printed page',
+}
+manual_ids = {}
+if not library:                     # the page data holds the same page numbers without the headings
+    index = json.loads((ROOT/'src/page/manual_pages.json').read_text(encoding='utf-8'))
+    for key, (volume, a, b) in index['pages'].items():
+        local_pages[key] = index['volumes'][volume]+' PDF '+(f'p. {a}' if a == b else f'pp. {a}–{b}')
+if library:
+    for entry in listed('manual_pages.csv'):
+        a, b = int(entry['First PDF page']), int(entry['Last PDF page'])
+        key = entry['Document']
+        local_pages[key] = entry['Volume']+' PDF '+(f'p. {a}' if a == b else f'pp. {a}–{b}')
+        for i in range(a,b+1):
+            manual_ids[entry['PDF file'],i] = key, entry['Heading']
+
+
+with (ROOT/'src/page/ewd_refs.json').open(encoding='utf8') as stream:
+    for key,(a,b) in json.load(stream).items():
+        local_pages[key] = 'EM0011U PDF '+(f'p. {a}' if a==b else f'pp. {a}–{b}')
+
+
 def link(key):
-    return '['+key+'](<'+url(key)+'>)' if url(key) else key
+    label = '['+key+'](<'+url(key)+'>)' if url(key) else key
+    return label+(' ('+local_pages[key]+')' if key in local_pages else '')
 
 
 def links(ids):
@@ -88,7 +138,18 @@ for path in sorted((K / 'manual_text').glob('*.txt')):
         page, _, body = section.partition('\n')
         title = re.search(r'Title: (.*?)(?:; 2006 MY|\n)', body)
         label = title[1] if title else next((s for s in body.splitlines() if len(s)>6), '')
-        pages.append(('manual', f'{book} ({year})', label[:140], body, f'manual_text/{path.name}, {page}'))
+        # Carry the article ID and heading over to continuation pages,
+        # including illustration-only leaves that otherwise have no title.
+        m = re.match(r'PDF page (\d+)',page)
+        hit = manual_ids.get((head.split(' | FILE ')[-1], int(m[1]))) if m else None
+        if hit:
+            label = hit[0]+' · '+hit[1]
+        path_hint = f'manual_text/{path.name}, {page}'
+        if book=='RM0010U Drivetrain':
+            key = Path(page).stem
+            label = key+' · '+article_titles[key]
+            path_hint = article_files[key]
+        pages.append(('manual', f'{book} ({year})', label[:140], body, path_hint))
 
 grades = {'A':'2006 U.S. Toyota reference', 'B':'Earlier U.S. or related-model evidence',
           'C':'Other market', 'D':'General guidance only'}
@@ -128,7 +189,7 @@ for k, s in d['systems'].items():
                     count += 1
                 steps.append([k, name, grade, side, i, st['t'], key, ref, url(key) if key else '',
                               ' | '.join(st['show']), ' | '.join(st['off']), ' | '.join(st['hide']),
-                              ' | '.join(st['restore']), j['warn'] if i==1 else ''])
+                              ' | '.join(st['restore']), j['warn'] if i==1 else '', st.get('pdf',''),article_files.get(key,'')])
         procedures.append([k, s['name'], name, grade, title, note, data.get('section',''), data.get('checks',''),
                            len(j['steps']), count, sides[label], ' | '.join(data['docs']),
                            ' | '.join(data.get('safety', [])), ' | '.join(helpers)])
@@ -144,6 +205,8 @@ for r in d['parts']:
     if pid in seen_names:
         raise ValueError('Duplicate part ID '+pid)
     seen_names.add(pid)
+    for code in d.get('catalogByPart',{}).get(pid,[]):
+        source_uses[code].add('Catalog / '+pid)
     tq, pg = r['Torque N.m'], r['Torque source page']
     item = held = None
     for key in dict.fromkeys([pid, part]):
@@ -175,7 +238,8 @@ for r in d['parts']:
         method = ' + '.join(dict.fromkeys(b for a,b,c,vals in where))
         caution = item.get('note','')
         for doc, kind, loc, vals in where:
-            locations.append([pid, tq, r['Fasteners'], doc, kind, loc, ' | '.join(vals), url(doc), caution])
+            locations.append([pid, tq, r['Fasteners'], doc, kind, loc, ' | '.join(vals), url(doc), caution,
+                              local_pages.get(doc,''), article_files.get(doc,'')])
         if caution:
             held_parts[key] = caution
     elif tq:
@@ -197,14 +261,18 @@ save('parts.csv', ['part','side','toyota_number','number_note','group','fastener
                    'torque_book','book_year','trust','value_found_on_page','shape_source','tolerance_mm',
                    'used_in_repairs','what_it_does','review_method','reviewed_locations','caution'], rows)
 save('torque_sources.csv', ['part_id','setting_nm','attachment','document','review_method','section',
-                            'values_nm','link','caution'], locations)
+                            'values_nm','link','caution','section_pdf','local_article'], locations)
 save('procedures.csv', ['system_id','system','repair','grade','source','scope','instructions','review',
                         'steps','steps_with_link','variants','documents','precautions','related_repairs'], procedures)
 save('repair_steps.csv', ['system_id','repair','grade','variant','step','action','document','section','link',
-                          'show','move','hide','restore','warning'], steps)
-save('sources.csv', ['document','title','source','link','references','used_in'], [
+                          'show','move','hide','restore','warning','section_pdf','local_article'], steps)
+save('sources.csv', ['document','title','source','link','references','used_in','section_pdf','local_article'], [
     [key, record[0], record[2] if len(record)>2 else 'Toyota RM0010U (archive)',
-     url(key), len(source_uses[key]), ' | '.join(sorted(source_uses[key]))] for key,record in sorted(d['sources'].items())])
+     url(key), len(source_uses[key]), ' | '.join(sorted(source_uses[key])), local_pages.get(key,''), article_files.get(key,'')] for key,record in sorted(d['sources'].items())])
+
+for key in d['sources']:
+    if library and re.fullmatch(r'RM[A-Z0-9]{13}',key) and key not in article_files and key not in local_pages:
+        issues.append('Missing local source for '+key)
 
 # ---- wires, tests and codes
 U = d['units']; WR, TS, CO = [], [], []
@@ -224,13 +292,14 @@ def wire_line(w):
     return line
 for s, cs in d['wiring'].items():
     for c, C in cs.items():
+        drawing_ref = ' | '.join(f"{q['id']} PDF {q['pages']}" for q in C['drawings'])
         for w in C['wires']:
             color, changes, note = wire_fields(w)
             WR.append([d['systems'][s]['name'], C['name'], U[w['a']]['name'], w['p'], w['s'],
                        color, ' > '.join(w['k']), U[w['b']]['name'], w['e'], 'EM0011U (2006 US)',
-                       changes, note])
+                       changes, note, drawing_ref])
         for t in C['tests']: TS.append([d['systems'][s]['name'], C['name'], *[txt(q) for q in t]])
-save('wires.csv', ['system', 'circuit', 'from_unit', 'from_pin', 'signal', 'color', 'through_plugs', 'to_unit', 'to_pin', 'source', 'changes_after', 'lead_note'], WR); save('circuit_tests.csv', ['system', 'circuit', 'measure_at', 'condition', 'correct_value'], TS)
+save('wires.csv', ['system', 'circuit', 'from_unit', 'from_pin', 'signal', 'color', 'through_plugs', 'to_unit', 'to_pin', 'source', 'changes_after', 'lead_note', 'related_drawings'], WR); save('circuit_tests.csv', ['system', 'circuit', 'measure_at', 'condition', 'correct_value'], TS)
 for s, S in d['systems'].items():
     for c, t in S['codes'].items(): w = d['wiring'].get(s, {}).get(d['codeCircuit'].get(c, '')); CO.append([c, S['name'], t, S['codePart'].get(c, ''), w['name'] if w else ''])
 save('codes.csv', ['code', 'system', 'meaning', 'first_part_to_look_at', 'circuit'], sorted(CO))
@@ -331,6 +400,8 @@ for c in CO:
 for key, record in d['sources'].items():
     uses = sorted(source_uses[key])
     desc = (record[2] if len(record)>2 else 'Toyota RM0010U (2006)')+'\n'+url(key)
+    if key in local_pages or key in article_files:
+        desc += '\nLocal reference · '+(local_pages.get(key) or article_files[key])
     docs.append(('source',record[2] if len(record)>2 else 'RM0010U (2006)',key+' · '+record[0],
                  desc+'\n'+'\n'.join(uses),'sources.csv'))
 docs.extend(pages)

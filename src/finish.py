@@ -17,7 +17,12 @@ if what == 'blend':
     with open(OUT+'/model/measured_points.csv', 'w', newline='', encoding='utf-8-sig') as f:
         w = csv.writer(f); w.writerow(['Point','x back from front axle mm','y left mm','z up from ground mm','Hole or thread','Source','Tolerance +- mm'])
         for o in pts: w.writerow([o['pt'], round(o.location.y*1000), round(o.location.x*1000), round(o.location.z*1000), o['hole'], o['src'], o['tol']])
-    print('parts', len(parts), dict(collections.Counter(o['src'] for o in parts)), 'with torque', sum(1 for o in parts if o['tq']), 'triangles', sum(len(p.vertices)-2 for o in parts for p in o.data.polygons)); print('blend MB', round(os.path.getsize(NAME+'.blend')/1e6, 1))
+    sources = dict(collections.Counter(o['src'] for o in parts))
+    triangles = sum(len(p.vertices)-2 for o in parts for p in o.data.polygons)
+    with open(OUT+'/out/counts.json','w',encoding='utf-8') as f:
+        json.dump(dict(parts=len(parts), triangles=triangles, **sources), f)
+    print('parts', len(parts), sources, 'with torque', sum(1 for o in parts if o['tq']), 'triangles', triangles)
+    print('blend MB', round(os.path.getsize(NAME+'.blend')/1e6, 1))
 if what == 'glb':
     bpy.ops.export_scene.gltf(filepath=NAME+'.glb', export_format='GLB', export_yup=True, export_apply=False, export_texcoords=False, export_extras=True, export_cameras=False, export_lights=False, export_animations=False); print('glb MB', round(os.path.getsize(NAME+'.glb')/1e6, 1))
 if what == 'view':

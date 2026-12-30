@@ -43,24 +43,24 @@ Requires a Toyota-compatible tester with body ECU access. The two rear doors sha
 
 DTC check §1 and Data List §1
 
-1. With the ignition OFF, connect a Toyota-compatible tester at DLC3. Toyota specifies the intelligent tester with CAN VIM. Turn the ignition ON and record body codes before clearing anything. · RM0000018AR000X Step 1 · read codes
-2. Open the door courtesy Data List. Watch D DOR CTY SW for the driver and P DOR CTY SW for the passenger. With the other doors shut, open and close each front door. Its input should read ON when open and OFF when shut. · RM0000018AV000X Step 1 · front courtesy switches
-3. Close both rear doors. Rr DOR CTY SW should be OFF. Open only the left rear door and check for ON. Shut it, confirm OFF and repeat on the right. Use the scan reading because Toyota’s rear switch bench table conflicts with the wiring diagram. · RM0000018AV000X Step 1 · shared rear input
-4. Monitor LUGG COURTSY SW. Expect ON with the back door open and OFF with it securely latched. Record the results, switch the ignition OFF and disconnect the tester. For an incorrect state, trace that input in Wiring before replacing a latch. · RM0000018AV000X Step 1 · luggage compartment
+1. With the ignition OFF, connect a Toyota-compatible tester at DLC3. Toyota specifies the intelligent tester with CAN VIM. Turn the ignition ON and record body codes before clearing anything. · RM0000018AR000X (Vehicle Interior PDF p. 236) Step 1 · read codes
+2. Open the door courtesy Data List. Watch D DOR CTY SW for the driver and P DOR CTY SW for the passenger. With the other doors shut, open and close each front door. Its input should read ON when open and OFF when shut. · RM0000018AV000X (Vehicle Interior PDF pp. 232–233) Step 1 · front courtesy switches
+3. Close both rear doors. Rr DOR CTY SW should be OFF. Open only the left rear door and check for ON. Shut it, confirm OFF and repeat on the right. Use the scan reading because Toyota’s rear switch bench table conflicts with the wiring diagram. · RM0000018AV000X (Vehicle Interior PDF pp. 232–233) Step 1 · shared rear input
+4. Monitor LUGG COURTSY SW. Expect ON with the back door open and OFF with it securely latched. Record the results, switch the ignition OFF and disconnect the tester. For an incorrect state, trace that input in Wiring before replacing a latch. · RM0000018AV000X (Vehicle Interior PDF pp. 232–233) Step 1 · luggage compartment
 
 #### Scope and references
 
 Compared the four Data List labels and states with the door-lock and lighting diagrams. The rear switch continuity table conflicts with the one-terminal layout. Use scan data.
 
-- RM0000018AR000X · Power Door Lock Control System • DTC Check / Clear
-- RM0000018AV000X · Power Door Lock Control System • Data List / Active Test
-- RM000001AFU000X · Rear Door Courtesy Switch • ON-Vehicle Inspection
-- RM0000018AH000X · Power Door Lock Control System • B1222
-- RM0000017AL001X · Wireless Door Lock Control System • B1242
-- RM000001DOH000X · Door Control Receiver • ON-Vehicle Inspection
-- EW-DLC · EM0011U • Power door lock control
-- EW-WDLC · EM0011U • Wireless door lock control
-- EW-IL · EM0011U • Interior light, sheets 3, 4 and 6
+- RM0000018AR000X (Vehicle Interior PDF p. 236) · Power Door Lock Control System • DTC Check / Clear
+- RM0000018AV000X (Vehicle Interior PDF pp. 232–233) · Power Door Lock Control System • Data List / Active Test
+- RM000001AFU000X (Vehicle Interior PDF p. 361) · Rear Door Courtesy Switch • ON-Vehicle Inspection
+- RM0000018AH000X (Vehicle Interior PDF p. 230) · Power Door Lock Control System • B1222
+- RM0000017AL001X (Vehicle Interior PDF pp. 265–266) · Wireless Door Lock Control System • B1242
+- RM000001DOH000X (Vehicle Interior PDF pp. 203–204) · Door Control Receiver • ON-Vehicle Inspection
+- EW-DLC (EM0011U PDF pp. 217–230) · EM0011U • Power door lock control
+- EW-WDLC (EM0011U PDF pp. 523–536) · EM0011U • Wireless door lock control
+- EW-IL (EM0011U PDF pp. 311–320) · EM0011U • Interior light, sheets 3, 4 and 6
 - [MUD-rx06](<https://forum.ih8mud.com/threads/wireless-door-lock-ecu-location-resolved.1131817/>) · IH8MUD • Left rear pillar receiver installed, D27 housing and stamped foot
 
 ## Symptoms
@@ -118,6 +118,89 @@ Measure at | condition | correct value
 - D18 and D19 cylinder switches | DLC sheets 2 and 6, switches isolated | Terminal 3 is common. Terminal 2 is LOCK and 1 is UNLOCK. B3 has a different pinout.
 - P12 supply | Meter on connected switch to P12-2, RM0000018AG000X §1 | P12-9 and P12-10 each 10–14 V. P12-20 also 10–14 V with ignition ON.
 - Conflicting labels | Check the individual KL, KUL and UL2 rows | DLC shows KEYE on P12-3, SGND on P12-13 and D19-1 for unlock. Keep those distinctions when reading the terminal table.
+
+### Cargo woofer · amplifier S6 to W4
+
+EM0011U AS-NS sheet 4 and BodyL-P2. Two separate pairs feed one boxed woofer behind the left third-row grille. Each crosses the passenger kick connector IV4 and the driver kick connector ID4. The four leads are blue with distinct stripes. Both minus leads go back to the amplifier. Neither is a chassis ground.
+
+From | signal | color | through | to
+
+- Stereo amp S6-6 | WFL+ | L-W | IV4-33 > ID4-41 | Woofer W4-2
+- Stereo amp S6-15 | WFL− | L-Y | IV4-34 > ID4-42 | Woofer W4-4
+- Stereo amp S6-5 | WFR+ | L-B | IV4-35 > ID4-39 | Woofer W4-1
+- Stereo amp S6-14 | WFR− | L-R | IV4-36 > ID4-40 | Woofer W4-3
+
+Measure at | condition | correct value
+
+- No bass, door speakers working | White four-way W4 | Compare the two pairs at the enclosure. Black and red stripes go to pins 1 and 3. White and yellow stripes go to pins 2 and 4.
+- Before removing the left panel | Find the jack cover and the separate outlet lead | P9 powers the 12 V socket. W4 connects to the woofer box behind the panel. Check both harnesses for pinching when refitting the trim.
+
+### Door speakers and tweeters · with navigation
+
+EM0011U AS-NS sheets 3–4. Follow the front left pair through the navigation ECU. It can interrupt this channel for voice guidance. Front tweeters share the door speakers’ pairs with reversed cavity numbers. Circuit colors follow the wire from the amplifier toward the speaker.
+
+From | signal | color | through | to
+
+- Stereo amp S6-2 | FL+ | P | direct | Navigation ECU N2-1
+- Stereo amp S6-9 | FL− | V | direct | Navigation ECU N2-10
+- Navigation ECU N2-2 | AUO+ | P | IV3-3 > IC2-2 | LF door speaker F8-1
+- Navigation ECU N2-11 | AUO− | V | IV3-4 > IC2-1 | LF door speaker F8-2
+- Navigation ECU N2-2 | AUO+ | P | IV3-3 > IC2-2 | LH tweeter T13-2
+- Navigation ECU N2-11 | AUO− | V | IV3-4 > IC2-1 | LH tweeter T13-1
+- Stereo amp S6-1 | FR+ | LG | IV3-1 > IY2-2 | RF door speaker F9-1
+- Stereo amp S6-8 | FR− | L | IV3-2 > IY2-1 | RF door speaker F9-2
+- Stereo amp S6-1 | FR+ | LG | IV3-1 > IY2-2 | RH tweeter T14-2
+- Stereo amp S6-8 | FR− | L | IV3-2 > IY2-1 | RH tweeter T14-1
+- Stereo amp S6-4 | RL+ | B | IV4-31 > ID4-37 > BA3-3 | LR door speaker R19-1
+- Stereo amp S6-11 | RL− | Y | IV4-32 > ID4-38 > BA3-2 | LR door speaker R19-2
+- Stereo amp S6-3 | RR+ | R → B | BC3-3 | RR door speaker R20-1 | Changes after BC3-3 → B
+- Stereo amp S6-10 | RR− | W → Y | BC3-2 | RR door speaker R20-2 | Changes after BC3-2 → Y
+
+Measure at | condition | correct value
+
+- Driver side only | Factory navigation | Check service mode for diagnostic codes first, then compare voice guidance with audio. Follow the left speaker diagnosis below before testing the harness.
+- Left speaker and tweeter | Power off. Disconnect F8 and T13. Test the harness only. | F8-1 to T13-2 and F8-2 to T13-1 each below 1 Ω. Each F8 lead to body ground 10 kΩ or higher.
+- Navigation input | Power off. Disconnect N2 and S6. Test the harness only. | N2-1 to S6-2 and N2-10 to S6-9 each below 1 Ω. Each of these N2 leads to body ground 10 kΩ or higher.
+- Passenger rear door | Locate BC3 at the center pillar | Red changes to black at pin 3 and white changes to yellow at pin 2. The colors at the speaker match those at the left door, but the floor wire colors differ.
+- One front tweeter silent | Compare the main speaker on that door | Check the shared pair before the door split. The positive feed uses pin 1 on the main speaker and pin 2 on the tweeter. Do not ground speaker outputs.
+
+### 12 V outlets and lighter
+
+EM0011U POS 1–3 and CIL 1–2. The three outlets share fuse 29. The lighter uses fuse 30. Toyota limits all power outlets together to 120 W at 12 V (OM60B63U p.207). The connector colors below refer to housings. The lines show the wire colors. Compare cavity numbers on the mating face and keep tools clear of the socket center.
+
+From | signal | color | through | to
+
+- Fuses, left side panel PWR-OUTLET-15A | ACC | G-R | 2D-5 | Front outlet P4-2
+- Front outlet P4-1 | E | W-B | J11-A > 2D-2 | Ground IF IF
+- Fuses, left side panel PWR-OUTLET-15A | ACC | G-R | 2D-14 > Ia2-1 > IP3-18 | Console outlet P5-2
+- Console outlet P5-1 | E | W-B | IP3-2 > Ib1-1 > 3D-23 | Ground II II
+- Fuses, left side panel PWR-OUTLET-15A | ACC | G-R | 2K-6 | Cargo outlet P9-2
+- Cargo outlet P9-1 | E | W-B | direct | Ground BM BM
+- Fuses, left side panel CIG-15A | ACC | GR | 2D-1 | Lighter C10-2
+- Lighter C10-1 | E | W-B | J11-A > 2D-2 | Ground IF IF
+
+Measure at | condition | correct value
+
+- All three outlets | PWR OUTLET · 15 A | Compare all three with a known good low-power accessory in ACC or ON. If only one is out, follow its branch and ground. Switch off before inspecting the fuse.
+- Dashboard pair | C10 gray and P4 white | Both have diagonal cavities. The lighter has a gray feed. The front outlet has a green wire with a red stripe. Both share the white and black return at J11.
+- Rear console | P5 by the console box | Trace the feed through Ia2 and IP3. The return crosses IP3 and Ib1 to the passenger side block and ground II. The socket lives inside the console bin on navigation models.
+- Cargo area | P9 in the left rear quarter | Follow floor wire No.1 from 2K and the local return to BM. This ground differs from the front and console returns.
+
+### Lighter and ashtray lighting
+
+EM0011U ILL sheet 3. This view follows the two lamps back to junction block No.4. The green lighting feed and white wire with green stripe occupy opposite cavity numbers on A29 and C11. The return belongs to the illumination circuit. Do not jumper it to ground.
+
+From | signal | color | through | to
+
+- Junction block No.4 4A-13 | ILL+ | G | direct | Lighter ring C11-2
+- Lighter ring C11-1 | ILL- | W-G | direct | Junction block No.4 4A-11
+- Junction block No.4 4D-3 | ILL+ | G | direct | Ashtray lamp A29-1
+- Ashtray lamp A29-2 | ILL- | W-G | direct | Junction block No.4 4D-7
+
+Measure at | condition | correct value
+
+- Both lamps dark | Check the other panel lights | Compare brightness with the other controls as the rheostat moves. A working 12 V socket does not confirm the lighting feed.
+- One lamp dark | A29 white or C11 gray | Use the connector face and the stripe to identify the individual lamp branch. Compare the corresponding supply and return at block No.4 in ILL 3.
 
 ### Door lock motors and latch feedback
 

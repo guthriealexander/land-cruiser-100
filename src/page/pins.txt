@@ -2,8 +2,38 @@
 // Positions come from the connector figures of EM0011U. Repeated letters are junction groups.
 // Cavity numbers alone never establish whether a terminal is populated.
 const PIN = @@PINS@@;
+const HOUSINGS = @@HOUSINGS@@;
+function housingNumbers(ref) {
+  // A paired filename lists the two housings, without establishing which
+  // is the left face. Keep junction drawing suffixes out of this join.
+  return ref.split('_').map(n=>n.replace(/^(\d{5})(\d{5})$/, '$1-$2'));
+}
+function housingInfo(ref){
+  const panel=$('pinHousing');
+  panel.replaceChildren();
+  for(const pn of housingNumbers(ref)){
+    const h=HOUSINGS[pn];
+    if(!h)continue;
+    const [sex,count,type,section,alternate]=h;
+    const row=document.createElement('div'), label=document.createElement('strong');
+    label.textContent=pn;
+    row.append(label,'  ·  '+count+'-way '+sex+'  ·  '+type+' group  ·  D–'+section+' (',localPdf('PDF '+(section+90),'RM06H0E',section+90),')'+(alternate?'  ·  alternate':''));
+    panel.append(row);
+  }
+  panel.hidden=!panel.childElementCount;
+  if(!panel.hidden){
+    const source=document.createElement('div');source.className='soft';
+    source.textContent='Toyota Wire Harness Repair Manual, housing shapes. Check the installed plug and seals. The EWD below gives the vehicle pin layout.';
+    panel.append(source);
+  }
+}
 const plugCodes = Object.keys(PIN).sort((a,b) => a.localeCompare(b,'en',{numeric:true}));
 const plugUnits = {
+  'Cigarette lighter socket':['C10'], 'Lighter knob and element':['C10'],
+  'Cigarette lighter illumination':['C11'], 'Ashtray illumination':['A29'],
+  'Front power outlet':['P4'], 'Rear power outlet':['P9'],
+  'Front power outlet cover':['P4'], 'Rear power outlet cover':['P9'],
+  'Center lower cluster finish panel':['C10','C11','A29','P4'],
   'Solar sensor':['A18'],'Automatic light control sensor':['A31'],'Instrument panel No.3 wire':['A31','IM2'],
   'DVD automatic changer':['D26'],'Rear seat audio controls':['R39'],
   'Rear console box wire':['IP3','R39','P5'],'Rear console power outlet':['P5'],
@@ -71,7 +101,6 @@ const plugUnits = {
   'Back door lower wire, body section':['BQ2'],
   'Back door lower wire':['BQ2','R11','R12','B3'],
   'High mounted stop light':['H11'], 'Television camera (rear)':['T20'],
-  'License plate light L':['L1'], 'License plate light R':['L2'],
   'Rear wiper motor and link':['R30'], 'Rear wiper relay':['R31'],
   'Rear window defogger':['R28','R29'], 'Rear window defogger terminal L':['R28'], 'Rear window defogger terminal R':['R29'],
   'Back door lock control':['B4'], 'Back door lock':['B2'], 'Tail gate key cylinder':['B3'],
@@ -98,7 +127,7 @@ const plugUnits = {
   'Front seat wire R':['BO2','BO3','Ba1','B6','S8','P24','L4','P30','P31','P32','P33','S10','S16'],
   'Seat No.2 wire L':['BN1','P26'], 'Seat No.2 wire R':['Ba1','P34'],
   'Front seat inner belt L':['B5'], 'Front seat inner belt R':['B6'],
-  'Passenger seat belt reminder sensor':['S8'], 'Dash wire':['IE2','IC2','IY2','II3','II4','II5','I18','U1','T4','IP3','D26','Ig1','ID3','ID4','ID5','IV3','IV4','C26','A27','J1','J3','J4','J8','J11','J28','Ia3','Ia4','Ic2','Id1','Id3','R6','S5','E8','E9','IN2','IU1','IU2','IU3','IU4','IW3','Id4','IF2','T25','T26','T27','Ii1','Ij1'],
+  'Passenger seat belt reminder sensor':['S8'], 'Dash wire':['C10','C11','A29','P4','Ia2','Ib1','IE2','IC2','IY2','II3','II4','II5','I18','U1','T4','IP3','D26','Ig1','ID3','ID4','ID5','IV3','IV4','C26','A27','J1','J3','J4','J8','J11','J28','Ia3','Ia4','Ic2','Id1','Id3','R6','S5','E8','E9','IN2','IU1','IU2','IU3','IU4','IW3','Id4','IF2','T25','T26','T27','Ii1','Ij1'],
   // IC2 (driver's door) and Ic2 (instrument panel) are different plugs.
   // The lock subwire travels with the door harness in these group views.
   'Front door wire L':['IC2','2I','2J','Ii1','T30','R32','D10','F8','T13','P12','P14','D18','BS1','D21'],
@@ -139,8 +168,11 @@ const plugUnits = {
   'Front personal lamp':['F11'],'Inner rear view mirror':['I22'],
   'Room lamp, center':['F10'],'Room lamp, rear':['R27'],
   'Rear quarter window motor L':['P10'],'Rear quarter window motor R':['P11'],
-  'Floor No.1 wire':['D14','D16','BB1','C25','2K','IA2','ID3','ID4','ID5','BA3','BA4','P21','S11','BM2','BM3','BD2','BD3','BD4','BP3','BP4','BQ2','R10','J22'],
+  'Woofer with box':['W4'],
+  'Floor No.1 wire':['W4','P9','D14','D16','BB1','C25','2K','IA2','ID3','ID4','ID5','BA3','BA4','P21','S11','BM2','BM3','BD2','BD3','BD4','BP3','BP4','BQ2','R10','J22'],
   'Floor No.2 wire':['D15','D17','Ig1','N2','N3','N4','T21','T22','S6','S7','BZ1','J26','J25','C27','A32','A33','A34','R8','R34','3K','IV3','IV4','BC3','BC4','P22','S12','BO2','BO3','BI1','BW1','BL1','BL3','BL4','BL5','R13'],
+  'Frame No.2 wire':['Bb1','Bb2','D29','D31','A58','C36'],
+  'Frame No.3 wire':['Bc1','Bc2','D30','D32'],
   'Frame wire':['BF2','BF3','BF4','Bb1','Bb2','Bc1','Bc2','A35','A36','H15'],
   'Floor No.3 wire':['L5','BY1','BZ1','BD2','BD3','BD4','BF2','BF3','BF4','BL1','BL3','BL4','BL5']
 };
@@ -219,12 +251,19 @@ function pinDraw(code,i,n) {
   const special=/^(II4|IB1|IT1|EA1|EF1|B5|B6|B10|B11|B12|BM[234]|BO[234]|BN1|Ba1)$/.test(code) || /air ?bag|squib|pretension|SRS|seat|occupant|spiral cable/i.test(name);
   $('pinInfo').textContent=name;
   $('pinSource').textContent='Toyota wiring book EM0011U  /  figure '+ref;
+  housingInfo(ref);
   $('pinTotal').textContent=code+'   ·   '+sides[0].length+' positions';
   const early=/^(BM[23]|BO[23]|BN1|Ba1|B5|B6|S8)$/.test(code);
   const late=/^(BM4|BO4|S23|S24|B10|B11|B12|O6|O7)$/.test(code);
   const fit=late?'January 2006 onward. Excluded on this 2005 build.':
     /^C2[57]$/.test(code)?(i?'Without side airbags. 12 numbered positions, plus A and B.':'With side airbags. 20 numbered positions, plus A and B.')+' Match the SRS-BE diagram to the vehicle.':
     /^(S1[1-489]|C29|C30|R40)$/.test(code)?'With side airbags only. Confirm the option on the vehicle.':
+    code==='P4'?'White offset plug at the dash. Green and red at 2, white and black at 1. C10 uses the same shape for the lighter on a separate fuse.':
+    code==='C10'?'Gray offset lighter plug. Gray at 2, white and black at 1. P4 is the white two-way outlet plug.':
+    code==='C11'?'Gray lamp plug. Green at 2 and white with green stripe at 1. A29 reverses these positions.':
+    code==='A29'?'White ashtray lamp plug. Green at 1 and white with green stripe at 2. C11 reverses these positions.':
+    /^(P5|P9)$/.test(code)?'White two-way outlet plug. Green with red stripe at 2, white with black stripe at 1. '+(code==='P5'?'Console return to II through IP3 and Ib1.':'Cargo return to BM.'):
+    /^(Ia2|Ib1)$/.test(code)?'Two halves of a dash wire connector. POS sheet 1 identifies cavity 1 only. '+(code==='Ia2'?'Feed to IP3-18.':'Return from IP3-2.'):
     code==='S17'?'Driver’s seat position sensor. Before January 2006.':
     code==='S1'?'Single black/white starter relay lead. Verify ED2 on the vehicle. Overall sheet 2 shows ED2-2 while the Starting sheet labels ED2-1.':
     code==='ED2'?'Overall sheets 2 and 4 put the black/white starter feed at 2 and red air pump feed at 1. The Starting sheet conflicts. Check colors and cavity numbers on both halves.':
@@ -325,6 +364,22 @@ function pinInit(){
   function resolve(submit) {
     const query=q.value.trim();
     if(!query){msg.textContent='';return;}
+    // A housing may be common to several different devices or variants.
+    const pn=query.toUpperCase().replace(/[\s–-]/g,'');
+    if(/^\d{5}[A-Z0-9]{1,5}$/.test(pn)){
+      const rows=[];
+      for(const code of plugCodes)PIN[code].forEach(([name,ref],index)=>{
+        if(housingNumbers(ref).some(num=>num.replace(/-/g,'').startsWith(pn)))rows.push([code,index,name]);
+      });
+      function showHousing([code,index]){
+        s.value=code;msg.textContent='';pinch(code);
+        if(index){$('pinVariant').value=String(index);pinDraw(code,index,'');}
+      }
+      if(rows.length===1 && (submit||pn.length===10)){showHousing(rows[0]);return;}
+      msg.replaceChildren(...rows.map(row=>pinsButton(row[0]+' · '+row[2],()=>showHousing(row))));
+      if(!rows.length)msg.textContent='No matching housing in the U.S. wiring index.';
+      return;
+    }
     const [k,n='']=query.split(/[-\s]+/);
     const matches=hasPlug(k)?[k]:plugCodes.filter(c=>c.toLowerCase()===k.toLowerCase());
     if(matches.length===1){

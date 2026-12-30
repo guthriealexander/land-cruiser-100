@@ -69,7 +69,45 @@ J=[(d+a,d+b) for d in ('Front door ','Rear door ') for a,b in (
 ('Back door lock|','Back door upper wire|'),
 ('Back door lock control|','Hatch panel|'),
 ('Back door lock control|','Back door upper wire|'),
-('Back door inside handle|','Hatch trim panel|'),
+# On the upper hatch the bezel stands between the lever and trim.
+# Check both fits, plus the adjacent window trim and new cabin parts.
+('Back door inside handle|', 'Back door inside handle bezel|'),
+('Back door inside handle bezel|', 'Hatch trim panel|'),
+('Center back door garnish|', 'Hatch panel|'),
+('Center back door garnish|', 'Hatch trim panel|'),
+('Folding cup holder tray|', 'Rear cup holder L|'),
+('Folding cup holder ring|', 'Rear cup holder L|'),
+('Rear cup holder L|', 'Quarter trim lower board, left|'),
+('Quarter trim lower board, left|', 'Quarter trim panel L|'),
+('Quarter ash receptacle|', 'Quarter trim lower board, left|'),
+('Woofer with box|', 'Floor No.1 wire|'),
+('Woofer with box|', 'Inner side panel L|'),
+# The enclosure bolts to the inner side panel. Its acoustic opening
+# faces the cloth insert across a gap. Check that path separately below.
+('Rear power outlet|', 'Rear power outlet cover|'),
+('Rear power outlet|', 'Floor No.1 wire|'),
+('Rear power outlet|', 'Quarter trim panel L|'),
+('Glove compartment door|', 'Glove compartment lock cover|'),
+('Glove compartment lock cylinder|', 'Glove compartment lock cover|'),
+('Glove compartment lock handle|', 'Glove compartment lock cover|'),
+('Rear door ash receptacle L|', 'Rear door trim board L|'),
+('Rear door ash receptacle R|', 'Rear door trim board R|'),
+('Front ash receptacle box|', 'Front ash receptacle retainer|'),
+('Front ash receptacle retainer|', 'Center lower cluster finish panel|'),
+('Ashtray illumination|', 'Dash wire|'),
+('Front power outlet|', 'Center lower cluster finish panel|'),
+('Front power outlet|', 'Dash wire|'),
+('Cigarette lighter socket|', 'Dash wire|'),
+('Cigarette lighter socket|', 'Cigarette lighter illumination|'),
+('Cigarette lighter illumination|', 'Dash wire|'),
+('Cigarette lighter socket|', 'Lighter knob and element|'),
+('Front power outlet|', 'Front power outlet cover|'),
+('LH lower instrument panel|', 'Lower No.1 panel|'),
+('Ignition key trim ring|', 'Lower No.1 panel|'),
+('Cowl fuse access cover L|', 'Cowl side trim L|'),
+('Cowl fuse access cover R|', 'Cowl side trim R|'),
+('Front console box|', 'Front console panel|'),
+('Front console box|', 'Front floor carpet|'),
 ('Hatch trim panel|','Hatch panel|'),
 ('Hatch assist grip|','Hatch trim panel|'),
 ('Back door outside handle|','Hatch panel|'),
@@ -377,6 +415,11 @@ J=[(d+a,d+b) for d in ('Front door ','Rear door ') for a,b in (
 ('Frame side rail','Front bumper reinforcement|'),('Front bumper reinforcement|','Front bumper energy absorber|'),
 ('Front bumper energy absorber|','Front bumper cover|'),('Front bumper cover|','Front bumper reinforcement|'),
 ('Front bumper cover|','Fog light'),
+('Rear bumper cover|','Spare wheel carrier lid|'),
+('Rear bumper reinforcement|','Back step reinforcement|'),
+('Rear bumper reinforcement|','Rear bumper cover|'),
+('Rear bumper extension mounting bracket','Back step reinforcement|'),
+('Rear bumper extension mounting bracket','Frame side rail'),
 # Engine dress cover and filler. The rear studs stay on their brackets.
 ('V-bank cover|','V-bank cover bracket No.1|'),
 ('V-bank cover|','V-bank cover bracket No.2|'),
@@ -560,6 +603,23 @@ def full(n,s): return n[:-1] if n.endswith('|') else n+s
 MODE=sys.argv[-1]
 bad=0
 checked=set()
+# Both sides of the rear-axle register, plus the bearings, plugs and
+# shaft ends shown in the 4101 inspection views. These envelopes test
+# positioning of the model only, not actual bearing or gear clearances.
+DIFF_JOINTS=[
+    ('Rear axle housing','Rear differential '+suffix)
+    for suffix in ('carrier','filler plug','drain plug')
+] + [
+    ('Rear differential '+a,'Rear differential '+b)
+    for a,b in [('drive pinion','carrier'),('ring gear and case','carrier'),
+                ('ring gear and case','drive pinion'),('spider','ring gear and case')]
+] + [('Rear differential spider','Rear differential pinion '+str(i)) for i in range(1,5)]
+for suffix,side in (('L','left'),('R','right')):
+    DIFF_JOINTS.extend([
+        ('Rear differential side gear, '+side,'Rear axle shaft '+suffix),
+        ('Rear differential ring gear and case','Rear differential side gear, '+side),
+        ('Rear axle shaft '+suffix,'Rear axle hub '+suffix)])
+J.extend((a+'|',b+'|') for a,b in DIFF_JOINTS)
 for a,b in (J if MODE=="joints" else []):
     for s in (' L',' R'):
         x,y=full(a,s),full(b,s)
@@ -570,9 +630,78 @@ for a,b in (J if MODE=="joints" else []):
         d=dist(x,y)
         limit=.8 if x.startswith('Front bumper') or y.startswith('Front bumper') else 1.6
         if (x,y) in BELL_JOINTS:limit=.8
+        if (x,y) in DIFF_JOINTS:limit=1.
         if x=='Steering column' and y=='Instrument panel reinforcement':limit=1.
         if d>limit: print(f'GAP {d:7.2f} mm  {x}  |  {y}'); bad+=1
-if MODE=='joints': print('joints checked',len(checked),'open',bad); sys.stdout.flush(); import os; os._exit(0)
+if MODE=='joints':
+    # The side flange itself can pass a nearest-surface check with
+    # missing clips. Check each retainer against the top of the box.
+    top='Front console panel'
+    base='Front console box'
+    if top in O and base in O:
+        me=O[top].data
+        markers=me.attributes.get('fst')
+        slots={}
+        if markers is not None:
+            for face,mark in zip(me.polygons,markers.data):
+                if mark.value%10==5:
+                    slots.setdefault(mark.value,set()).update(face.vertices)
+        if len(slots)!=6:
+            print('Unexpected console retainer count',len(slots))
+            bad+=1
+        for key,ids in slots.items():
+            points=geo(top)[0][list(ids)]
+            gap=min(tr(base).find_nearest(Vector(v))[3] for v in points)
+            if gap>1.6:
+                print('GAP console retainer at',points.mean(0).round(1),round(gap,2))
+                bad+=1
+        print('Upper console clips checked',len(slots))
+    # Check four points on the cone and four on the dust cap. A ray
+    # outboard from the cabin should meet only the cloth, then the cone.
+    # The 20–60 mm band is a model sanity check, not a Toyota dimension.
+    speaker='Woofer with box'
+    trim='Quarter trim panel L'
+    cloth='Quarter trim lower board, left'
+    if {speaker,trim,cloth} <= O.keys():
+        for radius in (10,52):
+            for dx,dz in ((1,0),(0,1),(-1,0),(0,-1)):
+                start=Vector((2980+dx*radius,680,1113+dz*radius))
+                ray=Vector((0,1,0))
+                outer=tr(trim).ray_cast(start,ray,110)[0]
+                mesh=tr(cloth).ray_cast(start,ray,105)[0]
+                cone=tr(speaker).ray_cast(start,ray,108)[0]
+                if outer is not None or mesh is None or cone is None or not 20<cone.y-mesh.y<60:
+                    print('BLOCKED speaker or missing grille',tuple(start),mesh,cone,outer)
+                    bad+=1
+        print('LH woofer aperture checked at 8 points')
+    # A housing can remain at its device while the fit solver removes
+    # every terminal inside it. Probe both sides of each blade pocket.
+    # These are local mesh dimensions, not workshop measurements.
+    import lc_accessory_wire as access
+    devices={'A29':'Ashtray illumination','C10':'Cigarette lighter socket',
+             'C11':'Cigarette lighter illumination','P4':'Front power outlet',
+             'P9':'Rear power outlet','W4':'Woofer with box'}
+    blades=0
+    for code,device in devices.items():
+        loom=access.FLOOR if code in ('P9','W4') else access.DASH
+        if device not in O or loom not in O:
+            print('Missing accessory housing',code,device,loom)
+            bad+=1
+            continue
+        f,pins=access.cavities(code)
+        axis=Vector(f(0,0,1)-f(0,0,0))
+        for pin,(x,y) in pins.items():
+            blade=tr(device).ray_cast(Vector(f(x,y,3)), -axis, 3)[3]
+            seat=tr(loom).ray_cast(Vector(f(x,y,-.3)), axis, 4)[3]
+            if blade is None or seat is None or abs(blade-1.14)>.05 or abs(seat-2.76)>.05:
+                print('GAP missing or blocked terminal',code,pin,blade,seat)
+                bad+=1
+            else:blades+=1
+    print('Accessory terminals and pockets checked',blades)
+    print('joints checked',len(checked),'open',bad)
+    sys.stdout.flush()
+    import os
+    os._exit(0)
 # ---- motion
 def moved(n,d,M): return R.moved(geo(n)[0],d,M)
 RG={}

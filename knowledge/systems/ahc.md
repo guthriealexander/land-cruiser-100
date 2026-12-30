@@ -84,38 +84,38 @@ Use the component removal article for your job. The pump and attenuator each ref
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Hydraulic suspension**  
 Support the frame before releasing any pressure. Keep clear of the body, axles and wheels. The vehicle can drop abruptly. AHC OFF stops automatic adjustment but does not depressurize the hydraulic system. 
 
 #### Front left · Front right · Rear left · Rear right
 
-1. Identify the unit in Toyota’s removal article. Choose either the corner drain or the central accumulator drain below. Opening one plug leaves pressure elsewhere. The damping actuators are on the frame rails, away from the wheels. · RM000001FX3000X Height control accumulator and damping actuator, separate bleeder plugs
-2. On firm level ground chock the wheels. Switch AHC off, stop the engine and prevent restart. Wait for all movement to stop. Support the frame securely before reaching underneath. Keep clear of pinch points and wear eye protection. AHC OFF leaves the fluid pressurized. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Page 162, turning AHC off before jacking
-3. Corner branch for the shock or damping actuator. Lift the cap, leaving its tether attached. Secure a drain hose to the nipple and lead it to a container. Crack the plug carefully. Fluid can jet out and the body can drop suddenly. Do not remove the plug. · RM000001DUH000X Step 1(a), actuator bleeder and sudden lowering caution
-4. When pressure has fallen and flow ends, tighten this actuator bleeder to 8.3 N·m, remove the hose and refit the cap. If no fluid comes out or the plug is damaged, stop. A blockage can trap pressure. For corner service skip the central drain. · RM000001DUH000X Step 1(b), drain completion and actuator plug
-5. Central branch for pump, attenuator or height control accumulator removal. With the frame supported and power off, lift the central cap and secure a hose and container. Open the plug carefully without removing it. After pressure falls and flow stops, tighten to 6.9 N·m. Remove the hose and refit the cap. · RM000001DU1000X Step 1(a–b), accumulator bleeder
-6. If the accumulator bleeder will not drain, stop and seek specialist service. Never loosen a pipe to test for pressure. Removing the central accumulator also requires the actuator removal sequence with its own drain. Gas stays pressurized inside the components. · RM000001DU1000X Steps 1–2, accumulator drain and separate actuator removal
-7. Continue only with the matching removal article. After refitting, fill before starting, bleed the AHC system, verify the running level at N and check for leaks before returning to service. · RM000001DW9001X Steps 1–2, refill and bleed
+1. Identify the unit in Toyota’s removal article. Choose either the corner drain or the central accumulator drain below. Opening one plug leaves pressure elsewhere. The damping actuators are on the frame rails, away from the wheels. · RM000001FX3000X (General PDF p. 257) Height control accumulator and damping actuator, separate bleeder plugs
+2. On firm level ground chock the wheels. Switch AHC off, stop the engine and prevent restart. Wait for all movement to stop. Support the frame securely before reaching underneath. Keep clear of pinch points and wear eye protection. AHC OFF leaves the fluid pressurized. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Page 162, turning AHC off before jacking
+3. Corner branch for the shock or damping actuator. Lift the cap, leaving its tether attached. Secure a drain hose to the nipple and lead it to a container. Crack the plug carefully. Fluid can jet out and the body can drop suddenly. Do not remove the plug. · RM000001DUH000X (Suspension PDF p. 173) Step 1(a), actuator bleeder and sudden lowering caution
+4. When pressure has fallen and flow ends, tighten this actuator bleeder to 8.3 N·m, remove the hose and refit the cap. If no fluid comes out or the plug is damaged, stop. A blockage can trap pressure. For corner service skip the central drain. · RM000001DUH000X (Suspension PDF p. 173) Step 1(b), drain completion and actuator plug
+5. Central branch for pump, attenuator or height control accumulator removal. With the frame supported and power off, lift the central cap and secure a hose and container. Open the plug carefully without removing it. After pressure falls and flow stops, tighten to 6.9 N·m. Remove the hose and refit the cap. · RM000001DU1000X (Suspension PDF p. 179) Step 1(a–b), accumulator bleeder
+6. If the accumulator bleeder will not drain, stop and seek specialist service. Never loosen a pipe to test for pressure. Removing the central accumulator also requires the actuator removal sequence with its own drain. Gas stays pressurized inside the components. · RM000001DU1000X (Suspension PDF p. 179) Steps 1–2, accumulator drain and separate actuator removal
+7. Continue only with the matching removal article. After refitting, fill before starting, bleed the AHC system, verify the running level at N and check for leaks before returning to service. · RM000001DW9001X (Suspension PDF p. 45) Steps 1–2, refill and bleed
 
 #### Scope and references
 
 Separated the selected corner and central accumulator, which have different bleeders. Verified each component’s drain and plug torque. Accumulator removal also requires actuator removal.
 
-- RM000001DUH000X · Damping Force Control Actuator • Removal
-- RM000001DU1000X · Height Control Accumulator • Removal
-- RM000001DU9000X · Active Height Control Pump AND Motor • Removal
-- RM000001DU5000X · Pump Attenuator • Removal
-- RM000001ADW000X · Front Shock Absorber • Removal
-- RM000001AEI000X · Rear Shock Absorber • Removal
-- RM000001DUG000X · Damping Force Control Actuator • Components
-- RM000001DU0000X · Height Control Accumulator • Components
-- RM000001FX3000X · Suspension Control • Torque Specifications
-- RM000001DW9001X · Suspension Fluid • Bleeding
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM000001DUH000X (Suspension PDF p. 173) · Damping Force Control Actuator • Removal
+- RM000001DU1000X (Suspension PDF p. 179) · Height Control Accumulator • Removal
+- RM000001DU9000X (Suspension PDF p. 58) · Active Height Control Pump AND Motor • Removal
+- RM000001DU5000X (Suspension PDF p. 192) · Pump Attenuator • Removal
+- RM000001ADW000X (Suspension PDF p. 10) · Front Shock Absorber • Removal
+- RM000001AEI000X (Suspension PDF p. 37) · Rear Shock Absorber • Removal
+- RM000001DUG000X (Suspension PDF p. 168) · Damping Force Control Actuator • Components
+- RM000001DU0000X (Suspension PDF p. 175) · Height Control Accumulator • Components
+- RM000001FX3000X (General PDF p. 257) · Suspension Control • Torque Specifications
+- RM000001DW9001X (Suspension PDF p. 45) · Suspension Fluid • Bleeding
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [MUD-HCA](<https://forum.ih8mud.com/threads/removal-of-height-control-accumulator.1243255/>) · IH8MUD • Accumulator pipes and field corrections
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
 
 ### Replace a globe
 
@@ -133,30 +133,30 @@ Use the damping actuator components plate for the ring order and the second repl
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Hydraulic suspension**  
 Support the frame before releasing any pressure. Keep clear of the body, axles and wheels. The vehicle can drop abruptly. AHC OFF stops automatic adjustment but does not depressurize the hydraulic system. 
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 #### Front left · Front right · Rear left · Rear right
 
-1. Verify both neutral pressures first. Test unloaded with a full fuel tank, engine running and everyone clear. Record the reservoir at Lo, then 30 seconds after Hi stays lit. A valid drop below seven graduations calls for all four gas chambers. Front and rear differ. · RM000001DUI000X Step 1(a–d), conditions and 30-second Hi delay
-2. Chock the wheels on level ground. Switch AHC off, stop the engine and prevent restart. Wait for motion to end. Support the frame on stands and stay out of the drop path. Use eye protection and a catch container. · RM000001DUH000X Step 1(a), sudden lowering caution
-3. Lift the cap, secure a hose to the actuator bleeder and slowly loosen it. Expect high pressure and sudden lowering. Once pressure falls and draining ends, tighten to 8.3 N·m, remove the hose and refit the cap. If flow is blocked or pressure is uncertain, stop. · RM000001DUH000X Step 1(a–b), actuator drain
-4. Remove the two guard bolts and the actuator cover. · RM000001DUH000X Step 2(a), cover
-5. Unplug the electrical connector and identify the inlet tube and the outlet hose to the shock. Keep both clean. · RM000001DUH000X Step 3, actuator connector
-6. Disconnect the two lines at the actuator and protect their openings from dirt. The hose flange at the shock can stay assembled. · RM000001DUH000X Step 4(a), two lines
-7. Support the unit and remove one nut and two bolts. Take the actuator and globe to the bench as one assembly. · RM000001DUH000X Step 4(b), actuator mounting
-8. Secure the actuator in a vise as shown. Use SST 09922-10010 to remove the globe. The nitrogen side remains charged. Keep away from heat and do not open or puncture the shell. · RM000001DUE000X Step 1(a–b), vise and special tool
-9. Discard the old seals. Fit a new backup ring toward the globe shoulder and a new O-ring toward the actuator. Check for factory-installed seals first. Protect the O-ring from cuts and coat it with suspension fluid AHC. · RM000001DUE000X Steps 1(c) and 2(a–b), two new seals
-10. Install the globe with SST 09922-10010 in the direction shown in the replacement article. With the specified 345 mm torque wrench, set 25 N·m. The parts plate lists 90 N·m at the joint. Never apply that setting through this SST. Stop if the setup differs. · RM000001DUE000X Step 2(c), SST direction and 345 mm wrench
-11. Refit the assembly with its nut and two bolts. Tighten to 29 N·m. · RM000001DUH000X Step 4(b), mounting torque on refit
-12. Reconnect the inlet tube at 15 N·m and the outlet hose to the shock at 44 N·m, both at the actuator. Ensure both seat correctly and reconnect the electrical plug. · RM000001DUH000X Steps 3 and 4(a), inlet and outlet torques
-13. Reinstall the guard with its two bolts at 28 N·m. Repeat for each required corner with its own pressure drain. · RM000001DUH000X Steps 1 and 2(a), drain and cover torque
-14. Once all lines are secured, fill the reservoir with suspension fluid AHC before starting. Complete Bleed the system. Check for leakage, normal travel and the running level at N before driving. · RM000001DUD000X Installation hint, refill, bleed and leak check
+1. Verify both neutral pressures first. Test unloaded with a full fuel tank, engine running and everyone clear. Record the reservoir at Lo, then 30 seconds after Hi stays lit. A valid drop below seven graduations calls for all four gas chambers. Front and rear differ. · RM000001DUI000X (Suspension PDF p. 172) Step 1(a–d), conditions and 30-second Hi delay
+2. Chock the wheels on level ground. Switch AHC off, stop the engine and prevent restart. Wait for motion to end. Support the frame on stands and stay out of the drop path. Use eye protection and a catch container. · RM000001DUH000X (Suspension PDF p. 173) Step 1(a), sudden lowering caution
+3. Lift the cap, secure a hose to the actuator bleeder and slowly loosen it. Expect high pressure and sudden lowering. Once pressure falls and draining ends, tighten to 8.3 N·m, remove the hose and refit the cap. If flow is blocked or pressure is uncertain, stop. · RM000001DUH000X (Suspension PDF p. 173) Step 1(a–b), actuator drain
+4. Remove the two guard bolts and the actuator cover. · RM000001DUH000X (Suspension PDF p. 173) Step 2(a), cover
+5. Unplug the electrical connector and identify the inlet tube and the outlet hose to the shock. Keep both clean. · RM000001DUH000X (Suspension PDF p. 173) Step 3, actuator connector
+6. Disconnect the two lines at the actuator and protect their openings from dirt. The hose flange at the shock can stay assembled. · RM000001DUH000X (Suspension PDF p. 173) Step 4(a), two lines
+7. Support the unit and remove one nut and two bolts. Take the actuator and globe to the bench as one assembly. · RM000001DUH000X (Suspension PDF p. 173) Step 4(b), actuator mounting
+8. Secure the actuator in a vise as shown. Use SST 09922-10010 to remove the globe. The nitrogen side remains charged. Keep away from heat and do not open or puncture the shell. · RM000001DUE000X (Suspension PDF p. 174) Step 1(a–b), vise and special tool
+9. Discard the old seals. Fit a new backup ring toward the globe shoulder and a new O-ring toward the actuator. Check for factory-installed seals first. Protect the O-ring from cuts and coat it with suspension fluid AHC. · RM000001DUE000X (Suspension PDF p. 174) Steps 1(c) and 2(a–b), two new seals
+10. Install the globe with SST 09922-10010 in the direction shown in the replacement article. With the specified 345 mm torque wrench, set 25 N·m. The parts plate lists 90 N·m at the joint. Never apply that setting through this SST. Stop if the setup differs. · RM000001DUE000X (Suspension PDF p. 174) Step 2(c), SST and 345 mm wrench · joint callout in RM000001DUG000X
+11. Refit the assembly with its nut and two bolts. Tighten to 29 N·m. · RM000001DUH000X (Suspension PDF p. 173) Step 4(b), mounting torque on refit
+12. Reconnect the inlet tube at 15 N·m and the outlet hose to the shock at 44 N·m, both at the actuator. Ensure both seat correctly and reconnect the electrical plug. · RM000001DUH000X (Suspension PDF p. 173) Steps 3 and 4(a), inlet and outlet torques
+13. Reinstall the guard with its two bolts at 28 N·m. Repeat for each required corner with its own pressure drain. · RM000001DUH000X (Suspension PDF p. 173) Steps 1 and 2(a), drain and cover torque
+14. Once all lines are secured, fill the reservoir with suspension fluid AHC before starting. Complete Bleed the system. Check for leakage, normal travel and the running level at N before driving. · RM000001DUD000X (Suspension PDF p. 171) Installation hint, refill, bleed and leak check
 
 #### Related repairs
 
@@ -167,18 +167,18 @@ Work outdoors away from doors, windows and vents, or use professional exhaust ex
 
 Replaced the older special-tool setting with 25 N·m for SST 09922-10010 and the illustrated 345 mm wrench. The parts plate and torque table distinguish the bare joint at 90 N·m. Confirmed both new seals, four-chamber replacement on a failed valid test and the bleed.
 
-- RM000001DUI000X · Damping Force Control Actuator • ON-Vehicle Inspection
-- RM000001DUG000X · Damping Force Control Actuator • Components
-- RM000001DUH000X · Damping Force Control Actuator • Removal
-- RM000001DUE000X · Damping Force Control Actuator • Replacement
-- RM000001DUD000X · Damping Force Control Actuator • Installation
-- RM000001FX3000X · Suspension Control • Torque Specifications
-- RM000001DW9001X · Suspension Fluid • Bleeding
-- RM000001DW8002X · Active Height Control Suspension • ON-Vehicle Inspection
+- RM000001DUI000X (Suspension PDF p. 172) · Damping Force Control Actuator • ON-Vehicle Inspection
+- RM000001DUG000X (Suspension PDF p. 168) · Damping Force Control Actuator • Components
+- RM000001DUH000X (Suspension PDF p. 173) · Damping Force Control Actuator • Removal
+- RM000001DUE000X (Suspension PDF p. 174) · Damping Force Control Actuator • Replacement
+- RM000001DUD000X (Suspension PDF p. 171) · Damping Force Control Actuator • Installation
+- RM000001FX3000X (General PDF p. 257) · Suspension Control • Torque Specifications
+- RM000001DW9001X (Suspension PDF p. 45) · Suspension Fluid • Bleeding
+- RM000001DW8002X (Suspension PDF pp. 137–143) · Active Height Control Suspension • ON-Vehicle Inspection
 - [EPC-AHC](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/height_control_auto_leveler.html>) · U.S. parts listing • Height control hardware
 - [MUD-globes](<https://forum.ih8mud.com/threads/replacing-ahc-globes-accumulators.716383/page-25>) · IH8MUD • Gas chamber tooling and torque comparison, p. 25
 - [MUD-AHC-seal](<https://forum.ih8mud.com/threads/the-abcs-of-ahc-how-to-measure-flush-and-adjust-all-in-one-place.1211999/page-22>) · IH8MUD • AHC seal order and photographs, p. 22
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
 
 ### Bleed the system
 
@@ -199,34 +199,34 @@ The steps describe the service sequence. Read the cited instructions for tool se
 Support the frame before releasing any pressure. Keep clear of the body, axles and wheels. The vehicle can drop abruptly. AHC OFF stops automatic adjustment but does not depressurize the hydraulic system. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 #### Front left · Front right
 
-1. Secure the truck unloaded on level ground. Keep everyone clear of the suspension. With the engine stopped, fill the reservoir with Toyota suspension fluid AHC 08886-01805 before startup. Never run the pump dry. · RM000001DW9001X Step 1(a), fluid and no-start notice
-2. With the truck back on its wheels, all doors and tailgate closed and AHC enabled, start the engine and select N. Wait for adjustment to finish and the pump to stop. · RM000001DW9001X Opening notice and step 2(a–b), select N
-3. Only if an empty reservoir or pump removal has allowed air in and operation fails after filling, use the Toyota tester raise-front or raise-rear active test for about 10 seconds per the bleed article. Keep clear of sudden motion. Stop if control fails to recover. · RM000001DW9001X Step 2(a), notice for air in the pump
-4. At N with the pump stopped, disable height control and stop the engine. Secure the frame against a sudden drop. Wear eye protection. At the selected front actuator, lift the cap and secure a hose and catch container. Leave the central accumulator bleeder closed. · RM000001DW9001X Step 2(b–c), stop engine and connect hose
-5. Keep clear of the drop path. Loosen the plug carefully without removing it. When the aerated fluid has discharged, tighten to 8.3 N·m. Remove the hose and refit the cap. Keep the reservoir supplied. · RM000001DW9001X Step 2(d–e), lowering caution and plug torque
-6. With the engine still stopped and the frame secured, repeat at the rear actuator on the same side. Use the same hose precautions and 8.3 N·m closing torque. Remove the hose and refit the cap. · RM000001DW9001X Step 2(f), repeat at the rear
-7. Replenish the reservoir. Restore the vehicle to its wheels safely before each restart. Enable AHC, return to N and wait for the pump to stop. With height control disabled and engine off, secure the frame again and bleed front then rear on the other side. Alternate sides until clear. · RM000001DW9001X Step 2(g), alternate sides
-8. Close all bleeders and secure the caps. With everyone clear, return the vehicle to level ground. Start the engine, enable AHC and select N, unloaded. Near 20 °C check the reservoir against Toyota’s standard band with the engine still running. · RM000001DW8002X Step 1(a–b), running level and reservoir diagram
-9. Inspect connections for leakage without touching a pressurized line. Check height response and warning lamps. Resolve any leak, fault, low level or abnormal movement before driving. · RM000001DW8002X Steps 2 and 11(a), height response and leak check
+1. Secure the truck unloaded on level ground. Keep everyone clear of the suspension. With the engine stopped, fill the reservoir with Toyota suspension fluid AHC 08886-01805 before startup. Never run the pump dry. · RM000001DW9001X (Suspension PDF p. 45) Step 1(a), fluid and no-start notice
+2. With the truck back on its wheels, all doors and tailgate closed and AHC enabled, start the engine and select N. Wait for adjustment to finish and the pump to stop. · RM000001DW9001X (Suspension PDF p. 45) Opening notice and step 2(a–b), select N
+3. Only if an empty reservoir or pump removal has allowed air in and operation fails after filling, use the Toyota tester raise-front or raise-rear active test for about 10 seconds per the bleed article. Keep clear of sudden motion. Stop if control fails to recover. · RM000001DW9001X (Suspension PDF p. 45) Step 2(a), notice for air in the pump
+4. At N with the pump stopped, disable height control and stop the engine. Secure the frame against a sudden drop. Wear eye protection. At the selected front actuator, lift the cap and secure a hose and catch container. Leave the central accumulator bleeder closed. · RM000001DW9001X (Suspension PDF p. 45) Step 2(b–c), stop engine and connect hose
+5. Keep clear of the drop path. Loosen the plug carefully without removing it. When the aerated fluid has discharged, tighten to 8.3 N·m. Remove the hose and refit the cap. Keep the reservoir supplied. · RM000001DW9001X (Suspension PDF p. 45) Step 2(d–e), lowering caution and plug torque
+6. With the engine still stopped and the frame secured, repeat at the rear actuator on the same side. Use the same hose precautions and 8.3 N·m closing torque. Remove the hose and refit the cap. · RM000001DW9001X (Suspension PDF p. 45) Step 2(f), repeat at the rear
+7. Replenish the reservoir. Restore the vehicle to its wheels safely before each restart. Enable AHC, return to N and wait for the pump to stop. With height control disabled and engine off, secure the frame again and bleed front then rear on the other side. Alternate sides until clear. · RM000001DW9001X (Suspension PDF p. 45) Step 2(g), alternate sides
+8. Close all bleeders and secure the caps. With everyone clear, return the vehicle to level ground. Start the engine, enable AHC and select N, unloaded. Near 20 °C check the reservoir against Toyota’s standard band with the engine still running. · RM000001DW8002X (Suspension PDF pp. 137–143) Step 1(a–b), reservoir diagram · temperature in RM000001DW9001X step 2(i)
+9. Inspect connections for leakage without touching a pressurized line. Check height response and warning lamps. Resolve any leak, fault, low level or abnormal movement before driving. · RM000001DW8002X (Suspension PDF pp. 137–143) Steps 2 and 11(a), height response and leak check
 
 #### Scope and references
 
 Verified fill before startup, the limited active-test recovery case, engine-off front then rear bleed on alternating sides, 8.3 N·m plugs, and running, unloaded, N level check at 20 °C.
 
-- RM000001DW9001X · Suspension Fluid • Bleeding
-- RM000001DW8002X · Active Height Control Suspension • ON-Vehicle Inspection
-- RM000001FZ2000X · Suspension Control • Lubricant
-- RM000001DUG000X · Damping Force Control Actuator • Components
-- RM000001FX3000X · Suspension Control • Torque Specifications
-- RM000001CU2000X · Active Height Control Suspension • DTC Check / Clear
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM000001DW9001X (Suspension PDF p. 45) · Suspension Fluid • Bleeding
+- RM000001DW8002X (Suspension PDF pp. 137–143) · Active Height Control Suspension • ON-Vehicle Inspection
+- RM000001FZ2000X (General PDF p. 177) · Suspension Control • Lubricant
+- RM000001DUG000X (Suspension PDF p. 168) · Damping Force Control Actuator • Components
+- RM000001FX3000X (General PDF p. 257) · Suspension Control • Torque Specifications
+- RM000001CU2000X (Suspension PDF pp. 129–130) · Active Height Control Suspension • DTC Check / Clear
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 
 ### Adjust the front pressure
 
@@ -247,38 +247,38 @@ The steps describe the service sequence. Read the cited instructions for tool se
 Support the frame before releasing any pressure. Keep clear of the body, axles and wheels. The vehicle can drop abruptly. AHC OFF stops automatic adjustment but does not depressurize the hydraulic system. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. Use a shop with an AHC-capable tester. Work level, with correct tire pressures, full fuel, no cargo or occupants and engine compartment at 10–50 °C. Note equipment changes over 15 kg. Connect at DLC3 and save fault codes before adjustment. · RM000001DWA000X Step 3, setup notice and DLC3
-2. Close the doors and tailgate, ensure AHC is enabled, clear the vehicle and run the engine. Select Lo then N. Allow the body to settle. Disable automatic movement, switch off the ignition and secure the vehicle before touching any link or adjuster. · RM000001DWA000X Step 1(a–b), Lo to N
-3. Use the height diagram. Subtract the front lower arm front bolt center height from spindle center height. Nominal A minus B is 82.7 mm. Rear axle center minus the rear lower control arm front bolt center is 71.2 mm. Use the same ground plane throughout. · RM000001DWA000X Step 1(c), A–D measuring points
-4. Compare tester sensor data to the signed height error. For example, 85.0 mm front corresponds to −2.3 mm on the tester. Allow ±5 mm from the expected value. Correct sensor errors before changing preload. · RM000001DWA000X Step 1(d)(1), signed reading example
-5. If needed, adjust the link at the slotted attachment as illustrated and tighten its nut to 5.6 N·m. Use the front upper arms and LH rear upper arm. Toyota’s removal step 2(c) and its drawing identify the rear upper arm. Both adjustment passages say rear lower arm in error. Its front bolt is the D height datum. Verify the bracket on the vehicle before loosening. · RM000001DUL000X Steps 1(c) and 2(c), upper-arm links and mounting nuts
-6. If the slot cannot give enough correction, use the adjustable threaded link where fitted. Clockwise raises and counterclockwise lowers in Toyota’s view. Tighten both locknuts to 5.4 N·m, then coat the threads with Toyota or Three Bond 1324 adhesive or equivalent. Recheck neutral height. · RM000001DWA000X Step 1(d)(4–6), threaded link and adhesive
-7. Set N again, then turn the ignition off. With the truck secured, check left and right heights. Correct any difference to under 10 mm using the torsion bar arms. Balance changes side to side as shown. The bars store energy. Never remove the loaded adjusting bolts. · RM000001DWA000X Step 3(a–c), use the metric side difference
-8. Keep everyone clear. Restore normal controls and run the engine through N to Lo to N. Stop the engine and read the front cylinder estimate. Inspection range is 6.4–7.4 MPa. A line gauge uses a different procedure and range. · RM000001DW8002X Step 7(a–e), tester inspection range
-9. If adjustment is required, work only with ignition off and the truck secured. Tighten both bolts equally to lower front pressure or loosen equally to raise it. A turn on each changes pressure by about 0.2 MPa. Make small changes and remeasure. · RM000001DWA000X Step 3(f), ignition-off adjustment and direction
-10. Repeat the N to Lo to N cycle and engine-off reading after each correction. The adjustment target is 6.9 ± 0.3 MPa on the tester. Confirm side-to-side difference is still under 10 mm. If the setting cannot be reached, diagnose before proceeding. · RM000001DWA000X Step 3(c–f), final tester target after adjustment
-11. Return to level ground, restart and select N. Check fluid level with engine running and vehicle unloaded. Verify height response, no leaks or faults, rear pressure by the separate rear test and front alignment. · RM000001DW8002X Steps 1–2, 7(f–g), 9 and 11, final checks
+1. Use a shop with an AHC-capable tester. Work level, with correct tire pressures, full fuel, no cargo or occupants and engine compartment at 10–50 °C. Note equipment changes over 15 kg. Connect at DLC3 and save fault codes before adjustment. · RM000001DWA000X (Suspension PDF pp. 180–184) Step 3, setup notice and DLC3 · equipment changes in OM60B63U p. 165
+2. Close the doors and tailgate, ensure AHC is enabled, clear the vehicle and run the engine. Select Lo then N. Allow the body to settle. Disable automatic movement, switch off the ignition and secure the vehicle before touching any link or adjuster. · RM000001DWA000X (Suspension PDF pp. 180–184) Step 1(a–b), Lo to N
+3. Use the height diagram. Subtract the front lower arm front bolt center height from spindle center height. Nominal A minus B is 82.7 mm. Rear axle center minus the rear lower control arm front bolt center is 71.2 mm. Use the same ground plane throughout. · RM000001DWA000X (Suspension PDF pp. 180–184) Step 1(c), A–D measuring points
+4. Compare tester sensor data to the signed height error. For example, 85.0 mm front corresponds to −2.3 mm on the tester. Allow ±5 mm from the expected value. Correct sensor errors before changing preload. · RM000001DWA000X (Suspension PDF pp. 180–184) Step 1(d)(1), signed reading example
+5. If needed, adjust the link at the slotted attachment as illustrated and tighten its nut to 5.6 N·m. Use the front upper arms and LH rear upper arm. Toyota’s removal step 2(c) and its drawing identify the rear upper arm. Both adjustment passages say rear lower arm in error. Its front bolt is the D height datum. Verify the bracket on the vehicle before loosening. · RM000001DUL000X (Suspension PDF p. 188) Steps 1(c) and 2(c), upper-arm links and mounting nuts
+6. If the slot cannot give enough correction, use the adjustable threaded link where fitted. Clockwise raises and counterclockwise lowers in Toyota’s view. Tighten both locknuts to 5.4 N·m, then coat the threads with Toyota or Three Bond 1324 adhesive or equivalent. Recheck neutral height. · RM000001DWA000X (Suspension PDF pp. 180–184) Step 1(d)(4–6), threaded link and adhesive
+7. Set N again, then turn the ignition off. With the truck secured, check left and right heights. Correct any difference to under 10 mm using the torsion bar arms. Balance changes side to side as shown. The bars store energy. Never remove the loaded adjusting bolts. · RM000001DWA000X (Suspension PDF pp. 180–184) Step 3(a–c), use the metric side difference
+8. Keep everyone clear. Restore normal controls and run the engine through N to Lo to N. Stop the engine and read the front cylinder estimate. Inspection range is 6.4–7.4 MPa. A line gauge uses a different procedure and range. · RM000001DW8002X (Suspension PDF pp. 137–143) Step 7(a–e), tester inspection range
+9. If adjustment is required, work only with ignition off and the truck secured. Tighten both bolts equally to lower front pressure or loosen equally to raise it. A turn on each changes pressure by about 0.2 MPa. Make small changes and remeasure. · RM000001DWA000X (Suspension PDF pp. 180–184) Step 3(f), ignition-off adjustment and direction
+10. Repeat the N to Lo to N cycle and engine-off reading after each correction. The adjustment target is 6.9 ± 0.3 MPa on the tester. Confirm side-to-side difference is still under 10 mm. If the setting cannot be reached, diagnose before proceeding. · RM000001DWA000X (Suspension PDF pp. 180–184) Step 3(c–f), final tester target after adjustment
+11. Return to level ground, restart and select N. Check fluid level with engine running and vehicle unloaded. Verify height response, no leaks or faults, rear pressure by the separate rear test and front alignment. · RM000001DW8002X (Suspension PDF pp. 137–143) Steps 1–2, 7(f–g), 9 and 11, final checks
 
 #### Scope and references
 
 Used inspection step 7 and the final target in adjustment step 3. Its first line says 6.5 ± 0.5 MPa beside 70 ± 5 kgf/cm², a unit conflict. The dedicated inspection lists 6.9 ± 0.5. Corrected the height sign, condition, threaded-link nuts and sealer. Verified 10 mm by the parallel gauge method.
 
-- RM000001DW8002X · Active Height Control Suspension • ON-Vehicle Inspection
-- RM000001DWA000X · Height Control Sensor • Adjustment
-- RM000001DUK000X · Height Control Sensor • Components
-- RM000001DUL000X · Height Control Sensor • Removal
-- RM000001DUJ000X · Height Control Sensor • Installation
-- RM000004NU4000X · Suspension Control • SSM
-- RM000001ADP000X · Front Wheel Alignment • Adjustment
-- RM000001DUI000X · Damping Force Control Actuator • ON-Vehicle Inspection
-- RM000001CTJ000X · Active Height Control Suspension • Problem Symptoms Table
-- RM000001CU2000X · Active Height Control Suspension • DTC Check / Clear
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM000001DW8002X (Suspension PDF pp. 137–143) · Active Height Control Suspension • ON-Vehicle Inspection
+- RM000001DWA000X (Suspension PDF pp. 180–184) · Height Control Sensor • Adjustment
+- RM000001DUK000X (Suspension PDF p. 185) · Height Control Sensor • Components
+- RM000001DUL000X (Suspension PDF p. 188) · Height Control Sensor • Removal
+- RM000001DUJ000X (Suspension PDF p. 187) · Height Control Sensor • Installation
+- RM000004NU4000X (General PDF p. 179) · Suspension Control • SSM
+- RM000001ADP000X (Suspension PDF pp. 20–23) · Front Wheel Alignment • Adjustment
+- RM000001DUI000X (Suspension PDF p. 172) · Damping Force Control Actuator • ON-Vehicle Inspection
+- RM000001CTJ000X (Suspension PDF pp. 147–149) · Active Height Control Suspension • Problem Symptoms Table
+- RM000001CU2000X (Suspension PDF pp. 129–130) · Active Height Control Suspension • DTC Check / Clear
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [MUD-AHC-tank](<https://forum.ih8mud.com/threads/ahc-actual-height-pressures-lc100.1197187/>) · IH8MUD • Observed reservoir changes
 
 ### Replace a front shock absorber
@@ -297,46 +297,46 @@ Suspension • Front shock absorber. See the component plate for retainers and n
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Hydraulic suspension**  
 Support the frame before releasing any pressure. Keep clear of the body, axles and wheels. The vehicle can drop abruptly. AHC OFF stops automatic adjustment but does not depressurize the hydraulic system. 
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 #### Front left · Front right
 
-1. Confirm the truck has hydraulic AHC. On firm level ground, unload and chock it. With everyone clear select N, let it settle, switch height control OFF and stop the engine. Prevent restart. Wait for all movement to stop. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Page 162, disable AHC before jacking
-2. If using a shop jack, follow Toyota’s chock, parking brake and selector instructions. Secure the frame on stands at the specified points before touching the hydraulics. The body can drop suddenly. Keep clear of all pinch points. Wear eye protection and use a drain hose and catch container. · RM000001ADW000X Step 1(a), sudden lowering caution
-3. Lift the cap from this corner’s damping actuator bleeder, leaving the tether attached. Secure the hose and slowly loosen the plug without removing it. Keep out of the fluid stream. The central accumulator can remain charged. · RM000001ADW000X Step 1(a), actuator hose and plug
-4. After the pressure falls and fluid stops draining, torque the bleeder to 8.3 N·m (73 in·lbf). Remove the hose and refit the cap. Stop if the plug is blocked or pressure release is uncertain. Never loosen a line to test it. · RM000001ADW000X Step 1(b), closing torque
-5. With the frame secure, remove the wheel on the repair side. · RM000001ADW000X Step 2, front wheel
-6. Remove the clips securing the splash apron at the shock opening. Note their positions. Replace missing or damaged clips. Toyota’s illustration shows a removable cover here. Leave the welded fender apron in place. · RM000001ADV000X Component plate, clipped front fender apron
-7. Move the inner wheelhouse shields clear as needed for access. Keep the upper arm, height link and brake hose free. Support the lower arm separately without taking weight off the frame stands. · RM000001ADW000X Steps 3–4(a), apron and lower arm access
-8. Support the front shock and the lower arm. Hold the lower bolt head and remove its nut. Leave the arm pivots, torsion bar and stabilizer link installed. · RM000001ADW000X Step 4(a), lower nut
-9. Withdraw the through-bolt and washer. Free the lower eye from the arm while keeping the shock supported. Ease the support only enough to take the load off the bolt. · RM000001ADW000X Step 4(a), lower bolt and eye
-10. Clean the upper fitting. Only after the corner is drained, remove the two flange bolts and lift the pressure hose off the stem. Keep the other end attached at the actuator. Support the hose without straining or twisting it. · RM000001ADW000X Step 4(b), pressure hose
-11. Remove and discard the O-ring and backup ring from the hose end without scratching the gland. Cap both openings to keep out dirt. Keep steering, brake and other fluids away from AHC components. · RM000001ADW000X Step 4(c), discard both seals
-12. Support the shock. Hold the cushion as shown in the removal figure, then remove the top nut. · RM000001ADW000X Step 4(d), cushion counterhold
-13. Lift off the upper cushion and retainer. Record the tab and dish orientation. The model groups the retainer with its cushion. · RM000001ADV000X Component plate, upper cushion and retainer
-14. Lower the shock clear of its mount with the lower cushion and retainer still on the stem. Do not let the suspension drop. · RM000001ADW000X Step 4(d–e), withdraw the shock
-15. Remove the lower cushion and retainer. Check the rubber, seats, rod and eye. On the bench, compress and extend the rod. Replace the shock for abnormal resistance or noise. Use qualified disposal for removed components. · RM000001ADU000X Step 1(a), resistance and noise
-16. If the replacement shock comes with its bush installed, skip both press operations. For a separate bush replacement, support the eye as shown in Toyota’s front bush illustration. Press the old bush out using SST 09710-14013 (09710-00061), 09710-28012 (09710-07031) and 09950-70010 (09951-07100). · RM000001DT1000X Step 1(a), optional bushing removal SSTs
-17. For a separate bush replacement only, use the installation arrangement of the same press tools to seat a NEW bush. Check that it is straight and the eye is undamaged. Keep press loads off the shock rod. · RM000001DT1000X Step 2(a), new bushing and press setup
-18. Fit the lower retainer and cushion to the stem below the tower. Support the shock in the mount without trapping the rubber. · RM000001ADV000X Component plate, lower cushion and retainer
-19. Locate the upper retainer and cushion over the mount, respecting the tab and flats. Hold the cushion and tighten the stem nut to 78 N·m. · RM000001ADW000X Step 4(d), counterhold and stem nut torque
-20. Remove the protective caps and verify clean sealing faces. Fit a fresh O-ring above a fresh backup ring inside the pressure hose end. Check for seals already fitted. Keep the rings untwisted and free of cuts. · RM000001ADV000X Component plate, new pressure hose seals
-21. Seat the hose flange squarely without pinching the seals. Start both bolts, then tighten to 18 N·m (13 ft·lbf). Verify the hose is clear through suspension travel. · RM000001ADW000X Step 4(b), two hose bolts and torque
-22. Align the lower eye with the arm and seat the through-bolt with its washer. Keep the height link and brake hose clear. Match the removed hardware and confirm any factory thread treatment. · RM000001ADV000X Component plate, lower eye and through-bolt
-23. Fit the lower nut. Counterhold the bolt and tighten the nut to 135 N·m. Verify the eye is seated. Release the extra arm support carefully. · RM000001ADW000X Step 4(a), lower mounting torque
-24. Refit the splash shields in their original positions. Reinstall all retainers. Verify clearance to the shock hose and moving parts. · RM000001ADW000X Step 3, refit the apron in reverse order
-25. Install the wheel and snug the nuts in a star. Lower safely, secure the vehicle and tighten in a star to 131 N·m (97 ft·lbf). With the engine still stopped, fill the AHC reservoir with Toyota suspension fluid AHC 08886-01805 before startup. Keep the pump supplied throughout bleeding. · RM000001ADW000X Step 2, wheel torque
-26. With the truck on its wheels, doors closed and people clear, complete Bleed the system. Wait for the pump to stop at N before each shutdown. Secure the frame again before opening any actuator bleeder. Verify the running level at normal temperature, unloaded at N. · RM000001DW9001X Steps 1–2, fill before starting and bleed
-27. Clear the vehicle and restore normal AHC operation. Inspect all opened connections for leaks without touching a pressurized line. Recheck hose routing, ride height, running level, warning lamps and all fasteners. Resolve any fault before driving. · RM000001ADT000X Installation hint, bleed and leak check
+1. Confirm the truck has hydraulic AHC. On firm level ground, unload and chock it. With everyone clear select N, let it settle, switch height control OFF and stop the engine. Prevent restart. Wait for all movement to stop. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Page 162, disable AHC before jacking
+2. If using a shop jack, follow Toyota’s chock, parking brake and selector instructions. Secure the frame on stands at the specified points before touching the hydraulics. The body can drop suddenly. Keep clear of all pinch points. Wear eye protection and use a drain hose and catch container. · RM000001ADW000X (Suspension PDF p. 10) Step 1(a), sudden lowering caution
+3. Lift the cap from this corner’s damping actuator bleeder, leaving the tether attached. Secure the hose and slowly loosen the plug without removing it. Keep out of the fluid stream. The central accumulator can remain charged. · RM000001ADW000X (Suspension PDF p. 10) Step 1(a), actuator hose and plug
+4. After the pressure falls and fluid stops draining, torque the bleeder to 8.3 N·m (73 in·lbf). Remove the hose and refit the cap. Stop if the plug is blocked or pressure release is uncertain. Never loosen a line to test it. · RM000001ADW000X (Suspension PDF p. 10) Step 1(b), closing torque
+5. With the frame secure, remove the wheel on the repair side. · RM000001ADW000X (Suspension PDF p. 10) Step 2, front wheel
+6. Remove the clips securing the splash apron at the shock opening. Note their positions. Replace missing or damaged clips. Toyota’s illustration shows a removable cover here. Leave the welded fender apron in place. · RM000001ADV000X (Suspension PDF p. 6) Component plate, clipped front fender apron
+7. Move the inner wheelhouse shields clear as needed for access. Keep the upper arm, height link and brake hose free. Support the lower arm separately without taking weight off the frame stands. · RM000001ADW000X (Suspension PDF p. 10) Steps 3–4(a), apron and lower arm access
+8. Support the front shock and the lower arm. Hold the lower bolt head and remove its nut. Leave the arm pivots, torsion bar and stabilizer link installed. · RM000001ADW000X (Suspension PDF p. 10) Step 4(a), lower nut
+9. Withdraw the through-bolt and washer. Free the lower eye from the arm while keeping the shock supported. Ease the support only enough to take the load off the bolt. · RM000001ADW000X (Suspension PDF p. 10) Step 4(a), lower bolt and eye
+10. Clean the upper fitting. Only after the corner is drained, remove the two flange bolts and lift the pressure hose off the stem. Keep the other end attached at the actuator. Support the hose without straining or twisting it. · RM000001ADW000X (Suspension PDF p. 10) Step 4(b), pressure hose
+11. Remove and discard the O-ring and backup ring from the hose end without scratching the gland. Cap both openings to keep out dirt. Keep steering, brake and other fluids away from AHC components. · RM000001ADW000X (Suspension PDF p. 10) Step 4(c), discard both seals
+12. Support the shock. Hold the cushion as shown in the removal figure, then remove the top nut. · RM000001ADW000X (Suspension PDF p. 10) Step 4(d), cushion counterhold
+13. Lift off the upper cushion and retainer. Record the tab and dish orientation. The model groups the retainer with its cushion. · RM000001ADV000X (Suspension PDF p. 6) Component plate, upper cushion and retainer
+14. Lower the shock clear of its mount with the lower cushion and retainer still on the stem. Do not let the suspension drop. · RM000001ADW000X (Suspension PDF p. 10) Step 4(d–e), withdraw the shock
+15. Remove the lower cushion and retainer. Check the rubber, seats, rod and eye. On the bench, compress and extend the rod. Replace the shock for abnormal resistance or noise. Use qualified disposal for removed components. · RM000001ADU000X (Suspension PDF p. 8) Step 1(a), resistance and noise
+16. If the replacement shock comes with its bush installed, skip both press operations. For a separate bush replacement, support the eye as shown in Toyota’s front bush illustration. Press the old bush out using SST 09710-14013 (09710-00061), 09710-28012 (09710-07031) and 09950-70010 (09951-07100). · RM000001DT1000X (Suspension PDF p. 11) Step 1(a), optional bushing removal SSTs
+17. For a separate bush replacement only, use the installation arrangement of the same press tools to seat a NEW bush. Check that it is straight and the eye is undamaged. Keep press loads off the shock rod. · RM000001DT1000X (Suspension PDF p. 11) Step 2(a), new bushing and press setup
+18. Fit the lower retainer and cushion to the stem below the tower. Support the shock in the mount without trapping the rubber. · RM000001ADV000X (Suspension PDF p. 6) Component plate, lower cushion and retainer
+19. Locate the upper retainer and cushion over the mount, respecting the tab and flats. Hold the cushion and tighten the stem nut to 78 N·m. · RM000001ADW000X (Suspension PDF p. 10) Step 4(d), counterhold and stem nut torque
+20. Remove the protective caps and verify clean sealing faces. Fit a fresh O-ring above a fresh backup ring inside the pressure hose end. Check for seals already fitted. Keep the rings untwisted and free of cuts. · RM000001ADV000X (Suspension PDF p. 6) Component plate, new pressure hose seals
+21. Seat the hose flange squarely without pinching the seals. Start both bolts, then tighten to 18 N·m (13 ft·lbf). Verify the hose is clear through suspension travel. · RM000001ADW000X (Suspension PDF p. 10) Step 4(b), two hose bolts and torque
+22. Align the lower eye with the arm and seat the through-bolt with its washer. Keep the height link and brake hose clear. Match the removed hardware and confirm any factory thread treatment. · RM000001ADV000X (Suspension PDF p. 6) Component plate, lower eye and through-bolt
+23. Fit the lower nut. Counterhold the bolt and tighten the nut to 135 N·m. Verify the eye is seated. Release the extra arm support carefully. · RM000001ADW000X (Suspension PDF p. 10) Step 4(a), lower mounting torque
+24. Refit the splash shields in their original positions. Reinstall all retainers. Verify clearance to the shock hose and moving parts. · RM000001ADW000X (Suspension PDF p. 10) Step 3, refit the apron in reverse order
+25. Install the wheel and snug the nuts in a star. Lower safely, secure the vehicle and tighten in a star to 131 N·m (97 ft·lbf). With the engine still stopped, fill the AHC reservoir with Toyota suspension fluid AHC 08886-01805 before startup. Keep the pump supplied throughout bleeding. · RM000001ADW000X (Suspension PDF p. 10) Step 2, wheel torque
+26. With the truck on its wheels, doors closed and people clear, complete Bleed the system. Wait for the pump to stop at N before each shutdown. Secure the frame again before opening any actuator bleeder. Verify the running level at normal temperature, unloaded at N. · RM000001DW9001X (Suspension PDF p. 45) Steps 1–2, fill before starting and bleed
+27. Clear the vehicle and restore normal AHC operation. Inspect all opened connections for leaks without touching a pressurized line. Recheck hose routing, ride height, running level, warning lamps and all fasteners. Resolve any fault before driving. · RM000001ADT000X (Suspension PDF p. 9) Installation hint, bleed and leak check
 
 #### Related repairs
 
@@ -347,15 +347,15 @@ Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and
 
 Checked pressure release before wheel removal, cushion counterhold, new hose seal pair, flange tightening, separate bushing press tools, fill before startup, air removal and leak inspection. The lower eye takes 135 N·m and the top stem 78 N·m.
 
-- RM000001ADV000X · Front Shock Absorber • Components
-- RM000001ADW000X · Front Shock Absorber • Removal
-- RM000001ADU000X · Front Shock Absorber • Inspection
-- RM000001DT1000X · Front Shock Absorber • Replacement
-- RM000001ADT000X · Front Shock Absorber • Installation
-- RM000001EH4000X · Suspension • Torque Specifications
-- RM000001DW9001X · Suspension Fluid • Bleeding
-- RM000001DW8002X · Active Height Control Suspension • ON-Vehicle Inspection
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM000001ADV000X (Suspension PDF p. 6) · Front Shock Absorber • Components
+- RM000001ADW000X (Suspension PDF p. 10) · Front Shock Absorber • Removal
+- RM000001ADU000X (Suspension PDF p. 8) · Front Shock Absorber • Inspection
+- RM000001DT1000X (Suspension PDF p. 11) · Front Shock Absorber • Replacement
+- RM000001ADT000X (Suspension PDF p. 9) · Front Shock Absorber • Installation
+- RM000001EH4000X (General PDF p. 256) · Suspension • Torque Specifications
+- RM000001DW9001X (Suspension PDF p. 45) · Suspension Fluid • Bleeding
+- RM000001DW8002X (Suspension PDF pp. 137–143) · Active Height Control Suspension • ON-Vehicle Inspection
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [EPC-front-shock](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_spring_shock_absorber.html>) · U.S. parts listing • Front shock absorber and cushions
 - [MUD-AHC-hose](<https://forum.ih8mud.com/threads/info-on-experience-with-replacing-o-rings-and-back-up-rings-for-ahc-shocks-and-globes.1179774/>) · IH8MUD • Shock port seal location and photographs
 - [MUD-AHC-front](<https://forum.ih8mud.com/threads/successful-ahc-refresh-my-experience-and-quick-writeup.1279980/>) · IH8MUD • Front shock eye and cushion identification
@@ -363,7 +363,7 @@ Checked pressure release before wheel removal, cushion counterhold, new hose sea
 - [EPC-apron-seals](<https://parts.americantoyota.com/v/2006/toyota/land-cruiser/body--fenders>) · American Toyota • 2006 front wheelhouse seals and retaining clip
 - [EPC-apron](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/front_fender_apron_dash_panel.html>) · U.S. parts listing • Fender apron and frame seals
 - [MUD-apron](<https://forum.ih8mud.com/threads/driver-wheel-well-splash-guard.1213998/>) · IH8MUD • Driver wheel well splash seal and photos
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
 
 ### Replace a rear shock absorber
 
@@ -381,43 +381,43 @@ Suspension • Rear shock absorber. See the component plate for retainers and no
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Hydraulic suspension**  
 Support the frame before releasing any pressure. Keep clear of the body, axles and wheels. The vehicle can drop abruptly. AHC OFF stops automatic adjustment but does not depressurize the hydraulic system. 
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 #### Rear left · Rear right
 
-1. Confirm the truck has hydraulic AHC. On firm level ground, unload and chock it. With everyone clear select N, let it settle, switch height control OFF and stop the engine. Prevent restart. Wait for all movement to stop. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Page 162, disable AHC before jacking
-2. If using a shop jack, follow Toyota’s chock, parking brake and selector instructions. Secure the frame on stands at the specified points before touching the hydraulics. The body can drop suddenly. Keep clear of all pinch points. Wear eye protection and use a drain hose and catch container. · RM000001AEI000X Step 1(a), sudden lowering caution
-3. Lift the cap from this corner’s damping actuator bleeder, leaving the tether attached. Secure the hose and slowly loosen the plug without removing it. Keep out of the fluid stream. The central accumulator can remain charged. · RM000001AEI000X Step 1(a), actuator hose and plug
-4. After the pressure falls and fluid stops draining, torque the bleeder to 8.3 N·m (73 in·lbf). Remove the hose and refit the cap. Stop if the plug is blocked or pressure release is uncertain. Never loosen a line to test it. · RM000001AEI000X Step 1(b), closing torque
-5. With the frame secure, remove the wheel on the repair side. · RM000001AEI000X Step 2, rear wheel
-6. Use a separate jack to support the rear axle housing while the frame stays on stands. Control axle travel. Protect the left rear height sensor link, brake hoses and ABS leads from overextension. · RM000001AEI000X Step 3, rear axle support
-7. Support the shock, remove the lower bolt and washer and slip the eye off the axle pin. Discard the bolt. Leave the adjacent suspension link bolt in place. The 150 N·m label on the drawing applies to the link. · RM000001AEI000X Step 4(a), discard the shock bolt
-8. Clean the upper fitting. Only after the corner is drained, remove the two flange bolts and lift the pressure hose off the stem. Keep the other end attached at the actuator. Support the hose without straining or twisting it. · RM000001AEI000X Step 4(b), pressure hose
-9. Remove and discard the O-ring and backup ring from the hose end without scratching the gland. Cap both openings to keep out dirt. Keep steering, brake and other fluids away from AHC components. · RM000001AEI000X Step 4(c), replace both seals
-10. Support the shock. Hold the cushion as shown in the removal figure, then remove the top nut. Discard the rear nut. · RM000001AEH000X Component plate, non-reusable stem nut
-11. Lift off the upper cushion and retainer. Record the tab and dish orientation. The model groups the retainer with its cushion. · RM000001AEH000X Component plate, upper cushion and retainer
-12. Lower the shock clear of its mount with the lower cushion and retainers still on the stem. Do not let the suspension drop. · RM000001AEI000X Step 4(d–e), withdraw the shock
-13. Remove the lower cushion and both lower retainers. Check the rubber, seats, rod and eye. On the bench, compress and extend the rod. Replace the shock for abnormal resistance or noise. Use qualified disposal for removed components. · RM000001AEG000X Step 1(a), resistance and noise
-14. If the replacement shock comes with its bush installed, skip both press operations. For a separate bush replacement, support the eye as shown in Toyota’s rear bush illustration. Press the old bush out using SST 09710-14013 (09710-00061), 09710-28012 (09710-07031) and 09950-70010 (09951-07100). · RM000001AEF000X Step 1(a), optional bushing removal SSTs
-15. For a separate bush replacement only, use the installation arrangement of the same press tools to seat a NEW bush. Check that it is straight and the eye is undamaged. Keep press loads off the shock rod. · RM000001AEF000X Step 2(a), new bushing and press setup
-16. Below the frame mount, fit the lower retainer, cushion and second retainer on the stem in the illustrated order. Support the shock in the mount without trapping the rubber. · RM000001AEH000X Component plate, lower cushion between two retainers
-17. Locate the upper retainer and cushion over the mount, respecting the tab and flats. Hold the cushion and tighten a new stem nut to 68 N·m. · RM000001AEH000X Component plate, new upper nut and torque
-18. Remove the protective caps and verify clean sealing faces. Fit a fresh O-ring above a fresh backup ring inside the pressure hose end. Check for seals already fitted. Keep the rings untwisted and free of cuts. · RM000001AEH000X Component plate, new pressure hose seals
-19. Seat the hose flange squarely without pinching the seals. Start both bolts, then tighten to 18 N·m (13 ft·lbf). Verify the hose is clear through suspension travel. · RM000001AEI000X Step 4(b), two hose bolts and torque
-20. Guide the eye onto the axle mounting pin. Adjust the axle support for alignment. Start a NEW bolt with washer. Leave final tightening until the suspension is stabilized. Clear the brake hoses, wiring and rear height link before unloading the jack. · RM000001AEI000X Step 4(a), new bolt and delayed tightening
-21. Install the wheel and snug the nuts in a star. Lower safely, secure the vehicle and tighten in a star to 131 N·m (97 ft·lbf). With the engine still stopped, fill the AHC reservoir with Toyota suspension fluid AHC 08886-01805 before startup. Keep the pump supplied throughout bleeding. · RM000001AEI000X Step 2, wheel torque
-22. With the truck on its wheels, doors closed and people clear, complete Bleed the system. Wait for the pump to stop at N before each shutdown. Secure the frame again before opening any actuator bleeder. Verify the running level at normal temperature, unloaded at N. · RM000001DW9001X Steps 1–2, fill before starting and bleed
-23. Once the suspension is stabilized at normal ride height, secure the vehicle on a wheel-supported lift, disable AHC and stop the engine. Keep the suspension loaded. Torque the new lower bolt to 98 N·m (72 ft·lbf). Do this before driving. · RM000001AEI000X Step 4(a), lower bolt after stabilization
-24. Clear the vehicle and restore normal AHC operation. Inspect all opened connections for leaks without touching a pressurized line. Recheck hose routing, ride height, running level, warning lamps and all fasteners. Resolve any fault before driving. · RM000001AEE000X Installation hint, bleed and leak check
+1. Confirm the truck has hydraulic AHC. On firm level ground, unload and chock it. With everyone clear select N, let it settle, switch height control OFF and stop the engine. Prevent restart. Wait for all movement to stop. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Page 162, disable AHC before jacking
+2. If using a shop jack, follow Toyota’s chock, parking brake and selector instructions. Secure the frame on stands at the specified points before touching the hydraulics. The body can drop suddenly. Keep clear of all pinch points. Wear eye protection and use a drain hose and catch container. · RM000001AEI000X (Suspension PDF p. 37) Step 1(a), sudden lowering caution
+3. Lift the cap from this corner’s damping actuator bleeder, leaving the tether attached. Secure the hose and slowly loosen the plug without removing it. Keep out of the fluid stream. The central accumulator can remain charged. · RM000001AEI000X (Suspension PDF p. 37) Step 1(a), actuator hose and plug
+4. After the pressure falls and fluid stops draining, torque the bleeder to 8.3 N·m (73 in·lbf). Remove the hose and refit the cap. Stop if the plug is blocked or pressure release is uncertain. Never loosen a line to test it. · RM000001AEI000X (Suspension PDF p. 37) Step 1(b), closing torque
+5. With the frame secure, remove the wheel on the repair side. · RM000001AEI000X (Suspension PDF p. 37) Step 2, rear wheel
+6. Use a separate jack to support the rear axle housing while the frame stays on stands. Control axle travel. Protect the left rear height sensor link, brake hoses and ABS leads from overextension. · RM000001AEI000X (Suspension PDF p. 37) Step 3, rear axle support
+7. Support the shock, remove the lower bolt and washer and slip the eye off the axle pin. Discard the bolt. Leave the adjacent suspension link bolt in place. The 150 N·m label on the drawing applies to the link. · RM000001AEI000X (Suspension PDF p. 37) Step 4(a), discard shock bolt · link and shock callouts in RM000001AEH000X
+8. Clean the upper fitting. Only after the corner is drained, remove the two flange bolts and lift the pressure hose off the stem. Keep the other end attached at the actuator. Support the hose without straining or twisting it. · RM000001AEI000X (Suspension PDF p. 37) Step 4(b), pressure hose
+9. Remove and discard the O-ring and backup ring from the hose end without scratching the gland. Cap both openings to keep out dirt. Keep steering, brake and other fluids away from AHC components. · RM000001AEI000X (Suspension PDF p. 37) Step 4(c), replace both seals
+10. Support the shock. Hold the cushion as shown in the removal figure, then remove the top nut. Discard the rear nut. · RM000001AEH000X (Suspension PDF p. 33) Component plate, non-reusable stem nut
+11. Lift off the upper cushion and retainer. Record the tab and dish orientation. The model groups the retainer with its cushion. · RM000001AEH000X (Suspension PDF p. 33) Component plate, upper cushion and retainer
+12. Lower the shock clear of its mount with the lower cushion and retainers still on the stem. Do not let the suspension drop. · RM000001AEI000X (Suspension PDF p. 37) Step 4(d–e), withdraw the shock
+13. Remove the lower cushion and both lower retainers. Check the rubber, seats, rod and eye. On the bench, compress and extend the rod. Replace the shock for abnormal resistance or noise. Use qualified disposal for removed components. · RM000001AEG000X (Suspension PDF p. 35) Step 1(a), resistance and noise
+14. If the replacement shock comes with its bush installed, skip both press operations. For a separate bush replacement, support the eye as shown in Toyota’s rear bush illustration. Press the old bush out using SST 09710-14013 (09710-00061), 09710-28012 (09710-07031) and 09950-70010 (09951-07100). · RM000001AEF000X (Suspension PDF p. 38) Step 1(a), optional bushing removal SSTs
+15. For a separate bush replacement only, use the installation arrangement of the same press tools to seat a NEW bush. Check that it is straight and the eye is undamaged. Keep press loads off the shock rod. · RM000001AEF000X (Suspension PDF p. 38) Step 2(a), new bushing and press setup
+16. Below the frame mount, fit the lower retainer, cushion and second retainer on the stem in the illustrated order. Support the shock in the mount without trapping the rubber. · RM000001AEH000X (Suspension PDF p. 33) Component plate, lower cushion between two retainers
+17. Locate the upper retainer and cushion over the mount, respecting the tab and flats. Hold the cushion and tighten a new stem nut to 68 N·m. · RM000001AEH000X (Suspension PDF p. 33) Component plate, new upper nut and torque
+18. Remove the protective caps and verify clean sealing faces. Fit a fresh O-ring above a fresh backup ring inside the pressure hose end. Check for seals already fitted. Keep the rings untwisted and free of cuts. · RM000001AEH000X (Suspension PDF p. 33) Component plate, new pressure hose seals
+19. Seat the hose flange squarely without pinching the seals. Start both bolts, then tighten to 18 N·m (13 ft·lbf). Verify the hose is clear through suspension travel. · RM000001AEI000X (Suspension PDF p. 37) Step 4(b), two hose bolts and torque
+20. Guide the eye onto the axle mounting pin. Adjust the axle support for alignment. Start a NEW bolt with washer. Leave final tightening until the suspension is stabilized. Clear the brake hoses, wiring and rear height link before unloading the jack. · RM000001AEI000X (Suspension PDF p. 37) Step 4(a), new bolt and delayed tightening
+21. Install the wheel and snug the nuts in a star. Lower safely, secure the vehicle and tighten in a star to 131 N·m (97 ft·lbf). With the engine still stopped, fill the AHC reservoir with Toyota suspension fluid AHC 08886-01805 before startup. Keep the pump supplied throughout bleeding. · RM000001AEI000X (Suspension PDF p. 37) Step 2, wheel torque
+22. With the truck on its wheels, doors closed and people clear, complete Bleed the system. Wait for the pump to stop at N before each shutdown. Secure the frame again before opening any actuator bleeder. Verify the running level at normal temperature, unloaded at N. · RM000001DW9001X (Suspension PDF p. 45) Steps 1–2, fill before starting and bleed
+23. Once the suspension is stabilized at normal ride height, secure the vehicle on a wheel-supported lift, disable AHC and stop the engine. Keep the suspension loaded. Torque the new lower bolt to 98 N·m (72 ft·lbf). Do this before driving. · RM000001AEI000X (Suspension PDF p. 37) Step 4(a), lower bolt after stabilization
+24. Clear the vehicle and restore normal AHC operation. Inspect all opened connections for leaks without touching a pressurized line. Recheck hose routing, ride height, running level, warning lamps and all fasteners. Resolve any fault before driving. · RM000001AEE000X (Suspension PDF p. 36) Installation hint, bleed and leak check
 
 #### Related repairs
 
@@ -428,19 +428,19 @@ Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and
 
 Checked pressure release before wheel removal, cushion counterhold, new hose seal pair, flange tightening, separate bushing press tools, fill before startup, air removal and leak inspection. The 150 N·m label nearby belongs to a suspension link. The shock lower bolt takes 98 N·m and the stem nut 68 N·m.
 
-- RM000001AEH000X · Rear Shock Absorber • Components
-- RM000001AEI000X · Rear Shock Absorber • Removal
-- RM000001AEG000X · Rear Shock Absorber • Inspection
-- RM000001AEF000X · Rear Shock Absorber • Replacement
-- RM000001AEE000X · Rear Shock Absorber • Installation
-- RM000001EH4000X · Suspension • Torque Specifications
-- RM000001DW9001X · Suspension Fluid • Bleeding
-- RM000001DW8002X · Active Height Control Suspension • ON-Vehicle Inspection
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM000001AEH000X (Suspension PDF p. 33) · Rear Shock Absorber • Components
+- RM000001AEI000X (Suspension PDF p. 37) · Rear Shock Absorber • Removal
+- RM000001AEG000X (Suspension PDF p. 35) · Rear Shock Absorber • Inspection
+- RM000001AEF000X (Suspension PDF p. 38) · Rear Shock Absorber • Replacement
+- RM000001AEE000X (Suspension PDF p. 36) · Rear Shock Absorber • Installation
+- RM000001EH4000X (General PDF p. 256) · Suspension • Torque Specifications
+- RM000001DW9001X (Suspension PDF p. 45) · Suspension Fluid • Bleeding
+- RM000001DW8002X (Suspension PDF pp. 137–143) · Active Height Control Suspension • ON-Vehicle Inspection
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [EPC-rear-shock](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/rear_spring_shock_absorber.html>) · U.S. parts listing • Rear shock absorber and cushions
 - [MUD-AHC-hose](<https://forum.ih8mud.com/threads/info-on-experience-with-replacing-o-rings-and-back-up-rings-for-ahc-shocks-and-globes.1179774/>) · IH8MUD • Shock port seal location and photographs
 - [MUD-AHC-rear](<https://forum.ih8mud.com/threads/definitive-list-of-ahc-maintenance-items.604577/page-46>) · IH8MUD • Rear axle droop and sensor linkage
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
 
 ### Replace a front torsion bar
 
@@ -458,64 +458,64 @@ Suspension • Torsion bar spring. Removal step 3 illustrates A on the loaded ad
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Hydraulic suspension**  
 Support the frame before releasing any pressure. Keep clear of the body, axles and wheels. The vehicle can drop abruptly. AHC OFF stops automatic adjustment but does not depressurize the hydraulic system. 
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 #### Front left · Front right
 
-1. For a stock AHC truck, verify the correct bar by VIN, equipment and side. A loaded spring can turn the rear anchor arm violently. Use a shop with frame stands, an AHC-capable tester and alignment equipment. Keep the hydraulic system closed. · RM000001ADY000X Component plate
-2. Unload and chock on firm level ground. Clear the truck, settle the suspension at N, disable height control and stop the engine. Prevent restart and wait for all motion to stop. Neither the OFF switch nor a hydraulic jack can support the truck safely. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Active height control, pp. 158–165
-3. Chock both sides of the rear wheels. Use the illustrated front jack and stand points. Observe Toyota’s N and parking brake release directions during jacking. Secure the frame on stands and verify stability before working underneath. Keep the lower arms clear to droop. · RM0000018UP000X Steps 1 and 3, support diagram
-4. Remove the selected front wheel. Control access to the work area and leave the suspension links and shocks connected. · RM000001ADZ000X Step 1
-5. Match the rear engine guard to the component drawing. With the frame supported independently, support the guard, remove its fasteners and lower it. The drain door can stay attached. Keep the front jack point intact. · RM000001ADZ000X Step 2
-6. Mark each spline joint before loosening anything. Mark the bar to the forward torque arm and to the rear anchor arm. Preserve side and orientation. If the bar is broken, seized or already displaced, stop for a specialist assessment. · RM000001ADZ000X Step 3(a), both spline joints
-7. Record loaded dimension A on the selected side, from the end of the adjusting bolt head to the frame datum exactly as shown. Do not measure exposed threads or scale the model. Wear eye protection and stay out of the swing path. · RM000001ADZ000X Step 3(b), dimension A
-8. Control the anchor and stay out of its path. Gradually back off the adjusting bolt until all spring load is gone. Record B in the released position using Toyota’s drawing. The model shows the installed angle. If load remains or is uncertain, stop. Never force or cut the bolt. · RM000001ADZ000X Step 3(c), dimension B
-9. Only after complete unloading, support the loose pieces and remove the adjusting bolt. Preserve the direction of the swivel and curved lower seat. Leave the transverse support bolted in place. · RM000001ADZ000X Step 3(d)
-10. Remove the threaded swivel and the lower adjusting seat. Note how the end grooves seat in the support and the curved face engages the arm. Keep these pieces with their own side. · RM000001ADZ000X Step 3(d), swivel and seat
-11. Support the length of the unloaded bar and withdraw it with the rear anchor arm. Protect the splines and nearby pipes. The installed view does not show the change in arm angle as spring load comes off. · RM000001ADZ000X Step 3(e)
-12. Separate the rear anchor from the bar on the bench. Preserve both marks for reuse. Check the splines, arms and adjuster hardware for damage. Resolve wear, corrosion or damaged threads before refitting. · RM000001ADZ000X Step 3(f)
-13. To remove the forward torque arm, take off both nuts and withdraw the long through-bolt. The short bolt stays captured in the lower arm. Leave the larger lower-arm pivot bolt alone. · RM000001ADZ000X Step 4(a)
-14. Remove the torque arm from the lower arm. Note which ear accepts the long bolt and which fits on the retained short bolt. Keep the ball joint and lower-arm pivots assembled. · RM000001ADZ000X Step 4(a), torque arm
-15. Fit the torque arm over the retained bolt and install the long bolt and both nuts. Tighten both nuts to 225 N·m (166 ft·lbf). This setting applies only to this joint. The rear adjusting bolt is set by measurement. · RM000001ADX000X Step 1(a)
-16. Locate the L or R and arrow on the rear end. Confirm the vehicle side before assembly. Lightly coat the splines with multipurpose grease. The letters identify sides. They do not replace the matchmarks for a reused spring. · RM000001ADX000X Step 2, side marks and grease
-17. For a new bar fit its anchor. For a reused bar restore the exact marks at both ends. Fit the bar and rear anchor together into the front torque arm. Confirm full engagement at both ends before loading. · RM000001ADX000X Step 2(a)(1–3) or 2(b)(1–3)
-18. Seat the adjuster under the anchor arm and locate the swivel in the support. Start the bolt by hand with the spring unloaded. For a new bar, check the bolt end is close to the recorded B. If the index or baseline cannot be established, stop and verify with Toyota. · RM000001ADX000X Step 2(a)(4–5) and 2(b)
-19. Load gradually with everyone clear. Restore the recorded A on a reused bar. On a new bar Toyota gives initial reference A of 8–25 mm on the left and 2–18 mm on the right. Use the drawing and check final ride height and pressure after settling. · RM000001ADX000X Step 2(a)(6) and 2(b)(4)
-20. Refit the guard. The illustrated eight original rear-cover bolts take 29 N·m (21 ft·lbf). Confirm the mounting pattern. This value does not apply to the small drain door or aftermarket plates. · RM000000PXQ002X First plate, rear engine under cover
-21. Seat the wheel, start the nuts by hand and snug in a cross pattern. Clear the area. Keep rear wheels chocked front and back. Lower safely and secure in P with parking brake applied. Tighten in a cross pattern to 131 N·m (97 ft·lbf). Refit the center cap. · RM000001ADX000X Steps 3–4
-22. Clear the truck. Restore AHC and let the suspension settle. Use Adjust the front pressure on level ground, full fuel, no occupants or cargo, engine bay 10–50 °C. Check sensor height first. At N with ignition OFF, the left-right height difference must be under 10 mm. · RM000001DWA000X Steps 1 and 3(a–c)
-23. Use the tester method in Adjust the front pressure. Cycle N to Lo to N, stop the engine and read the estimate. After adjustment the target is 6.9 ± 0.3 MPa. Adjust only with ignition OFF, recheck side balance and verify the running fluid level at N. · RM000001DWA000X Step 3(d–h), final adjustment
-24. Have a shop verify and adjust front alignment after ride height stabilizes. Toyota’s general alignment setup and AHC neutral setup use different height values. Confirm the applicable setup before adjusting the cams or tie rods. · RM000001ADP000X Steps 1–7, front alignment
-25. If alignment was adjusted, clear the VSC zero point with the Toyota tester. With the steering straight, selector in P, engine stopped and ignition ON, enter test mode. Hold stationary on a surface sloping less than 1° for at least two seconds. · RM000001A55000X Steps 1, 4 and 5
-26. For that calibration verify VSC TRAC blinks, then turn the ignition off. If it fails, diagnose and repeat from clearing. In all cases verify normal warning lights, steering, height control and all fasteners before driving. · RM000001A55000X Step 5(e–f)
+1. For a stock AHC truck, verify the correct bar by VIN, equipment and side. A loaded spring can turn the rear anchor arm violently. Use a shop with frame stands, an AHC-capable tester and alignment equipment. Keep the hydraulic system closed. · RM000001ADY000X (Suspension PDF p. 47) Component plate
+2. Unload and chock on firm level ground. Clear the truck, settle the suspension at N, disable height control and stop the engine. Prevent restart and wait for all motion to stop. Neither the OFF switch nor a hydraulic jack can support the truck safely. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Active height control, pp. 158–165
+3. Chock both sides of the rear wheels. Use the illustrated front jack and stand points. Observe Toyota’s N and parking brake release directions during jacking. Secure the frame on stands and verify stability before working underneath. Keep the lower arms clear to droop. · RM0000018UP000X (General PDF pp. 34–35) Steps 1 and 3, support diagram
+4. Remove the selected front wheel. Control access to the work area and leave the suspension links and shocks connected. · RM000001ADZ000X (Suspension PDF p. 50) Step 1
+5. Match the rear engine guard to the component drawing. With the frame supported independently, support the guard, remove its fasteners and lower it. The drain door can stay attached. Keep the front jack point intact. · RM000001ADZ000X (Suspension PDF p. 50) Step 2
+6. Mark each spline joint before loosening anything. Mark the bar to the forward torque arm and to the rear anchor arm. Preserve side and orientation. If the bar is broken, seized or already displaced, stop for a specialist assessment. · RM000001ADZ000X (Suspension PDF p. 50) Step 3(a), both spline joints
+7. Record loaded dimension A on the selected side, from the end of the adjusting bolt head to the frame datum exactly as shown. Do not measure exposed threads or scale the model. Wear eye protection and stay out of the swing path. · RM000001ADZ000X (Suspension PDF p. 50) Step 3(b), dimension A
+8. Control the anchor and stay out of its path. Gradually back off the adjusting bolt until all spring load is gone. Record B in the released position using Toyota’s drawing. The model shows the installed angle. If load remains or is uncertain, stop. Never force or cut the bolt. · RM000001ADZ000X (Suspension PDF p. 50) Step 3(c), dimension B
+9. Only after complete unloading, support the loose pieces and remove the adjusting bolt. Preserve the direction of the swivel and curved lower seat. Leave the transverse support bolted in place. · RM000001ADZ000X (Suspension PDF p. 50) Step 3(d)
+10. Remove the threaded swivel and the lower adjusting seat. Note how the end grooves seat in the support and the curved face engages the arm. Keep these pieces with their own side. · RM000001ADZ000X (Suspension PDF p. 50) Step 3(d), swivel and seat
+11. Support the length of the unloaded bar and withdraw it with the rear anchor arm. Protect the splines and nearby pipes. The installed view does not show the change in arm angle as spring load comes off. · RM000001ADZ000X (Suspension PDF p. 50) Step 3(e)
+12. Separate the rear anchor from the bar on the bench. Preserve both marks for reuse. Check the splines, arms and adjuster hardware for damage. Resolve wear, corrosion or damaged threads before refitting. · RM000001ADZ000X (Suspension PDF p. 50) Step 3(f)
+13. To remove the forward torque arm, take off both nuts and withdraw the long through-bolt. The short bolt stays captured in the lower arm. Leave the larger lower-arm pivot bolt alone. · RM000001ADZ000X (Suspension PDF p. 50) Step 4(a)
+14. Remove the torque arm from the lower arm. Note which ear accepts the long bolt and which fits on the retained short bolt. Keep the ball joint and lower-arm pivots assembled. · RM000001ADZ000X (Suspension PDF p. 50) Step 4(a), torque arm
+15. Fit the torque arm over the retained bolt and install the long bolt and both nuts. Tighten both nuts to 225 N·m (166 ft·lbf). This setting applies only to this joint. The rear adjusting bolt is set by measurement. · RM000001ADX000X (Suspension PDF pp. 48–49) Step 1(a)
+16. Locate the L or R and arrow on the rear end. Confirm the vehicle side before assembly. Lightly coat the splines with multipurpose grease. The letters identify sides. They do not replace the matchmarks for a reused spring. · RM000001ADX000X (Suspension PDF pp. 48–49) Step 2, side marks and grease
+17. For a new bar fit its anchor. For a reused bar restore the exact marks at both ends. Fit the bar and rear anchor together into the front torque arm. Confirm full engagement at both ends before loading. · RM000001ADX000X (Suspension PDF pp. 48–49) Step 2(a)(1–3) or 2(b)(1–3)
+18. Seat the adjuster under the anchor arm and locate the swivel in the support. Start the bolt by hand with the spring unloaded. For a new bar, check the bolt end is close to the recorded B. If the index or baseline cannot be established, stop and verify with Toyota. · RM000001ADX000X (Suspension PDF pp. 48–49) Step 2(a)(4–5) and 2(b)
+19. Load gradually with everyone clear. Restore the recorded A on a reused bar. On a new bar Toyota gives initial reference A of 8–25 mm on the left and 2–18 mm on the right. Use the drawing and check final ride height and pressure after settling. · RM000001ADX000X (Suspension PDF pp. 48–49) Step 2(a)(6) and 2(b)(4)
+20. Refit the guard. The illustrated eight original rear-cover bolts take 29 N·m (21 ft·lbf). Confirm the mounting pattern. This value does not apply to the small drain door or aftermarket plates. · RM000000PXQ002X (EngineHybridSystem PDF pp. 817–831) First plate, rear engine under cover
+21. Seat the wheel, start the nuts by hand and snug in a cross pattern. Clear the area. Keep rear wheels chocked front and back. Lower safely and secure in P with parking brake applied. Tighten in a cross pattern to 131 N·m (97 ft·lbf). Refit the center cap. · RM000001ADX000X (Suspension PDF pp. 48–49) Steps 3–4
+22. Clear the truck. Restore AHC and let the suspension settle. Use Adjust the front pressure on level ground, full fuel, no occupants or cargo, engine bay 10–50 °C. Check sensor height first. At N with ignition OFF, the left-right height difference must be under 10 mm. · RM000001DWA000X (Suspension PDF pp. 180–184) Steps 1 and 3(a–c)
+23. Use the tester method in Adjust the front pressure. Cycle N to Lo to N, stop the engine and read the estimate. After adjustment the target is 6.9 ± 0.3 MPa. Adjust only with ignition OFF, recheck side balance and verify the running fluid level at N. · RM000001DWA000X (Suspension PDF pp. 180–184) Step 3(d–h), final adjustment
+24. Have a shop verify and adjust front alignment after ride height stabilizes. Toyota’s general alignment setup and AHC neutral setup use different height values. Confirm the applicable setup before adjusting the cams or tie rods. · RM000001ADP000X (Suspension PDF pp. 20–23) Steps 1–7, front alignment
+25. If alignment was adjusted, clear the VSC zero point with the Toyota tester. With the steering straight, selector in P, engine stopped and ignition ON, enter test mode. Hold stationary on a surface sloping less than 1° for at least two seconds. · RM000001A55000X (Brake PDF pp. 135–136) Steps 1, 4 and 5
+26. For that calibration verify VSC TRAC blinks, then turn the ignition off. If it fails, diagnose and repeat from clearing. In all cases verify normal warning lights, steering, height control and all fasteners before driving. · RM000001A55000X (Brake PDF pp. 135–136) Step 5(e–f)
 
 #### Scope and references
 
 The height adjuster uses measured dimensions. Only the two nuts at the forward torque arm take 225 N·m. Keep both lower-arm pivots assembled. Toyota’s lower-arm drawing and text disagree on their torque. Confirm those separately before any pivot work. Field photographs help identify the retained short bolt.
 
-- RM000001ADY000X · Torsion BAR Spring • Components
-- RM000001ADZ000X · Torsion BAR Spring • Removal
-- RM000001ADX000X · Torsion BAR Spring • Installation
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- RM000000PXQ002X · OIL Pump • Components
-- RM000001DWA000X · Height Control Sensor • Adjustment
-- RM000001DW8002X · Active Height Control Suspension • ON-Vehicle Inspection
-- RM000001ADP000X · Front Wheel Alignment • Adjustment
-- RM000001A55000X · Vehicle Stability Control System • Calibration
-- RM000001EH4000X · Suspension • Torque Specifications
-- RM000001AE8000X · Front Lower Suspension ARM • Components
-- RM000001AE9000X · Front Lower Suspension ARM • Removal
-- RM000001AE5000X · Front Lower Suspension ARM • Installation
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM000001ADY000X (Suspension PDF p. 47) · Torsion BAR Spring • Components
+- RM000001ADZ000X (Suspension PDF p. 50) · Torsion BAR Spring • Removal
+- RM000001ADX000X (Suspension PDF pp. 48–49) · Torsion BAR Spring • Installation
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- RM000000PXQ002X (EngineHybridSystem PDF pp. 817–831) · OIL Pump • Components
+- RM000001DWA000X (Suspension PDF pp. 180–184) · Height Control Sensor • Adjustment
+- RM000001DW8002X (Suspension PDF pp. 137–143) · Active Height Control Suspension • ON-Vehicle Inspection
+- RM000001ADP000X (Suspension PDF pp. 20–23) · Front Wheel Alignment • Adjustment
+- RM000001A55000X (Brake PDF pp. 135–136) · Vehicle Stability Control System • Calibration
+- RM000001EH4000X (General PDF p. 256) · Suspension • Torque Specifications
+- RM000001AE8000X (Suspension PDF p. 1) · Front Lower Suspension ARM • Components
+- RM000001AE9000X (Suspension PDF p. 4) · Front Lower Suspension ARM • Removal
+- RM000001AE5000X (Suspension PDF p. 3) · Front Lower Suspension ARM • Installation
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [EPC-front-shock](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_spring_shock_absorber.html>) · U.S. parts listing • Front shock absorber and cushions
 - [EPC-lower-arm](<https://msk1.japancars.ru/index.php?area=US&blk_id=4802&cat=791450&pn=4816760020&route=catalog%2Ftoyota>) · U.S. parts plate • Front suspension arm and torque arm, 480625G
 - [EPC-torsion](<https://msk1.japancars.ru/index.php?area=US&blk_id=4803&cat=791450&pn=4817760010&route=catalog%2Ftoyota>) · U.S. parts plate • Torsion bars, seats and transverse support, 482090A
@@ -541,37 +541,37 @@ The steps describe the service sequence. Read the cited instructions for tool se
 Support the frame before releasing any pressure. Keep clear of the body, axles and wheels. The vehicle can drop abruptly. AHC OFF stops automatic adjustment but does not depressurize the hydraulic system. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. For trucks with factory AHC. Identify the reservoir on the right inner fender above the pump and motor. Verify the fault, replacement tank and new grommet. Have clean plugs, drain equipment, Toyota suspension fluid AHC and a Toyota-capable tester ready. · RM000001DU8000X Plate 2, reservoir and new grommet
-2. Record codes and settings. On firm level ground secure in P with parking brake applied. Chock, disable height control and switch off. Wait for movement to stop. For a shop jack use step 3 of the lift article, including chocks before parking brake release and transmission N. Secure the frame before reaching underneath. · RM0000018UP000X Step 3, separate transmission and parking brake setup for jacking
-3. Isolate battery negative and wait at least 90 seconds before disassembly. Wear eye protection. In “Release the pressure” follow the central accumulator branch for the pump. AHC OFF and battery isolation leave stored pressure in the system. · RM0000018UO000X Step 2, negative cable and 90-second wait
-4. Confirm that the central accumulator drained through its hose and flow stopped. Tighten that bleeder to 6.9 N·m (61 in·lbf) and restore its cap. If it did not drain, stop and get specialist help. Never open a line to check for pressure. The corners and gas chambers can remain charged. · RM000001DU9000X Step 1(a–b), accumulator drain and closing torque
-5. Clean around the pump and set up a catch pan. Identify and unplug the pump motor A49, pressure sensor F20 and temperature sensor T24. Release the harness retainers and protect the plugs from fluid. · RM000001DU9000X Step 2, connectors
-6. Only after successful pressure release, support the rigid line, free its support as required and disconnect the pump flare with SST 09023-00100. Stop for any sign of residual pressure. Plug the open line and port immediately and keep the metal tube in shape. · RM000001DU9000X Step 3(a), pump line and flare SST
-7. Support the complete unit upright. Remove the body mounting bolt and three nuts and lift the pump, reservoir and lower bracket together. Catch residual fluid. Secure the assembly on a clean bench. The next views retain its installed orientation. · RM000001DU9000X Step 4(a), complete assembly
-8. Mark the lower mounts. Remove the single bolt, collar, cushion and two nuts to separate the pump from its lower bracket. Retain the hardware by position. Use plate 1 for the cushions and separate support stay. · RM000001DU9000X Step 4(b), pump-to-bracket hardware
-9. Remove both holders, cushions and cushion bolts from the pump as shown. Remove the remaining bolt and support bracket. Keep these parts separate from the thin reservoir bracket directly under the tank. · RM000001DU9000X Step 4(c–d), holders and support
-10. Support the tank. Remove its two horizontal bolts, one at each end of the base. Pull the reservoir straight off the housing. Catch the remaining fluid and protect the pump intake. Check whether the grommet stayed in the tank or on the housing. · RM000001DUA000X Step 1(a), two tank bolts
-11. Insert a flat screwdriver into the cover slit only far enough to engage the cap. Turn the cover and cap together in the removal direction shown in §1. Lift them out and separate the cover from the cap. · RM000001DUA000X Step 1(b–c), cap and cover
-12. Remove the strainer and the old grommet. Discard the grommet. Inspect the screen, outlet, cap and tank for contamination or damage. Do not let dirt enter the pump. Investigate any debris before refilling. · RM000001DUA000X Step 1(d), strainer and grommet
-13. Remove the two vertical bolts of the upper reservoir bracket and lift it from the housing. Remove and inspect all three cushions. Stop here for reservoir service. Leave the pump, cover and sensors assembled. · RM000001DUA000X Step 2(a–b), tank bracket and cushions
-14. Fit three serviceable cushions to the upper reservoir bracket. Orient it over the housing as shown on plate 2. Tighten its two bolts to 12 N·m. This is the bracket setting. · RM000001DUB000X Step 8(a–b), bracket bolts and torque
-15. Seat one new grommet in the clean reservoir outlet. Fit the strainer at the neck. Join the cover to the cap, engage both through the slit and turn them together to install. Keep the tank upright. · RM000001DUB000X Step 9(a–d), new grommet, strainer, cap and cover
-16. Uncover the pump intake and check the seal position. Lower the tank squarely onto its cushions, seating the grommet without folding it. Install the two side bolts and tighten to 6.9 N·m (61 in·lbf). · RM000001DUB000X Step 9(e), tank bolt torque
-17. Refit the single support bracket and bolt at 5.5 N·m (48 in·lbf). Refit both holders, cushions and cushion bolts in their marked positions. Tighten the cushion bolts to 6.9 N·m (61 in·lbf). · RM000001DU9000X Step 4(c–d), cushion bolts and stay torque
-18. Align the pump with the lower mounting bracket. Refit the cushion and collar, single mounting bolt and two nuts in the original positions. Tighten these pump-to-bracket fasteners to 5.5 N·m (48 in·lbf). · RM000001DU9000X Step 4(b), bracket torque
-19. Lower the complete assembly into its body mounts. Start the one bolt and three nuts by hand, then tighten them to 18 N·m (13 ft·lbf). Check that no line or harness is trapped. · RM000001DU9000X Step 4(a), body fastener torque
-20. Remove the plugs, align the flare without bending the pipe and start the nut by hand. Use SST 09023-00100 as illustrated at 15 N·m (11 ft·lbf). Restore the line support and verify clearance. Reconnect all three electrical plugs and secure the harness. · RM000001DU9000X Steps 2–3(a), flare SST, torque and connectors
-21. With the engine stopped, fill with Toyota suspension fluid AHC 08886-01805 through the strainer and secure the cap. Never start with the reservoir empty. Account for all covers, tools and plugs, then safely return the truck to its wheels. · RM000001DW9001X Step 1(a), refill before starting
-22. With ignition off reconnect battery negative. Perform the required initialization. Keep the suspension clear, close all doors and the tailgate, enable AHC and complete “Bleed the system”. Follow its limited tester recovery only if air prevents operation after filling. · RM000001DW9001X Step 2(a–i), pump recovery notice and bleed
-23. Verify the running level with the unloaded truck level at N near 20 °C. Check normal height response, warning lamps and codes. Inspect all disturbed joints from a safe distance. Stop for leaks, pump noise, falling level or a fault. Release pressure again before any hydraulic correction. · RM000001DW8002X Steps 1–2 and 11(a), running level, operation and leaks
+1. For trucks with factory AHC. Identify the reservoir on the right inner fender above the pump and motor. Verify the fault, replacement tank and new grommet. Have clean plugs, drain equipment, Toyota suspension fluid AHC and a Toyota-capable tester ready. · RM000001DU8000X (Suspension PDF pp. 51–52) Plate 2, reservoir and new grommet
+2. Record codes and settings. On firm level ground secure in P with parking brake applied. Chock, disable height control and switch off. Wait for movement to stop. For a shop jack use step 3 of the lift article, including chocks before parking brake release and transmission N. Secure the frame before reaching underneath. · RM0000018UP000X (General PDF pp. 34–35) Step 3, separate transmission and parking brake setup for jacking
+3. Isolate battery negative and wait at least 90 seconds before disassembly. Wear eye protection. In “Release the pressure” follow the central accumulator branch for the pump. AHC OFF and battery isolation leave stored pressure in the system. · RM0000018UO000X (General PDF pp. 23–33) Step 2, negative cable and 90-second wait
+4. Confirm that the central accumulator drained through its hose and flow stopped. Tighten that bleeder to 6.9 N·m (61 in·lbf) and restore its cap. If it did not drain, stop and get specialist help. Never open a line to check for pressure. The corners and gas chambers can remain charged. · RM000001DU9000X (Suspension PDF p. 58) Step 1(a–b), accumulator drain and closing torque
+5. Clean around the pump and set up a catch pan. Identify and unplug the pump motor A49, pressure sensor F20 and temperature sensor T24. Release the harness retainers and protect the plugs from fluid. · RM000001DU9000X (Suspension PDF p. 58) Step 2, connectors
+6. Only after successful pressure release, support the rigid line, free its support as required and disconnect the pump flare with SST 09023-00100. Stop for any sign of residual pressure. Plug the open line and port immediately and keep the metal tube in shape. · RM000001DU9000X (Suspension PDF p. 58) Step 3(a), pump line and flare SST
+7. Support the complete unit upright. Remove the body mounting bolt and three nuts and lift the pump, reservoir and lower bracket together. Catch residual fluid. Secure the assembly on a clean bench. The next views retain its installed orientation. · RM000001DU9000X (Suspension PDF p. 58) Step 4(a), complete assembly
+8. Mark the lower mounts. Remove the single bolt, collar, cushion and two nuts to separate the pump from its lower bracket. Retain the hardware by position. Use plate 1 for the cushions and separate support stay. · RM000001DU9000X (Suspension PDF p. 58) Step 4(b), pump-to-bracket hardware
+9. Remove both holders, cushions and cushion bolts from the pump as shown. Remove the remaining bolt and support bracket. Keep these parts separate from the thin reservoir bracket directly under the tank. · RM000001DU9000X (Suspension PDF p. 58) Step 4(c–d), holders and support
+10. Support the tank. Remove its two horizontal bolts, one at each end of the base. Pull the reservoir straight off the housing. Catch the remaining fluid and protect the pump intake. Check whether the grommet stayed in the tank or on the housing. · RM000001DUA000X (Suspension PDF p. 53) Step 1(a), two tank bolts
+11. Insert a flat screwdriver into the cover slit only far enough to engage the cap. Turn the cover and cap together in the removal direction shown in §1. Lift them out and separate the cover from the cap. · RM000001DUA000X (Suspension PDF p. 53) Step 1(b–c), cap and cover
+12. Remove the strainer and the old grommet. Discard the grommet. Inspect the screen, outlet, cap and tank for contamination or damage. Do not let dirt enter the pump. Investigate any debris before refilling. · RM000001DUA000X (Suspension PDF p. 53) Step 1(d), strainer and grommet
+13. Remove the two vertical bolts of the upper reservoir bracket and lift it from the housing. Remove and inspect all three cushions. Stop here for reservoir service. Leave the pump, cover and sensors assembled. · RM000001DUA000X (Suspension PDF p. 53) Step 2(a–b), tank bracket and cushions
+14. Fit three serviceable cushions to the upper reservoir bracket. Orient it over the housing as shown on plate 2. Tighten its two bolts to 12 N·m. This is the bracket setting. · RM000001DUB000X (Suspension PDF pp. 56–57) Step 8(a–b), bracket bolts and torque
+15. Seat one new grommet in the clean reservoir outlet. Fit the strainer at the neck. Join the cover to the cap, engage both through the slit and turn them together to install. Keep the tank upright. · RM000001DUB000X (Suspension PDF pp. 56–57) Step 9(a–d), new grommet, strainer, cap and cover
+16. Uncover the pump intake and check the seal position. Lower the tank squarely onto its cushions, seating the grommet without folding it. Install the two side bolts and tighten to 6.9 N·m (61 in·lbf). · RM000001DUB000X (Suspension PDF pp. 56–57) Step 9(e), tank bolt torque
+17. Refit the single support bracket and bolt at 5.5 N·m (48 in·lbf). Refit both holders, cushions and cushion bolts in their marked positions. Tighten the cushion bolts to 6.9 N·m (61 in·lbf). · RM000001DU9000X (Suspension PDF p. 58) Step 4(c–d), cushion bolts and stay torque
+18. Align the pump with the lower mounting bracket. Refit the cushion and collar, single mounting bolt and two nuts in the original positions. Tighten these pump-to-bracket fasteners to 5.5 N·m (48 in·lbf). · RM000001DU9000X (Suspension PDF p. 58) Step 4(b), bracket torque
+19. Lower the complete assembly into its body mounts. Start the one bolt and three nuts by hand, then tighten them to 18 N·m (13 ft·lbf). Check that no line or harness is trapped. · RM000001DU9000X (Suspension PDF p. 58) Step 4(a), body fastener torque
+20. Remove the plugs, align the flare without bending the pipe and start the nut by hand. Use SST 09023-00100 as illustrated at 15 N·m (11 ft·lbf). Restore the line support and verify clearance. Reconnect all three electrical plugs and secure the harness. · RM000001DU9000X (Suspension PDF p. 58) Steps 2–3(a), flare SST, torque and connectors
+21. With the engine stopped, fill with Toyota suspension fluid AHC 08886-01805 through the strainer and secure the cap. Never start with the reservoir empty. Account for all covers, tools and plugs, then safely return the truck to its wheels. · RM000001DW9001X (Suspension PDF p. 45) Step 1(a), refill before starting
+22. With ignition off reconnect battery negative. Perform the required initialization. Keep the suspension clear, close all doors and the tailgate, enable AHC and complete “Bleed the system”. Follow its limited tester recovery only if air prevents operation after filling. · RM000001DW9001X (Suspension PDF p. 45) Step 2(a–i), pump recovery notice and bleed
+23. Verify the running level with the unloaded truck level at N near 20 °C. Check normal height response, warning lamps and codes. Inspect all disturbed joints from a safe distance. Stop for leaks, pump noise, falling level or a fault. Release pressure again before any hydraulic correction. · RM000001DW8002X (Suspension PDF pp. 137–143) Steps 1–2 and 11(a), running level, operation and leaks
 
 #### Related repairs
 
@@ -582,23 +582,23 @@ Work outdoors away from doors, windows and vents, or use professional exhaust ex
 
 Checked central accumulator drain and bleeder at 6.9 N·m, one bolt and three nuts to the body at 18, lower support hardware at 5.5, cushion bolts at 6.9, upper bracket at 12 and two tank bolts at 6.9. Fit a new grommet and restore the strainer, cap and cover. Refill before starting and perform the full bleed. Pump cover torque conflicts between the table and procedure. Leave this cover installed.
 
-- RM000001DU8000X · Active Height Control Pump AND Motor • Components
-- RM000001DU9000X · Active Height Control Pump AND Motor • Removal
-- RM000001DUA000X · Active Height Control Pump AND Motor • Disassembly
-- RM000001DUB000X · Active Height Control Pump AND Motor • Reassembly
-- RM000001DU6000X · Active Height Control Pump AND Motor • Installation
-- RM000001FX3000X · Suspension Control • Torque Specifications
-- RM000001DU0000X · Height Control Accumulator • Components
-- RM000001DU1000X · Height Control Accumulator • Removal
-- RM000001CX1000X · Active Height Control Suspension • Precaution
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- RM0000018UQ000X · Repair Instruction • Initialization
-- RM000001DW9001X · Suspension Fluid • Bleeding
-- RM000001DW8002X · Active Height Control Suspension • ON-Vehicle Inspection
-- RM000001CU2000X · Active Height Control Suspension • DTC Check / Clear
-- RM000001FZ2000X · Suspension Control • Lubricant
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM000001DU8000X (Suspension PDF pp. 51–52) · Active Height Control Pump AND Motor • Components
+- RM000001DU9000X (Suspension PDF p. 58) · Active Height Control Pump AND Motor • Removal
+- RM000001DUA000X (Suspension PDF p. 53) · Active Height Control Pump AND Motor • Disassembly
+- RM000001DUB000X (Suspension PDF pp. 56–57) · Active Height Control Pump AND Motor • Reassembly
+- RM000001DU6000X (Suspension PDF p. 55) · Active Height Control Pump AND Motor • Installation
+- RM000001FX3000X (General PDF p. 257) · Suspension Control • Torque Specifications
+- RM000001DU0000X (Suspension PDF p. 175) · Height Control Accumulator • Components
+- RM000001DU1000X (Suspension PDF p. 179) · Height Control Accumulator • Removal
+- RM000001CX1000X (Suspension PDF p. 146) · Active Height Control Suspension • Precaution
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- RM000001DW9001X (Suspension PDF p. 45) · Suspension Fluid • Bleeding
+- RM000001DW8002X (Suspension PDF pp. 137–143) · Active Height Control Suspension • ON-Vehicle Inspection
+- RM000001CU2000X (Suspension PDF pp. 129–130) · Active Height Control Suspension • DTC Check / Clear
+- RM000001FZ2000X (General PDF p. 177) · Suspension Control • Lubricant
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [MUD-AHC-pump](<https://forum.ih8mud.com/threads/ahc-pump-removal-with-pics.1227554/>) · IH8MUD • 100-series pump, tank and connector photographs • posts 1 and 2
 
 ## Symptoms

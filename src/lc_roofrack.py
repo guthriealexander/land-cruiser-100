@@ -109,8 +109,10 @@ def roof(outline,sun):
             # Under-skin captive fixing. Diameters are illustrative.
             turn('Roof',(x,s*y,z),-Z,[(2.9,4.86),(2.9,9.9),(4.2,10.1),
                  (4.9,8.6),(10.3,8.6),(11,7.8),(11,4.86)],STEEL,6)
+    # Rolled edge above the retracting glass. Keep the deeper return
+    # around the outside of the roof. The lip depth is illustrative.
     panel('Roof',ROOFF,[outline,sun],PAINT,'Body',
-          mirror=False,spacing=19,perforations=holes)
+          mirror=False,spacing=19,perforations=holes,hole_hem=2.35)
     for _,x,w in M.ROOFM:
         for s in (1,-1):
             y=s*M.roof_y(x)

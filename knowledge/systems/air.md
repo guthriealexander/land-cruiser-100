@@ -92,31 +92,31 @@ Start with the engine off. Record the fault, the settings and the two-digit clim
 Climate control switch check and diagnostics. Use refrigerant inspection step 2 for pressures. See the code 23 diagram and pressure switch component test for A4.
 
 **Refrigerant service**  
-Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X · RM000000VTE005X · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
+Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X (Vehicle Interior PDF p. 77) · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Workshop procedure**  
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
-1. With the truck secured and engine off, distinguish weak airflow from warm airflow. Record front and rear settings, vent behavior, noises and any flashing A/C light. Stop for belt damage, a locked pulley, refrigerant loss or a damaged pipe. Do not start a suspect compressor. · RM0000018NS000X Front and rear symptom tables
-2. From ignition OFF, hold AUTO and fresh/recirculate (R/F) while switching ON. The indicators cycle four times. Record all two-digit codes. DEF steps through them, OFF exits. A 00 result does not establish correct refrigerant charge. · RM0000018NT000X Steps 2–3 · indicators and DTCs
-3. Recheck code 21 with a light on the solar sensor. A flashing A/C lamp calls for compressor lock diagnosis, code 22. Code 23 is the pressure switch circuit. Do not clear the evidence or bypass a switch. · RM0000018NP000X Codes 21, 22 and 23
-4. With no or low airflow, first check the heater relay and blower circuit. Use the diagrams with the contact warning in the front blower procedure. Compare fan speeds and outlets. Inspect the inlet path and identify the actual filter housing. If both panels are dead, start with power, grounds and control communication. · RM0000018NS000X Front controls and blower rows
-5. Engine stopped and cool, check condenser fins, debris between heat exchangers and the engine fan and coupling. Use gentle water on dirty fins and protect the core. Keep hands clear of belts and fans. · RM0000018QN000X Steps 1(a)–(b) · fins
-6. For warm air with normal airflow, have the shop verify refrigerant quantity and inspect for leaks. The sight glass can look clear when empty or overfilled. For a safe gauge test only, use 30–35 °C inlet air, all doors fully open, A/C on, maximum cooling, blower HI and 1,500 rpm. · RM000000VTF005X Steps 1–2(a) · test conditions
-7. Compare stabilized gauge readings. Low side 0.15–0.25 MPa and high side 1.37–1.57 MPa are reference bands for those conditions. Use the pressure comparison on the Learn tab. Never add charge based on gauge readings alone. · RM000000VTF005X Step 2(a)(1) · normal system
-8. On a safe operating system compare A/C request, clutch command and engagement visually from clear of the belt. The outside pulley runs with the engine. The plate is driven only when the clutch engages. Switch off before inspecting the belt. · RM0000018NH000X Compressor request and test branches
-9. For code 22, check belt and compressor condition first. On the unplugged A5 component face at 20 °C, the lock sensor should measure 570–1,050 Ω between 1 and 2. Trace lock feedback and the command in Wiring. A5-3 is the clutch lead. · RM0000018QL000X Steps 1–2 · lock sensor and clutch
-10. For code 23, compare measured pressure and PSW. The switch opens on falling pressure at 196 kPa or rising pressure at 3,140 kPa. It recloses at 225 kPa rising or 2,550 kPa falling. Do not force a limit. A4 uses 4 and 1 per the component test and both diagrams. · RM0000018SL000X Step 2(b) · switch terminals and pressure graph
-11. If the clutch is not commanded, check A/C SIG and controller inputs. If commanded but inactive, check the A/C fuse, built-in MG CLT relay circuit and A5 supply. Use the terminal conditions in Wiring. Never bridge the pressure switch or relay. · RM0000018NH000X Compressor circuit and MG CLT relay
-12. If pressures and clutch operation check out, verify the front air mix door, feedback and servo, then the room and ambient sensor circuits. Compare actual vent temperatures with commands. Inspect the amplifier and ECM only after circuit checks. · RM0000018NS000X Insufficient front cooling · air mix and sensor checks
-13. If only the rear is warm, separate rear airflow from rear cooling. Inspect the right quarter inlet, rear blower control and rear magnetic valve circuit, then the rear evaporator sensor and amplifier. Leave line diagnosis to the shop. · RM0000018NS000X Rear cooling and blower rows
-14. After repair, clear recorded codes only if appropriate. With ignition off, the Toyota procedure removes ACC in the left cowl fuse block for at least ten seconds. Refit it, restore affected settings and rerun diagnosis. Check front and rear performance under the original conditions. · RM0000018NT000X Steps 4(a)–(b) · ACC and recheck
+1. With the truck secured and engine off, distinguish weak airflow from warm airflow. Record front and rear settings, vent behavior, noises and any flashing A/C light. Stop for belt damage, a locked pulley, refrigerant loss or a damaged pipe. Do not start a suspect compressor. · RM0000018NS000X (Vehicle Interior PDF pp. 78–80) Front and rear symptom tables
+2. From ignition OFF, hold AUTO and fresh/recirculate (R/F) while switching ON. The indicators cycle four times. Record all two-digit codes. DEF steps through them, OFF exits. A 00 result does not establish correct refrigerant charge. · RM0000018NT000X (Vehicle Interior PDF pp. 68–69) Steps 2–3 · indicators and DTCs
+3. Recheck code 21 with a light on the solar sensor. A flashing A/C lamp calls for compressor lock diagnosis, code 22. Code 23 is the pressure switch circuit. Do not clear the evidence or bypass a switch. · RM0000018NP000X (Vehicle Interior PDF pp. 65–67) Codes 21, 22 and 23
+4. With no or low airflow, first check the heater relay and blower circuit. Use the diagrams with the contact warning in the front blower procedure. Compare fan speeds and outlets. Inspect the inlet path and identify the actual filter housing. If both panels are dead, start with power, grounds and control communication. · RM0000018NS000X (Vehicle Interior PDF pp. 78–80) Front controls and blower rows
+5. Engine stopped and cool, check condenser fins, debris between heat exchangers and the engine fan and coupling. Use gentle water on dirty fins and protect the core. Keep hands clear of belts and fans. · RM0000018QN000X (Vehicle Interior PDF p. 122) Steps 1(a)–(b) · fins
+6. For warm air with normal airflow, have the shop verify refrigerant quantity and inspect for leaks. The sight glass can look clear when empty or overfilled. For a safe gauge test only, use 30–35 °C inlet air, all doors fully open, A/C on, maximum cooling, blower HI and 1,500 rpm. · RM000000VTF005X (Vehicle Interior PDF pp. 179–182) Steps 1–2(a) · test conditions
+7. Compare stabilized gauge readings. Low side 0.15–0.25 MPa and high side 1.37–1.57 MPa are reference bands for those conditions. Use the pressure comparison on the Learn tab. Never add charge based on gauge readings alone. · RM000000VTF005X (Vehicle Interior PDF pp. 179–182) Step 2(a)(1) · normal system
+8. On a safe operating system compare A/C request, clutch command and engagement visually from clear of the belt. The outside pulley runs with the engine. The plate is driven only when the clutch engages. Switch off before inspecting the belt. · RM0000018NH000X (Vehicle Interior PDF pp. 57–62) Compressor request and test branches
+9. For code 22, check belt and compressor condition first. On the unplugged A5 component face at 20 °C, the lock sensor should measure 570–1,050 Ω between 1 and 2. Trace lock feedback and the command in Wiring. A5-3 is the clutch lead. · RM0000018QL000X (Vehicle Interior PDF p. 117) Steps 1–2 · lock sensor and clutch
+10. For code 23, compare measured pressure and PSW. The switch opens on falling pressure at 196 kPa or rising pressure at 3,140 kPa. It recloses at 225 kPa rising or 2,550 kPa falling. Do not force a limit. A4 uses 4 and 1 per the component test and both diagrams. · RM0000018SL000X (Vehicle Interior PDF p. 154) Step 2(b), A4 terminals · closing pressures in RM0000018N2000X step 1 graph
+11. If the clutch is not commanded, check A/C SIG and controller inputs. If commanded but inactive, check the A/C fuse, built-in MG CLT relay circuit and A5 supply. Use the terminal conditions in Wiring. Never bridge the pressure switch or relay. · RM0000018NH000X (Vehicle Interior PDF pp. 57–62) Compressor circuit and MG CLT relay
+12. If pressures and clutch operation check out, verify the front air mix door, feedback and servo, then the room and ambient sensor circuits. Compare actual vent temperatures with commands. Inspect the amplifier and ECM only after circuit checks. · RM0000018NS000X (Vehicle Interior PDF pp. 78–80) Insufficient front cooling · air mix and sensor checks
+13. If only the rear is warm, separate rear airflow from rear cooling. Inspect the right quarter inlet, rear blower control and rear magnetic valve circuit, then the rear evaporator sensor and amplifier. Leave line diagnosis to the shop. · RM0000018NS000X (Vehicle Interior PDF pp. 78–80) Rear cooling and blower rows
+14. After repair, clear recorded codes only if appropriate. With ignition off, the Toyota procedure removes ACC in the left cowl fuse block for at least ten seconds. Refit it, restore affected settings and rerun diagnosis. Check front and rear performance under the original conditions. · RM0000018NT000X (Vehicle Interior PDF pp. 68–69) Steps 4(a)–(b) · ACC and recheck
 
 #### Related repairs
 
@@ -128,35 +128,35 @@ The steps describe the service sequence. Read the cited instructions for tool se
 
 Verified operating conditions, switch hysteresis and stored versus present faults. A4 uses contacts 4 and 1 per the component test, diagram and EWD. The code 23 text says 1 and 2. The code 26 test concerns the rear inlet air sensor despite the unrelated title. No hot line touch test.
 
-- RM000001CFX000X · AIR Conditioning System • HOW TO Proceed With Troubleshooting
-- RM0000018NS000X · AIR Conditioning System • Problem Symptoms Table
-- RM000001CFV000X · AIR Conditioning System • Diagnosis System
-- RM0000018NT000X · AIR Conditioning System • DTC Check / Clear
-- RM0000018NP000X · AIR Conditioning System • Diagnostic Trouble Code Chart
-- RM000001CFW000X · AIR Conditioning System • Actuator Check
-- RM000000VTF005X · Refrigerant • ON-Vehicle Inspection
-- RM0000018QN000X · Condenser • ON-Vehicle Inspection
-- RM0000018N1000X · AIR Conditioning System • 22
-- RM0000018N2000X · AIR Conditioning System • 23
-- RM0000018SL000X · Pressure Switch • ON-Vehicle Inspection
-- RM0000018NH000X · AIR Conditioning System • Compressor Circuit
-- RM0000018QL000X · Compressor AND Magnetic Clutch • ON-Vehicle Inspection
-- RM0000018T1000X · Magnetic Clutch Relay • ON-Vehicle Inspection
-- RM0000018NI000X · AIR Conditioning System • Blower Motor Circuit
-- RM000001CFH000X · AIR Conditioning System • 26
-- RM0000018NB000X · AIR Conditioning System • 41
-- RM0000018NR000X · AIR Conditioning System • Terminals OF ECU
-- EW-AC-FRO · EM0011U • Front air conditioning (AC-FRO)
-- EW-AC-REA · EM0011U • Rear air conditioning (AC-REA)
-- RM0000012HI002X · AIR Conditioning System • Precaution
-- RM000000VTE005X · Refrigerant • Replacement
+- RM000001CFX000X (Vehicle Interior PDF pp. 70–71) · AIR Conditioning System • HOW TO Proceed With Troubleshooting
+- RM0000018NS000X (Vehicle Interior PDF pp. 78–80) · AIR Conditioning System • Problem Symptoms Table
+- RM000001CFV000X (Vehicle Interior PDF p. 64) · AIR Conditioning System • Diagnosis System
+- RM0000018NT000X (Vehicle Interior PDF pp. 68–69) · AIR Conditioning System • DTC Check / Clear
+- RM0000018NP000X (Vehicle Interior PDF pp. 65–67) · AIR Conditioning System • Diagnostic Trouble Code Chart
+- RM000001CFW000X (Vehicle Interior PDF p. 52) · AIR Conditioning System • Actuator Check
+- RM000000VTF005X (Vehicle Interior PDF pp. 179–182) · Refrigerant • ON-Vehicle Inspection
+- RM0000018QN000X (Vehicle Interior PDF p. 122) · Condenser • ON-Vehicle Inspection
+- RM0000018N1000X (Vehicle Interior PDF pp. 30–31) · AIR Conditioning System • 22
+- RM0000018N2000X (Vehicle Interior PDF pp. 32–34) · AIR Conditioning System • 23
+- RM0000018SL000X (Vehicle Interior PDF p. 154) · Pressure Switch • ON-Vehicle Inspection
+- RM0000018NH000X (Vehicle Interior PDF pp. 57–62) · AIR Conditioning System • Compressor Circuit
+- RM0000018QL000X (Vehicle Interior PDF p. 117) · Compressor AND Magnetic Clutch • ON-Vehicle Inspection
+- RM0000018T1000X (Vehicle Interior PDF p. 144) · Magnetic Clutch Relay • ON-Vehicle Inspection
+- RM0000018NI000X (Vehicle Interior PDF pp. 55–56) · AIR Conditioning System • Blower Motor Circuit
+- RM000001CFH000X (Vehicle Interior PDF pp. 35–36) · AIR Conditioning System • 26
+- RM0000018NB000X (Vehicle Interior PDF pp. 46–47) · AIR Conditioning System • 41
+- RM0000018NR000X (Vehicle Interior PDF pp. 81–84) · AIR Conditioning System • Terminals OF ECU
+- EW-AC-FRO (EM0011U PDF pp. 121–132) · EM0011U • Front air conditioning (AC-FRO)
+- EW-AC-REA (EM0011U PDF pp. 133–143) · EM0011U • Rear air conditioning (AC-REA)
+- RM0000012HI002X (Vehicle Interior PDF p. 77) · AIR Conditioning System • Precaution
+- RM000000VTE005X (Vehicle Interior PDF pp. 183–184) · Refrigerant • Replacement
 - [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>) · U.S. EPA • Motor vehicle A/C service, recovery and certification
 - [IH8-RearAC](<https://forum.ih8mud.com/threads/replacing-rear-ac-lines-100-series-suggestions-and-observations.812405/>) · IH8MUD • Rear A/C lines, shield and retaining clips • 2004 owner
 - [EPC-lines2006](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/heating_air_conditioning_cooler_piping.html>) · 2006 U.S. Toyota parts catalog • Heating and A/C cooler piping 87-18
-- RM0000018PJ000X · Refrigerant Line • Components
-- RM0000018PT000X · Rear Cooling Unit • Removal
-- RM0000018N4000X · AIR Conditioning System • 21
-- RM000001BL7000X · Solar Sensor • Components
+- RM0000018PJ000X (Vehicle Interior PDF p. 185) · Refrigerant Line • Components
+- RM0000018PT000X (Vehicle Interior PDF pp. 168–169) · Rear Cooling Unit • Removal
+- RM0000018N4000X (Vehicle Interior PDF pp. 28–29) · AIR Conditioning System • 21
+- RM000001BL7000X (Vehicle Interior PDF p. 194) · Solar Sensor • Components
 
 ### Replace the compressor
 
@@ -174,42 +174,42 @@ Compressor removal 1–7 and installation 1–9. See the component drawing for h
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Refrigerant service**  
-Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X · RM000000VTE005X · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
+Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X (Vehicle Interior PDF p. 77) · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Airbags and pretensioners**  
-Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X
+Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X (General PDF pp. 23–33)
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. Verify the compressor, clutch, hose block, A5 plug, build applicability and oil specification. Identify the failure first. Debris, sealer, wrong oil or major loss require a contamination and oil plan before fitting new parts. · RM0000018QH000X Component plate · hoses, clutch and shaft
-2. Secure and chock the truck. Plan recovery before isolating power. Only if the system is intact, adequately charged and operating normally, Toyota circulates the oil with A/C on at about 1,000 rpm for 5–6 minutes. Never run a seized, suspect or empty compressor. Have the shop account for oil separately if it cannot circulate. · RM000000VTE005X Steps 1(a)–(d) · only if still safe to operate
-3. Before lifting, secure the unloaded truck at normal height and disable AHC. Stop the engine, save codes and settings, switch off, remove the key, isolate the battery negative cable and wait at least 90 seconds. Chock the wheels. · RM0000018QI000X Step 1 · isolate before disconnecting lines
-4. Have the A/C shop recover the R134a with an approved unit and verify it is safe to disconnect the lines. Record recovered oil. Protect eyes and skin, ventilate and keep ignition sources away. Do not run the engine while the system is empty. · RM000000VTE005X Step 1(e) · recovery
-5. Use Toyota’s support diagram. Confirm the stands or lift carry the load and the jack is clear. Support and remove the rear and front engine guards. Check the installed bolt pattern. Keep the oil access covers with the guards. · RM0000018QI000X Step 3 · supports in RM0000018UP000X
-6. Record belt routing. Looking at the front of the engine, turn the tensioner counterclockwise to unload the belt. Slip it off and return the arm under control. Its pulley bolt has a left-hand thread. Leave the bolt fitted. · RM000000W6S003X Step 1(a)
-7. Remove one bolt at each compressor port. Separate discharge and suction hoses, account for both old O-rings and immediately cap each hose and port. Keep the connected ends supported and avoid twisting the pipes. · RM0000018QI000X Step 5 · both hoses
-8. Use Replace a front drive shaft, front left. Support the loaded lower arm separately, support the caliper, protect the speed sensor and keep the AHC lines sealed. Follow the shaft removal through withdrawal from the differential. Retain the rest of that procedure for refitting. · RM0000018QI000X Step 6 · front LH shaft, see related job
-9. Unplug A5 and free its retainer. Support the compressor, remove all three mounting bolts and lower the compressor through the cleared opening. The illustration identifies the mounting faces. Check the actual extraction path. · RM0000018QI000X Step 7 · three mounting bolts
-10. Check the old oil and the replacement label. Use the compressor maker’s balancing method for this exact part, system and failure. Account for factory prefill, recovered oil and all replaced components. Do not add the old quantity on top of prefill. Stop for contamination or uncertain oil type. · [DENSO-oil](<https://assets.denso-am.eu/production/attachments/AC-Compressor-Installation-Manual-multilingual.pdf#page=4>) Pages 4–6 · match the actual replacement
-11. Check mounting seats and the original bolt positions. Seat the correct compressor without trapping the wiring. Install its three bolts at 49 N·m. Secure and connect A5. · RM0000018QG000X Steps 1(a)–(b)
-12. Complete the left drive shaft installation using the shaft walkthrough. Use new rings, pins and the specified adhesive and torque values. Check front differential oil, seal seating, brakes and sensor routing. Defer powered checks until the A/C system is charged and the truck is secure. · RM0000018QG000X Step 2 · complete LH shaft procedure
-13. Uncap one port at a time. Coat new O-rings and both fitting faces with ND-OIL 8 or the specified equivalent. Seat each hose immediately without pinching the seal. Tighten each of the two port bolts to 10 N·m. Leave the manifold attached. · RM0000018QH000X Plate · 10 N·m port bolts, seals per installation 3
-14. Route the belt on all pulleys except the No. 2 idler. Rotate the tensioner counterclockwise, fit the idler last and release slowly. Inspect every rib and the indicator. A new belt must show in Toyota’s A range. · RM000000W6P003X Steps 1(a)–(d)
-15. With all connections secure, reconnect battery negative. Keep the engine off until the refrigerant has been charged. Restore fitted systems per Toyota. Defer any moving calibration until reassembly, leak checks and fluid levels are complete. · RM0000018QG000X Steps 5–6 · power
-16. Have the shop evacuate with a vacuum pump, verify integrity and charge by mass. Toyota specifies R134a, 1,050 ± 50 g (37.0 ± 1.8 oz). Check the vehicle label and configuration. Resolve any mismatch before charging. Sight glass bubbles cannot determine charge. · RM000000VTE005X Steps 2(a)–(b) · evacuation and charge
-17. After charging, warm the compressor with A/C on for at least two minutes below 1,850 rpm. Follow the compressor maker’s run-in requirements too. Stop for abnormal noise, pressure or heat. · RM000000VTE005X Step 3(a) · compressor warm-up
-18. Stop the engine and ventilate. Have the shop repeat electronic leak checks two or three times, including all disturbed seals and service valves. Toyota’s compressor-off reference for this check is about 392–588 kPa (57–85 psi). Restore the caps. Verify cooling and normal control. · RM000000VTE005X Steps 4(a)–(e) · detector conditions
-19. Once safe to work below, refit the main guards and attached service doors. Confirm secure fasteners, all fluid levels, dry joints and safe operation before driving. · RM0000018QH000X Plate · guard locations
+1. Verify the compressor, clutch, hose block, A5 plug, build applicability and oil specification. Identify the failure first. Debris, sealer, wrong oil or major loss require a contamination and oil plan before fitting new parts. · RM0000018QH000X (Vehicle Interior PDF p. 113) Component plate · hoses, clutch and shaft
+2. Secure and chock the truck. Plan recovery before isolating power. Only if the system is intact, adequately charged and operating normally, Toyota circulates the oil with A/C on at about 1,000 rpm for 5–6 minutes. Never run a seized, suspect or empty compressor. Have the shop account for oil separately if it cannot circulate. · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) Steps 1(a)–(d) · only if still safe to operate
+3. Before lifting, secure the unloaded truck at normal height and disable AHC. Stop the engine, save codes and settings, switch off, remove the key, isolate the battery negative cable and wait at least 90 seconds. Chock the wheels. · RM0000018QI000X (Vehicle Interior PDF p. 119) Step 1 · isolate before disconnecting lines
+4. Have the A/C shop recover the R134a with an approved unit and verify it is safe to disconnect the lines. Record recovered oil. Protect eyes and skin, ventilate and keep ignition sources away. Do not run the engine while the system is empty. · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) Step 1(e) · recovery
+5. Use Toyota’s support diagram. Confirm the stands or lift carry the load and the jack is clear. Support and remove the rear and front engine guards. Check the installed bolt pattern. Keep the oil access covers with the guards. · RM0000018QI000X (Vehicle Interior PDF p. 119) Step 3 · supports in RM0000018UP000X
+6. Record belt routing. Looking at the front of the engine, turn the tensioner counterclockwise to unload the belt. Slip it off and return the arm under control. Its pulley bolt has a left-hand thread. Leave the bolt fitted. · RM000000W6S003X (EngineHybridSystem PDF p. 648) Step 1(a)
+7. Remove one bolt at each compressor port. Separate discharge and suction hoses, account for both old O-rings and immediately cap each hose and port. Keep the connected ends supported and avoid twisting the pipes. · RM0000018QI000X (Vehicle Interior PDF p. 119) Step 5 · both hoses
+8. Use Replace a front drive shaft, front left. Support the loaded lower arm separately, support the caliper, protect the speed sensor and keep the AHC lines sealed. Follow the shaft removal through withdrawal from the differential. Retain the rest of that procedure for refitting. · RM0000018QI000X (Vehicle Interior PDF p. 119) Step 6 · front LH shaft, see related job
+9. Unplug A5 and free its retainer. Support the compressor, remove all three mounting bolts and lower the compressor through the cleared opening. The illustration identifies the mounting faces. Check the actual extraction path. · RM0000018QI000X (Vehicle Interior PDF p. 119) Step 7 · three mounting bolts
+10. Check the old oil and the replacement label. Use the compressor maker’s balancing method for this exact part, system and failure. Account for factory prefill, recovered oil and all replaced components. Do not add the old quantity on top of prefill. Stop for contamination or uncertain oil type. · [DENSO-oil](<https://assets.denso-am.eu/production/attachments/AC-Compressor-Installation-Manual-multilingual.pdf#page=3>) (A/C compressor installation PDF pp. 3–5) Printed pp. 4–6 · match the actual replacement
+11. Check mounting seats and the original bolt positions. Seat the correct compressor without trapping the wiring. Install its three bolts at 49 N·m. Secure and connect A5. · RM0000018QG000X (Vehicle Interior PDF p. 116) Steps 1(a)–(b)
+12. Complete the left drive shaft installation using the shaft walkthrough. Use new rings, pins and the specified adhesive and torque values. Check front differential oil, seal seating, brakes and sensor routing. Defer powered checks until the A/C system is charged and the truck is secure. · RM0000018QG000X (Vehicle Interior PDF p. 116) Step 2 · complete LH shaft procedure
+13. Uncap one port at a time. Coat new O-rings and both fitting faces with ND-OIL 8 or the specified equivalent. Seat each hose immediately without pinching the seal. Tighten each of the two port bolts to 10 N·m. Leave the manifold attached. · RM0000018QH000X (Vehicle Interior PDF p. 113) Plate · 10 N·m port bolts, seals per installation 3
+14. Route the belt on all pulleys except the No. 2 idler. Rotate the tensioner counterclockwise, fit the idler last and release slowly. Inspect every rib and the indicator. A new belt must show in Toyota’s A range. · RM000000W6P003X (EngineHybridSystem PDF p. 646) Steps 1(a)–(d)
+15. With all connections secure, reconnect battery negative. Keep the engine off until the refrigerant has been charged. Restore fitted systems per Toyota. Defer any moving calibration until reassembly, leak checks and fluid levels are complete. · RM0000018QG000X (Vehicle Interior PDF p. 116) Steps 5–6 · power
+16. Have the shop evacuate with a vacuum pump, verify integrity and charge by mass. Toyota specifies R134a, 1,050 ± 50 g (37.0 ± 1.8 oz). Check the vehicle label and configuration. Resolve any mismatch before charging. Sight glass bubbles cannot determine charge. · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) Steps 2(a)–(b) · evacuation and charge
+17. After charging, warm the compressor with A/C on for at least two minutes below 1,850 rpm. Follow the compressor maker’s run-in requirements too. Stop for abnormal noise, pressure or heat. · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) Step 3(a) · compressor warm-up
+18. Stop the engine and ventilate. Have the shop repeat electronic leak checks two or three times, including all disturbed seals and service valves. Toyota’s compressor-off reference for this check is about 392–588 kPa (57–85 psi). Restore the caps. Verify cooling and normal control. · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) Steps 4(a)–(e) · detector conditions
+19. Once safe to work below, refit the main guards and attached service doors. Confirm secure fasteners, all fluid levels, dry joints and safe operation before driving. · RM0000018QH000X (Vehicle Interior PDF p. 113) Plate · guard locations
 20. Before normal use check all wheel and brake fasteners, pedal feel, front axle level, ABS speed signal and warning lamps. On the ground, clear of people and obstacles, restore AHC and check height and cooling. · RM0000018RF000X LH shaft installation · final checks
 
 #### Related repairs
@@ -221,26 +221,26 @@ Work outdoors away from doors, windows and vents, or use professional exhaust ex
 
 The compressor article starts by isolating the battery while the linked refrigerant procedure starts with a running engine. Any pre-recovery circulation takes place before isolation, only on an intact, charged, functioning system. Account for the replacement compressor prefill.
 
-- RM0000018QH000X · Compressor AND Magnetic Clutch • Components
-- RM0000018QI000X · Compressor AND Magnetic Clutch • Removal
-- RM0000018QG000X · Compressor AND Magnetic Clutch • Installation
-- RM0000018PJ000X · Refrigerant Line • Components
-- RM000000W6S003X · Drive Belt • Removal
-- RM000000W6P003X · Drive Belt • Installation
-- RM000000SLE004X · Timing Belt • Removal
+- RM0000018QH000X (Vehicle Interior PDF p. 113) · Compressor AND Magnetic Clutch • Components
+- RM0000018QI000X (Vehicle Interior PDF p. 119) · Compressor AND Magnetic Clutch • Removal
+- RM0000018QG000X (Vehicle Interior PDF p. 116) · Compressor AND Magnetic Clutch • Installation
+- RM0000018PJ000X (Vehicle Interior PDF p. 185) · Refrigerant Line • Components
+- RM000000W6S003X (EngineHybridSystem PDF p. 648) · Drive Belt • Removal
+- RM000000W6P003X (EngineHybridSystem PDF p. 646) · Drive Belt • Installation
+- RM000000SLE004X (EngineHybridSystem PDF pp. 727–730) · Timing Belt • Removal
 - RM0000018RG000X · Front Drive Shaft • Components
 - RM0000018RH000X · Front Drive Shaft • Removal
 - RM0000018RF000X · Front Drive Shaft • Installation
-- RM0000018UQ000X · Repair Instruction • Initialization
-- RM000000VTF005X · Refrigerant • ON-Vehicle Inspection
-- [DENSO-oil](<https://assets.denso-am.eu/production/attachments/AC-Compressor-Installation-Manual-multilingual.pdf#page=4>) · DENSO • Compressor installation, contamination and oil balance • pp. 4–6
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- RM000000VTF005X (Vehicle Interior PDF pp. 179–182) · Refrigerant • ON-Vehicle Inspection
+- [DENSO-oil](<https://assets.denso-am.eu/production/attachments/AC-Compressor-Installation-Manual-multilingual.pdf#page=3>) (A/C compressor installation PDF pp. 3–5) · DENSO • Compressor installation, contamination and oil balance • printed pp. 4–6
 - [EPC-lines2006](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/heating_air_conditioning_cooler_piping.html>) · 2006 U.S. Toyota parts catalog • Heating and A/C cooler piping 87-18
-- RM0000012HI002X · AIR Conditioning System • Precaution
-- RM000000VTE005X · Refrigerant • Replacement
+- RM0000012HI002X (Vehicle Interior PDF p. 77) · AIR Conditioning System • Precaution
+- RM000000VTE005X (Vehicle Interior PDF pp. 183–184) · Refrigerant • Replacement
 - [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>) · U.S. EPA • Motor vehicle A/C service, recovery and certification
 - [EPC-magnet06](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/heating_air_conditioning_compressor.html>) · 2006 U.S. parts catalog • Compressor assembly, magnetic clutch and adjusting washer
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- RM0000018UO000X · Repair Instruction • Precaution
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
 
 ### Set the gap of the magnetic clutch
 
@@ -258,19 +258,19 @@ Component and inspection drawings. Disassembly step 1 and the reassembly check. 
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Refrigerant service**  
-Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X · RM000000VTE005X · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
+Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X (Vehicle Interior PDF p. 77) · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
-1. Complete compressor removal and keep ports capped. Secure it on the bench. Compare the clutch and plug to Toyota’s component figure. Keep hands and leads out of the clutch gap. · RM0000018QH000X Component plate · clutch and seals
-2. Mount a dial indicator on a fixed support with the tip on the pressure plate parallel to shaft travel. Zero it released. The assembled center bolt must be tight. The rotor is the pulley behind the plate. · RM0000018QK000X Step 1(a) · gauge placement
-3. Use protected, switched test leads on the isolated compressor only. Confirm A5 terminal 3 for clutch positive and the compressor body for negative. Terminals 1 and 2 are the lock sensor. Never feed them battery voltage. Momentarily engage and release while reading travel. · RM0000018QL000X Step 2(b) · A5 polarity
-4. Required travel is 0.50 ± 0.15 mm (0.35–0.65 mm). Remove test power. If correct, no shim change is needed. If the clutch did not engage, diagnose the circuit and coil first. · RM0000018QK000X Steps 1(b)–(c) · indicator travel
-5. Out of range, use SST 07112-76060 and a socket for the shaft bolt. Pull the plate with SST 07112-66040 and the holding tool. Never pry against the pulley. Recover and measure all shims. · RM0000018QJ000X Steps 1(a)–(d) · tools and shims
-6. Available shim thicknesses are 0.1, 0.3 and 0.5 mm. More total thickness increases clearance. Select by measured travel. The illustrated stack is an example. Leave rotor and stator in place for a gap adjustment. · RM0000018QK000X Step 1(c) · shim thicknesses
-7. Fit the selected shims and plate. Hold with the specified tool and tighten the center bolt to 13.2 N·m. Repeat the dial check. Stop for a dragging, rough or out-of-range assembly. · RM0000018QJ000X Step 1(a) · bolt, reverse assembly and recheck
-8. Remove test equipment. Use the compressor installation sequence including the drive shaft, belt, oil balance, evacuation, weighed recharge, warm-up, leak and function checks before returning the truck to service. · RM0000018QG000X Steps 1–9 · compressor refit
+1. Complete compressor removal and keep ports capped. Secure it on the bench. Compare the clutch and plug to Toyota’s component figure. Keep hands and leads out of the clutch gap. · RM0000018QH000X (Vehicle Interior PDF p. 113) Component plate · clutch and seals
+2. Mount a dial indicator on a fixed support with the tip on the pressure plate parallel to shaft travel. Zero it released. The assembled center bolt must be tight. The rotor is the pulley behind the plate. · RM0000018QK000X (Vehicle Interior PDF p. 118) Step 1(a) · gauge placement
+3. Use protected, switched test leads on the isolated compressor only. Confirm A5 terminal 3 for clutch positive and the compressor body for negative. Terminals 1 and 2 are the lock sensor. Never feed them battery voltage. Momentarily engage and release while reading travel. · RM0000018QL000X (Vehicle Interior PDF p. 117) Step 2(b) · A5 polarity
+4. Required travel is 0.50 ± 0.15 mm (0.35–0.65 mm). Remove test power. If correct, no shim change is needed. If the clutch did not engage, diagnose the circuit and coil first. · RM0000018QK000X (Vehicle Interior PDF p. 118) Steps 1(b)–(c) · indicator travel
+5. Out of range, use SST 07112-76060 and a socket for the shaft bolt. Pull the plate with SST 07112-66040 and the holding tool. Never pry against the pulley. Recover and measure all shims. · RM0000018QJ000X (Vehicle Interior PDF pp. 114–115) Steps 1(a)–(d) · tools and shims
+6. Available shim thicknesses are 0.1, 0.3 and 0.5 mm. More total thickness increases clearance. Select by measured travel. The illustrated stack is an example. Leave rotor and stator in place for a gap adjustment. · RM0000018QK000X (Vehicle Interior PDF p. 118) Step 1(c) · shim thicknesses
+7. Fit the selected shims and plate. Hold with the specified tool and tighten the center bolt to 13.2 N·m. Repeat the dial check. Stop for a dragging, rough or out-of-range assembly. · RM0000018QJ000X (Vehicle Interior PDF pp. 114–115) Step 1(a) · bolt, reverse assembly and recheck
+8. Remove test equipment. Use the compressor installation sequence including the drive shaft, belt, oil balance, evacuation, weighed recharge, warm-up, leak and function checks before returning the truck to service. · RM0000018QG000X (Vehicle Interior PDF p. 116) Steps 1–9 · compressor refit
 
 #### Related repairs
 
@@ -280,15 +280,15 @@ Follow the specified connector face, meter range, key position and disconnection
 
 Cross-checked positive terminal 3 and case ground against A5, indicator travel, tool numbers, torque and shim sizes. The illustration shows three shims but the reassembly text gives three thicknesses without a stated count limit.
 
-- RM0000018QH000X · Compressor AND Magnetic Clutch • Components
-- RM0000018QL000X · Compressor AND Magnetic Clutch • ON-Vehicle Inspection
-- RM0000018QJ000X · Compressor AND Magnetic Clutch • Disassembly
-- RM0000018QK000X · Compressor AND Magnetic Clutch • Reassembly
-- RM0000018QI000X · Compressor AND Magnetic Clutch • Removal
-- RM0000018QG000X · Compressor AND Magnetic Clutch • Installation
-- EW-AC-FRO · EM0011U • Front air conditioning (AC-FRO)
-- RM0000012HI002X · AIR Conditioning System • Precaution
-- RM000000VTE005X · Refrigerant • Replacement
+- RM0000018QH000X (Vehicle Interior PDF p. 113) · Compressor AND Magnetic Clutch • Components
+- RM0000018QL000X (Vehicle Interior PDF p. 117) · Compressor AND Magnetic Clutch • ON-Vehicle Inspection
+- RM0000018QJ000X (Vehicle Interior PDF pp. 114–115) · Compressor AND Magnetic Clutch • Disassembly
+- RM0000018QK000X (Vehicle Interior PDF p. 118) · Compressor AND Magnetic Clutch • Reassembly
+- RM0000018QI000X (Vehicle Interior PDF p. 119) · Compressor AND Magnetic Clutch • Removal
+- RM0000018QG000X (Vehicle Interior PDF p. 116) · Compressor AND Magnetic Clutch • Installation
+- EW-AC-FRO (EM0011U PDF pp. 121–132) · EM0011U • Front air conditioning (AC-FRO)
+- RM0000012HI002X (Vehicle Interior PDF p. 77) · AIR Conditioning System • Precaution
+- RM000000VTE005X (Vehicle Interior PDF pp. 183–184) · Refrigerant • Replacement
 - [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>) · U.S. EPA • Motor vehicle A/C service, recovery and certification
 - [EPC-magnet06](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/heating_air_conditioning_compressor.html>) · 2006 U.S. parts catalog • Compressor assembly, magnetic clutch and adjusting washer
 
@@ -305,38 +305,38 @@ General guidance for the exposed hose only. Toyota identifies the hose in coolin
 Front cooling unit, disassembly step 4 and reassembly step 1. See the owner photos for the installed hose.
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Hot coolant**  
-Let the engine and radiator cool completely. Never remove a cap from a hot pressurized cooling system. Collect coolant in a suitable container and keep it away from children and animals. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Let the engine and radiator cool completely. Never remove a cap from a hot pressurized cooling system. Collect coolant in a suitable container and keep it away from children and animals. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Refrigerant service**  
-Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X · RM000000VTE005X · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
+Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X (Vehicle Interior PDF p. 77) · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
 
 1. Dry the passenger footwell and note when water returns. Water during rain or a car wash can come from the cowl, roof drains or body seals. A coolant smell, colored fluid or falling coolant level needs a cold cooling-system check. Keep water away from electrical connectors. · [IH8-Drain](<https://forum.ih8mud.com/threads/a-c-drain-location-photo-request-drip-under-glovebox-at-carwash.678714/>) Owner observations · symptom comparison only
 2. Park and secure the truck. Engine off, exhaust cool. Look first from above or beside the truck at the lower passenger-side firewall. Follow the rubber drain through the toe board. Keep clear of hot pipes. Use proper stands or a locked lift for any access below. · [IH8-Drain](<https://forum.ih8mud.com/threads/a-c-drain-location-photo-request-drip-under-glovebox-at-carwash.678714/>) Field photos · outlet location
-3. Protect eyes and catch trapped water. Remove only visible loose debris at the exposed outlet by hand. Check for pinching, a split hose or a loose fit. Never force a tool, compressed air or cleaner up the hose. · RM0000018Q6000X Step 1 identifies the hose only · external inspection is general guidance
-4. If the obstruction is inside the unit or the connection is inaccessible, stop. Toyota removes the hose during cooling-unit disassembly. That route requires refrigerant recovery and SRS precautions. Keep the case sealed here. · RM0000018Q5000X Step 4 · shop disassembly only
+3. Protect eyes and catch trapped water. Remove only visible loose debris at the exposed outlet by hand. Check for pinching, a split hose or a loose fit. Never force a tool, compressed air or cleaner up the hose. · RM0000018Q6000X (Vehicle Interior PDF p. 132) Step 1 identifies the hose only · external inspection is general guidance
+4. If the obstruction is inside the unit or the connection is inaccessible, stop. Toyota removes the hose during cooling-unit disassembly. That route requires refrigerant recovery and SRS precautions. Keep the case sealed here. · RM0000018Q5000X (Vehicle Interior PDF p. 130) Step 4 · shop disassembly only
 5. Back on the ground with no one under the truck, check the carpet and look from a safe distance for drainage during normal A/C operation. Low humidity may give little condensate. Stop for water near a harness or continued interior leakage. · [IH8-Drain](<https://forum.ih8mud.com/threads/a-c-drain-location-photo-request-drip-under-glovebox-at-carwash.678714/>) Owner observations only · check for recurrence
 
 #### Scope and references
 
 Separated external blockage, disconnection, leaks and water intrusion. Removed blind probing into the evaporator. No compressed air or refrigerant work.
 
-- RM0000018Q3000X · Front Cooling Unit • Components
-- RM0000018Q5000X · Front Cooling Unit • Disassembly
-- RM0000018Q6000X · Front Cooling Unit • Reassembly
-- RM000000VTE005X · Refrigerant • Replacement
+- RM0000018Q3000X (Vehicle Interior PDF p. 129) · Front Cooling Unit • Components
+- RM0000018Q5000X (Vehicle Interior PDF p. 130) · Front Cooling Unit • Disassembly
+- RM0000018Q6000X (Vehicle Interior PDF p. 132) · Front Cooling Unit • Reassembly
+- RM000000VTE005X (Vehicle Interior PDF pp. 183–184) · Refrigerant • Replacement
 - [IH8-Drain](<https://forum.ih8mud.com/threads/a-c-drain-location-photo-request-drip-under-glovebox-at-carwash.678714/>) · 100 Series • Front evaporator condensate drain photos
 - [EPC-evap2006](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/heating_air_conditioning_cooler_unit.html>) · 2006 U.S. Toyota parts catalog • Cooler unit 87-14
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
-- RM0000018Q4000X · Front Cooling Unit • Removal
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM000000V1Q009X · Cooling System • ON-Vehicle Inspection
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018Q4000X (Vehicle Interior PDF pp. 133–134) · Front Cooling Unit • Removal
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM000000V1Q009X (EngineHybridSystem PDF p. 3) · Cooling System • ON-Vehicle Inspection
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
 
 ### Check the A/C solar sensor
 
@@ -351,25 +351,25 @@ Covers identification, isolation, removal, the digital ohmmeter check and instal
 RM0000018N4000X DTC 21, step 2. RM000001BL8000X steps 1 and 2 and the reverse installation instruction.
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Airbags and pretensioners**  
-Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X
+Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X (General PDF pp. 23–33)
 
-1. A/C code 21 can appear in a dark garage. Record the codes and repeat the check with the driver-side sensor lit. If 21 clears and operation is normal, stop here. The passenger-side sensor A31 is for the lights. · RM0000018N4000X Description and code table
-2. If 21 persists, follow the Toyota diagnostic chart. The amplifier check comes first. The terminal summary and the code 21 article name different returns for that test. Have a qualified technician verify the test points. The following steps cover the disconnected sensor check, not amplifier replacement. · RM0000018N4000X Steps 1–2, wiring diagram
-3. Before lifting the sensor, save settings and fault data, switch off the ignition and isolate the negative battery cable. Wait at least 90 seconds for the restraint system. Leave all SRS wiring alone. · RM000001BL8000X Step 1 and cautions
-4. Locate the small round sensor by the left end of the windshield outlet. Protect the trim. Wrap the tip of a flat screwdriver with tape and ease up the rim without marking the pad. · RM000001BL8000X Step 2(a) and illustration
-5. Lift only as far as the wiring allows. Support the connector so it cannot fall below the pad. The illustration separates the pieces for clarity and does not indicate available wire slack. · RM000001BL8000X Step 2(a)
-6. Release the latch and separate the white two-position A18 by its housing. Both wires are sky blue. Use the connector face to identify cavities. The following resistance check is on the loose sensor alone. · RM000001BL8000X Step 2(a)
-7. Use a digital ohmmeter. Connect positive to sensor terminal 2 and negative to 1. Keep the disconnected harness out of this test. No external voltage is needed. · RM0000018N4000X Step 2(a)–(c) and terminal drawing
-8. Expose the lens to an incandescent inspection lamp within 30 cm. Keep the hot lamp away from the pad. Expect a finite reading. Moving the lamp farther away should increase resistance. Avoid judging the sensor by a fixed resistance value. · RM0000018N4000X Step 2(c), resistance table and hints
-9. Cover the lens completely with a cloth. The reading should go open. If the response fails, verify meter polarity and lighting before replacing the sensor. If it passes, the next branch checks the harness and connectors. · RM0000018N4000X Steps 2(c)–3
-10. Remove the meter leads. Reconnect A18 until locked. Guide the slack into the opening without trapping it and seat the sensor flush. Keep the lens clear of objects and dash covers. · RM000001BL8000X Step 2 in reverse per RM000001BL5000X
-11. Reconnect the negative cable after all plugs are secure. Complete initialization for installed equipment. On this navigation system Toyota calls for two ignition ON and OFF cycles for display setup. Verify the SRS lamp check, then repeat the A/C check in light. · RM0000018T2000X Navigation initialization hint and solar sensor removal precautions, RM000001BL8000X §1
+1. A/C code 21 can appear in a dark garage. Record the codes and repeat the check with the driver-side sensor lit. If 21 clears and operation is normal, stop here. The passenger-side sensor A31 is for the lights. · RM0000018N4000X (Vehicle Interior PDF pp. 28–29) Description and code table
+2. If 21 persists, follow the Toyota diagnostic chart. The amplifier check comes first. The terminal summary and the code 21 article name different returns for that test. Have a qualified technician verify the test points. The following steps cover the disconnected sensor check, not amplifier replacement. · RM0000018N4000X (Vehicle Interior PDF pp. 28–29) Steps 1–2, wiring diagram
+3. Before lifting the sensor, save settings and fault data, switch off the ignition and isolate the negative battery cable. Wait at least 90 seconds for the restraint system. Leave all SRS wiring alone. · RM000001BL8000X (Vehicle Interior PDF p. 197) Step 1 and cautions
+4. Locate the small round sensor by the left end of the windshield outlet. Protect the trim. Wrap the tip of a flat screwdriver with tape and ease up the rim without marking the pad. · RM000001BL8000X (Vehicle Interior PDF p. 197) Step 2(a) and illustration
+5. Lift only as far as the wiring allows. Support the connector so it cannot fall below the pad. The illustration separates the pieces for clarity and does not indicate available wire slack. · RM000001BL8000X (Vehicle Interior PDF p. 197) Step 2(a)
+6. Release the latch and separate the white two-position A18 by its housing. Both wires are sky blue. Use the connector face to identify cavities. The following resistance check is on the loose sensor alone. · RM000001BL8000X (Vehicle Interior PDF p. 197) Step 2(a)
+7. Use a digital ohmmeter. Connect positive to sensor terminal 2 and negative to 1. Keep the disconnected harness out of this test. No external voltage is needed. · RM0000018N4000X (Vehicle Interior PDF pp. 28–29) Step 2(a)–(c) and terminal drawing
+8. Expose the lens to an incandescent inspection lamp within 30 cm. Keep the hot lamp away from the pad. Expect a finite reading. Moving the lamp farther away should increase resistance. Avoid judging the sensor by a fixed resistance value. · RM0000018N4000X (Vehicle Interior PDF pp. 28–29) Step 2(c), resistance table and hints
+9. Cover the lens completely with a cloth. The reading should go open. If the response fails, verify meter polarity and lighting before replacing the sensor. If it passes, the next branch checks the harness and connectors. · RM0000018N4000X (Vehicle Interior PDF pp. 28–29) Steps 2(c)–3
+10. Remove the meter leads. Reconnect A18 until locked. Guide the slack into the opening without trapping it and seat the sensor flush. Keep the lens clear of objects and dash covers. · RM000001BL8000X (Vehicle Interior PDF p. 197) Step 2 in reverse per RM000001BL5000X
+11. Reconnect the negative cable after all plugs are secure. Complete initialization for installed equipment. On this navigation system Toyota calls for two ignition ON and OFF cycles for display setup. Verify the SRS lamp check, then repeat the A/C check in light. · RM0000018T2000X (Vehicle Interior PDF p. 12) Navigation initialization hint and solar sensor removal precautions, RM000001BL8000X §1
 
 #### Related repairs
 
@@ -379,18 +379,18 @@ Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the igniti
 
 Confirmed illumination conditions, sensor polarity, two sky blue leads, connector location and installation notes. The amplifier test is withheld here because the voltage references differ.
 
-- RM0000018N4000X · AIR Conditioning System • 21
-- RM000001BL7000X · Solar Sensor • Components
-- RM000001BL8000X · Solar Sensor • Removal
-- RM000001BL6000X · Solar Sensor • Inspection
-- RM000001BL5000X · Solar Sensor • Installation
-- RM0000018T2000X · AIR Conditioning Control Assembly • Installation
-- RM0000018NR000X · AIR Conditioning System • Terminals OF ECU
-- EW-AC-FRO · EM0011U • Front air conditioning (AC-FRO)
-- EW-InpaneL-P1 · EM0011U • Instrument panel component positions
-- RM0000018UQ000X · Repair Instruction • Initialization
-- RM0000018UO000X · Repair Instruction • Precaution
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018N4000X (Vehicle Interior PDF pp. 28–29) · AIR Conditioning System • 21
+- RM000001BL7000X (Vehicle Interior PDF p. 194) · Solar Sensor • Components
+- RM000001BL8000X (Vehicle Interior PDF p. 197) · Solar Sensor • Removal
+- RM000001BL6000X (Vehicle Interior PDF p. 195) · Solar Sensor • Inspection
+- RM000001BL5000X (Vehicle Interior PDF p. 196) · Solar Sensor • Installation
+- RM0000018T2000X (Vehicle Interior PDF p. 12) · AIR Conditioning Control Assembly • Installation
+- RM0000018NR000X (Vehicle Interior PDF pp. 81–84) · AIR Conditioning System • Terminals OF ECU
+- EW-AC-FRO (EM0011U PDF pp. 121–132) · EM0011U • Front air conditioning (AC-FRO)
+- EW-InpaneL-P1 (EM0011U PDF pp. 75–78) · EM0011U • Instrument panel component positions
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 
 ### Replace the blower motor
 
@@ -405,54 +405,54 @@ The three screws hold the fan and motor underneath the passenger side of the das
 Blower motor removal step 2. For the isolated motor use blower motor circuit step 2 and its two-terminal illustration. Identify the fitted motor and controller by the connectors.
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Airbags and pretensioners**  
-Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X
+Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X (General PDF pp. 23–33)
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
-1. Record intermittent operation and settings. For an electrical complaint check the heater relay, power, ground and the FRBLW pulse in Wiring first. Have live tests done by a qualified technician. A missing command or poor ground can mimic motor failure. · RM0000018NI000X Step 1 · FRBLW and blower circuit
-2. Switch the ignition off, isolate battery negative and wait at least 90 seconds. Keep clear of airbag wiring. No refrigerant line needs to be opened. · RM000001BCK000X Step 1 · battery and SRS delay
-3. If checking the relay, find HTR under the main engine-room relay cover. Use the lid legend. Lift the relay by its case with power isolated. The wiring diagram and the inspection table disagree on the rest contact. Do not jumper the socket or use an assumed pinout. · RM0000018SM000X Steps 1–3
-4. The illustrated HTR has five blades. Verify the installed part, terminal view and contact diagram before testing. If unclear, stop for current Toyota information. Refit the checked relay fully and close the cover. Leave the battery disconnected for blower removal. · RM0000018SM000X Steps 3–4 and EM0011U AC-FRO p. 1
-5. Look upward from the front passenger footwell. Locate the motor’s short two-wire connection. Release its latch, pull the connector body and tuck the lead clear of the fan and screws. The controller stays in place. · RM000001BCK000X Step 2(a) · motor plug
-6. Support the motor. Remove its three lower screws and start lowering the motor with the wheel attached. Stop if the lead is taut or the wheel catches. · RM000001BCK000X Step 2(b) · three screws
-7. Guide the rim clear of the housing. Keep the wheel off the floor and the motor supported. The drawing shows approximate clearance. · RM000001BCK000X Step 2(b) · illustrative clearance
-8. Lift the assembly away into the footwell without pressing on the blades. Check for debris, cracks, rubbing, play and damaged terminals. · RM000001BCK000X Step 2(b) · remove the assembly
-9. For the Toyota bench check, secure the isolated motor and guard the wheel. Verify the two-terminal motor drawing. Use a protected supply, positive to 2 and negative to 1. It should turn smoothly. Disconnect before handling. Never power a controller or B1 signal pin this way. · RM0000018NI000X Step 2(b) · test the disconnected motor only
-10. If the motor runs smoothly, complete the controller and harness checks before ordering parts. The six-cavity B1 uses 1 for supply, 2 for ground and 3 for FRBLW. The separate five-position illustrated test uses a different face. Match the connector first. · RM0000018NI000X Step 3 · match connector face against AC-FRO
-11. Remove loose debris from the housing. Match the replacement wheel, motor, mounting tabs and plug. Check that the impeller spins freely. Start with the motor lead held clear. · RM000001BCJ000X Blower motor component plate
-12. Guide the fan under the housing. Protect the rim and any balance weights. · RM000001BCK000X Step 2 in reverse per RM000001BCH000X · position
-13. Center the wheel in the opening and align all three screw holes without bending the impeller. · RM000001BCK000X Step 2(b) in reverse per RM000001BCH000X · align
-14. Seat the flange evenly and secure the three screws. Do not overtighten the plastic housing. Reconnect and secure the lead away from moving parts. · RM000001BCK000X Step 2 in reverse per RM000001BCH000X · screws and plug
-15. Check that all tools are clear. Reconnect battery negative, restore settings and perform initialization as applicable. Check the SRS lamp and try all blower speeds. Stop for scraping, vibration, excess heat or an electrical odor. · RM000001BCK000X Step 1 · installation note and initialization
+1. Record intermittent operation and settings. For an electrical complaint check the heater relay, power, ground and the FRBLW pulse in Wiring first. Have live tests done by a qualified technician. A missing command or poor ground can mimic motor failure. · RM0000018NI000X (Vehicle Interior PDF pp. 55–56) Step 1 · FRBLW and blower circuit
+2. Switch the ignition off, isolate battery negative and wait at least 90 seconds. Keep clear of airbag wiring. No refrigerant line needs to be opened. · RM000001BCK000X (Vehicle Interior PDF p. 106) Step 1 · battery and SRS delay
+3. If checking the relay, find HTR under the main engine-room relay cover. Use the lid legend. Lift the relay by its case with power isolated. The wiring diagram and the inspection table disagree on the rest contact. Do not jumper the socket or use an assumed pinout. · RM0000018SM000X (Vehicle Interior PDF p. 142) Steps 1–3
+4. The illustrated HTR has five blades. Verify the installed part, terminal view and contact diagram before testing. If unclear, stop for current Toyota information. Refit the checked relay fully and close the cover. Leave the battery disconnected for blower removal. · RM0000018SM000X (Vehicle Interior PDF p. 142) Steps 3–4 and EM0011U AC-FRO p. 1
+5. Look upward from the front passenger footwell. Locate the motor’s short two-wire connection. Release its latch, pull the connector body and tuck the lead clear of the fan and screws. The controller stays in place. · RM000001BCK000X (Vehicle Interior PDF p. 106) Step 2(a) · motor plug
+6. Support the motor. Remove its three lower screws and start lowering the motor with the wheel attached. Stop if the lead is taut or the wheel catches. · RM000001BCK000X (Vehicle Interior PDF p. 106) Step 2(b) · three screws
+7. Guide the rim clear of the housing. Keep the wheel off the floor and the motor supported. The drawing shows approximate clearance. · RM000001BCK000X (Vehicle Interior PDF p. 106) Step 2(b) · illustrative clearance
+8. Lift the assembly away into the footwell without pressing on the blades. Check for debris, cracks, rubbing, play and damaged terminals. · RM000001BCK000X (Vehicle Interior PDF p. 106) Step 2(b) · remove the assembly
+9. For the Toyota bench check, secure the isolated motor and guard the wheel. Verify the two-terminal motor drawing. Use a protected supply, positive to 2 and negative to 1. It should turn smoothly. Disconnect before handling. Never power a controller or B1 signal pin this way. · RM0000018NI000X (Vehicle Interior PDF pp. 55–56) Step 2(b) · test the disconnected motor only
+10. If the motor runs smoothly, complete the controller and harness checks before ordering parts. The six-cavity B1 uses 1 for supply, 2 for ground and 3 for FRBLW. The separate five-position illustrated test uses a different face. Match the connector first. · RM0000018NI000X (Vehicle Interior PDF pp. 55–56) Step 3 · match connector face against AC-FRO
+11. Remove loose debris from the housing. Match the replacement wheel, motor, mounting tabs and plug. Check that the impeller spins freely. Start with the motor lead held clear. · RM000001BCJ000X (Vehicle Interior PDF p. 103) Blower motor component plate
+12. Guide the fan under the housing. Protect the rim and any balance weights. · RM000001BCK000X (Vehicle Interior PDF p. 106) Step 2 in reverse per RM000001BCH000X · position
+13. Center the wheel in the opening and align all three screw holes without bending the impeller. · RM000001BCK000X (Vehicle Interior PDF p. 106) Step 2(b) in reverse per RM000001BCH000X · align
+14. Seat the flange evenly and secure the three screws. Do not overtighten the plastic housing. Reconnect and secure the lead away from moving parts. · RM000001BCK000X (Vehicle Interior PDF p. 106) Step 2 in reverse per RM000001BCH000X · screws and plug
+15. Check that all tools are clear. Reconnect battery negative, restore settings and perform initialization as applicable. Check the SRS lamp and try all blower speeds. Stop for scraping, vibration, excess heat or an electrical odor. · RM000001BCK000X (Vehicle Interior PDF p. 106) Step 1 · installation note and initialization
 
 #### Scope and references
 
 Distinguished the two-terminal isolated motor, local controller connections and six-cavity B1 vehicle plug. Replaced automatic controller replacement with circuit checks. Motion illustrates an estimated withdrawal path. Confirm HTR blade count against RM0000018SM000X step 3. EM0011U AC-FRO p. 1 disagrees on the unpowered connection. Bench switching values withheld.
 
-- RM000001BCJ000X · Blower Motor • Components
-- RM000001BCK000X · Blower Motor • Removal
-- RM000001BCI000X · Blower Motor • Inspection
-- RM000001BCH000X · Blower Motor • Installation
-- RM0000018NS000X · AIR Conditioning System • Problem Symptoms Table
-- RM0000018NI000X · AIR Conditioning System • Blower Motor Circuit
-- RM0000018NR000X · AIR Conditioning System • Terminals OF ECU
-- RM000001BCR000X · Blower Motor Control Relay • ON-Vehicle Inspection
-- RM0000018SM000X · Heater Relay • ON-Vehicle Inspection
-- RM0000018QC000X · Blower Unit • Components
-- RM0000018QD000X · Blower Unit • Removal
-- RM0000018QE000X · Blower Unit • Disassembly
-- RM0000018QF000X · Blower Unit • Reassembly
-- RM0000018QA000X · Blower Unit • Installation
-- RM0000018UQ000X · Repair Instruction • Initialization
-- EW-AC-FRO · EM0011U • Front air conditioning (AC-FRO)
+- RM000001BCJ000X (Vehicle Interior PDF p. 103) · Blower Motor • Components
+- RM000001BCK000X (Vehicle Interior PDF p. 106) · Blower Motor • Removal
+- RM000001BCI000X (Vehicle Interior PDF p. 104) · Blower Motor • Inspection
+- RM000001BCH000X (Vehicle Interior PDF p. 105) · Blower Motor • Installation
+- RM0000018NS000X (Vehicle Interior PDF pp. 78–80) · AIR Conditioning System • Problem Symptoms Table
+- RM0000018NI000X (Vehicle Interior PDF pp. 55–56) · AIR Conditioning System • Blower Motor Circuit
+- RM0000018NR000X (Vehicle Interior PDF pp. 81–84) · AIR Conditioning System • Terminals OF ECU
+- RM000001BCR000X (Vehicle Interior PDF p. 107) · Blower Motor Control Relay • ON-Vehicle Inspection
+- RM0000018SM000X (Vehicle Interior PDF p. 142) · Heater Relay • ON-Vehicle Inspection
+- RM0000018QC000X (Vehicle Interior PDF p. 108) · Blower Unit • Components
+- RM0000018QD000X (Vehicle Interior PDF p. 112) · Blower Unit • Removal
+- RM0000018QE000X (Vehicle Interior PDF p. 109) · Blower Unit • Disassembly
+- RM0000018QF000X (Vehicle Interior PDF p. 111) · Blower Unit • Reassembly
+- RM0000018QA000X (Vehicle Interior PDF p. 110) · Blower Unit • Installation
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- EW-AC-FRO (EM0011U PDF pp. 121–132) · EM0011U • Front air conditioning (AC-FRO)
 - [EPC-blower2006](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/heating_air_conditioning_heater_unit_blower.html>) · 2006 U.S. Toyota parts catalog • Heater and blower unit
 - [IH8-Blower](<https://forum.ih8mud.com/threads/hvac-blower-motor-wheel-birdcage.1216164/>) · 100 Series • Blower wheel and retainer photos
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM000000XFD00BX · Airbag System • Diagnosis System
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) · Airbag System • Diagnosis System
 
 ### Replace the condenser
 
@@ -470,51 +470,51 @@ Condenser removal 1–7 and reverse installation. Air-cooled transmission oil co
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Refrigerant service**  
-Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X · RM000000VTE005X · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
+Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X (Vehicle Interior PDF p. 77) · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Airbags and pretensioners**  
-Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X
+Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X (General PDF pp. 23–33)
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. Clean and inspect the fins and have the shop confirm leakage at the core or joints before replacement. For the shop route through the A/T oil cooler, identify the two hoses, arrange fluid collection and have Toyota ATF WS on hand. · RM0000018QN000X Steps 1–2 · fins and joint leak check
-2. Secure and chock the truck. Plan recovery before isolating power. Only if the system is intact, adequately charged and operating normally, Toyota circulates the oil with A/C on at about 1,000 rpm for 5–6 minutes. Never run a seized, suspect or empty compressor. Have the shop account for oil separately if it cannot circulate. · RM000000VTE005X Steps 1(a)–(d) · only if still safe to operate
-3. Before lifting, secure the unloaded truck at normal height and disable AHC. Stop the engine, save codes and settings, switch off, remove the key, isolate the battery negative cable and wait at least 90 seconds. Chock the wheels. · RM0000018QW000X Step 1 · power and SRS wait
-4. Have the A/C shop recover the R134a with an approved unit and verify it is safe to disconnect the lines. Record recovered oil. Protect eyes and skin, ventilate and keep ignition sources away. Do not run the engine while the system is empty. · RM000000VTE005X Step 1(e) · recovery
+1. Clean and inspect the fins and have the shop confirm leakage at the core or joints before replacement. For the shop route through the A/T oil cooler, identify the two hoses, arrange fluid collection and have Toyota ATF WS on hand. · RM0000018QN000X (Vehicle Interior PDF p. 122) Steps 1–2 · fins and joint leak check
+2. Secure and chock the truck. Plan recovery before isolating power. Only if the system is intact, adequately charged and operating normally, Toyota circulates the oil with A/C on at about 1,000 rpm for 5–6 minutes. Never run a seized, suspect or empty compressor. Have the shop account for oil separately if it cannot circulate. · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) Steps 1(a)–(d) · only if still safe to operate
+3. Before lifting, secure the unloaded truck at normal height and disable AHC. Stop the engine, save codes and settings, switch off, remove the key, isolate the battery negative cable and wait at least 90 seconds. Chock the wheels. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 1 · power and SRS wait
+4. Have the A/C shop recover the R134a with an approved unit and verify it is safe to disconnect the lines. Record recovered oil. Protect eyes and skin, ventilate and keep ignition sources away. Do not run the engine while the system is empty. · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) Step 1(e) · recovery
 5. With power isolated, remove three screws and release the two grille clips. Set the grille and emblem aside together. · RM000001BZD000X Steps 1(a)–(b) · grille
 6. Release the two power steering cooler bolts for access. Secure the cooler without straining its hoses. Leave the power steering circuit sealed. · RM000001BZD000X Step 2(a) · steering cooler
 7. Catch the transmission fluid. Identify the two A/T cooler hoses, slide back both clips, disconnect the hoses and keep ends clean and capped. Do not start the engine. · RM000001BZD000X Step 3(a) · cooler hoses
 8. Support and remove the four A/T cooler bolts and lift the cooler away. Follow the cited cooler article for the two brackets and two stays, eight bolts if separated. Keep the pipe bracket on the vehicle for this job. · RM000001BZD000X Steps 3(b)–(c) · cooler and brackets
-9. Use Toyota’s support diagram. Confirm the stands or lift carry the load and the jack is clear. Support and remove the rear and front engine guards. Check the installed bolt pattern. Keep the oil access covers with the guards. · RM0000018QW000X Step 4 · supports in RM0000018UP000X
-10. Remove the discharge tube bolt at the condenser. Support the tube while loosening its union nut. Remove the tube and both old O-rings. Cap every open joint immediately. · RM0000018QW000X Steps 5(a)–(b)
-11. Undo the single liquid tube bolt, remove its O-ring and immediately close both openings. Support the tube clear of the core without bending it. · RM0000018QW000X Step 6(a)
-12. Support the condenser. Remove all four upper bolts and the two upper brackets. · RM0000018QW000X Step 7(a) · upper
-13. Lift and support the condenser enough to reach the lower hardware. Remove the four bolts and two lower brackets. Protect the fins and radiator. · RM0000018QW000X Step 7(b) · lower
-14. Remove both center brackets, one bolt on each side. Keep each bracket and insulator marked by location. · RM0000018QW000X Step 7(c) · center
-15. Withdraw the condenser carefully. Match the fittings, integrated receiver, insulators and all six bracket locations. Verify the installed version before transferring hardware. · RM0000018QW000X Step 7(d)
-16. For a new condenser Toyota specifies 40 cc of ND-OIL 8 or equivalent. Have the shop account for any prefill in the system oil balance. Keep ports closed. Set the condenser into position. · RM0000018QW000X Step 7(d) · replacement oil allowance
-17. Fit the two center brackets with one bolt each. Confirm that each pad seats correctly. · RM0000018QW000X Step 7(c) in reverse per RM0000018QV000X · center
-18. Lift and support the core. Reinstall both lower brackets with four bolts. Seat the lower mounts before releasing support. · RM0000018QW000X Step 7(b) in reverse per RM0000018QV000X · lower
-19. Fit the upper pair with four bolts. Use the applicable bracket specifications. Do not use the tube bolt torque for bracket hardware. · RM0000018QW000X Step 7(a) in reverse per RM0000018QV000X · upper
-20. Lubricate one new liquid tube O-ring with the correct compressor oil. Uncap only when ready to seat the tube. Secure its condenser bolt at 10 N·m. · RM0000018QW000X Step 6(a) · installation hint and torque
-21. Install two new oil-lubricated discharge tube O-rings. Align both ends without strain. Counterhold the union and tighten its nut to 22 N·m. The bolt at the condenser takes 10 N·m. · RM0000018QW000X Step 5 · union, bolt and new seals
-22. Replace the main guards and access covers in their original locations. Maintain service access as required for the transmission fluid check. · RM0000018QW000X Step 4 in reverse per RM0000018QV000X · under covers
+9. Use Toyota’s support diagram. Confirm the stands or lift carry the load and the jack is clear. Support and remove the rear and front engine guards. Check the installed bolt pattern. Keep the oil access covers with the guards. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 4 · supports in RM0000018UP000X
+10. Remove the discharge tube bolt at the condenser. Support the tube while loosening its union nut. Remove the tube and both old O-rings. Cap every open joint immediately. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Steps 5(a)–(b)
+11. Undo the single liquid tube bolt, remove its O-ring and immediately close both openings. Support the tube clear of the core without bending it. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 6(a)
+12. Support the condenser. Remove all four upper bolts and the two upper brackets. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 7(a) · upper
+13. Lift and support the condenser enough to reach the lower hardware. Remove the four bolts and two lower brackets. Protect the fins and radiator. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 7(b) · lower
+14. Remove both center brackets, one bolt on each side. Keep each bracket and insulator marked by location. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 7(c) · center
+15. Withdraw the condenser carefully. Match the fittings, integrated receiver, insulators and all six bracket locations. Verify the installed version before transferring hardware. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 7(d)
+16. For a new condenser Toyota specifies 40 cc of ND-OIL 8 or equivalent. Have the shop account for any prefill in the system oil balance. Keep ports closed. Set the condenser into position. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 7(d) · replacement oil allowance
+17. Fit the two center brackets with one bolt each. Confirm that each pad seats correctly. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 7(c) in reverse per RM0000018QV000X · center
+18. Lift and support the core. Reinstall both lower brackets with four bolts. Seat the lower mounts before releasing support. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 7(b) in reverse per RM0000018QV000X · lower
+19. Fit the upper pair with four bolts. Use the applicable bracket specifications. Do not use the tube bolt torque for bracket hardware. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 7(a) in reverse per RM0000018QV000X · upper
+20. Lubricate one new liquid tube O-ring with the correct compressor oil. Uncap only when ready to seat the tube. Secure its condenser bolt at 10 N·m. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 6(a) · installation hint and torque
+21. Install two new oil-lubricated discharge tube O-rings. Align both ends without strain. Counterhold the union and tighten its nut to 22 N·m. The bolt at the condenser takes 10 N·m. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 5 · union, bolt and new seals
+22. Replace the main guards and access covers in their original locations. Maintain service access as required for the transmission fluid check. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 4 in reverse per RM0000018QV000X · under covers
 23. If separated, refit the two A/T cooler brackets and two stays with eight bolts at 4.9 N·m. Fasten the cooler with its four mounting bolts at 12 N·m. · RM000001BZB000X Steps 2(a)–(b) · cooler mounting
 24. Reconnect both marked A/T hoses and seat the two clips. Verify hose engagement, no kinks and clearance from sharp edges. Secure the power steering cooler with two bolts at 7.5 N·m. · RM000001BZB000X Step 2(c) and 3 · hoses and steering cooler
 25. Engage both grille clips and restore the three screws. Prepare the initial Toyota ATF WS refill per the transmission fluid procedure. Do not start with the transmission low or the A/C empty. · RM000001BZB000X Steps 4–6 · grille and fluid
-26. With all connections secure, reconnect battery negative. Keep the engine off until the refrigerant has been charged. Restore fitted systems per Toyota. Defer any moving calibration until reassembly, leak checks and fluid levels are complete. · RM0000018QW000X Step 1 · initialization note
-27. Have the shop evacuate with a vacuum pump, verify integrity and charge by mass. Toyota specifies R134a, 1,050 ± 50 g (37.0 ± 1.8 oz). Check the vehicle label and configuration. Resolve any mismatch before charging. Sight glass bubbles cannot determine charge. · RM000000VTE005X Steps 2(a)–(b) · charge by mass
+26. With all connections secure, reconnect battery negative. Keep the engine off until the refrigerant has been charged. Restore fitted systems per Toyota. Defer any moving calibration until reassembly, leak checks and fluid levels are complete. · RM0000018QW000X (Vehicle Interior PDF pp. 123–124) Step 1 · initialization note
+27. Have the shop evacuate with a vacuum pump, verify integrity and charge by mass. Toyota specifies R134a, 1,050 ± 50 g (37.0 ± 1.8 oz). Check the vehicle label and configuration. Resolve any mismatch before charging. Sight glass bubbles cannot determine charge. · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) Steps 2(a)–(b) · charge by mass
 28. Before the engine runs, confirm initial ATF fill, closed plugs, vehicle support and level. Follow Look at the fluid level in Transmission. Complete the A750F detection-mode check at idle, A/C off, 36–46 °C. Inspect both cooler connections. Keep the initial run at idle. · RM0000013BU004X Steps 1–6 · follow the ATF level procedure
-29. After charging, warm the compressor with A/C on for at least two minutes below 1,850 rpm. Follow the compressor maker’s run-in requirements too. Stop for abnormal noise, pressure or heat. · RM000000VTE005X Step 3(a) · compressor warm-up
-30. Stop the engine and ventilate. Have the shop repeat electronic leak checks two or three times, including all disturbed seals and service valves. Toyota’s compressor-off reference for this check is about 392–588 kPa (57–85 psi). Restore the caps. Verify cooling and normal control. · RM000000VTE005X Steps 4(a)–(e) · detector conditions
-31. Check for fluid leaks again. Restore access covers, confirm that both coolers and the grille are secure and return the truck to the ground. Restore height control when clear. Verify front and rear cooling before driving. · RM0000018NR000X Steps 1–2 · front and rear operation
+29. After charging, warm the compressor with A/C on for at least two minutes below 1,850 rpm. Follow the compressor maker’s run-in requirements too. Stop for abnormal noise, pressure or heat. · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) Step 3(a) · compressor warm-up
+30. Stop the engine and ventilate. Have the shop repeat electronic leak checks two or three times, including all disturbed seals and service valves. Toyota’s compressor-off reference for this check is about 392–588 kPa (57–85 psi). Restore the caps. Verify cooling and normal control. · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) Steps 4(a)–(e) · detector conditions
+31. Check for fluid leaks again. Restore access covers, confirm that both coolers and the grille are secure and return the truck to the ground. Restore height control when clear. Verify front and rear cooling before driving. · RM0000018NR000X (Vehicle Interior PDF pp. 81–84) Steps 1–2 · front and rear operation
 
 #### Related repairs
 
@@ -524,25 +524,25 @@ Work outdoors away from doors, windows and vents, or use professional exhaust ex
 
 Four upper, four lower and two center bracket bolts. Distinguished the two tube bolts from the discharge union and from the bracket hardware. Accounted for three line seals and the replacement-only condenser oil allowance. No battery removal is called out.
 
-- RM0000018QM000X · Condenser • Components
-- RM0000018QN000X · Condenser • ON-Vehicle Inspection
-- RM0000018QW000X · Condenser • Removal
-- RM0000018QV000X · Condenser • Installation
-- RM0000018PJ000X · Refrigerant Line • Components
+- RM0000018QM000X (Vehicle Interior PDF p. 120) · Condenser • Components
+- RM0000018QN000X (Vehicle Interior PDF p. 122) · Condenser • ON-Vehicle Inspection
+- RM0000018QW000X (Vehicle Interior PDF pp. 123–124) · Condenser • Removal
+- RM0000018QV000X (Vehicle Interior PDF p. 121) · Condenser • Installation
+- RM0000018PJ000X (Vehicle Interior PDF p. 185) · Refrigerant Line • Components
 - RM000001BZD000X · AIR Cooled OIL Cooler • Removal
 - RM000001BZB000X · AIR Cooled OIL Cooler • Installation
-- RM000000SLE004X · Timing Belt • Removal
-- RM0000018UQ000X · Repair Instruction • Initialization
-- RM000000VTF005X · Refrigerant • ON-Vehicle Inspection
+- RM000000SLE004X (EngineHybridSystem PDF pp. 727–730) · Timing Belt • Removal
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- RM000000VTF005X (Vehicle Interior PDF pp. 179–182) · Refrigerant • ON-Vehicle Inspection
 - RM0000013BU004X · Automatic Transmission Fluid • Adjustment
 - T-SB-0129-08 · ATF inspection temperature • Land Cruiser 2006 row, p. 3
 - [EPC-lines2006](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/heating_air_conditioning_cooler_piping.html>) · 2006 U.S. Toyota parts catalog • Heating and A/C cooler piping 87-18
-- RM0000012HI002X · AIR Conditioning System • Precaution
-- RM000000VTE005X · Refrigerant • Replacement
+- RM0000012HI002X (Vehicle Interior PDF p. 77) · AIR Conditioning System • Precaution
+- RM000000VTE005X (Vehicle Interior PDF pp. 183–184) · Refrigerant • Replacement
 - [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>) · U.S. EPA • Motor vehicle A/C service, recovery and certification
-- RM0000018NR000X · AIR Conditioning System • Terminals OF ECU
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- RM0000018UO000X · Repair Instruction • Precaution
+- RM0000018NR000X (Vehicle Interior PDF pp. 81–84) · AIR Conditioning System • Terminals OF ECU
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
 
 ### Replace the heater core on the bench
 
@@ -560,28 +560,28 @@ Front heater disassembly §1 and reassembly §5. Part reference numbers differ w
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Airbags and pretensioners**  
-Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X
+Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X (General PDF pp. 23–33)
 
 **Hot coolant**  
-Let the engine and radiator cool completely. Never remove a cap from a hot pressurized cooling system. Collect coolant in a suitable container and keep it away from children and animals. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Let the engine and radiator cool completely. Never remove a cap from a hot pressurized cooling system. Collect coolant in a suitable container and keep it away from children and animals. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Refrigerant service**  
-Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X · RM000000VTE005X · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
+Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X (Vehicle Interior PDF p. 77) · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
 
-1. Begin with the heater on the bench, drained, disconnected and supported. If it is still in the truck, stop here. Removing the unit involves SRS precautions, a cold cooling system, instrument panel and reinforcement removal, and professional refrigerant recovery and front cooling unit removal. Use the complete vehicle procedures. · RM0000018PN000X Steps 1–7 · prerequisite
-2. Compare the removed unit with the drawing. Note where the two pipes turn toward the firewall. Record hose, wiring and linkage positions. Leave the motors and ducts installed. · RM0000018PM000X Component drawing · heater case and ducts
-3. Ease the two-hole packing off the pipes and discard it. Protect both beads on each pipe. The illustration gives the rigid ring clearance to slide over the ridges. The actual packing flexes. · RM0000018PO000X Step 1(a) · packing
-4. Remove the single screw and lift off the bracket at the bend. Keep the pipes supported. Keep this bracket and screw separate from the clamp. · RM0000018PO000X Step 1(b) · bracket
-5. Remove the single screw and the clamp near the top of the core. Check that the pipes are free before lifting. · RM0000018PO000X Step 1(c) · clamp
-6. Support the tanks and guide the radiator out with the pipes attached. Do not lift by the pipes or crush the fins. · RM0000018PO000X Step 1(d) · heater radiator
-7. Compare the replacement core, pipe bends and hose beads with the original. Verify the standard or cold-area version by VIN. Slide the core into the guides and seat it without loading the tubes. · RM0000018PP000X Step 5(a) · heater radiator
-8. Fit the pipe clamp first, with its single screw. Keep both pipes in their natural positions. Stop if the clamp does not line up. · RM0000018PP000X Step 5(b) · clamp
-9. Install the bracket and its single screw. Verify that the bracket supports the tubes without twisting the header. · RM0000018PP000X Step 5(c) · bracket
-10. Guide a new two-hole packing over the pipes. Seat it evenly and check for tearing. Leave both hose ends protected until the assembly is fitted. · RM0000018PP000X Step 5(d) and components · new packing
-11. The bench work ends here. Return to the complete heater and cooling unit installation procedures. Follow the hose ridge and clip drawings. Complete SRS and initialization checks, coolant refill and leak checks, and professional A/C evacuation, charging and leak testing before returning the vehicle to use. · RM0000018PK000X Steps 1–10 · handoff to vehicle installation
+1. Begin with the heater on the bench, drained, disconnected and supported. If it is still in the truck, stop here. Removing the unit involves SRS precautions, a cold cooling system, instrument panel and reinforcement removal, and professional refrigerant recovery and front cooling unit removal. Use the complete vehicle procedures. · RM0000018PN000X (Vehicle Interior PDF p. 141) Steps 1–7 · prerequisite
+2. Compare the removed unit with the drawing. Note where the two pipes turn toward the firewall. Record hose, wiring and linkage positions. Leave the motors and ducts installed. · RM0000018PM000X (Vehicle Interior PDF p. 135) Component drawing · heater case and ducts
+3. Ease the two-hole packing off the pipes and discard it. Protect both beads on each pipe. The illustration gives the rigid ring clearance to slide over the ridges. The actual packing flexes. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 1(a) · packing
+4. Remove the single screw and lift off the bracket at the bend. Keep the pipes supported. Keep this bracket and screw separate from the clamp. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 1(b) · bracket
+5. Remove the single screw and the clamp near the top of the core. Check that the pipes are free before lifting. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 1(c) · clamp
+6. Support the tanks and guide the radiator out with the pipes attached. Do not lift by the pipes or crush the fins. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 1(d) · heater radiator
+7. Compare the replacement core, pipe bends and hose beads with the original. Verify the standard or cold-area version by VIN. Slide the core into the guides and seat it without loading the tubes. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 5(a) · heater radiator
+8. Fit the pipe clamp first, with its single screw. Keep both pipes in their natural positions. Stop if the clamp does not line up. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 5(b) · clamp
+9. Install the bracket and its single screw. Verify that the bracket supports the tubes without twisting the header. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 5(c) · bracket
+10. Guide a new two-hole packing over the pipes. Seat it evenly and check for tearing. Leave both hose ends protected until the assembly is fitted. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 5(d) and components · new packing
+11. The bench work ends here. Return to the complete heater and cooling unit installation procedures. Follow the hose ridge and clip drawings. Complete SRS and initialization checks, coolant refill and leak checks, and professional A/C evacuation, charging and leak testing before returning the vehicle to use. · RM0000018PK000X (Vehicle Interior PDF p. 138) Steps 1–10 · handoff to vehicle installation
 
 #### Related repairs
 
@@ -592,22 +592,22 @@ Only trained personnel with approved recovery, evacuation and charging equipment
 
 Checked the one-piece packing, bracket before clamp on removal, new packing last on installation and all motor and duct attachments. Earlier dimensional and owner photos guide the illustration only.
 
-- RM0000018PM000X · Front Heater Unit • Components
-- RM0000018PN000X · Front Heater Unit • Removal
-- RM0000018PO000X · Front Heater Unit • Disassembly
-- RM0000018PP000X · Front Heater Unit • Reassembly
-- RM0000018PK000X · Front Heater Unit • Installation
-- RM0000018Q3000X · Front Cooling Unit • Components
-- RM0000018Q4000X · Front Cooling Unit • Removal
-- RM0000018Q2000X · Front Cooling Unit • Installation
-- RM000001ATV001X · Instrument Panel Safety PAD • Components
-- RM000001ATW001X · Instrument Panel Safety PAD • Removal
-- RM000001ATU001X · Instrument Panel Safety PAD • Installation
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM0000018UQ000X · Repair Instruction • Initialization
-- RM0000018T2000X · AIR Conditioning Control Assembly • Installation
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
-- EW-AC-FRO · EM0011U • Front air conditioning (AC-FRO)
+- RM0000018PM000X (Vehicle Interior PDF p. 135) · Front Heater Unit • Components
+- RM0000018PN000X (Vehicle Interior PDF p. 141) · Front Heater Unit • Removal
+- RM0000018PO000X (Vehicle Interior PDF pp. 136–137) · Front Heater Unit • Disassembly
+- RM0000018PP000X (Vehicle Interior PDF pp. 139–140) · Front Heater Unit • Reassembly
+- RM0000018PK000X (Vehicle Interior PDF p. 138) · Front Heater Unit • Installation
+- RM0000018Q3000X (Vehicle Interior PDF p. 129) · Front Cooling Unit • Components
+- RM0000018Q4000X (Vehicle Interior PDF pp. 133–134) · Front Cooling Unit • Removal
+- RM0000018Q2000X (Vehicle Interior PDF p. 131) · Front Cooling Unit • Installation
+- RM000001ATV001X (Vehicle Interior PDF pp. 326–331) · Instrument Panel Safety PAD • Components
+- RM000001ATW001X (Vehicle Interior PDF pp. 339–343) · Instrument Panel Safety PAD • Removal
+- RM000001ATU001X (Vehicle Interior PDF pp. 333–337) · Instrument Panel Safety PAD • Installation
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- RM0000018T2000X (Vehicle Interior PDF p. 12) · AIR Conditioning Control Assembly • Installation
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
+- EW-AC-FRO (EM0011U PDF pp. 121–132) · EM0011U • Front air conditioning (AC-FRO)
 - [EPC-blower2006](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/heating_air_conditioning_heater_unit_blower.html>) · 2006 U.S. Toyota parts catalog • Heater and blower unit
 - [EPC-heatpack](<https://www.toyotapartsdeal.com/oem/toyota~grommet~heater~87128-60030.html>) · Front heater • grommet heater 87128-60030
 - [EPC-asp](<https://www.toyotapartsdeal.com/oem/toyota~aspirator~88897-60130.html>) · Front heater • aspirator 88897-60130
@@ -620,7 +620,7 @@ Checked the one-piece packing, bracket before clamp on removal, new packing last
 - [EPC-floor06](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/front_floor_panel_front_floor_member.html>) · 2006 US parts catalog • Front floor and instrument panel brace bracket, 58193
 - [MUD-brace06](<https://forum.ih8mud.com/threads/what-have-you-done-to-your-100-series-this-week.609679/page-1401#post-13656564>) · IH8MUD • Passenger-side brace by the front cooler
 - [MUD-dash06](<https://forum.ih8mud.com/threads/dashboard-removal-and-install.1225839/>) · IH8MUD • Access around the glove box. Use the 2006 manual for SRS and torque.
-- RM000001BGL001X · Front Passenger Airbag Assembly • Installation
+- RM000001BGL001X (Vehicle Interior PDF p. 798) · Front Passenger Airbag Assembly • Installation
 
 ### Service the front heater on the bench
 
@@ -638,41 +638,41 @@ Front heater disassembly and reassembly, §§1–5. Removal and refit in the veh
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Airbags and pretensioners**  
-Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X
+Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X (General PDF pp. 23–33)
 
 **Hot coolant**  
-Let the engine and radiator cool completely. Never remove a cap from a hot pressurized cooling system. Collect coolant in a suitable container and keep it away from children and animals. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Let the engine and radiator cool completely. Never remove a cap from a hot pressurized cooling system. Collect coolant in a suitable container and keep it away from children and animals. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Refrigerant service**  
-Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X · RM000000VTE005X · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
+Only trained personnel with approved recovery, evacuation and charging equipment should open the refrigerant circuit. Recover the refrigerant first. Protect eyes and skin and keep the work area ventilated. U.S. Section 609 certification applies to service for payment or barter. Never vent R134a. Keep heat and flames away. RM0000012HI002X (Vehicle Interior PDF p. 77) · RM000000VTE005X (Vehicle Interior PDF pp. 183–184) · [EPA-609](<https://www.epa.gov/mvac/regulatory-requirements-mvac-system-servicing>)
 
-1. Begin with the heater on the bench, drained, disconnected and supported. If it is still in the truck, stop here. Removing the unit involves SRS precautions, a cold cooling system, instrument panel and reinforcement removal, and professional refrigerant recovery and front cooling unit removal. Use the complete vehicle procedures. · RM0000018PN000X Steps 1–7 · prerequisite
-2. Compare the removed unit with the drawing. Note where the two pipes turn toward the firewall. Record hose, wiring and linkage positions. The full bench sequence continues through both motors and both ducts. · RM0000018PM000X Component drawing · heater case and ducts
-3. Ease the two-hole packing off the pipes and discard it. Protect both beads on each pipe. The illustration gives the rigid ring clearance to slide over the ridges. The actual packing flexes. · RM0000018PO000X Step 1(a) · packing
-4. Remove the single screw and lift off the bracket at the bend. Keep the pipes supported. Keep this bracket and screw separate from the clamp. · RM0000018PO000X Step 1(b) · bracket
-5. Remove the single screw and the clamp near the top of the core. Check that the pipes are free before lifting. · RM0000018PO000X Step 1(c) · clamp
-6. Support the tanks and guide the radiator out with the pipes attached. Do not lift by the pipes or crush the fins. · RM0000018PO000X Step 1(d) · heater radiator
-7. For complete strip-down, note the position of the output lever on the driver end. Remove the three screws and separate the outlet motor from the case. Keep the link with the dampers at this stage. · RM0000018PO000X Step 2(a) · air outlet servo
-8. Find the lower motor. Release the latch and disconnect A25 by its housing. Inspect the small drive arm and record its position before separating the motor. · RM0000018PO000X Step 3(a) · air mix servo
-9. Remove the three air mix motor screws. Ease the motor clear of the lever without turning the drive by force. · RM0000018PO000X Step 3(b) · motor screws
-10. Free the motor wiring from the retaining claw. Note the path back to the connector. Keep the harness away from the moving damper and linkage. · RM0000018PO000X Step 3(c) · harness retention
-11. Remove the two underside screws. Separate the foot duct from the case, noting the offset ends and the inlet lip. · RM0000018PO000X Step 4(a) · foot duct
-12. Disconnect the mode damper link at the vent duct. Protect the pivot and retainer. The drawing separates the link for visibility. Leave the other joint attached if it can stay on the lever. · RM0000018PO000X Step 5(a) · mode link
-13. Remove the two vent duct screws and lift the duct away. Inspect the mating edges and the damper pivots. Keep debris out of the heater case. · RM0000018PO000X Step 5(b) · vent duct
-14. Seat the vent duct and fit its two screws. Check the outlet openings and make sure the damper and the link are clear. · RM0000018PP000X Step 1(a) · vent duct
-15. Engage the mode damper control link in its original position. Check the retainer and free movement without forcing the mechanism. · RM0000018PP000X Step 1(b) · mode link
-16. Align the inlet lip under the case. Seat the foot duct without pinching the edges and install the two screws. · RM0000018PP000X Step 2(a) · foot duct
-17. Route the air mix harness in its original path. Secure the claw before installing the motor. Keep the connector accessible. · RM0000018PP000X Step 3(a) · harness claw
-18. Engage the air mix output with the lever in its recorded position. The mounting face should lie flat without pulling it down with the screws. Install all three screws and lock the connector. · RM0000018PP000X Step 3(b)–(c) · air mix servo
-19. Match the outlet motor to the damper drive, check linkage engagement and seat the motor on all three mounts. Fit the three screws. · RM0000018PP000X Step 4(a) · air outlet servo
-20. Compare the replacement core, pipe bends and hose beads with the original. Verify the standard or cold-area version by VIN. Slide the core into the guides and seat it without loading the tubes. · RM0000018PP000X Step 5(a) · heater radiator
-21. Fit the pipe clamp first, with its single screw. Keep both pipes in their natural positions. Stop if the clamp does not line up. · RM0000018PP000X Step 5(b) · clamp
-22. Install the bracket and its single screw. Verify that the bracket supports the tubes without twisting the header. · RM0000018PP000X Step 5(c) · bracket
-23. Guide a new two-hole packing over the pipes. Seat it evenly and check for tearing. Leave both hose ends protected until the assembly is fitted. · RM0000018PP000X Step 5(d) and components · new packing
-24. The bench work ends here. Return to the complete heater and cooling unit installation procedures. Follow the hose ridge and clip drawings. Complete SRS and initialization checks, coolant refill and leak checks, and professional A/C evacuation, charging and leak testing before returning the vehicle to use. · RM0000018PK000X Steps 1–10 · handoff to vehicle installation
+1. Begin with the heater on the bench, drained, disconnected and supported. If it is still in the truck, stop here. Removing the unit involves SRS precautions, a cold cooling system, instrument panel and reinforcement removal, and professional refrigerant recovery and front cooling unit removal. Use the complete vehicle procedures. · RM0000018PN000X (Vehicle Interior PDF p. 141) Steps 1–7 · prerequisite
+2. Compare the removed unit with the drawing. Note where the two pipes turn toward the firewall. Record hose, wiring and linkage positions. The full bench sequence continues through both motors and both ducts. · RM0000018PM000X (Vehicle Interior PDF p. 135) Component drawing · heater case and ducts
+3. Ease the two-hole packing off the pipes and discard it. Protect both beads on each pipe. The illustration gives the rigid ring clearance to slide over the ridges. The actual packing flexes. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 1(a) · packing
+4. Remove the single screw and lift off the bracket at the bend. Keep the pipes supported. Keep this bracket and screw separate from the clamp. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 1(b) · bracket
+5. Remove the single screw and the clamp near the top of the core. Check that the pipes are free before lifting. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 1(c) · clamp
+6. Support the tanks and guide the radiator out with the pipes attached. Do not lift by the pipes or crush the fins. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 1(d) · heater radiator
+7. For complete strip-down, note the position of the output lever on the driver end. Remove the three screws and separate the outlet motor from the case. Keep the link with the dampers at this stage. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 2(a) · air outlet servo
+8. Find the lower motor. Release the latch and disconnect A25 by its housing. Inspect the small drive arm and record its position before separating the motor. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 3(a) · air mix servo
+9. Remove the three air mix motor screws. Ease the motor clear of the lever without turning the drive by force. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 3(b) · motor screws
+10. Free the motor wiring from the retaining claw. Note the path back to the connector. Keep the harness away from the moving damper and linkage. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 3(c) · harness retention
+11. Remove the two underside screws. Separate the foot duct from the case, noting the offset ends and the inlet lip. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 4(a) · foot duct
+12. Disconnect the mode damper link at the vent duct. Protect the pivot and retainer. The drawing separates the link for visibility. Leave the other joint attached if it can stay on the lever. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 5(a) · mode link
+13. Remove the two vent duct screws and lift the duct away. Inspect the mating edges and the damper pivots. Keep debris out of the heater case. · RM0000018PO000X (Vehicle Interior PDF pp. 136–137) Step 5(b) · vent duct
+14. Seat the vent duct and fit its two screws. Check the outlet openings and make sure the damper and the link are clear. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 1(a) · vent duct
+15. Engage the mode damper control link in its original position. Check the retainer and free movement without forcing the mechanism. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 1(b) · mode link
+16. Align the inlet lip under the case. Seat the foot duct without pinching the edges and install the two screws. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 2(a) · foot duct
+17. Route the air mix harness in its original path. Secure the claw before installing the motor. Keep the connector accessible. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 3(a) · harness claw
+18. Engage the air mix output with the lever in its recorded position. The mounting face should lie flat without pulling it down with the screws. Install all three screws and lock the connector. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 3(b)–(c) · air mix servo
+19. Match the outlet motor to the damper drive, check linkage engagement and seat the motor on all three mounts. Fit the three screws. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 4(a) · air outlet servo
+20. Compare the replacement core, pipe bends and hose beads with the original. Verify the standard or cold-area version by VIN. Slide the core into the guides and seat it without loading the tubes. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 5(a) · heater radiator
+21. Fit the pipe clamp first, with its single screw. Keep both pipes in their natural positions. Stop if the clamp does not line up. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 5(b) · clamp
+22. Install the bracket and its single screw. Verify that the bracket supports the tubes without twisting the header. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 5(c) · bracket
+23. Guide a new two-hole packing over the pipes. Seat it evenly and check for tearing. Leave both hose ends protected until the assembly is fitted. · RM0000018PP000X (Vehicle Interior PDF pp. 139–140) Step 5(d) and components · new packing
+24. The bench work ends here. Return to the complete heater and cooling unit installation procedures. Follow the hose ridge and clip drawings. Complete SRS and initialization checks, coolant refill and leak checks, and professional A/C evacuation, charging and leak testing before returning the vehicle to use. · RM0000018PK000X (Vehicle Interior PDF p. 138) Steps 1–10 · handoff to vehicle installation
 
 #### Related repairs
 
@@ -683,22 +683,22 @@ Only trained personnel with approved recovery, evacuation and charging equipment
 
 Checked the one-piece packing, bracket before clamp on removal, new packing last on installation and all motor and duct attachments. Earlier dimensional and owner photos guide the illustration only.
 
-- RM0000018PM000X · Front Heater Unit • Components
-- RM0000018PN000X · Front Heater Unit • Removal
-- RM0000018PO000X · Front Heater Unit • Disassembly
-- RM0000018PP000X · Front Heater Unit • Reassembly
-- RM0000018PK000X · Front Heater Unit • Installation
-- RM0000018Q3000X · Front Cooling Unit • Components
-- RM0000018Q4000X · Front Cooling Unit • Removal
-- RM0000018Q2000X · Front Cooling Unit • Installation
-- RM000001ATV001X · Instrument Panel Safety PAD • Components
-- RM000001ATW001X · Instrument Panel Safety PAD • Removal
-- RM000001ATU001X · Instrument Panel Safety PAD • Installation
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM0000018UQ000X · Repair Instruction • Initialization
-- RM0000018T2000X · AIR Conditioning Control Assembly • Installation
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
-- EW-AC-FRO · EM0011U • Front air conditioning (AC-FRO)
+- RM0000018PM000X (Vehicle Interior PDF p. 135) · Front Heater Unit • Components
+- RM0000018PN000X (Vehicle Interior PDF p. 141) · Front Heater Unit • Removal
+- RM0000018PO000X (Vehicle Interior PDF pp. 136–137) · Front Heater Unit • Disassembly
+- RM0000018PP000X (Vehicle Interior PDF pp. 139–140) · Front Heater Unit • Reassembly
+- RM0000018PK000X (Vehicle Interior PDF p. 138) · Front Heater Unit • Installation
+- RM0000018Q3000X (Vehicle Interior PDF p. 129) · Front Cooling Unit • Components
+- RM0000018Q4000X (Vehicle Interior PDF pp. 133–134) · Front Cooling Unit • Removal
+- RM0000018Q2000X (Vehicle Interior PDF p. 131) · Front Cooling Unit • Installation
+- RM000001ATV001X (Vehicle Interior PDF pp. 326–331) · Instrument Panel Safety PAD • Components
+- RM000001ATW001X (Vehicle Interior PDF pp. 339–343) · Instrument Panel Safety PAD • Removal
+- RM000001ATU001X (Vehicle Interior PDF pp. 333–337) · Instrument Panel Safety PAD • Installation
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- RM0000018T2000X (Vehicle Interior PDF p. 12) · AIR Conditioning Control Assembly • Installation
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
+- EW-AC-FRO (EM0011U PDF pp. 121–132) · EM0011U • Front air conditioning (AC-FRO)
 - [EPC-blower2006](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/heating_air_conditioning_heater_unit_blower.html>) · 2006 U.S. Toyota parts catalog • Heater and blower unit
 - [EPC-heatpack](<https://www.toyotapartsdeal.com/oem/toyota~grommet~heater~87128-60030.html>) · Front heater • grommet heater 87128-60030
 - [EPC-asp](<https://www.toyotapartsdeal.com/oem/toyota~aspirator~88897-60130.html>) · Front heater • aspirator 88897-60130
@@ -711,7 +711,7 @@ Checked the one-piece packing, bracket before clamp on removal, new packing last
 - [EPC-floor06](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/front_floor_panel_front_floor_member.html>) · 2006 US parts catalog • Front floor and instrument panel brace bracket, 58193
 - [MUD-brace06](<https://forum.ih8mud.com/threads/what-have-you-done-to-your-100-series-this-week.609679/page-1401#post-13656564>) · IH8MUD • Passenger-side brace by the front cooler
 - [MUD-dash06](<https://forum.ih8mud.com/threads/dashboard-removal-and-install.1225839/>) · IH8MUD • Access around the glove box. Use the 2006 manual for SRS and torque.
-- RM000001BGL001X · Front Passenger Airbag Assembly • Installation
+- RM000001BGL001X (Vehicle Interior PDF p. 798) · Front Passenger Airbag Assembly • Installation
 
 ## Symptoms
 

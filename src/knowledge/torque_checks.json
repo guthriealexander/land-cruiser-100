@@ -5123,6 +5123,30 @@
     ]
    ]
   },
+  "Rear bumper extension mounting bracket": {
+   "torque": "12.5",
+   "source": "RM0010U RM0000018WC000X · RM0000018W9000X",
+   "attachment": "Two nuts on each bracket where it attaches to the back step reinforcement. The side bolts securing the cover have a separate specification.",
+   "points": [
+    [
+     "RM0000018WC000X",
+     "step",
+     "Step 1",
+     [
+      "12.5"
+     ]
+    ],
+    [
+     "RM0000018WC000X",
+     "step",
+     "Step 2",
+     [
+      "12.5"
+     ]
+    ]
+   ],
+   "note": "Use 12.5 N·m from the metric entry and drawing. The U.S. reassembly text gives an inconsistent ft·lbf conversion. Confirm the installed fasteners."
+  },
   "Rear bumper reinforcement": {
    "torque": "20",
    "source": "RM0010U RM0000018WC000X · RM0000018W9000X · RM000001FUG000X",

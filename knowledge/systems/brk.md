@@ -90,63 +90,63 @@ Use Front Brake components and installation step 3 for pad stack and spring orie
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Hydraulic suspension**  
 Support the frame before releasing any pressure. Keep clear of the body, axles and wheels. The vehicle can drop abruptly. AHC OFF stops automatic adjustment but does not depressurize the hydraulic system. 
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Stored brake pressure**  
 The hydraulic brake booster can retain pressure with the ignition off. Use the specified depressurization sequence before opening a pressurized circuit. Do not drive until bleeding and all functional checks pass. 
 
 #### Front left · Front right
 
-1. Replace both sides as an axle set, one wheel at a time to contain the other pistons. These are pad-only steps. Keep the hose connected. For cylinder or hose work follow the complete removal and installation articles. · RM0000018DS000X Step 3(a) hint, one wheel at a time
-2. Initially secure in P on firm level ground. Chock both sides of the wheels that stay down. If fitted, select AHC height N, switch height control OFF and confirm its lamp. Switch ignition OFF, prevent restart and wait for movement to stop. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Page 162, disable AHC before jacking
-3. With the truck stationary, ignition OFF and reservoir capped, press the brake pedal more than 40 times. Effort should fall and travel increase. If this does not happen stop and diagnose the booster and lines. · RM0000018DF000X Step 5(a) and hint, release pressure
-4. Before retracting pistons check the reservoir. Allow for fluid returning as each piston moves. If necessary remove excess with a dedicated clean tool, keep above MIN and discard the removed fluid. Refit the cap. · RM0000018DF000X Opening fluid limits and cap warning
-5. Loosen wheel nuts on the ground. For a shop jack follow Toyota’s lift article, including chocks before parking brake release and transmission N. Secure on stands and remove the wheel. Keep feet off the pedal with pads or calipers out. · RM0000018UP000X Steps 1 and 3, jack and stands
-6. Wear eye protection and gloves. Control brake dust with approved wet methods or an enclosed HEPA system. Avoid compressed air and dry brushing. Keep dirt, fluid and grease off friction faces. · [EPA-brakes](<https://www.epa.gov/asbestos/current-best-practices-preventing-asbestos-exposure-among-brake-and-clutch-repair-0>) Work Practices to Follow, brake dust
-7. Check through the caliper window, then measure the lining alone after removal. Replace at 1.0 mm or less or if contaminated or damaged. New lining is 11.5 mm. Investigate uneven wear. · RM0000018DT000X Step 2(a), front lining thickness
-8. Record the installed orientation. Remove the wire clip, withdraw the two pad pins and release the two pad retainer clips. · RM0000018DV000X Step 4(a–b), clip, pins and retainer clips
-9. Lift out both pads, both anti-squeal shims and the two piston retainers. Keep track of the two retainer clips. Clean the clips and inspect for wear, cracks, corrosion, distortion and spring tension. Replace any suspect hardware. · RM0000018DV000X Step 4(c) and notice, pad hardware
-10. Micrometer the disc on the swept surface at several positions. New is 32.0 mm, minimum 30.0 mm. A thin or damaged disc requires separate front hub service. This disc bolts behind the hub. · RM0000018DT000X Step 3(a), front disc thickness
-11. To check runout follow the hub procedure first. Limits for hub axial play and face deviation are each 0.05 mm. With the hub and disc secured, dial-indicate 10 mm in from the outer rim. Maximum disc runout is 0.07 mm. · RM0000018DX000X Step 1(a–b), hub checks and disc runout
-12. Inspect pistons, boots and hose for damage or leaks. Using a suitable pad spreader, press all four pistons back evenly while restraining opposing pistons. Monitor reservoir rise. Avoid pinching boots. · RM0000018DS000X Step 3(a), front piston control
-13. Never force a sticking piston. If needed, remove the caliper bleeder cap, attach a hose and open the plug to release fluid while retracting. Close before relaxing the tool. Tighten to 11 N·m and refit the cap. Repair any restriction and complete brake bleeding afterward. · RM0000018DS000X Step 3(a) hint, bleeder if difficult
-14. Fit the two retainers to the pistons as illustrated. Fit new anti-squeal shims with new pads. Apply disc brake grease sparingly to both sides of each shim at the marked contacts. Keep disc and lining dry. · RM0000018DS000X Step 3(b–c), retainers, shims and grease
-15. Apply disc brake grease sparingly at the pad contacts marked by the open arrows on the components plate. Install both pads with the dry linings toward the disc. Check the retainers sit against the pistons. · RM0000018DU000X Figure 1, pad orientation and grease arrows
-16. Refit both retainer clips and the two pad pins. Engage the wire clip in both pins and check that the hardware is captured and clear of the disc. · RM0000018DS000X Step 3(e), springs, clip and pins
-17. Check the assembled hardware and hose routing. If the union was opened, follow the hose article, renew both gaskets and torque to 30 N·m. Repeat on the opposite side only after reassembly. Avoid moving the pedal until all pad sets and calipers are secure. · RM0000018DS000X Steps 2 and 3(a), hose and pad sequence
-18. Seat pads with gentle pedal strokes, reservoir capped. Follow “Bleed the brakes” for line bleeding, final pressure release and fluid level. Booster bleeding is conditional. Check for leakage and drag before fitting wheels. · RM0000018DS000X Steps 4–8, fluid, bleeding and leak test
-19. Remove any temporary nuts. Clean the mating faces. Start the wheel nuts by hand on clean dry threads. Snug in a star, lower safely, secure in P and tighten progressively in a star to 131 N·m (97 ft·lbf). Refit the center cap. · RM000001EH6000X Hub nut torque
-20. Check for leaks, firm pedal, normal pump and lamps. Secure against rolling. With carpet removed, parking brake released and engine running in a ventilated area, reserve must exceed 116 mm at 490 N. Stop for any fault. Verify braking at walking speed in a clear, closed area. · RM0000018DJ000X Step 4(a–c), pedal reserve distance
+1. Replace both sides as an axle set, one wheel at a time to contain the other pistons. These are pad-only steps. Keep the hose connected. For cylinder or hose work follow the complete removal and installation articles. · RM0000018DS000X (Brake PDF pp. 16–17) Step 3(a) hint, one wheel at a time
+2. Initially secure in P on firm level ground. Chock both sides of the wheels that stay down. If fitted, select AHC height N, switch height control OFF and confirm its lamp. Switch ignition OFF, prevent restart and wait for movement to stop. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Page 162, disable AHC before jacking
+3. With the truck stationary, ignition OFF and reservoir capped, press the brake pedal more than 40 times. Effort should fall and travel increase. If this does not happen stop and diagnose the booster and lines. · RM0000018DF000X (Brake PDF pp. 1–3) Step 5(a) and hint, release pressure
+4. Before retracting pistons check the reservoir. Allow for fluid returning as each piston moves. If necessary remove excess with a dedicated clean tool, keep above MIN and discard the removed fluid. Refit the cap. · RM0000018DF000X (Brake PDF pp. 1–3) Opening fluid limits and cap warning
+5. Loosen wheel nuts on the ground. For a shop jack follow Toyota’s lift article, including chocks before parking brake release and transmission N. Secure on stands and remove the wheel. Keep feet off the pedal with pads or calipers out. · RM0000018UP000X (General PDF pp. 34–35) Steps 1 and 3, jack and stands
+6. Wear eye protection and gloves. Control brake dust with approved wet methods or an enclosed HEPA system. Avoid compressed air and dry brushing. Keep dirt, fluid and grease off friction faces. · [EPA-brakes](<https://www.epa.gov/asbestos/current-best-practices-preventing-asbestos-exposure-among-brake-and-clutch-repair-0>) (EPA brake and clutch dust PDF pp. 1–2) Work Practices to Follow, brake dust
+7. Check through the caliper window, then measure the lining alone after removal. Replace at 1.0 mm or less or if contaminated or damaged. New lining is 11.5 mm. Investigate uneven wear. · RM0000018DT000X (Brake PDF p. 15) Step 2(a), front lining thickness
+8. Record the installed orientation. Remove the wire clip, withdraw the two pad pins and release the two pad retainer clips. · RM0000018DV000X (Brake PDF p. 19) Step 4(a–b), clip, pins and retainer clips
+9. Lift out both pads, both anti-squeal shims and the two piston retainers. Keep track of the two retainer clips. Clean the clips and inspect for wear, cracks, corrosion, distortion and spring tension. Replace any suspect hardware. · RM0000018DV000X (Brake PDF p. 19) Step 4(c) and notice, pad hardware
+10. Micrometer the disc on the swept surface at several positions. New is 32.0 mm, minimum 30.0 mm. A thin or damaged disc requires separate front hub service. This disc bolts behind the hub. · RM0000018DT000X (Brake PDF p. 15) Step 3(a), front disc thickness
+11. To check runout follow the hub procedure first. Limits for hub axial play and face deviation are each 0.05 mm. With the hub and disc secured, dial-indicate 10 mm in from the outer rim. Maximum disc runout is 0.07 mm. · RM0000018DX000X (Brake PDF p. 18) Step 1(a–b), disc runout · hub checks in RM0000018RU000X step 1(d–e)
+12. Inspect pistons, boots and hose for damage or leaks. Using a suitable pad spreader, press all four pistons back evenly while restraining opposing pistons. Monitor reservoir rise. Avoid pinching boots. · RM0000018DS000X (Brake PDF pp. 16–17) Step 3(a), front piston control
+13. Never force a sticking piston. If needed, remove the caliper bleeder cap, attach a hose and open the plug to release fluid while retracting. Close before relaxing the tool. Tighten to 11 N·m and refit the cap. Repair any restriction and complete brake bleeding afterward. · RM0000018DS000X (Brake PDF pp. 16–17) Step 3(a) hint · bleeder torque in RM0000018DF000X step 4(e)
+14. Fit the two retainers to the pistons as illustrated. Fit new anti-squeal shims with new pads. Apply disc brake grease sparingly to both sides of each shim at the marked contacts. Keep disc and lining dry. · RM0000018DS000X (Brake PDF pp. 16–17) Step 3(b–c), retainers, shims and grease
+15. Apply disc brake grease sparingly at the pad contacts marked by the open arrows on the components plate. Install both pads with the dry linings toward the disc. Check the retainers sit against the pistons. · RM0000018DU000X (Brake PDF pp. 12–13) Figure 1, pad orientation and grease arrows
+16. Refit both retainer clips and the two pad pins. Engage the wire clip in both pins and check that the hardware is captured and clear of the disc. · RM0000018DS000X (Brake PDF pp. 16–17) Step 3(e), springs, clip and pins
+17. Check the assembled hardware and hose routing. If the union was opened, follow the hose article, renew both gaskets and torque to 30 N·m. Repeat on the opposite side only after reassembly. Avoid moving the pedal until all pad sets and calipers are secure. · RM0000018DS000X (Brake PDF pp. 16–17) Steps 2 and 3(a), hose and pad sequence
+18. Seat pads with gentle pedal strokes, reservoir capped. Follow “Bleed the brakes” for line bleeding, final pressure release and fluid level. Booster bleeding is conditional. Check for leakage and drag before fitting wheels. · RM0000018DS000X (Brake PDF pp. 16–17) Steps 4–8, fluid, bleeding and leak test
+19. Remove any temporary nuts. Clean the mating faces. Start the wheel nuts by hand on clean dry threads. Snug in a star, lower safely, secure in P and tighten progressively in a star to 131 N·m (97 ft·lbf). Refit the center cap. · RM000001EH6000X (General PDF p. 260) Hub nut torque
+20. Check for leaks, firm pedal, normal pump and lamps. Secure against rolling. With carpet removed, parking brake released and engine running in a ventilated area, reserve must exceed 116 mm at 490 N. Stop for any fault. Verify braking at walking speed in a clear, closed area. · RM0000018DJ000X (Brake PDF pp. 6–7) Step 4(a–c), pedal reserve distance
 
 #### Scope and references
 
 Replaced older procedure. Corrected the 1.0 mm inclusive pad limit, four-piston control, hardware replacement, shim grease contacts, hub and dial test, bleeder torque, fluid level and post-service checks. December 2005 is a catalog transition.
 
-- RM0000018DU000X · Front Brake • Components
-- RM0000018DV000X · Front Brake • Removal
-- RM0000018DT000X · Front Brake • Inspection
-- RM0000018DX000X · Front Brake • Reassembly
-- RM0000018DS000X · Front Brake • Installation
+- RM0000018DU000X (Brake PDF pp. 12–13) · Front Brake • Components
+- RM0000018DV000X (Brake PDF p. 19) · Front Brake • Removal
+- RM0000018DT000X (Brake PDF p. 15) · Front Brake • Inspection
+- RM0000018DX000X (Brake PDF p. 18) · Front Brake • Reassembly
+- RM0000018DS000X (Brake PDF pp. 16–17) · Front Brake • Installation
 - RM0000018RU000X · Front Axle HUB • ON-Vehicle Inspection
 - RM0000018RT000X · Front Axle HUB • Reassembly
 - RM0000018RP000X · Front Axle HUB • Installation
-- RM0000018DF000X · Brake Fluid • Bleeding
-- RM0000018DK000X · Brake System • Precaution
-- RM000001EH6000X · Tire AND Wheel • Torque Specifications
-- RM000001EZD000X · Brake • Service Data
-- RM000001EZE000X · Brake • Torque Specifications
+- RM0000018DF000X (Brake PDF pp. 1–3) · Brake Fluid • Bleeding
+- RM0000018DK000X (Brake PDF p. 9) · Brake System • Precaution
+- RM000001EH6000X (General PDF p. 260) · Tire AND Wheel • Torque Specifications
+- RM000001EZD000X (General PDF p. 226) · Brake • Service Data
+- RM000001EZE000X (General PDF p. 227) · Brake • Torque Specifications
 - [EPC-brake-front](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_disc_brake_caliper_dust_cover.html>) · U.S. parts listing • Front caliper, pads and hardware
 - [MUD-brake-front](<https://forum.ih8mud.com/threads/100-series-brakes.1269145/page-3>) · IH8MUD • Front pad hardware and shim seating
-- [EPA-brakes](<https://www.epa.gov/asbestos/current-best-practices-preventing-asbestos-exposure-among-brake-and-clutch-repair-0>) · EPA • Safe cleanup during brake work
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- RM0000018DJ000X · Brake Pedal • ON-Vehicle Inspection
+- [EPA-brakes](<https://www.epa.gov/asbestos/current-best-practices-preventing-asbestos-exposure-among-brake-and-clutch-repair-0>) (EPA brake and clutch dust PDF pp. 1–2) · EPA • Safe cleanup during brake work
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018DJ000X (Brake PDF pp. 6–7) · Brake Pedal • ON-Vehicle Inspection
 
 ### Replace the rear pads
 
@@ -164,62 +164,62 @@ Use Rear Brake components for the shim stack, installation steps 2–5 for pad w
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Hydraulic suspension**  
 Support the frame before releasing any pressure. Keep clear of the body, axles and wheels. The vehicle can drop abruptly. AHC OFF stops automatic adjustment but does not depressurize the hydraulic system. 
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Stored brake pressure**  
 The hydraulic brake booster can retain pressure with the ignition off. Use the specified depressurization sequence before opening a pressurized circuit. Do not drive until bleeding and all functional checks pass. 
 
 #### Rear left · Rear right
 
-1. Replace both sides as an axle set, one wheel at a time to contain the other pistons. These are pad-only steps. Keep the hose connected. For cylinder or hose work follow the complete removal and installation articles. · RM0000018DM000X Step 5(a) hint, one wheel at a time
-2. Initially secure in P on firm level ground. Chock both sides of the wheels that stay down. If fitted, select AHC height N, switch height control OFF and confirm its lamp. Switch ignition OFF, prevent restart and wait for movement to stop. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Page 162, disable AHC before jacking
-3. With the truck stationary, ignition OFF and reservoir capped, press the brake pedal more than 40 times. Effort should fall and travel increase. If this does not happen stop and diagnose the booster and lines. · RM0000018DF000X Step 5(a) and hint, release pressure
-4. Before retracting pistons check the reservoir. Allow for fluid returning as each piston moves. If necessary remove excess with a dedicated clean tool, keep above MIN and discard the removed fluid. Refit the cap. · RM0000018DF000X Opening fluid limits and cap warning
-5. Loosen wheel nuts on the ground. For a shop jack follow Toyota’s lift article, including chocks before parking brake release and transmission N. Secure on stands and remove the wheel. Keep feet off the pedal with pads or calipers out. · RM0000018UP000X Steps 1 and 3, jack and stands
-6. Wear eye protection and gloves. Control brake dust with approved wet methods or an enclosed HEPA system. Avoid compressed air and dry brushing. Keep dirt, fluid and grease off friction faces. · [EPA-brakes](<https://www.epa.gov/asbestos/current-best-practices-preventing-asbestos-exposure-among-brake-and-clutch-repair-0>) Work Practices to Follow, brake dust
-7. Check through the caliper window, then measure the lining alone after removal. Replace at 1.0 mm or less or if contaminated or damaged. New lining is 12.0 mm. Investigate uneven wear. · RM0000018DN000X Step 2(a), rear lining thickness
-8. Hold each sliding pin while removing its bolt. Lift off the caliper and suspend it securely without twisting or loading the hose. Leave the torque plate in place. · RM0000018DP000X Step 5(a–c), hold the sliding pin
-9. Remove both pads, the inner and outer shim on each pad and all four support plates. Preserve orientation. Clean and check plates. Replace any bent, cracked, worn, corroded or weak plate. · RM0000018DP000X Steps 6–8, pads, shims and four plates
-10. Verify free sliding pins, intact boots and a sound mounting. Correct any sticking or damage before assembly. Separate the torque plate only for disc or mounting service. · RM0000018DO000X Figure 2, guide hardware and mounting
-11. Measure on the swept faces with a micrometer. New thickness is 18.0 mm. Replace below 16.0 mm. Before a runout test, follow Rear Axle Shaft for the disc-off checks. Maximums are 0.06 mm play and 0.05 mm flange deviation. · RM0000018DN000X Step 4(a), rear disc metric limit
-12. Use two temporary hub nuts to seat the disc for this test. Dial-indicate 10 mm from the outer rim. Limit 0.10 mm. Reindex on clean faces to minimize runout. Remove the nuts. Correct excessive runout or replace the disc before continuing. Keep at least 16.0 mm. · RM0000018DR000X Steps 1 and 2(a–d), disc seating and runout
-13. Install the four support plates. Use new shims with new pads. Apply disc brake grease sparingly to both faces of each inner shim only and fit inner then outer shim to each pad. Match Toyota’s orientation. · RM0000018DM000X Steps 2–3, supports and inner shim grease
-14. Fit the two pads to the mounting, linings toward the disc. Keep grease and oil off the swept and friction surfaces. · RM0000018DM000X Step 4(a) and notice, facing surfaces
-15. Inspect pistons, boots and hose for damage or leaks. Using a suitable pad spreader, press the piston straight back. Monitor reservoir rise. Avoid pinching boots. · RM0000018DM000X Step 5(a), press in the piston
-16. Never force a sticking piston. If needed, remove the caliper bleeder cap, attach a hose and open the plug to release fluid while retracting. Close before relaxing the tool. Tighten to 11 N·m and refit the cap. Repair any restriction and complete brake bleeding afterward. · RM0000018DM000X Step 5(a) hint, bleeder if difficult
-17. Lay the caliper over the pads without trapping boots. Hold each sliding pin and tighten the two caliper bolts to 26 N·m. The larger torque plate bolts have a separate specification. · RM0000018DM000X Step 5(b), two slide bolts
-18. Check hose routing. If the union was opened, seat the hose lock in its hole, use two new gaskets and torque to 30 N·m. Repeat on the opposite side after reassembly. Keep off the pedal until all pads and calipers are secure. · RM0000018DM000X Step 6(a) and hint, hose lock and gaskets
-19. Seat pads with gentle pedal strokes, reservoir capped. Follow “Bleed the brakes” for line bleeding, final pressure release and fluid level. Booster bleeding is conditional. Check for leakage and drag before fitting wheels. · RM0000018DM000X Steps 7–11, fluid, bleeding and leak test
-20. Remove any temporary nuts. Clean the mating faces. Start the wheel nuts by hand on clean dry threads. Snug in a star, lower safely, secure in P and tighten progressively in a star to 131 N·m (97 ft·lbf). Refit the center cap. · RM000001EH6000X Hub nut torque
-21. Check for leaks, firm pedal, normal pump and lamps. Secure against rolling. With carpet removed, parking brake released and engine running in a ventilated area, reserve must exceed 116 mm at 490 N. Stop for any fault. Verify braking at walking speed in a clear, closed area. · RM0000018DJ000X Step 4(a–c), pedal reserve distance
+1. Replace both sides as an axle set, one wheel at a time to contain the other pistons. These are pad-only steps. Keep the hose connected. For cylinder or hose work follow the complete removal and installation articles. · RM0000018DM000X (Brake PDF pp. 43–44) Step 5(a) hint, one wheel at a time
+2. Initially secure in P on firm level ground. Chock both sides of the wheels that stay down. If fitted, select AHC height N, switch height control OFF and confirm its lamp. Switch ignition OFF, prevent restart and wait for movement to stop. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Page 162, disable AHC before jacking
+3. With the truck stationary, ignition OFF and reservoir capped, press the brake pedal more than 40 times. Effort should fall and travel increase. If this does not happen stop and diagnose the booster and lines. · RM0000018DF000X (Brake PDF pp. 1–3) Step 5(a) and hint, release pressure
+4. Before retracting pistons check the reservoir. Allow for fluid returning as each piston moves. If necessary remove excess with a dedicated clean tool, keep above MIN and discard the removed fluid. Refit the cap. · RM0000018DF000X (Brake PDF pp. 1–3) Opening fluid limits and cap warning
+5. Loosen wheel nuts on the ground. For a shop jack follow Toyota’s lift article, including chocks before parking brake release and transmission N. Secure on stands and remove the wheel. Keep feet off the pedal with pads or calipers out. · RM0000018UP000X (General PDF pp. 34–35) Steps 1 and 3, jack and stands
+6. Wear eye protection and gloves. Control brake dust with approved wet methods or an enclosed HEPA system. Avoid compressed air and dry brushing. Keep dirt, fluid and grease off friction faces. · [EPA-brakes](<https://www.epa.gov/asbestos/current-best-practices-preventing-asbestos-exposure-among-brake-and-clutch-repair-0>) (EPA brake and clutch dust PDF pp. 1–2) Work Practices to Follow, brake dust
+7. Check through the caliper window, then measure the lining alone after removal. Replace at 1.0 mm or less or if contaminated or damaged. New lining is 12.0 mm. Investigate uneven wear. · RM0000018DN000X (Brake PDF p. 42) Step 2(a), rear lining thickness
+8. Hold each sliding pin while removing its bolt. Lift off the caliper and suspend it securely without twisting or loading the hose. Leave the torque plate in place. · RM0000018DP000X (Brake PDF p. 46) Step 5(a–c), hold the sliding pin
+9. Remove both pads, the inner and outer shim on each pad and all four support plates. Preserve orientation. Clean and check plates. Replace any bent, cracked, worn, corroded or weak plate. · RM0000018DP000X (Brake PDF p. 46) Steps 6–8, pads, shims and four plates
+10. Verify free sliding pins, intact boots and a sound mounting. Correct any sticking or damage before assembly. Separate the torque plate only for disc or mounting service. · RM0000018DO000X (Brake PDF pp. 39–40) Figure 2, guide hardware and mounting
+11. Measure on the swept faces with a micrometer. New thickness is 18.0 mm. Replace below 16.0 mm. Before a runout test, follow Rear Axle Shaft for the disc-off checks. Maximums are 0.06 mm play and 0.05 mm flange deviation. · RM0000018DN000X (Brake PDF p. 42) Step 4(a), disc thickness · shaft checks in RM0000018S7000X step 1(d–e)
+12. Use two temporary hub nuts to seat the disc for this test. Dial-indicate 10 mm from the outer rim. Limit 0.10 mm. Reindex on clean faces to minimize runout. Remove the nuts. Correct excessive runout or replace the disc before continuing. Keep at least 16.0 mm. · RM0000018DR000X (Brake PDF p. 45) Steps 1 and 2(a–d), disc seating and runout
+13. Install the four support plates. Use new shims with new pads. Apply disc brake grease sparingly to both faces of each inner shim only and fit inner then outer shim to each pad. Match Toyota’s orientation. · RM0000018DM000X (Brake PDF pp. 43–44) Steps 2–3, supports and inner shim grease
+14. Fit the two pads to the mounting, linings toward the disc. Keep grease and oil off the swept and friction surfaces. · RM0000018DM000X (Brake PDF pp. 43–44) Step 4(a) and notice, facing surfaces
+15. Inspect pistons, boots and hose for damage or leaks. Using a suitable pad spreader, press the piston straight back. Monitor reservoir rise. Avoid pinching boots. · RM0000018DM000X (Brake PDF pp. 43–44) Step 5(a), press in the piston
+16. Never force a sticking piston. If needed, remove the caliper bleeder cap, attach a hose and open the plug to release fluid while retracting. Close before relaxing the tool. Tighten to 11 N·m and refit the cap. Repair any restriction and complete brake bleeding afterward. · RM0000018DM000X (Brake PDF pp. 43–44) Step 5(a) hint · bleeder torque in RM0000018DF000X step 4(e)
+17. Lay the caliper over the pads without trapping boots. Hold each sliding pin and tighten the two caliper bolts to 26 N·m. The larger torque plate bolts have a separate specification. · RM0000018DM000X (Brake PDF pp. 43–44) Step 5(b), two slide bolts
+18. Check hose routing. If the union was opened, seat the hose lock in its hole, use two new gaskets and torque to 30 N·m. Repeat on the opposite side after reassembly. Keep off the pedal until all pads and calipers are secure. · RM0000018DM000X (Brake PDF pp. 43–44) Step 6(a) and hint, hose lock and gaskets
+19. Seat pads with gentle pedal strokes, reservoir capped. Follow “Bleed the brakes” for line bleeding, final pressure release and fluid level. Booster bleeding is conditional. Check for leakage and drag before fitting wheels. · RM0000018DM000X (Brake PDF pp. 43–44) Steps 7–11, fluid, bleeding and leak test
+20. Remove any temporary nuts. Clean the mating faces. Start the wheel nuts by hand on clean dry threads. Snug in a star, lower safely, secure in P and tighten progressively in a star to 131 N·m (97 ft·lbf). Refit the center cap. · RM000001EH6000X (General PDF p. 260) Hub nut torque
+21. Check for leaks, firm pedal, normal pump and lamps. Secure against rolling. With carpet removed, parking brake released and engine running in a ventilated area, reserve must exceed 116 mm at 490 N. Stop for any fault. Verify braking at walking speed in a clear, closed area. · RM0000018DJ000X (Brake PDF pp. 6–7) Step 4(a–c), pedal reserve distance
 
 #### Scope and references
 
 Separated 26 N·m slide bolts from 103 N·m mounting bolts and 30 N·m hose union. Added pin counterhold, four supports, new inner and outer shims, inner shim grease only, 10 mm runout position, level and bleed. Use 16.0 mm as the disc minimum. The printed 0.611 in. conversion is inconsistent.
 
-- RM0000018DO000X · Rear Brake • Components
-- RM0000018DP000X · Rear Brake • Removal
-- RM0000018DN000X · Rear Brake • Inspection
-- RM0000018DR000X · Rear Brake • Reassembly
-- RM0000018DM000X · Rear Brake • Installation
+- RM0000018DO000X (Brake PDF pp. 39–40) · Rear Brake • Components
+- RM0000018DP000X (Brake PDF p. 46) · Rear Brake • Removal
+- RM0000018DN000X (Brake PDF p. 42) · Rear Brake • Inspection
+- RM0000018DR000X (Brake PDF p. 45) · Rear Brake • Reassembly
+- RM0000018DM000X (Brake PDF pp. 43–44) · Rear Brake • Installation
 - RM0000018S7000X · Rear Axle Shaft • ON-Vehicle Inspection
-- RM0000018DF000X · Brake Fluid • Bleeding
-- RM0000018DK000X · Brake System • Precaution
-- RM000001EH6000X · Tire AND Wheel • Torque Specifications
-- RM000001EZD000X · Brake • Service Data
-- RM000001EZE000X · Brake • Torque Specifications
+- RM0000018DF000X (Brake PDF pp. 1–3) · Brake Fluid • Bleeding
+- RM0000018DK000X (Brake PDF p. 9) · Brake System • Precaution
+- RM000001EH6000X (General PDF p. 260) · Tire AND Wheel • Torque Specifications
+- RM000001EZD000X (General PDF p. 226) · Brake • Service Data
+- RM000001EZE000X (General PDF p. 227) · Brake • Torque Specifications
 - [EPC-brake-rear](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/rear_disc_brake_caliper_dust_cover.html>) · U.S. parts listing • Rear caliper, pads and hardware
 - [EPC-brake-tubes](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/brake_tube_clamp.html>) · U.S. parts listing • Brake tubes and hose supersessions
-- [EPA-brakes](<https://www.epa.gov/asbestos/current-best-practices-preventing-asbestos-exposure-among-brake-and-clutch-repair-0>) · EPA • Safe cleanup during brake work
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- RM0000018DJ000X · Brake Pedal • ON-Vehicle Inspection
+- [EPA-brakes](<https://www.epa.gov/asbestos/current-best-practices-preventing-asbestos-exposure-among-brake-and-clutch-repair-0>) (EPA brake and clutch dust PDF pp. 1–2) · EPA • Safe cleanup during brake work
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018DJ000X (Brake PDF pp. 6–7) · Brake Pedal • ON-Vehicle Inspection
 
 ### Rear disc and parking brake shoes
 
@@ -237,53 +237,53 @@ Use the Parking Brake Assembly plate for the spring, clip and lubricant markings
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Hydraulic suspension**  
 Support the frame before releasing any pressure. Keep clear of the body, axles and wheels. The vehicle can drop abruptly. AHC OFF stops automatic adjustment but does not depressurize the hydraulic system. 
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Stored brake pressure**  
 The hydraulic brake booster can retain pressure with the ignition off. Use the specified depressurization sequence before opening a pressurized circuit. Do not drive until bleeding and all functional checks pass. 
 
 #### Rear left · Rear right
 
-1. Initially secure in P on firm level ground. Chock both sides of the wheels that stay down. If fitted, select AHC height N, switch height control OFF and confirm its lamp. Switch ignition OFF, prevent restart and wait for movement to stop. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Page 162, disable AHC before jacking
-2. Before lifting, secure the front wheels with chocks in both directions. Only then release the parking brake. Plan to support both sides of the rear for adjustment. Work one side at a time and record hardware positions on both sides. · RM0000018UP000X Step 3(c–f), chocks and parking brake
-3. Loosen wheel nuts on the ground. For a shop jack follow Toyota’s lift article, including chocks before parking brake release and transmission N. Secure on stands and remove the wheel. Keep feet off the pedal with pads or calipers out. · RM0000018UP000X Steps 1 and 3, jack and stands
-4. Wear eye protection and gloves. Control brake dust with approved wet methods or an enclosed HEPA system. Avoid compressed air and dry brushing. Keep dirt, fluid and grease off friction faces. · [EPA-brakes](<https://www.epa.gov/asbestos/current-best-practices-preventing-asbestos-exposure-among-brake-and-clutch-repair-0>) Work Practices to Follow, brake dust
-5. Remove the two torque plate bolts and washers. Hang the caliper and torque plate together from a secure support. Leave the hose connected and free of tension or twists. · RM0000018E0000X Step 2(a–b), suspend complete caliper
-6. Mark the disc to the hub. If it binds, back off the shoe adjuster through the access hole until free. Check for seized linkage. Forcing against the shoes can break hold-downs. · RM0000018E0000X Step 3(a–b) and hint, binding disc
-7. Pull off the disc and inspect the inner drum. To change only the disc, retain sound shoe hardware and go to the drum measurements, then refit the disc and set clearances. · RM0000018E0000X Step 3(b), remove rear disc
-8. For shoe work, use eye protection and control spring energy. Follow the side-specific layout. With needle-nose pliers remove the spring and tension spring, then remove both shoe return springs with Toyota tool 09717-20010. · RM0000018E0000X Steps 4–5, tension and return springs
-9. Take out the shoe strut and its spring. Slide the rear shoe out enough to remove the adjuster and remaining tension spring. Keep the adjusting mechanism oriented for this side. · RM0000018E0000X Steps 6 and 7(a–b), strut and adjuster
-10. Remove the two hold-down cups, spring and pin at the rear shoe. Slide the front shoe out, disconnect the short No. 2 cable from its lever and release its hold-down assembly. · RM0000018E0000X Steps 7(c) and 8, hold-downs and cable
-11. Measure each lining alone. New is 4.0 mm. Replace at 1.0 mm or less or for severe or uneven wear. Inspect all hardware, the boot and both cables for wear, binding, rust or damage. · RM0000019XF000X Steps 1–2, wear and lining thickness
-12. Gauge the drum bore in the disc. New is 230 mm, maximum 231 mm. Replace an oversize disc. Check full shoe contact with chalk and remove the chalk afterward. Use replacement shoes or specialist service if contact is poor. · RM0000019XF000X Steps 3–4, drum bore and chalk contact
-13. For shoe renewal, remove the C-washer and transfer the shim and lever. Use a new C-washer. Measure lever clearance with a feeler gauge. It must be below 0.25 mm. Select a 0.3, 0.4, 0.5, 0.6 or 0.9 mm shim as required and recheck. · RM0000019XF000X Step 5(a–b), lever clearance and shims
-14. If the bellcrank binds, stop and service it per the removal diagram before adjusting. Use new C-washers wherever removed. Its two bracket bolts tighten to 13 N·m. The stopper locknut uses a different torque. · RM0000018DZ000X Component plate, bellcrank bolts and clips
-15. Use high-temperature grease only at the indicated backing plate contact pads. Apply lithium soap base glycol grease to the specified lever pivot and bellcrank pin and boot contacts. Refer to the two arrow types on the components drawing. Keep linings and drum clean. · RM0000018DZ000X Component plate, two grease symbols
-16. Fit the front shoe and hold-down hardware, hook up the short cable and seat the shoe. Refit rear hold-down hardware, the lower tension spring and adjuster with the star wheel aligned to its access hole. Seat the rear shoe. · RM0000018E0000X Steps 7–8 in reverse, both shoes
-17. Install the strut and spring as recorded. Verify all notches engage the webs and lever as shown. Check that the adjuster operates freely. · RM0000018E0000X Step 6 in reverse, strut and spring
-18. Use the return spring tool to install both upper return springs. Restore the spring and tension spring removed first. Check all hooks, cups, pins and clips against the drawing and verify nothing projects into the drum. · RM0000018E0000X Steps 4–5 in reverse, return springs
+1. Initially secure in P on firm level ground. Chock both sides of the wheels that stay down. If fitted, select AHC height N, switch height control OFF and confirm its lamp. Switch ignition OFF, prevent restart and wait for movement to stop. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Page 162, disable AHC before jacking
+2. Before lifting, secure the front wheels with chocks in both directions. Only then release the parking brake. Plan to support both sides of the rear for adjustment. Work one side at a time and record hardware positions on both sides. · RM0000018UP000X (General PDF pp. 34–35) Step 3(c–f), chocks and parking brake
+3. Loosen wheel nuts on the ground. For a shop jack follow Toyota’s lift article, including chocks before parking brake release and transmission N. Secure on stands and remove the wheel. Keep feet off the pedal with pads or calipers out. · RM0000018UP000X (General PDF pp. 34–35) Steps 1 and 3, jack and stands
+4. Wear eye protection and gloves. Control brake dust with approved wet methods or an enclosed HEPA system. Avoid compressed air and dry brushing. Keep dirt, fluid and grease off friction faces. · [EPA-brakes](<https://www.epa.gov/asbestos/current-best-practices-preventing-asbestos-exposure-among-brake-and-clutch-repair-0>) (EPA brake and clutch dust PDF pp. 1–2) Work Practices to Follow, brake dust
+5. Remove the two torque plate bolts and washers. Hang the caliper and torque plate together from a secure support. Leave the hose connected and free of tension or twists. · RM0000018E0000X (Brake PDF pp. 187–188) Step 2(a–b), suspend complete caliper
+6. Mark the disc to the hub. If it binds, back off the shoe adjuster through the access hole until free. Check for seized linkage. Forcing against the shoes can break hold-downs. · RM0000018E0000X (Brake PDF pp. 187–188) Step 3(a–b) and hint, binding disc
+7. Pull off the disc and inspect the inner drum. To change only the disc, retain sound shoe hardware and go to the drum measurements, then refit the disc and set clearances. · RM0000018E0000X (Brake PDF pp. 187–188) Step 3(b), remove rear disc
+8. For shoe work, use eye protection and control spring energy. Follow the side-specific layout. With needle-nose pliers remove the spring and tension spring, then remove both shoe return springs with Toyota tool 09717-20010. · RM0000018E0000X (Brake PDF pp. 187–188) Steps 4–5, tension and return springs
+9. Take out the shoe strut and its spring. Slide the rear shoe out enough to remove the adjuster and remaining tension spring. Keep the adjusting mechanism oriented for this side. · RM0000018E0000X (Brake PDF pp. 187–188) Steps 6 and 7(a–b), strut and adjuster
+10. Remove the two hold-down cups, spring and pin at the rear shoe. Slide the front shoe out, disconnect the short No. 2 cable from its lever and release its hold-down assembly. · RM0000018E0000X (Brake PDF pp. 187–188) Steps 7(c) and 8, hold-downs and cable
+11. Measure each lining alone. New is 4.0 mm. Replace at 1.0 mm or less or for severe or uneven wear. Inspect all hardware, the boot and both cables for wear, binding, rust or damage. · RM0000019XF000X (Brake PDF pp. 189–190) Steps 1–2, wear and lining thickness
+12. Gauge the drum bore in the disc. New is 230 mm, maximum 231 mm. Replace an oversize disc. Check full shoe contact with chalk and remove the chalk afterward. Use replacement shoes or specialist service if contact is poor. · RM0000019XF000X (Brake PDF pp. 189–190) Steps 3–4, drum bore and chalk contact
+13. For shoe renewal, remove the C-washer and transfer the shim and lever. Use a new C-washer. Measure lever clearance with a feeler gauge. It must be below 0.25 mm. Select a 0.3, 0.4, 0.5, 0.6 or 0.9 mm shim as required and recheck. · RM0000019XF000X (Brake PDF pp. 189–190) Step 5(a–b), lever clearance and shims
+14. If the bellcrank binds, stop and service it per the removal diagram before adjusting. Use new C-washers wherever removed. Its two bracket bolts tighten to 13 N·m. The stopper locknut uses a different torque. · RM0000018DZ000X (Brake PDF p. 186) Component plate, bellcrank bolts and clips
+15. Use high-temperature grease only at the indicated backing plate contact pads. Apply lithium soap base glycol grease to the specified lever pivot and bellcrank pin and boot contacts. Refer to the two arrow types on the components drawing. Keep linings and drum clean. · RM0000018DZ000X (Brake PDF p. 186) Component plate, two grease symbols
+16. Fit the front shoe and hold-down hardware, hook up the short cable and seat the shoe. Refit rear hold-down hardware, the lower tension spring and adjuster with the star wheel aligned to its access hole. Seat the rear shoe. · RM0000018E0000X (Brake PDF pp. 187–188) Steps 7–8 in reverse, both shoes
+17. Install the strut and spring as recorded. Verify all notches engage the webs and lever as shown. Check that the adjuster operates freely. · RM0000018E0000X (Brake PDF pp. 187–188) Step 6 in reverse, strut and spring
+18. Use the return spring tool to install both upper return springs. Restore the spring and tension spring removed first. Check all hooks, cups, pins and clips against the drawing and verify nothing projects into the drum. · RM0000018E0000X (Brake PDF pp. 187–188) Steps 4–5 in reverse, return springs
 19. With the disc off, confirm bearing play up to 0.06 mm and flange deviation up to 0.05 mm per Rear Axle Shaft. Repair any fault first. Refit the disc on clean faces at the matchmarks or choose the lowest runout for a new disc. Keep the parking brake released. · RM0000018S7000X Step 1(c–e), checks before disc refit
-20. Measure on the swept faces with a micrometer. New thickness is 18.0 mm. Replace below 16.0 mm. Use the metric minimum. The printed 0.611 in conversion is inconsistent. Check for scoring and surface damage. · RM0000018DN000X Step 4(a), rear disc metric limit
-21. Use two temporary hub nuts to seat the disc for this test. Dial-indicate 10 mm from the outer rim. Limit 0.10 mm. Reindex on clean faces to minimize runout. Remove the nuts. Correct excessive runout or replace the disc before continuing. Keep at least 16.0 mm. · RM0000018DR000X Steps 1 and 2(a–d), disc seating and runout
-22. Fit the caliper and torque plate with both washers and bolts. Tighten the mounting bolts to 103 N·m. Check the hose route. If the caliper itself was separated, its two slide bolts take 26 N·m with the pins held. · RM0000018DM000X Steps 1 and 5(b), mounting and slide bolts
-23. With the parking lever fully released and truck secured, disconnect the external parking cable from the bellcrank. Remove the bellcrank spring hardware and loosen the stopper bolt. Verify free movement of the cable, equalizer and pivots. · RM0000018E1000X Step 1(a–c), release bellcrank
-24. Temporarily hold the disc with three hub nuts. Remove the access plug. Turn the shoe adjuster through the hole until the disc locks, then back off eight notches. Verify release and refit the plug. · RM0000018E1000X Step 1(d–h), three nuts and eight notches
-25. Pull the bellcrank to take up all internal play. Turn its adjusting bolt in to touch the dust seal, back it out one full turn, hold there and tighten the locknut to 5.4 N·m (48 in·lbf). · RM0000018E1000X Step 2(a–c), stopper and locknut
-26. Restore the springs, reconnect the cable and secure its pin and clips. Remove the three temporary nuts. Repeat at the other rear wheel. Verify full release and no drag on both sides. · RM0000018E1000X Step 2(d–f), spring, cable and nuts
-27. Finish the opposite side. With both sides assembled, seat the pads. Perform the brake line bleed and check fluid level, pedal, leaks, both brake functions and warning lights before moving the truck. · RM0000018DF000X Opening hint and steps 4–5, all four lines
-28. Remove any temporary nuts. Clean the mating faces. Start the wheel nuts by hand on clean dry threads. Snug in a star, lower safely, secure in P and tighten progressively in a star to 131 N·m (97 ft·lbf). Refit the center cap. · RM000001EH6000X Hub nut torque
-29. After both sides are set, pull the lever with about 196 N (44 lbf). Target four to six clicks. If outside range, release, loosen the turnbuckle locknut, adjust the cable and secure the nut at 5.4 N·m. Recheck travel. · RM0000018E2000X Steps 1–2, travel and turnbuckle
-30. Confirm both wheels release without drag and the brake holds the secured truck. A binding cable, bellcrank or shoe needs repair. Do not mask it by tightening the cable. · RM0000018E2000X Step 2 hint, verify shoe clearance first
-31. Only after shoe or disc installation, verify both brakes, absence of leaks and normal warnings first. Have a qualified technician settle the shoes on a level, dry, closed course with ample stopping and cooling space. Never attempt this in traffic. · RM0000018E1000X Step 3(a), safe settling conditions
-32. Toyota’s settling test is about 50 km/h (31 mph), release button held in and 88 N (19.8 lbf) pull for about 400 m (¼ mile). Release fully. Toyota specifies two or three repeats. Stop for instability, drag or overheating. Recheck after cooling. · RM0000018E1000X Step 3(a–d), speed, force and distance
-33. After both sides are set, pull the lever with about 196 N (44 lbf). Target four to six clicks. If outside range, release, loosen the turnbuckle locknut, adjust the cable and secure the nut at 5.4 N·m. Recheck travel. · RM0000018E2000X Steps 1–2, recheck after settling
-34. Confirm both wheels release without drag and the brake holds the secured truck. A binding cable, bellcrank or shoe needs repair. Do not mask it by tightening the cable. · RM0000018E1000X Steps 4–5, final lever check
+20. Measure on the swept faces with a micrometer. New thickness is 18.0 mm. Replace below 16.0 mm. Use the metric minimum. The printed 0.611 in conversion is inconsistent. Check for scoring and surface damage. · RM0000018DN000X (Brake PDF p. 42) Step 4(a), rear disc metric limit
+21. Use two temporary hub nuts to seat the disc for this test. Dial-indicate 10 mm from the outer rim. Limit 0.10 mm. Reindex on clean faces to minimize runout. Remove the nuts. Correct excessive runout or replace the disc before continuing. Keep at least 16.0 mm. · RM0000018DR000X (Brake PDF p. 45) Steps 1 and 2(a–d), disc seating and runout
+22. Fit the caliper and torque plate with both washers and bolts. Tighten the mounting bolts to 103 N·m. Check the hose route. If the caliper itself was separated, its two slide bolts take 26 N·m with the pins held. · RM0000018DM000X (Brake PDF pp. 43–44) Steps 1 and 5(b), mounting and slide bolts
+23. With the parking lever fully released and truck secured, disconnect the external parking cable from the bellcrank. Remove the bellcrank spring hardware and loosen the stopper bolt. Verify free movement of the cable, equalizer and pivots. · RM0000018E1000X (Brake PDF p. 191) Step 1(a–c), release bellcrank
+24. Temporarily hold the disc with three hub nuts. Remove the access plug. Turn the shoe adjuster through the hole until the disc locks, then back off eight notches. Verify release and refit the plug. · RM0000018E1000X (Brake PDF p. 191) Step 1(d–h), three nuts and eight notches
+25. Pull the bellcrank to take up all internal play. Turn its adjusting bolt in to touch the dust seal, back it out one full turn, hold there and tighten the locknut to 5.4 N·m (48 in·lbf). · RM0000018E1000X (Brake PDF p. 191) Step 2(a–c), stopper and locknut
+26. Restore the springs, reconnect the cable and secure its pin and clips. Remove the three temporary nuts. Repeat at the other rear wheel. Verify full release and no drag on both sides. · RM0000018E1000X (Brake PDF p. 191) Step 2(d–f), spring, cable and nuts
+27. Finish the opposite side. With both sides assembled, seat the pads. Perform the brake line bleed and check fluid level, pedal, leaks, both brake functions and warning lights before moving the truck. · RM0000018DF000X (Brake PDF pp. 1–3) Opening hint and steps 4–5, all four lines
+28. Remove any temporary nuts. Clean the mating faces. Start the wheel nuts by hand on clean dry threads. Snug in a star, lower safely, secure in P and tighten progressively in a star to 131 N·m (97 ft·lbf). Refit the center cap. · RM000001EH6000X (General PDF p. 260) Hub nut torque
+29. After both sides are set, pull the lever with about 196 N (44 lbf). Target four to six clicks. If outside range, release, loosen the turnbuckle locknut, adjust the cable and secure the nut at 5.4 N·m. Recheck travel. · RM0000018E2000X (Brake PDF p. 192) Steps 1–2, travel and turnbuckle
+30. Confirm both wheels release without drag and the brake holds the secured truck. A binding cable, bellcrank or shoe needs repair. Do not mask it by tightening the cable. · RM0000018E2000X (Brake PDF p. 192) Step 2 hint, verify shoe clearance first
+31. Only after shoe or disc installation, verify both brakes, absence of leaks and normal warnings first. Have a qualified technician settle the shoes on a level, dry, closed course with ample stopping and cooling space. Never attempt this in traffic. · RM0000018E1000X (Brake PDF p. 191) Step 3(a), safe settling conditions
+32. Toyota’s settling test is about 50 km/h (31 mph), release button held in and 88 N (19.8 lbf) pull for about 400 m (¼ mile). Release fully. Toyota specifies two or three repeats. Stop for instability, drag or overheating. Recheck after cooling. · RM0000018E1000X (Brake PDF p. 191) Step 3(a–d), speed, force and distance
+33. After both sides are set, pull the lever with about 196 N (44 lbf). Target four to six clicks. If outside range, release, loosen the turnbuckle locknut, adjust the cable and secure the nut at 5.4 N·m. Recheck travel. · RM0000018E2000X (Brake PDF p. 192) Steps 1–2, recheck after settling
+34. Confirm both wheels release without drag and the brake holds the secured truck. A binding cable, bellcrank or shoe needs repair. Do not mask it by tightening the cable. · RM0000018E1000X (Brake PDF p. 191) Steps 4–5, final lever check
 
 #### Related repairs
 
@@ -294,26 +294,26 @@ The hydraulic brake booster can retain pressure with the ignition off. Use the s
 
 Separated the disc-only branch. Verified minimum lining, maximum bore, shoe contact, under 0.25 mm lever clearance, shim choices, new C-washers, distinct greases, two runout nuts versus three adjustment nuts and 13 N·m bracket versus 5.4 N·m stopper locknut. Added post-settling recheck.
 
-- RM0000018DZ000X · Parking Brake Assembly • Components
-- RM0000018E0000X · Parking Brake Assembly • Disassembly
-- RM0000019XF000X · Parking Brake Assembly • Inspection
-- RM0000018E1000X · Parking Brake Assembly • Reassembly
-- RM0000018E2000X · Parking Brake Lever • ON-Vehicle Inspection
-- RM0000018DN000X · Rear Brake • Inspection
-- RM0000018DR000X · Rear Brake • Reassembly
-- RM0000018DM000X · Rear Brake • Installation
+- RM0000018DZ000X (Brake PDF p. 186) · Parking Brake Assembly • Components
+- RM0000018E0000X (Brake PDF pp. 187–188) · Parking Brake Assembly • Disassembly
+- RM0000019XF000X (Brake PDF pp. 189–190) · Parking Brake Assembly • Inspection
+- RM0000018E1000X (Brake PDF p. 191) · Parking Brake Assembly • Reassembly
+- RM0000018E2000X (Brake PDF p. 192) · Parking Brake Lever • ON-Vehicle Inspection
+- RM0000018DN000X (Brake PDF p. 42) · Rear Brake • Inspection
+- RM0000018DR000X (Brake PDF p. 45) · Rear Brake • Reassembly
+- RM0000018DM000X (Brake PDF pp. 43–44) · Rear Brake • Installation
 - RM0000018S7000X · Rear Axle Shaft • ON-Vehicle Inspection
-- RM000001EH6000X · Tire AND Wheel • Torque Specifications
-- RM000001EZF000X · Parking Brake • Service Data
-- RM000001EZG000X · Parking Brake • Torque Specifications
-- RM0000018DF000X · Brake Fluid • Bleeding
-- RM0000018DK000X · Brake System • Precaution
+- RM000001EH6000X (General PDF p. 260) · Tire AND Wheel • Torque Specifications
+- RM000001EZF000X (General PDF p. 241) · Parking Brake • Service Data
+- RM000001EZG000X (General PDF p. 242) · Parking Brake • Torque Specifications
+- RM0000018DF000X (Brake PDF pp. 1–3) · Brake Fluid • Bleeding
+- RM0000018DK000X (Brake PDF p. 9) · Brake System • Precaution
 - [EPC-brake-parking](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/parking_brake_cable.html>) · U.S. parts listing • Parking brake and cables
 - [MUD-brake-shoes](<https://forum.ih8mud.com/threads/rth-rear-brakes-parking-brake.886254/>) · IH8MUD • Parking brake drag and binding bellcranks
 - [MUD-brake-stuck](<https://forum.ih8mud.com/threads/help-i-broke-something-in-the-rear-parking-brake.654888/>) · IH8MUD • Damage from forcing a stuck rear disc
-- [EPA-brakes](<https://www.epa.gov/asbestos/current-best-practices-preventing-asbestos-exposure-among-brake-and-clutch-repair-0>) · EPA • Safe cleanup during brake work
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
+- [EPA-brakes](<https://www.epa.gov/asbestos/current-best-practices-preventing-asbestos-exposure-among-brake-and-clutch-repair-0>) (EPA brake and clutch dust PDF pp. 1–2) · EPA • Safe cleanup during brake work
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
 
 ### Adjust the parking brake
 
@@ -331,46 +331,46 @@ Use Parking Brake Assembly reassembly steps 1–2 and Parking Brake Lever inspec
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Hydraulic suspension**  
 Support the frame before releasing any pressure. Keep clear of the body, axles and wheels. The vehicle can drop abruptly. AHC OFF stops automatic adjustment but does not depressurize the hydraulic system. 
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 #### Rear left · Rear right
 
-1. On level ground, secure the truck against rolling. Pull the parking brake lever upward with about 196 N (44 lbf). Expect four to six clicks. Check for uneven holding and drag even if the count is correct. · RM0000018E2000X Step 1(a), lever force and clicks
-2. Initially secure in P on firm level ground. Chock both sides of the wheels that stay down. If fitted, select AHC height N, switch height control OFF and confirm its lamp. Switch ignition OFF, prevent restart and wait for movement to stop. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Page 162, disable AHC before jacking
-3. Secure the front wheels with chocks in both directions. Release the lever fully. Plan to support both sides of the rear for adjustment. Set shoe clearance and linkage at both drums before changing cable length. · RM0000018UP000X Step 3(c–f), front wheel chocks
-4. Loosen wheel nuts on the ground. For a shop jack follow Toyota’s lift article, including chocks before parking brake release and transmission N. Secure on stands and remove the wheel. Keep feet off the pedal with pads or calipers out. · RM0000018UP000X Steps 1 and 3, jack and stands
-5. With the parking lever fully released and truck secured, disconnect the external parking cable from the bellcrank. Remove the bellcrank spring hardware and loosen the stopper bolt. Verify free movement of the cable, equalizer and pivots. · RM0000018E1000X Step 1(a–c), release bellcrank
-6. Temporarily hold the disc with three hub nuts. Remove the access plug. Turn the shoe adjuster through the hole until the disc locks, then back off eight notches. Verify release and refit the plug. · RM0000018E1000X Step 1(d–h), three nuts and eight notches
-7. Pull the bellcrank to take up all internal play. Turn its adjusting bolt in to touch the dust seal, back it out one full turn, hold there and tighten the locknut to 5.4 N·m (48 in·lbf). · RM0000018E1000X Step 2(a–c), stopper and locknut
-8. Restore the springs, reconnect the cable and secure its pin and clips. Remove the three temporary nuts. Repeat at the other rear wheel. Verify full release and no drag on both sides. · RM0000018E1000X Step 2(d–f), spring, cable and nuts
-9. Remove any temporary nuts. Clean the mating faces. Start the wheel nuts by hand on clean dry threads. Snug in a star, lower safely, secure in P and tighten progressively in a star to 131 N·m (97 ft·lbf). Refit the center cap. · RM000001EH6000X Hub nut torque
-10. After both sides are set, pull the lever with about 196 N (44 lbf). Target four to six clicks. If outside range, release, loosen the turnbuckle locknut, adjust the cable and secure the nut at 5.4 N·m. Recheck travel. · RM0000018E2000X Steps 1–2, travel and turnbuckle
-11. Confirm both wheels release without drag and the brake holds the secured truck. A binding cable, bellcrank or shoe needs repair. Do not mask it by tightening the cable. · RM0000018E2000X Step 2 hint, verify shoe clearance first
-12. After new shoes or a disc, also follow the controlled settling and final lever checks in “Rear disc and parking brake shoes”. · RM0000018E1000X Steps 3–5, settling and recheck
+1. On level ground, secure the truck against rolling. Pull the parking brake lever upward with about 196 N (44 lbf). Expect four to six clicks. Check for uneven holding and drag even if the count is correct. · RM0000018E2000X (Brake PDF p. 192) Step 1(a), lever force and clicks
+2. Initially secure in P on firm level ground. Chock both sides of the wheels that stay down. If fitted, select AHC height N, switch height control OFF and confirm its lamp. Switch ignition OFF, prevent restart and wait for movement to stop. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Page 162, disable AHC before jacking
+3. Secure the front wheels with chocks in both directions. Release the lever fully. Plan to support both sides of the rear for adjustment. Set shoe clearance and linkage at both drums before changing cable length. · RM0000018UP000X (General PDF pp. 34–35) Step 3(c–f), front wheel chocks
+4. Loosen wheel nuts on the ground. For a shop jack follow Toyota’s lift article, including chocks before parking brake release and transmission N. Secure on stands and remove the wheel. Keep feet off the pedal with pads or calipers out. · RM0000018UP000X (General PDF pp. 34–35) Steps 1 and 3, jack and stands
+5. With the parking lever fully released and truck secured, disconnect the external parking cable from the bellcrank. Remove the bellcrank spring hardware and loosen the stopper bolt. Verify free movement of the cable, equalizer and pivots. · RM0000018E1000X (Brake PDF p. 191) Step 1(a–c), release bellcrank
+6. Temporarily hold the disc with three hub nuts. Remove the access plug. Turn the shoe adjuster through the hole until the disc locks, then back off eight notches. Verify release and refit the plug. · RM0000018E1000X (Brake PDF p. 191) Step 1(d–h), three nuts and eight notches
+7. Pull the bellcrank to take up all internal play. Turn its adjusting bolt in to touch the dust seal, back it out one full turn, hold there and tighten the locknut to 5.4 N·m (48 in·lbf). · RM0000018E1000X (Brake PDF p. 191) Step 2(a–c), stopper and locknut
+8. Restore the springs, reconnect the cable and secure its pin and clips. Remove the three temporary nuts. Repeat at the other rear wheel. Verify full release and no drag on both sides. · RM0000018E1000X (Brake PDF p. 191) Step 2(d–f), spring, cable and nuts
+9. Remove any temporary nuts. Clean the mating faces. Start the wheel nuts by hand on clean dry threads. Snug in a star, lower safely, secure in P and tighten progressively in a star to 131 N·m (97 ft·lbf). Refit the center cap. · RM000001EH6000X (General PDF p. 260) Hub nut torque
+10. After both sides are set, pull the lever with about 196 N (44 lbf). Target four to six clicks. If outside range, release, loosen the turnbuckle locknut, adjust the cable and secure the nut at 5.4 N·m. Recheck travel. · RM0000018E2000X (Brake PDF p. 192) Steps 1–2, travel and turnbuckle
+11. Confirm both wheels release without drag and the brake holds the secured truck. A binding cable, bellcrank or shoe needs repair. Do not mask it by tightening the cable. · RM0000018E2000X (Brake PDF p. 192) Step 2 hint, verify shoe clearance first
+12. After new shoes or a disc, also follow the controlled settling and final lever checks in “Rear disc and parking brake shoes”. · RM0000018E1000X (Brake PDF p. 191) Steps 3–5, settling and recheck
 
 #### Scope and references
 
 Verified the three-nut hold, eight notches, one turn from contact, 5.4 N·m locknuts and four to six clicks at 196 N. Cable adjustment follows both drums.
 
-- RM0000018E2000X · Parking Brake Lever • ON-Vehicle Inspection
-- RM0000018DZ000X · Parking Brake Assembly • Components
-- RM0000018E1000X · Parking Brake Assembly • Reassembly
-- RM000001EZF000X · Parking Brake • Service Data
-- RM000001EZG000X · Parking Brake • Torque Specifications
-- RM000001EH6000X · Tire AND Wheel • Torque Specifications
-- RM0000018DK000X · Brake System • Precaution
+- RM0000018E2000X (Brake PDF p. 192) · Parking Brake Lever • ON-Vehicle Inspection
+- RM0000018DZ000X (Brake PDF p. 186) · Parking Brake Assembly • Components
+- RM0000018E1000X (Brake PDF p. 191) · Parking Brake Assembly • Reassembly
+- RM000001EZF000X (General PDF p. 241) · Parking Brake • Service Data
+- RM000001EZG000X (General PDF p. 242) · Parking Brake • Torque Specifications
+- RM000001EH6000X (General PDF p. 260) · Tire AND Wheel • Torque Specifications
+- RM0000018DK000X (Brake PDF p. 9) · Brake System • Precaution
 - [EPC-brake-parking](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/parking_brake_cable.html>) · U.S. parts listing • Parking brake and cables
 - [MUD-brake-cable](<https://forum.ih8mud.com/threads/parking-brake-wont-budge.1260944/>) · IH8MUD • No. 1 cable removal and axle routing
 - [EPC-brake-axle-cable](<https://dream-fontanilles.com/en/handbrake-system/10211-handbrake-cable-for-toyota-land-cruiser-j10-n-2-original-toyota-land-cruiser.html>) · Cable position cross-check • No. 2 rear right
 - [MUD-brake-shoes](<https://forum.ih8mud.com/threads/rth-rear-brakes-parking-brake.886254/>) · IH8MUD • Parking brake drag and binding bellcranks
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
 
 ### Release the stored pressure
 
@@ -390,26 +390,26 @@ The steps describe the service sequence. Read the cited instructions for tool se
 **Stored brake pressure**  
 The hydraulic brake booster can retain pressure with the ignition off. Use the specified depressurization sequence before opening a pressurized circuit. Do not drive until bleeding and all functional checks pass. 
 
-1. Stationary service only. While driving with a brake warning or loss of assist, apply steady firm pedal pressure and stop safely. Pumping the pedal consumes remaining assist. Arrange recovery if a warning or fault persists. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Pages 231–232, loss of brake assist
-2. Secure in P with wheels chocked. Record diagnostic codes and freeze frame data before disturbing parts. Stop the engine, switch ignition OFF and prevent restart. Wear eye protection and gloves. Keep the reservoir cap on to contain spray. · RM0000019JX000X Caution, record DTCs and freeze frames
-3. With the truck stationary, ignition OFF and reservoir capped, press the brake pedal more than 40 times. Effort should fall and travel increase. If this does not happen stop and diagnose the booster and lines. · RM0000018DF000X Step 5(a) and hint, pressure release
-4. The pump can recharge the system at key ON. Keep ignition OFF until the work is complete. Never loosen a tube to test for pressure. The accumulator retains nitrogen pressure. Leave its shell intact and use professional disposal. · RM0000019ZD000X Opening notice, keep ignition off
-5. For booster removal, next disconnect the negative battery cable and wait at least 90 seconds for SRS backup power to discharge. Follow the full removal article. Never bend the high-pressure No. 1 actuator tube. Pressure release alone is not a removal procedure. · RM0000019ZD000X Opening notice and step 1, SRS wait
-6. For a level check alone, after release stop pedaling, remove the cap and fill only to MAX with newly opened SAE J1703 or FMVSS 116 DOT 3 brake fluid. Refit the cap. A low or falling level requires diagnosis. · RM0000018DF000X Step 5(b), DOT 3 and MAX level
-7. After repairs, secure all lines and connectors, perform required bleeding and initialization, then confirm no leaks, normal pump shutoff, a firm pedal and normal warnings. Do not drive with a fault. · RM0000019ZA000X Steps 9–16, bleed, inspection and reset
+1. Stationary service only. While driving with a brake warning or loss of assist, apply steady firm pedal pressure and stop safely. Pumping the pedal consumes remaining assist. Arrange recovery if a warning or fault persists. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Pages 231–232, loss of brake assist
+2. Secure in P with wheels chocked. Record diagnostic codes and freeze frame data before disturbing parts. Stop the engine, switch ignition OFF and prevent restart. Wear eye protection and gloves. Keep the reservoir cap on to contain spray. · RM0000019JX000X (Brake PDF p. 159) Caution, record DTCs and freeze frames
+3. With the truck stationary, ignition OFF and reservoir capped, press the brake pedal more than 40 times. Effort should fall and travel increase. If this does not happen stop and diagnose the booster and lines. · RM0000018DF000X (Brake PDF pp. 1–3) Step 5(a) and hint, pressure release
+4. The pump can recharge the system at key ON. Keep ignition OFF until the work is complete. Never loosen a tube to test for pressure. The accumulator retains nitrogen pressure. Leave its shell intact and use professional disposal. · RM0000019ZD000X (Brake PDF pp. 37–38) Opening notice, keep ignition off
+5. For booster removal, next disconnect the negative battery cable and wait at least 90 seconds for SRS backup power to discharge. Follow the full removal article. Never bend the high-pressure No. 1 actuator tube. Pressure release alone is not a removal procedure. · RM0000019ZD000X (Brake PDF pp. 37–38) Opening notice and step 1, SRS wait
+6. For a level check alone, after release stop pedaling, remove the cap and fill only to MAX with newly opened SAE J1703 or FMVSS 116 DOT 3 brake fluid. Refit the cap. A low or falling level requires diagnosis. · RM0000018DF000X (Brake PDF pp. 1–3) Step 5(b), DOT 3 and MAX level
+7. After repairs, secure all lines and connectors, perform required bleeding and initialization, then confirm no leaks, normal pump shutoff, a firm pedal and normal warnings. Do not drive with a fault. · RM0000019ZA000X (Brake PDF pp. 26–27) Steps 9–16, bleed, inspection and reset
 
 #### Scope and references
 
 Required cap on through pedal movement, ignition OFF, more than 40 strokes plus tactile confirmation, no reactivation during removal, 90-second SRS precaution for booster work and no pressure test by opening a tube.
 
-- RM0000019ZD000X · Hydraulic Brake Booster • Removal
-- RM0000018DF000X · Brake Fluid • Bleeding
-- RM0000019ZG000X · Hydraulic Brake Booster • ON-Vehicle Inspection
-- RM0000018DJ000X · Brake Pedal • ON-Vehicle Inspection
-- RM0000019ZA000X · Hydraulic Brake Booster • Installation
-- RM0000019Z9000X · Hydraulic Brake Booster • Disposal
-- RM0000019JX000X · Vehicle Stability Control System • Precaution
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000019ZD000X (Brake PDF pp. 37–38) · Hydraulic Brake Booster • Removal
+- RM0000018DF000X (Brake PDF pp. 1–3) · Brake Fluid • Bleeding
+- RM0000019ZG000X (Brake PDF pp. 28–34) · Hydraulic Brake Booster • ON-Vehicle Inspection
+- RM0000018DJ000X (Brake PDF pp. 6–7) · Brake Pedal • ON-Vehicle Inspection
+- RM0000019ZA000X (Brake PDF pp. 26–27) · Hydraulic Brake Booster • Installation
+- RM0000019Z9000X (Brake PDF p. 24) · Hydraulic Brake Booster • Disposal
+- RM0000019JX000X (Brake PDF p. 159) · Vehicle Stability Control System • Precaution
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [EPC-brake-booster](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/brake_master_cylinder.html>) · U.S. parts listing • Master cylinder and booster
 
 ### Bleed the brakes
@@ -434,27 +434,27 @@ The hydraulic brake booster can retain pressure with the ignition off. Use the s
 Support the frame before releasing any pressure. Keep clear of the body, axles and wheels. The vehicle can drop abruptly. AHC OFF stops automatic adjustment but does not depressurize the hydraulic system. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. Read all branches first. Use a trained helper. Secure in P, chock and disable AHC if fitted. If lifting, follow Toyota’s chock, parking brake, selector and support instructions for your lift method. Keep the engine stopped. Ensure calipers, pads and discs are secure and lines and wiring complete. Record DTCs and freeze frames. · RM0000019JX000X Caution, DTCs and freeze frames
-2. Wear gloves and eye protection. Keep the reservoir capped whenever the pedal moves. Ignition OFF, press more than 40 times until effort drops and travel increases. Stop if it does not. With feet off the pedal fill with fresh SAE J1703 or FMVSS 116 DOT 3 and recap. · RM0000018DF000X Opening notices, steps 1 and 5(a)
-3. Maintain MIN–MAX throughout. Close the bleeder before releasing the pedal or pausing to top up. Collect fluid through a clear hose into a suitable container. Never reuse fluid. Wash spills off paint promptly. Stop for absent flow or leaks. If the reservoir runs dry, restart with booster bleeding. · RM0000018DF000X Opening hint and step 4(a–d), fluid and hose
-4. Booster bleed applies after booster disassembly, a line disconnected at the booster or an empty reservoir. Choose one tool path. Without those conditions go to step 14 for the wheel line bleed. Do not proceed without the required tool for booster work. · RM0000018DF000X Steps 2–3, when to bleed the booster
-5. Tester path goes to step 6. For the ABS actuator checker only, ignition OFF, disconnect the two booster plugs shown in Toyota’s step 3 figure. Fit 09990-00150 and sub-harness 09990-00480 using AIR BLEED exactly as drawn. Red lead to battery positive, black to negative. · RM0000018DF000X Step 3(a–c), AIR BLEED connection diagram
-6. Both booster paths. Cap on, ignition OFF, press the pedal more than 40 times. Key ON, confirm the pump stops after about 30–40 seconds. If it does not, switch OFF and repeat this release and charge check. Stop for diagnosis if unsuccessful. Avoid continuous pump operation. · RM0000018DF000X Steps 2(a–c) and 3(d–f), pump stop
-7. Keep ignition ON. Press the pedal more than 20 times. Watch the reservoir. Bleed right front, then left front. Remove each bleeder cap and secure a hose. With the hose in place, press several times, hold down, open plug, then close when flow stops before pedal release. Repeat until clear of air. · RM0000018DF000X Steps 2(d–e), 3(g–h) and 4, fronts
-8. Bleed right and left rear in turn. With each bleeder cap removed and hose secured, hold the pedal down and open briefly. Pump pressure can maintain continuous flow. Close before release. Avoid repeated pumping and stop before MIN. For checker go to step 11. For tester continue. · RM0000018DF000X Steps 2(f) and 3(i), powered rear bleed
-9. Tester only. Key OFF, connect Toyota Intelligent Tester with CAN VIM or a verified equivalent to DLC3. Key ON, select AIR BLEEDING. Choose FR LINE. With it active, press and hold to bleed right front. Close before release. Repeat until bubble-free. · RM0000018DF000X Step 2(g–h), tester and FR LINE
-10. Repeat using FL LINE for left front. Select RR LINE and bleed both rear calipers under tester control. Follow the tester prompts and limits. Close each bleeder before release. End the utility and disconnect per the tool instructions. Go to step 13. · RM0000018DF000X Step 2(i–k), FL LINE and RR LINE
-11. ABS actuator checker only. Select FRONT RH. Hold MAIN, press and hold the pedal and bleed the right front. Repeat until no air. Repeat at FRONT LH for left front. Limit MAIN to 10 seconds per operation and wait more than 20 seconds between activations. · RM0000018DF000X Step 3(j–k) and notices, MAIN limits
-12. Checker only. Hold SUB LH and SUB RH together for right rear, repeat until clear, then left rear. Use short cycles with more than 20 seconds rest. Key OFF. Disconnect checker and sub-harness as directed and reconnect both booster plugs. · RM0000018DF000X Step 3(l–o), SUB switches and reconnection
-13. After either booster method, clear service-related codes per the VSC procedure with an appropriate tester and check for returns. A persistent warning, pump fault or code needs diagnosis. Continue with the wheel line bleed. · RM000001A5O000X Steps 2 and 4–5, tester and lamps
-14. Wheel lines, all four. Toyota step 4 gives the pedal method without a fixed corner order. Here the fronts precede the rears as in Toyota’s booster sequence. Check fluid and cap, ignition ON with engine stopped for pump assist. Wait for normal pump shutoff. · RM0000018DF000X Step 4, all wheels, with step 2(d–f)
-15. Remove the caliper bleeder cap. With a clear hose secured, have the helper press several times then hold down. Open the right front bleeder. As flow stops close it before pedal release. Repeat until free of air. Repeat at the left front. Finish each plug at 11 N·m and refit caps. · RM0000018DF000X Step 4(a–e), pedal sequence and torque
-16. At each rear remove the bleeder cap and secure a hose. Hold the pedal down. Pump pressure can sustain flow after one press. Open briefly, close before releasing and repeat until bubble-free. Keep above MIN and avoid running the pump continuously. Tighten every plug to 11 N·m and refit caps. · RM0000018DF000X Steps 2(f) and 4, rear flow and torque
-17. With all plugs closed, reservoir capped and ignition OFF, press the pedal more than 40 times. Confirm reduced effort and longer travel. Stop pedaling. Only then remove the reservoir cap, fill to MAX with newly opened specified fluid and recap. Never set the final level under accumulator pressure. · RM0000018DF000X Step 5(a–b), pressure release before MAX
-18. Ignition ON, verify normal pump stop, check bleeders, fittings and hoses for leaks under pedal pressure and scan for faults. After booster work complete Toyota’s booster inspection and required initialization. Refit removed wheels and torque to 131 N·m. · RM0000019ZA000X Steps 14–16, leak test and booster checks
-19. Check for leaks, firm pedal, normal pump and lamps. Secure against rolling. With carpet removed, parking brake released and engine running in a ventilated area, reserve must exceed 116 mm at 490 N. Stop for any fault. Verify braking at walking speed in a clear, closed area. · RM0000018DJ000X Step 4(a–c), pedal reserve distance
+1. Read all branches first. Use a trained helper. Secure in P, chock and disable AHC if fitted. If lifting, follow Toyota’s chock, parking brake, selector and support instructions for your lift method. Keep the engine stopped. Ensure calipers, pads and discs are secure and lines and wiring complete. Record DTCs and freeze frames. · RM0000019JX000X (Brake PDF p. 159) Caution, DTCs and freeze frames
+2. Wear gloves and eye protection. Keep the reservoir capped whenever the pedal moves. Ignition OFF, press more than 40 times until effort drops and travel increases. Stop if it does not. With feet off the pedal fill with fresh SAE J1703 or FMVSS 116 DOT 3 and recap. · RM0000018DF000X (Brake PDF pp. 1–3) Opening notices, steps 1 and 5(a)
+3. Maintain MIN–MAX throughout. Close the bleeder before releasing the pedal or pausing to top up. Collect fluid through a clear hose into a suitable container. Never reuse fluid. Wash spills off paint promptly. Stop for absent flow or leaks. If the reservoir runs dry, restart with booster bleeding. · RM0000018DF000X (Brake PDF pp. 1–3) Opening hint and step 4(a–d), fluid and hose
+4. Booster bleed applies after booster disassembly, a line disconnected at the booster or an empty reservoir. Choose one tool path. Without those conditions go to step 14 for the wheel line bleed. Do not proceed without the required tool for booster work. · RM0000018DF000X (Brake PDF pp. 1–3) Steps 2–3, when to bleed the booster
+5. Tester path goes to step 6. For the ABS actuator checker only, ignition OFF, disconnect the two booster plugs shown in Toyota’s step 3 figure. Fit 09990-00150 and sub-harness 09990-00480 using AIR BLEED exactly as drawn. Red lead to battery positive, black to negative. · RM0000018DF000X (Brake PDF pp. 1–3) Step 3(a–c), AIR BLEED connection diagram
+6. Both booster paths. Cap on, ignition OFF, press the pedal more than 40 times. Key ON, confirm the pump stops after about 30–40 seconds. If it does not, switch OFF and repeat this release and charge check. Stop for diagnosis if unsuccessful. Avoid continuous pump operation. · RM0000018DF000X (Brake PDF pp. 1–3) Steps 2(a–c) and 3(d–f), pump stop
+7. Keep ignition ON. Press the pedal more than 20 times. Watch the reservoir. Bleed right front, then left front. Remove each bleeder cap and secure a hose. With the hose in place, press several times, hold down, open plug, then close when flow stops before pedal release. Repeat until clear of air. · RM0000018DF000X (Brake PDF pp. 1–3) Steps 2(d–e), 3(g–h) and 4, fronts
+8. Bleed right and left rear in turn. With each bleeder cap removed and hose secured, hold the pedal down and open briefly. Pump pressure can maintain continuous flow. Close before release. Avoid repeated pumping and stop before MIN. For checker go to step 11. For tester continue. · RM0000018DF000X (Brake PDF pp. 1–3) Steps 2(f) and 3(i), powered rear bleed
+9. Tester only. Key OFF, connect Toyota Intelligent Tester with CAN VIM or a verified equivalent to DLC3. Key ON, select AIR BLEEDING. Choose FR LINE. With it active, press and hold to bleed right front. Close before release. Repeat until bubble-free. · RM0000018DF000X (Brake PDF pp. 1–3) Step 2(g–h), tester and FR LINE
+10. Repeat using FL LINE for left front. Select RR LINE and bleed both rear calipers under tester control. Follow the tester prompts and limits. Close each bleeder before release. End the utility and disconnect per the tool instructions. Go to step 13. · RM0000018DF000X (Brake PDF pp. 1–3) Step 2(i–k), FL LINE and RR LINE
+11. ABS actuator checker only. Select FRONT RH. Hold MAIN, press and hold the pedal and bleed the right front. Repeat until no air. Repeat at FRONT LH for left front. Limit MAIN to 10 seconds per operation and wait more than 20 seconds between activations. · RM0000018DF000X (Brake PDF pp. 1–3) Step 3(j–k) and notices, MAIN limits
+12. Checker only. Hold SUB LH and SUB RH together for right rear, repeat until clear, then left rear. Use short cycles with more than 20 seconds rest. Key OFF. Disconnect checker and sub-harness as directed and reconnect both booster plugs. · RM0000018DF000X (Brake PDF pp. 1–3) Step 3(l–o), SUB switches and reconnection
+13. After either booster method, clear service-related codes per the VSC procedure with an appropriate tester and check for returns. A persistent warning, pump fault or code needs diagnosis. Continue with the wheel line bleed. · RM000001A5O000X (Brake PDF pp. 145–146) Steps 2 and 4–5, tester and lamps
+14. Wheel lines, all four. Toyota step 4 gives the pedal method without a fixed corner order. Here the fronts precede the rears as in Toyota’s booster sequence. Check fluid and cap, ignition ON with engine stopped for pump assist. Wait for normal pump shutoff. · RM0000018DF000X (Brake PDF pp. 1–3) Step 4, all wheels, with step 2(d–f)
+15. Remove the caliper bleeder cap. With a clear hose secured, have the helper press several times then hold down. Open the right front bleeder. As flow stops close it before pedal release. Repeat until free of air. Repeat at the left front. Finish each plug at 11 N·m and refit caps. · RM0000018DF000X (Brake PDF pp. 1–3) Step 4(a–e), pedal sequence and torque
+16. At each rear remove the bleeder cap and secure a hose. Hold the pedal down. Pump pressure can sustain flow after one press. Open briefly, close before releasing and repeat until bubble-free. Keep above MIN and avoid running the pump continuously. Tighten every plug to 11 N·m and refit caps. · RM0000018DF000X (Brake PDF pp. 1–3) Steps 2(f) and 4, rear flow and torque
+17. With all plugs closed, reservoir capped and ignition OFF, press the pedal more than 40 times. Confirm reduced effort and longer travel. Stop pedaling. Only then remove the reservoir cap, fill to MAX with newly opened specified fluid and recap. Never set the final level under accumulator pressure. · RM0000018DF000X (Brake PDF pp. 1–3) Step 5(a–b), pressure release before MAX
+18. Ignition ON, verify normal pump stop, check bleeders, fittings and hoses for leaks under pedal pressure and scan for faults. After booster work complete Toyota’s booster inspection and required initialization. Refit removed wheels and torque to 131 N·m. · RM0000019ZA000X (Brake PDF pp. 26–27) Steps 14–16, leak test and booster checks · wheel nuts in OM60B63U p. 285
+19. Check for leaks, firm pedal, normal pump and lamps. Secure against rolling. With carpet removed, parking brake released and engine running in a ventilated area, reserve must exceed 116 mm at 490 N. Stop for any fault. Verify braking at walking speed in a clear, closed area. · RM0000018DJ000X (Brake PDF pp. 6–7) Step 4(a–c), pedal reserve distance
 
 #### Related repairs
 
@@ -464,19 +464,19 @@ Unload it on firm level ground. Switch height control off and stop the engine be
 
 Separated ordinary wheel bleeding from both tool procedures. Verified pump and pedal cycles, FR then FL and both wheels under RR, checker cable and selector limits, 11 N·m bleeders, DTC clear, final ignition-off pressure release and level check. Step 4 specifies no fixed corner order or new ignition state. The powered rear example follows step 2.
 
-- RM0000018DF000X · Brake Fluid • Bleeding
-- RM0000019ZG000X · Hydraulic Brake Booster • ON-Vehicle Inspection
-- RM0000019ZA000X · Hydraulic Brake Booster • Installation
-- RM000001A5O000X · Vehicle Stability Control System • DTC Check / Clear
-- RM0000019JX000X · Vehicle Stability Control System • Precaution
-- RM0000018DJ000X · Brake Pedal • ON-Vehicle Inspection
-- RM0000018DK000X · Brake System • Precaution
-- RM000001EH6000X · Tire AND Wheel • Torque Specifications
-- RM0000018DS000X · Front Brake • Installation
-- RM0000018DM000X · Rear Brake • Installation
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018DF000X (Brake PDF pp. 1–3) · Brake Fluid • Bleeding
+- RM0000019ZG000X (Brake PDF pp. 28–34) · Hydraulic Brake Booster • ON-Vehicle Inspection
+- RM0000019ZA000X (Brake PDF pp. 26–27) · Hydraulic Brake Booster • Installation
+- RM000001A5O000X (Brake PDF pp. 145–146) · Vehicle Stability Control System • DTC Check / Clear
+- RM0000019JX000X (Brake PDF p. 159) · Vehicle Stability Control System • Precaution
+- RM0000018DJ000X (Brake PDF pp. 6–7) · Brake Pedal • ON-Vehicle Inspection
+- RM0000018DK000X (Brake PDF p. 9) · Brake System • Precaution
+- RM000001EH6000X (General PDF p. 260) · Tire AND Wheel • Torque Specifications
+- RM0000018DS000X (Brake PDF pp. 16–17) · Front Brake • Installation
+- RM0000018DM000X (Brake PDF pp. 43–44) · Rear Brake • Installation
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [MUD-brake-flow](<https://forum.ih8mud.com/threads/good-brake-bleeder-for-100-going-to-do-my-rear-brakes.1239422/page-2>) · IH8MUD • Powered rear bleeders and reservoir drawdown
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
 
 ## Symptoms
 

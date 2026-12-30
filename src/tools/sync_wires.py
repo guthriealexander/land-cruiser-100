@@ -28,6 +28,7 @@ def guide(a,b,points,r=25):
     guides[a,b]=bend([W.N[a],*points,W.N[b]],r)
 
 # EM0011U, BodyL-G, InpaneL-G and BodyL-W1. Do not short-cut across glass.
+for _,r,a,p,b in W.aux06.SEG:guide(a,b,p,8 if r<3 else 15)
 for _,r,a,p,b in W.nr.SEG:guide(a,b,p,8 if r<4 else 16)
 for _,r,a,p,b in W.locks68.SEG:guide(a,b,p,9 if r<4 else 18)
 guide('BP3','Pup',[(3482,756,940),(3482,759,957),(3480,763,987),(3480,749,1122),
@@ -124,9 +125,13 @@ guide('DC','C28',[(951,34,1157),(971,51,1113),(978,55,1080),
 guide('DC','DISP',[(931,-29,1138),(952,-40,1118),(968,-31,1098)],12)
 guide('DC','RADIO',[(935,26,1140),(970,16,1117),(981,6,1072),
                      (973,18,1031),(942,0,1025),(911,-8,1012)],20)
-guide('J5','KL',[(978,485,1072),(939,551,1079),(922,585,1089),
+# Branch to T7/T8 above the left kick panel instead of passing
+# diagonally through the removable trim.
+guide('TE','KLtop',[(868,663,874),(874,694,874)],8)
+guide('KLtop','KL',[(852,694,826)],22)
+guide('J5','KLtop',[(978,485,1072),(939,551,1079),(922,585,1089),
                (903,621,1082),(890,662,1049),(886,702,1005),
-               (886,702,968),(880,701,918),(861,701,883),(850,692,819)],22)
+               (886,702,968),(880,701,918)],22)
 guide('GWE','J5',[(869,475,1006),(912,451,1087),(929,449,1090),(954,457,1081)],14)
 guide('TRE','J5',[(868,475,961),(913,451,1063),(939,458,1076)],16)
 # The four skid ECU couplers and buzzer share the LH engine-room loom.

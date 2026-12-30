@@ -64,15 +64,17 @@ function section(text,start,end) {
 // Execute the actual control handlers, animation and inspection logic.
 const api=Function('THREE','piv',[
   'const open={},goal={};let setOpen;for(const g in piv)open[g]=goal[g]=0;',
-  'const ignore=()=>{}, loadOpening=ignore, document={createElement:()=>({setAttribute:ignore})};',
-  'const $=()=>({append:ignore}), parts=[{d:{part:"Console box lid"}}],pid=p=>p.d.part;',
+  'const ignore=()=>{}, loadOpening=ignore, document={createElement:()=>({append:ignore,setAttribute:ignore})};',
+  'const $=()=>({append:ignore,children:[],querySelectorAll:()=>[]}), parts=[{d:{part:"Console box lid"}}],pid=p=>p.d.part;',
   'const SY="",SU="",job=null,steps=null,ctl={target:new THREE.Vector3(),update:ignore};',
   'let only=null,spread=0;const cam={position:new THREE.Vector3(),aspect:1,updateProjectionMatrix:ignore};',
   'const place=ignore,setThirdPose=ignore,pick=ignore,unseek=ignore,toolsOpen=ignore,show=ignore;',
   shell.match(/const V = [^;]*;/)[0],
   section(shell,'const turn =','function place('),
   section(shell,'const ease =','R.setAnimationLoop('),
-  section(shell,'const B = [[','rigUp(g.scene.userData'),
+  'const sel=null, AP=null,draw=ignore, COVER=/^$/, label=pid;',
+  read('src/page/access.txt'),
+  'const B=openingControls();',
   section(shots,"let inspection =","function inspectInit("),
   'return {B,turn,V,open,goal,advanceDoors,setOpen,inspectView,stopInspect,inspectionViews};'
 ].join('\n'))(THREE,piv);

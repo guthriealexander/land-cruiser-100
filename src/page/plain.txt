@@ -1,5 +1,10 @@
 // ---- wires in plain English. The sentences come from the circuit data in wir.txt: both ends, the signal and the kind of unit
 const UN = {
+  AUP:'stereo amplifier', SUBW:'cargo woofer', FSL:'left front speaker',
+  FSR:'right front speaker', TWL:'left tweeter', TWR:'right tweeter',
+  RSL:'left rear speaker', RSR:'right rear speaker',
+  CIG:'cigarette lighter', LRG:'lighter ring lamp', ALS:'ashtray lamp', POF:'front power outlet',
+  POC:'console power outlet', POL:'cargo power outlet', JBC:'junction block No.4',
   DMS: "driver's window and lock switches", DKS: "driver's door key lock switch", DKR: "passenger's door key lock switch", DRS: "passenger's door lock switch", DKB: 'tailgate key lock switch',
   LF1: 'front left door lock', RF1: 'front right door lock', LR1: 'rear left door lock', RR1: 'rear right door lock', BST: 'hatch lock motor', DRC: 'remote key receiver',
   DLF: 'front left door-open switch', DRF: 'front right door-open switch', DLR: 'rear left door-open switch', DRR: 'rear right door-open switch', BHC: 'hatch-open switch', KYU: 'key-in-the-ignition switch',
@@ -49,7 +54,10 @@ const fuseWord = (u, pin) => { if (/^F[5ABPH]$/.test(u)) return the(u); const m 
 function plainWire(w) {                                                  // one or two short sentences about the job of a wire
   if (w.pl) return w.pl; const a = kindOf(w.a), b = kindOf(w.b), s = (w.s || '').replace(/[?*]$/, ''), is = k => a === k || b === k, u = k => a === k ? w.a : w.b, o = k => a === k ? w.b : w.a, pin = k => a === k ? w.p : w.e; let t = '';
   const sg = SIGN[w.a+':'+s] || SIGN[w.b+':'+s] || SIGN[s], sup = /^(VC[P2]?\d?|VCM|VCPA|VCTA|SHB|S5V?\d?|S51|FRS5|VCC|\+BO?)$/.test(s);
-  if (is('g')) t = b === 'g' && a === 'g' ? 'Joins two ground points.' : /^SHG/.test(s) ? `Shared return wire of the sensors at ${the(o('g'))}.` : `Ground for ${the(o('g'))}. The current flows back to the body of the truck here.`;
+  if (w.a==='JBC' && s==='ILL+') t = 'The green wire supplies '+the(w.b)+' with the other instrument lights.';
+  else if (w.b==='JBC' && s==='ILL-') t = 'The white wire with a green stripe returns from '+the(w.a)+' to the lighting circuit at junction block No.4.';
+  else if (w.a==='JL' && /^(CIG|PO[FLRC])$/.test(w.b)) t = 'Power for '+the(w.b)+' in ACC or ON through the '+(w.b==='CIG'?'CIG':'PWR OUTLET')+' fuse.';
+  else if (is('g')) t = b === 'g' && a === 'g' ? 'Joins two ground points.' : /^SHG/.test(s) ? `Shared return wire of the sensors at ${the(o('g'))}.` : `Ground for ${the(o('g'))}. The current flows back to the body of the truck here.`;
   else if (is('d') && is('f')) t = `Power for ${the(u('d'))}. It comes from ${fuseWord(u('f'), pin('f'))}.`;
   else if (is('d') && !sg) t = `Test wire from ${the(o('d'))} to ${the(u('d'))}.`;
   else if (sg) t = sg;

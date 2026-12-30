@@ -225,6 +225,56 @@ def power_train(s,L):
             a=j*pi/12
             turn('drive tooth',at(s,1795+39*cos(a),590,882+39*sin(a)),yout(s),
                  [(-2,.1),(-2,3.2),(9,3.2),(9,.1)],STEEL,7)
+
+def recliner_shield(s,outside):
+    """Wrap each inside recliner shield from the cushion around the
+    exposed lift arm. Leave the fixed floor shroud below the moving cap.
+    RM000001AAA000X, reclining adjuster shields and track covers.
+    """
+    # Height, rear corner of the valance recess, edge at the existing
+    # cushion trim, reach toward the centre of the seat, return length.
+    rings=[]
+    for z,x,lead,w,leg in (
+            (690,1817,1764,56,11), (693,1825,1759,59,11),
+            (704,1835,1755,61,13), (720,1843,1752,63,17),
+            (747,1850,1757,61,21), (779,1857,1768,60,22),
+            (803,1860,1777,61,22), (812,1862,1782,60,19),
+            (818,1864,1787,38,18), (826,1866,1792,17,16),
+            (839,1867,1796,13,15), (867,1868,1801,13,14),
+            (887,1863,1805,13,14), (907,1854,1808,13,14),
+            (917,1842,1810,13,12), (922,1833,1812,13,11)):
+        # The internal cover sits within the wide outer switch shroud.
+        # Sweep its rolled edge further inboard near the two rail ends.
+        if outside:
+            v=614.3-max(0,720-z)*.32
+            hand=-1
+        else:
+            v=150.5+max(0,748-z)*.08
+            hand=1
+            w=min(w,47)
+            x-=4
+            if z>812:break
+        r=min(1,w/25)
+        section=[(lead,0),(x-15,0),(x-7,.9),(x-2,4.5*r),(x,12*r),
+                 (x,w-9*r),(x-2,w-3*r),(x-6,w),(x-leg,w),
+                 (x-leg,w-2.8),(x-7,w-2.8),(x-4,w-5),(x-2.8,w-10*r),
+                 (x-2.8,13*r),(x-4.3,6*r),(x-8,3.5),(x-15,2.8),(lead,2.8)]
+        rings.append([(u,s*(v+hand*r),z) for u,r in section])
+    loft('inside recliner return',rings,TRIM,G,sharp=46)
+    # A concentric cover behind the pivot clears the turned gear on the
+    # outboard face and leaves room for the lower board to swing over it.
+    a,b=(553.2,602.6) if outside else (150.6,193.8)
+    face=[(1830,803),(1830,831),(1830,849)]
+    face.extend((1795+47*cos(t),882+47*sin(t)) for t in np.linspace(-.69,1.09,15))
+    rings=[]
+    for j,(u,z) in enumerate(face):
+        q=(u-1795)/47 if j>2 else 1
+        r=(z-882)/47 if j>2 else 0
+        end=b if outside else np.interp(z,[803,816,831,872],[193.8,193.8,184.6,184])
+        sec=((a,0),(a,-2.9),(a+3,-3.4),(end-3,-3.4),(end,-2.9),(end,0),(end-3,.55),(a+3,.55))
+        rings.append([(u+q*d,s*y,z+r*d) for y,d in sec])
+    loft('recliner gear liner',rings,TRIM,G,sharp=42)
+
 def controls(s,L):
     # One molded outboard shield with a dished opening for the two
     # power caps. The lumbar rocker is immediately behind the opening.
@@ -233,6 +283,7 @@ def controls(s,L):
     d=yout(s)
     with part('Front seat cushion shield '+L,A,'estimated',28,'4 screws','',
               tuple(d),'Power seat switch knobs '+L+'; Front seat back board '+L):
+        recliner_shield(s,True)
         shape=outline([(1309,744),(1314,799),(1320,811),(1347,815),(1433,818),
             (1558,821),(1656,828),(1708,844),(1748,876),(1784,916),(1809,935),
             (1833,935),(1853,921),(1869,887),(1868,832),(1843,783),(1821,754),
@@ -359,6 +410,7 @@ def pan(s,L):
             tube('pressing',[at(s,x,y,z) for x,z in ((1297,798),(1306,781),(1345,773))],3.3,FRAME,G,8)
     with part('Front seat inner shields '+L,A,'estimated',37,'inner, No.1 and rail protector',
               '',tuple(-yout(s)),'Front seat inner belt '+L):
+        recliner_shield(s,False)
         for path,a,b in [([(1320,716),(1327,800),(1430,803),(1561,804),(1689,817),
                       (1686,776),(1600,741),(1543,721)],143,153),
                     ([(1311,691),(1330,678),(1698,678),(1706,701),(1553,705),(1538,722),(1322,721)],154,163),

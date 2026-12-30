@@ -1,0 +1,274 @@
+// Opening controls are for inspection. A lift-off piece moves just clear of
+// its seat and is then set aside. This is independent of Hide and of repair
+// steps. Dimensions below are estimates in the model's vehicle millimetres.
+const movingLids = {
+  'Left quarter window': {ids:['Quarter window L'],p:[2643,808,1400],axis:[-.106,-.286,1],max:2.7},
+  'Right quarter window': {ids:['Quarter window R'],p:[2643,-808,1400],axis:[-.106,.286,1],max:2.7,sign:-1},
+  'Fuel door': {ids:['Fuel filler door'],p:[3180,917.5,1009],axis:[0,-.21,1],max:99},
+  'Cargo pocket': {ids:['Quarter storage lid, right'],p:[3218,-664.775,1214.25],axis:[1,.055,0],max:72},
+  'Front outlet': {ids:['Front power outlet cover'],p:[1116.63,-88,869.2],axis:[0,1,0],max:89},
+  'Rear outlet': {ids:['Rear power outlet cover'],p:[3629,661.9,1150.2],axis:[1,0,0],max:101},
+  'Diagnostic cap': {ids:['Check connector cover'],p:[126,-716,1028],axis:[0,1,0],max:102,sign:-1,bay:true},
+  'Left tailgate cover': {ids:['Tail gate service hole cover L'],slide:[-21,-3,0],parent:'Tail gate'},
+  'Right tailgate cover': {ids:['Tail gate service hole cover R'],slide:[-21,3,0],parent:'Tail gate'},
+  'Jack cover': {ids:['Jack storage cover'],slide:[0,-42,7]},
+  'First aid': {ids:['First-aid compartment cover'],slide:[-1.6,29,0]},
+  'Driver fuses': {ids:['Cowl fuse access cover L'],slide:[0,-26,0]},
+  'Passenger fuses': {ids:['Cowl fuse access cover R'],slide:[0,26,0]},
+  'Main fuse box': {ids:['Engine room R/B cover'],slide:[0,0,59],bay:true},
+  'Relay box No. 8': {ids:['Engine room R/B No.8 cover'],slide:[0,0,13.5],bay:true},
+  'Fusible links': {ids:['Fusible link block cover'],slide:[0,0,31],bay:true},
+  'Battery terminal': {ids:['Positive terminal cover'],slide:[0,0,36],bay:true},
+  'Navigation disc': {ids:['Navigation disc cover'],slide:[0,0,6.3]},
+  'Center lamp': {ids:['Center room lamp lens'],slide:[0,0,-22]},
+  'Rear lamp': {ids:['Rear room lamp lens'],slide:[0,0,-22]},
+  'Oil filter access': {ids:['Oil filter service cover'],slide:[0,0,-45]},
+  'Spare tire access': {ids:['Spare wheel carrier lid'],slide:[13.1,0,18.8]},
+  'Fuel pump access': {ids:['Rear floor service hole cover'],slide:[0,0,17]},
+  'Moon roof': {ids:['Sliding roof glass','Sliding roof weatherstrip','Sliding roof side garnish L','Sliding roof side garnish R']},
+  'Moon gutter': {ids:['Sliding roof rear drip channel']},
+  'Moon deflector': {ids:['Sliding roof wind deflector']}
+};
+const openingByPart = new Map(Object.entries(movingLids).flatMap(([g,v])=>v.ids.map(id=>[id,g])));
+const bayLids = Object.keys(movingLids).filter(g=>movingLids[g].bay);
+const roofParts = ['Moon roof','Moon gutter','Moon deflector'];
+const openingName = g=>roofParts.includes(g)?'Moon roof':g==='Third-row ring'?'Third-row cup':g;
+const isLoose = g=>!!movingLids[g]?.slide;
+function registerOpenings() {
+  for(const [g,q] of Object.entries(movingLids))
+    piv[g] = roofParts.includes(g) ? piv['Roof shade'] : {sign:1,...q};
+}
+function assignLid(p) {
+  const g=openingByPart.get(pid(p));
+  if(g) p.d.grp=g;
+  if(p.d.part==='Tail gate scuff plate')prepareBridge(p);
+  if(pid(p)==='Rear No.2 seat outer belt R')p.pocketBelt=true;
+}
+// RM0010U lower gate board. The carpeted bridge is hinged on the fixed
+// threshold and its free edge runs on the inside of the lower door.
+function prepareBridge(p) {
+  const leaf=p.m.filter(([m,mat])=>m!==p.o && /^Tail gate bridge(?:\.\d+)?$/.test(mat.name));
+  if(!leaf.length)return;
+  p.o.updateMatrix();
+  const basis=p.o.matrix.clone(), local=basis.clone().invert();
+  const obj=new THREE.Group(); obj.matrixAutoUpdate=false;
+  p.o.add(obj);
+  for(const [m] of leaf)obj.add(m);
+  const at=V(3796,0,781.7).multiplyScalar(.001);
+  p.bridge={obj,
+    left:local.multiply(new THREE.Matrix4().makeTranslation(at)),
+    right:new THREE.Matrix4().makeTranslation(at.clone().negate()).multiply(basis)};
+}
+function bridgePose({obj,left,right},f) {
+  const {p:D,max}=piv['Tail gate'],a=f*max*Math.PI/180;
+  // The contact moves to the inboard end of the pad near full opening.
+  const c=(D[0]-3796)*(Math.cos(a)-1)+(781.7-D[2])*Math.sin(a);
+  const b=a+Math.asin(THREE.MathUtils.clamp(c/(c<0?94:146),-1,1));
+  if(f===0)obj.matrix.identity();
+  else obj.matrix.makeRotationX(-b).premultiply(left).multiply(right);
+  obj.matrixWorldNeedsUpdate=true;
+}
+const setAside = p=>!job && !steps && isLoose(p.d.grp) && open[p.d.grp]>=.92;
+function refitPart(p) {
+  const g=p?.d.grp;
+  if(!isLoose(g) || !(goal[g]||open[g]))return;
+  setOpen(g,true);open[g]=0;place();
+}
+function refitCovers() {
+  for(const g in movingLids)if(isLoose(g) && (goal[g]||open[g])) {
+    setOpen(g,true); open[g]=0;
+  }
+  place();
+}
+function openTarget(p) {
+  if(!p || SY || SU || job || steps || only || spread || AP)return '';
+  if(p.d.part==='Power quarter window switch' && p.d.side)
+    return p.d.side==='left'?'Left quarter window':'Right quarter window';
+  const g=p.d.grp||p.d.on;
+  if(!(g in goal) || !(COVER.test(p.d.part)||openingByPart.has(pid(p))))return '';
+  return openingName(g);
+}
+function partAction() {
+  const b=$('flipPart'),g=openTarget(sel);
+  b.hidden=!g;
+  $('hide').hidden=!!sel && setAside(sel);
+  if(!g)return;
+  b.textContent=isLoose(g) ? goal[g]?'Refit cover':'Lift off' : goal[g]?'Close':'Open';
+  b.setAttribute('aria-label',b.textContent+' · '+label(sel));
+}
+function toggleOpening(g) {
+  setOpen(g,!!goal[g]);
+  const state=isLoose(g) ? goal[g]?'set aside in this view':'refitted' : goal[g]?'open':'closed';
+  $('tsay').textContent=g+' '+state+'.';
+  draw();
+}
+// The View button takes the camera to the matching cutaway. The named
+// toggle normally leaves the camera alone, even on a partially open truck.
+const openingViews={
+  'Left tailgate cover':'gateportL','Right tailgate cover':'gateportR',
+  'Jack cover':'jack','Rear outlet':'outletrear','Cargo pocket':'rightboxes',
+  'First aid':'rightboxes','Front outlet':'outletfront','Center lamp':'roomcenter',
+  'Rear lamp':'roomrear','Navigation disc':'navdisc','Driver fuses':'leftfuses',
+  'Passenger fuses':'rightfuses','Main fuse box':'mainfuses','Relay box No. 8':'auxfuses',
+  'Diagnostic cap':'dlc1','Fusible links':'linkplate','Battery terminal':'battposts',
+  'Spare tire access':'sparelid','Oil filter access':'oilfilter','Fuel pump access':'fuelaccess'
+};
+function viewOpening(g) {
+  jump=true;
+  closeUp(openingViews[g]);
+  if(!goal[g])setOpen(g);
+  $('tOpen').focus({preventScroll:true});
+}
+function viewActions(view) {
+  const row=$('hereOpen');
+  row.replaceChildren();
+  if(!view)return;
+  if(['rearcarrier','diffbench','diffstuds','diffcase','reardiff','diffback'].includes(view)){
+    const fit=view==='diffbench', split=view==='rearcarrier';
+    const b=MK('button',split?'Separate carrier':fit?'Show assembled axle':'See separated carrier');
+    b.type='button';
+    b.dataset.carrier=fit?'rearcarrier':'diffbench';
+    b.onclick=()=>{
+      jump=true;closeUp(b.dataset.carrier,viaS);
+      row.querySelector('[data-carrier]')?.focus({preventScroll:true});
+    };
+    const plate=evidenceLink('EPC-rearaxle06');
+    plate.textContent='Amayama diagram 4101';
+    plate.setAttribute('aria-label',plate.textContent+' (opens in a new tab)');
+    row.append(b,plate);
+  }
+  const nearby={'Left quarter window':view==='ventmotor'?'ventmotor':'rearvent',
+                'Hood':'lampseal','Front door L':'kicktrim','Moon roof':'roofslide','Roof shade':'roofshade','Fuel door':'filler',
+                'Hatch':'gateseal','Tail gate':view==='tailboard'?'tailboard':'gateopen','Rear door L':'stepboard','Third-row cup':'quartercup',
+                'Ashtray':'fronttray','Rear cups':'consolecups','Console lid':'consolebox'};
+  for(const [g,v] of Object.entries({...openingViews,...nearby}))if(v===view && g in goal){
+    const b=MK('button');b.type='button';b.dataset.key=g;
+    b.onclick=()=>toggleOpening(g);row.append(b);
+  }
+  viewActionLabels();
+}
+function viewActionLabels() {
+  for(const b of $('hereOpen').querySelectorAll('button[data-key]')) {
+    const g=b.dataset.key;
+    const verb=isLoose(g) ? goal[g]?'Refit':'Lift off' : goal[g]?'Close':'Open';
+    const name=g==='Front door L'?'driver door':g==='Rear door L'?'left rear door':g.slice(0,1).toLowerCase()+g.slice(1);
+    b.textContent=verb+' '+name;
+  }
+}
+function openingControls() {
+  const controls=[];
+  const add=(host,name,keys=[name])=>{
+    const b=document.createElement('button');
+    b.type='button'; b.textContent=name; b.keys=keys;
+    b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{
+      const shut=keys.every(k=>goal[k]);
+      // These covers are buried under the bench or the lower door trim.
+      const behindTrim=name==='Fuel pump access' || movingLids[name]?.parent==='Tail gate';
+      if(behindTrim && !shut && inspection!==openingViews[name])viewOpening(name);
+      else if(keys.length===1)toggleOpening(keys[0]);
+      else for(const k of keys)setOpen(k,shut);
+    };
+    controls.push(b);
+    if(openingViews[name]) {
+      const pair=document.createElement('span'),view=document.createElement('button');
+      view.type='button';view.textContent='View';view.className='peek';
+      view.setAttribute('aria-label','View and open '+name);
+      view.title='Close-up · '+name;view.onclick=()=>viewOpening(name);
+      pair.append(b,view);$(host).append(pair);
+    } else $(host).append(b);
+  };
+  add('open','Hood');
+  for(const row of ['Front','Rear']) {
+    const keys=['L','R'].map(s=>row+' door '+s);
+    add('open',row+' doors',keys);
+    add('sideOpen',row+' left',[keys[0]]);add('sideOpen',row+' right',[keys[1]]);
+  }
+  for(const g of ['Hatch','Tail gate','Fuel door','Moon roof','Roof shade','Glove box',
+                  'Console lid','Lower box','Tray cups','Rear cups','Ashtray','Third-row cup'])add('open',g);
+  add('open','Quarter windows',['Left quarter window','Right quarter window']);
+  add('sideOpen','Left quarter window');add('sideOpen','Right quarter window');
+  for(const g of ['Jack cover','Cargo pocket','First aid','Front outlet','Rear outlet',
+                  'Center lamp','Rear lamp','Navigation disc','Left tailgate cover','Right tailgate cover'])add('binOpen',g);
+  for(const g of ['Driver fuses','Passenger fuses','Main fuse box','Relay box No. 8','Diagnostic cap',
+                  'Fusible links','Battery terminal','Oil filter access','Fuel pump access','Spare tire access'])add('serviceOpen',g);
+  const refresh=()=>{
+    for(const b of controls) {
+      const n=b.keys.filter(k=>goal[k]).length;
+      b.setAttribute('aria-pressed',n===0?'false':n===b.keys.length?'true':'mixed');
+    }
+    $('shutAll').disabled=!Object.values(goal).some(Boolean);
+    viewActionLabels();
+    partAction();
+  };
+  setOpen=(g,shut=false)=>{
+    if(!(g in goal))return;
+    const change=(name,close)=>{if(name in goal)goal[name]=close?0:1};
+    if(g==='Tail gate' && !shut) { change('Hatch',false); change('Spare tire access',true); }
+    if(g==='Spare tire access' && !shut)change('Tail gate',true);
+    if(g==='Hatch' && shut)change('Tail gate',true);
+    if(g==='Console lid' && shut) { change('Lower box',true); change('Tray cups',true); }
+    if(g==='Lower box' && !shut) { change('Console lid',false); change('Tray cups',true); }
+    if(g==='Tray cups' && !shut) { change('Console lid',false); change('Lower box',true); }
+    if(g==='Third-row cup' || g==='Third-row ring') {
+      change('Third-row cup',shut);change('Third-row ring',shut);
+    }
+    if(g==='Roof shade' && shut)for(const k of roofParts)change(k,true);
+    if(roofParts.includes(g)) {
+      if(!shut)change('Roof shade',false);
+      for(const k of roofParts)change(k,shut);
+    }
+    if(g==='Fusible links' && !shut)change('Battery terminal',false);
+    if(g==='Battery terminal' && shut)change('Fusible links',true);
+    if(g==='Hood' && shut)for(const k of bayLids)change(k,true);
+    if(movingLids[g]?.bay && !shut)change('Hood',false);
+    change(g,shut);refresh();
+  };
+  $('shutAll').onclick=()=>{
+    for(const k in goal)goal[k]=0;
+    refresh();draw();$('tsay').textContent='Closing doors and refitting covers.';
+    $('tOpen').focus({preventScroll:true});
+  };
+  $('flipPart').onclick=()=>{const g=openTarget(sel);if(g)toggleOpening(g)};
+  refresh();
+  return controls;
+}
+
+// The right rear shoulder belt hangs in front of the upper storage lid.
+// Ease the webbing into the cabin with the lid. The tongue translates as a
+// single piece. The lower anchor, window hanger and upper guide stay put.
+function pocketBelt(p,f) {
+  if(!p.beltMove) {
+    if(!f)return;
+    const stops=[[930,0],[1010,.15],[1080,.51],[1130,.79],[1186,1],[1208,.91],[1233,0]];
+    const weight=h=>{
+      if(h<930||h>1233)return 0;
+      for(let i=1;i<stops.length;i++) {
+        const [z0,a]=stops[i-1],[z1,b]=stops[i];
+        if(h<=z1)return a+(b-a)*(h-z0)/(z1-z0);
+      }
+      return 0;
+    };
+    const meshes=[];
+    for(const [m,mat] of p.m) {
+      const g=m.geometry, pos=g.attributes.position, web=/^Seat belt(?:\.\d+)?$/.test(mat.name);
+      const xyz=new Float32Array(pos.count*3),dx=new Float32Array(pos.count);
+      for(let i=0;i<pos.count;i++) {
+        const h=(p.home.y+pos.getY(i)*p.o.scale.y)*1000;
+        xyz[3*i]=pos.getX(i);xyz[3*i+1]=pos.getY(i);xyz[3*i+2]=pos.getZ(i);
+        dx[i]=.06/p.o.scale.x*weight(web?h:(h>1080&&h<1140?1129:0));
+      }
+      if(!dx.some(x=>x))continue;
+      const live=new THREE.BufferAttribute(xyz.slice(),3);
+      g.setAttribute('position',live);meshes.push({g,xyz,dx,live});
+    }
+    p.beltMove={meshes,last:0};
+  }
+  if(p.beltMove.last===f)return;
+  const a=Math.sin(f*piv['Cargo pocket'].max*Math.PI/180);
+  for(const {g,xyz,dx,live} of p.beltMove.meshes) {
+    for(let i=0;i<dx.length;i++)live.setX(i,xyz[3*i]+a*dx[i]);
+    live.needsUpdate=true;g.computeBoundingSphere();g.computeBoundingBox();
+  }
+  p.beltMove.last=f;
+}

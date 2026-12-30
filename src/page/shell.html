@@ -107,7 +107,25 @@ body.play header,body.play aside>:not(#play),body.play :is(#hgt,#pl,.tool,#bar b
 .rng{display:flex;justify-content:space-between;gap:12px;margin-top:8px}.rng output{color:var(--soft);font-variant-numeric:tabular-nums}#oOpen{width:min(400px,calc(100% - 16px))}#seatSel{width:100%}#seatB{margin-top:10px}#seatB button{flex:1 1 auto}#seatSay:empty{display:none}#oOpen>p{margin:8px 0}#oApart{width:min(420px,calc(100% - 16px))}#oApart p{margin:0}#oApart .th{align-items:center}#seatB button[aria-pressed=true]{background:var(--act);color:var(--acton);border-color:var(--act)}
 @media (max-width:599px){#oOpen.seats #seatB,#oOpen.seats #seatB+p+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}#oOpen.seats #seatB[hidden]{display:none}#oOpen.seats #seatB button,#oOpen.seats #seatB+p+.row button{padding:4px;font-size:.8125rem;line-height:1.25;white-space:normal}#oOpen.seats #seatSay{margin:6px 0;font-size:.8125rem;line-height:1.35}}
 #stage:has(.tool:not([hidden],#oApart)) #oApart{display:none}
-#oOpen.seats #open,#oOpen.seats h3{display:none}
+#oOpen.seats #closures,#oOpen.seats h3{display:none}
+#closures>.th{margin-bottom:8px}
+#closures details{border-top:1px solid var(--line)}
+#closures details:first-of-type{margin-top:10px}
+#closures details:last-of-type{border-bottom:1px solid var(--line)}
+#closures details .row{margin:0 0 10px}
+#closures details p{font-size:.875rem;margin:2px 0 10px}
+#closures summary{font-size:.9375rem}
+#closures .row button{flex:1 1 auto}
+#closures .accessRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:6px 10px}
+#closures .accessRows span{display:flex;align-items:stretch}
+#closures .accessRows button{min-width:0;line-height:1.22;padding:6px;font-size:.875rem}
+#closures .accessRows button:first-child{text-align:left;border-radius:5px 0 0 5px}
+#closures .accessRows .peek{flex:0 0 auto;border-radius:0 5px 5px 0;border-left:0;color:var(--act)}
+#closures .accessRows button:focus-visible{z-index:1}
+#hereOpen{margin:10px 0 0;align-items:center}#hereOpen a{font-size:.91rem;line-height:1.35;padding:5px 0}#hereOpen:empty{display:none}
+#closures [aria-pressed=mixed]{border-color:var(--act);box-shadow:inset 0 -3px var(--act)}
+#flipPart{border-color:var(--act);font-weight:600}
+#oOpen:not(.seats) #seatSel{scroll-margin:64px}
 @media (max-width:520px){#aps{display:none}#oApart{padding:6px 10px}#oApart button{min-height:36px;padding-block:4px}#oOpen.seats{max-height:none}#oOpen.seats>p:last-child{display:none}}
 #jo{border-top:1px solid var(--line);margin:8px 0 16px;padding-top:10px;overflow-wrap:anywhere;line-height:1.45}
 #jo p{margin:0 0 10px}#jo p:last-child{margin:10px 0 0}
@@ -116,7 +134,8 @@ body.play header,body.play aside>:not(#play),body.play :is(#hgt,#pl,.tool,#bar b
 #jo ul{margin:10px 0;padding-left:18px}#jo li+li{margin-top:10px}
 #jo .seejob{display:block;text-align:left;width:100%;max-width:100%;white-space:normal;line-height:1.3;margin:6px 0 10px;overflow-wrap:anywhere;padding:10px 12px}
 #jo small{display:block;margin-top:2px;font-size:.8125rem}
-#repo{flex:none;margin-inline-start:auto;padding:10px 12px;font-size:.875rem}#repo:focus-visible{outline:2px solid var(--act);outline-offset:-4px}
+#drawingPages{margin:5px 0 10px;line-height:1.55}
+#drawingPages a,#repo{flex:none;margin-inline-start:auto;padding:10px 12px;font-size:.875rem}#repo:focus-visible{outline:2px solid var(--act);outline-offset:-4px}
 #repo,.truck .soft a,#jo a,#info a,.fs a,#svs a{color:var(--act);text-underline-offset:3px;overflow-wrap:anywhere}
 #play{display:flex;flex-direction:column;min-height:100%;border:0;padding-bottom:0}#pt{font-size:1.125rem}#pb{width:100%;height:6px;margin:12px 0;accent-color:var(--act)}#jcb{margin-bottom:12px}#pw{margin:0 0 12px}#jt{font-size:1.1875rem;line-height:1.5;margin:0 0 8px}
 .nx{position:sticky;bottom:0;margin:auto -16px 0;padding:12px 16px;display:grid;grid-template-columns:1fr 2fr;gap:10px;background:var(--panel);border-top:1px solid var(--line)}.nx button{min-height:60px;font-size:1.125rem}#jn{background:var(--act);color:var(--acton);border-color:var(--act)}
@@ -129,7 +148,16 @@ body.play main{grid-template-columns:minmax(0,1fr) minmax(400px,460px)}
 }
 #shotHint{position:absolute;left:10px;top:10px;max-width:min(24rem,calc(100% - 20px));pointer-events:none;font-size:.875rem;line-height:1.4;margin:0;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 92%,transparent)}
 body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{display:none}
-@media(max-width:525px){#bar{flex-wrap:nowrap;gap:4px}#gbox{position:absolute;right:0;bottom:calc(100% + 6px)}body.play #gbox{bottom:0}#stage:has(#gbox:not([hidden])){--bar:94px!important}#bar .w{display:none}#bar button{white-space:nowrap;padding-inline:9px}#shotHint{font-size:.8125rem;padding:5px 8px}}
+@media(max-width:525px){#bar{flex-wrap:nowrap;gap:4px}#gbox{position:absolute;right:0;bottom:calc(100% + 6px)}body.play #gbox{bottom:0}#bar .w{display:none}#bar button{white-space:nowrap;padding-inline:9px}#shotHint{font-size:.8125rem;padding:5px 8px}}
+#bar #hideUndo{background:var(--act);color:var(--acton);font-weight:600;border-color:var(--act);white-space:nowrap}#hideUndo svg{vertical-align:-2px;margin-right:4px}
+#bar .hasHidden{border-color:var(--act)}#hiddenCount{color:var(--act);font-variant-numeric:tabular-nums}
+#hiddenSet{margin-top:12px;border-block:1px solid var(--line);padding-block:10px}#hiddenSet h3{margin:0}#hiddenSet .th{align-items:center}#hiddenSet p{margin:8px 0 0;font-size:.875rem}
+#hiddenParts{display:grid;gap:4px;margin-top:8px;max-height:clamp(92px,25vh,300px);overflow:auto}
+#hiddenParts button{display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left}#hiddenParts span{overflow-wrap:anywhere}#hiddenParts b{color:var(--act);font-weight:600}
+@media(max-width:525px){
+  #bar{flex-wrap:wrap-reverse}#bar #gbox{position:static}#bar #gbox input{width:clamp(55px,20vw,100px)}
+  #bar #gbox span{font-size:.8125rem}#bar #hideUndo svg{display:none}
+}
 #fuseDialog .fuseInner{padding:0 16px 16px}
 #fuseDialog .fuseInner p{margin:8px 0}
 #fuseDialog .fuseBar{display:grid;gap:8px;grid-template-columns:1.1fr 1fr 1.55fr}
@@ -171,9 +199,15 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
 .pinBoard button{position:absolute;height:40px;min-height:0;width:40px;padding:0;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
 .pinBoard .indexed{border-bottom:3px solid var(--act)}
 #pinRelated{margin:8px 0 14px;font-size:.94rem}#pinRelated button{text-align:left}
+#pinHousing{line-height:1.45;font-size:.91rem;margin:12px 0;overflow-wrap:anywhere}
+#pinHousing .soft{font-size:.87rem}
 #pinCaution{font-size:.9375rem}#pinSource{overflow-wrap:anywhere;font-size:.88rem}
 #partPlugTitle{margin-bottom:4px}.plugList button{padding:4px 10px;min-width:48px}
 @media(max-width:520px){.pinQuery{grid-template-columns:1fr;gap:4px}.pinInner{padding:0 12px 14px}}
+.pdfpage{display:block;font-size:.83em;line-height:1.44;opacity:.86;margin:.2em 0 .5em;overflow-wrap:anywhere}
+#jo .stepdoc+.pdfpage{margin-top:-.36em}
+#jo .stepref{margin:.24em 0 .5em;font-size:.84em;line-height:1.42;overflow-wrap:anywhere}
+#jo .stepref .pdfpage{font-size:1em;margin:.1em 0}
 #jo .stepdoc{display:block;margin:.42rem 0 .52rem;line-height:1.42;text-underline-offset:.13em}
 </style>
 <script>
@@ -239,13 +273,14 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
   <div class="pinInner">
     <div class="pinHead"><h2 id="pinTitle">Connector pin locator</h2><button id="pinClose" type="button">Close</button></div>
     <div class="pinQuery">
-      <label>Code, pin or name<input id="pinFilter" type="search" autocomplete="off" spellcheck="false" placeholder="E5-21 or rear A/C"></label>
+      <label>Code, pin, name or housing<input id="pinFilter" type="search" autocomplete="off" spellcheck="false" placeholder="E5-21, rear A/C or 90980-10760"></label>
       <label>Toyota connector<select id="pinCodes"></select></label>
     </div>
     <div id="pinMessage" aria-live="polite"></div>
     <label id="pinOptions" hidden>Housing figure<select id="pinVariant"></select></label>
     <h3 id="pinTotal"></h3><h2 id="pinInfo"></h2>
     <p id="pinFit"></p>
+    <div id="pinHousing" hidden></div>
     <p class="warn" id="pinCaution" hidden>Seat and restraint circuits need the Toyota procedure. Never measure resistance across an airbag squib or a belt pretensioner.</p>
     <p class="soft">Look into the mating face as shown in the wiring diagram. The wire side and some repair manual terminal views are reversed. Match the keying to the original figure before identifying a pin.</p>
     <div id="pinFaces"></div>
@@ -267,7 +302,16 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
   <div id="hgt" hidden><div id="hb" role="group" aria-label="Truck height"><span>Height</span></div><p id="hmm"></p><p id="hsay" class="sr" role="status"></p></div>
   <p id="note" role="status" hidden></p>
   <div id="pl" role="status" hidden><b id="pln"></b><p id="pls"></p><p id="plp"></p><button id="pld" type="button">Part details</button></div>
-  <div class="tool" id="oOpen" role="group" aria-label="Open" hidden><div class="row" id="open"></div>
+  <div class="tool" id="oOpen" role="group" aria-label="Open" hidden>
+    <div id="closures">
+      <div class="th"><b>Open and close</b><button type="button" id="shutAll" disabled>Close all</button></div>
+      <div class="row" id="open"></div>
+      <details><summary>Individual doors and quarter windows</summary><div id="sideOpen" class="row"></div></details>
+      <details><summary>Cabin and cargo covers</summary><div id="binOpen" class="row accessRows"></div>
+        <p class="soft">Select the name to open or refit a cover. View opens it in a close-up.</p></details>
+      <details><summary>Fuses and service covers</summary><div id="serviceOpen" class="row accessRows"></div>
+        <p class="soft">View opens the cover in a close-up. The pump view hides the seat and carpet. These previews skip fasteners and trim removal. Follow the repair guide for service.</p></details>
+    </div>
     <h3><label for="seatSel">Seats</label></h3><select id="seatSel"></select>
     <div id="seatF"><label class="rng" for="seatS"><span>Slide</span><output id="seatSV" for="seatS"></output></label><input type="range" id="seatS" step="5"><label class="rng" for="seatR"><span>Backrest</span><output id="seatRV" for="seatR"></output></label><input type="range" id="seatR" step="1"></div>
     <div id="seatB" class="row" role="group" aria-label="Seat position" hidden><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></div>
@@ -276,7 +320,12 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
     <p class="soft">The travel and the angles of the front seats are estimates.</p></div>
   <div class="tool" id="oApart" role="group" aria-label="Take apart" hidden><div class="th"><b id="apn"></b><button id="apc" type="button">Put together</button></div><label class="sr" for="apr">Apart</label><input type="range" id="apr" min="0" max="100" value="0"><p class="soft" id="aps"></p></div>
   <div class="tool" id="oShow" role="group" aria-label="Show or hide" hidden>
-    <button id="all" type="button">Show all parts</button>
+    <div class="row"><button id="all" type="button">Show all parts</button></div>
+    <section id="hiddenSet" aria-label="Hidden by you" hidden>
+      <div class="th"><h3>Hidden by you</h3><button id="restoreHidden" type="button">Restore hidden</button></div>
+      <div id="hiddenParts"></div>
+      <p class="soft">Restore without leaving this view. Use Ctrl+Z or ⌘Z to undo the last hide.</p>
+    </section>
     <div class="truck"><label for="spread">Spread the parts</label><input id="spread" type="range" min="0" max="100" value="0">
       <div id="sys"><h3>Parts to show</h3></div></div>
   </div>
@@ -288,7 +337,7 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
   </div>
   <p id="shotHint" role="status" hidden></p>
   <p id="wplain" role="status" hidden></p>
-  <div id="bar" role="toolbar" focusgroup="toolbar wrap" aria-label="View"><button id="home" type="button">Reset<span class="w"> view</span></button><button id="tOpen" type="button" class="truck" aria-expanded="false" aria-controls="oOpen">Open</button><button id="tShow" type="button" aria-expanded="false" aria-controls="oShow">Show/hide</button><button id="tMeas" type="button" aria-expanded="false" aria-controls="oMeas">Measure</button><button id="tLight" type="button" aria-expanded="false" aria-controls="oLight">Light</button><label id="gbox" hidden><span>Rest of truck</span><input id="ghost" type="range" min="0" max="100" step="5" value="50" aria-valuetext="Medium"></label></div>
+  <div id="bar" role="toolbar" focusgroup="toolbar wrap" aria-label="View"><button id="home" type="button">Reset<span class="w"> view</span></button><button id="tOpen" type="button" class="truck" aria-expanded="false" aria-controls="oOpen">Open</button><button id="tShow" type="button" aria-expanded="false" aria-controls="oShow">Show/hide<span id="hiddenCount"></span></button><button id="tMeas" type="button" aria-expanded="false" aria-controls="oMeas">Measure</button><button id="tLight" type="button" aria-expanded="false" aria-controls="oLight">Light</button><button id="hideUndo" aria-keyshortcuts="Control+z Meta+z" type="button" hidden><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h12a6 6 0 1 1 0 12h-4" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg> Undo hide</button><label id="gbox" hidden><span>Rest of truck</span><input id="ghost" type="range" min="0" max="100" step="5" value="50" aria-valuetext="Medium"></label></div>
 </div>
 <aside aria-label="Details">
   <section id="play" aria-label="Repair steps">
@@ -307,11 +356,11 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
   <section id="part">
     <button id="pback" type="button">Close part details</button>
     <h2 id="pname">No part selected</h2>
-    <p class="soft" id="hint">Drag to turn the truck, and scroll or pinch to zoom. Click a part to see its data. Click a door, the hood or another cover to open or close it.</p>
+    <p class="soft" id="hint">Drag to turn the truck, and scroll or pinch to zoom. Click a part for details. Click doors and lids to move them. Use Open for access covers and Show/hide to restore hidden parts.</p>
     <p id="what"></p>
     <p id="srsNotice" class="warn" hidden>Restraint system. Use the factory precautions before working in this area. Never probe an airbag or pretensioner. The exploded view only shows part locations.</p>
     <div class="row" id="acts" hidden>
-      <button id="rem" type="button">Remove step by step</button><button id="apx" type="button" aria-pressed="false">Take apart</button><button id="seatGo" type="button">Move this seat</button><button id="only" type="button">Show only this</button><button id="hide" type="button">Hide</button><button id="cmt" type="button" hidden>Comment on this part</button>
+      <button id="flipPart" type="button" hidden>Open</button><button id="rem" type="button">Remove step by step</button><button id="apx" type="button" aria-pressed="false">Take apart</button><button id="seatGo" type="button">Move this seat</button><button id="only" type="button">Show only this</button><button id="hide" type="button">Hide</button><button id="cmt" type="button" hidden>Comment on this part</button>
     </div>
     <div id="pwires" hidden></div>
     <h3 id="partPlugTitle" hidden>Connector faces</h3>
@@ -420,6 +469,7 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
       <p id="wsay" style="margin-top:12px"></p>
       <h3>Technical notes</h3>
       <p id="wt"></p>
+      <div id="drawingPages" class="pdfpage" hidden></div>
       <div id="wireFuses" class="plugList" hidden></div>
       <div id="wirePlugs" class="plugList" aria-label="Locate a terminal on this wire" hidden></div>
       <div class="row"><button id="wsee" type="button">See the wires in the truck</button><button id="wall" type="button" hidden>Show all wires</button></div>
@@ -449,6 +499,7 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
   </section>
   <section class="truck" id="here" hidden>
     <h2 id="hereh"></h2><p class="soft" id="heres"></p>
+    <div class="row" id="hereOpen"></div>
     <button id="heregs" type="button"></button>
     <h3 id="heren"></h3><div id="herel"></div>
   </section>
@@ -474,6 +525,8 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
       <li>Part numbers refer to the 2006 U.S. catalog. Some refer to the complete assembly. Confirm the VIN, installed options and build month before ordering. The exact month in 2005 is unknown.</li>
       <li>Torque links identify steps, drawings and tables in the 2006 U.S. repair manual. Follow the complete procedure for tools, sequence, angles, seals and new hardware. An entry on hold needs current Toyota confirmation before work begins.</li>
       <li>The exploded view hides nearby parts to reveal your selection. Use the Repair tab for service instructions and sources.</li>
+      <li>Panel seams and opening angles are approximate. The cover previews skip the removal of fasteners and the release of clips. Use Close all to refit covers.</li>
+      <li id="fitLink" hidden><a href="knowledge/fit-review.html" target="_blank" rel="noopener">Compare panel and axle changes</a> in ten matching views.</li>
     </ul></details>
   </section>
 </aside>
@@ -541,12 +594,17 @@ const nm = t => {
 };
 const turn = (g, f) => {
   const q = piv[g];
+  if (roofParts.includes(g)) return roofTurn(g,open['Moon roof']);
   if(q.slide)return new THREE.Matrix4().makeTranslation(V(...q.slide).multiplyScalar(.001*f));
   // The upper insert and fold-down cup plate share the lid's hinge.
   // Always keep the plate between them, even while a command reverses.
   if(g==='Tray cups')f=open['Console lid']*(1-f)+open['Lower box']*f;
-  const c=V(...q.p).multiplyScalar(.001), a=V(...q.axis);
-  return new THREE.Matrix4().makeTranslation(c).multiply(new THREE.Matrix4().makeRotationAxis(a,-q.max*Math.PI/180*q.sign*f)).multiply(new THREE.Matrix4().makeTranslation(c.clone().negate()));
+  // Leave room for the hoop behind the opening tray. Both trunnions
+  // slide down their guides while the retainer rotates into place.
+  if(g==='Third-row ring')f=Math.max(0,(f-.58)/.42);
+  const c=V(...q.p).multiplyScalar(.001), a=V(...q.axis).normalize();
+  const at=q.drop?c.clone().add(V(0,0,-.001*q.drop*(1-Math.cos(f*Math.PI*.5)))):c;
+  return new THREE.Matrix4().makeTranslation(at).multiply(new THREE.Matrix4().makeRotationAxis(a,-q.max*Math.PI/180*q.sign*f)).multiply(new THREE.Matrix4().makeTranslation(c.clone().negate()));
 };
 
 // Keep the two eyes and T30 heads rigid. Only the flexible strand
@@ -665,6 +723,10 @@ function place() {
   for (const g in groups) { groups[g].matrix.copy(turn(g, open[g])); groups[g].matrixWorldNeedsUpdate = true; }
   for (const p of parts) {
     p.o.position.copy(p.home).add(went(p)); if (spread) p.o.position.addScaledVector(p.out0, spread*p.far); if (p.sp) p.o.position.add(p.sp); if (p.cutMove) p.o.position.add(p.cutMove);
+    if (p.pocketBelt) pocketBelt(p,open['Cargo pocket']);
+    if (p.bridge) bridgePose(p.bridge,open['Tail gate']);
+    if (p.d.part==='Sliding roof drive cable') roofStep(p,open['Moon roof']);
+    if (p.d.part==='Quarter window' || p.d.part==='Rear quarter window motor') quarterStep(p);
     if (p.spring) {
       // Compress only along the spring axis, measured from the fixed
       // seat. Keep the wire radius and explosion offset independent.
@@ -693,12 +755,12 @@ function place() {
   }
   draw();
 }
-function show() { seatMode(); $('only').textContent = only ? 'Show the whole truck' : 'Show only this'; if (document.body.dataset.area !== inspection+viaS) { document.body.dataset.area = inspection+viaS; areaPanel(); } ground.visible = !inspection && !only && !SY && !SU && !job && !steps && !off.size && !spread; const filter = inspectionViews[inspection]?.[4];
+function show() { seatMode(); partAction(); $('only').textContent = only ? 'Show the whole truck' : 'Show only this'; if (document.body.dataset.area !== inspection+viaS) { document.body.dataset.area = inspection+viaS; areaPanel(); } ground.visible = !inspection && !only && !SY && !SU && !job && !steps && !off.size && !spread; const filter = inspectionViews[inspection]?.[4];
   const mask = SY && !steps && !wc && VW[SY].partMask;
   const isolated=job && (job[ji]?.isolated || job[ji]?.context);
   for (const p of parts) p.o.visible = only ? p === only || !!AP && AP.kit.has(p) :
-    !p.hid && !gone(p) && (!filter || filter(p)) && (!isolated || p.lit || p.companion) &&
-    (!mask || p.lit || p.companion || p===sel || mask(p)) && (SY || SU ? !p.veil || !!p.lit || !!p.companion : !off.has(p.sys));
+    !p.hid && !hiddenForView(p) && !setAside(p) && !gone(p) && (!filter || filter(p)) && (!isolated || p.lit || p.companion) &&
+    (!mask || p.lit || p.companion || p===sel || mask(p)) && (SY || SU ? !p.veil || !!p.lit || !!p.companion : !!steps || !off.has(p.sys));
   draw();
 }
 function pick(p) {
@@ -709,13 +771,14 @@ function pick(p) {
     const jointPage=jointReview(joint.p).source || jd.page;
     if (jointPage) rows.push(['Source', tqBook(jointPage)]); if (d.first) rows.push(['In the way', d.first.replaceAll(';', ',')]);
     $('info').replaceChildren(...rows.flatMap(([a, b]) => { const t = document.createElement('dt'), e = document.createElement('dd'); t.textContent = a; e.textContent = b;
+      if (a==='Part number')partDiagram(e,p);
       if (a==='Source' && (/RM[0-9A-Z]{13}/.test(jointPage)||jointPage.split(/\s*·\s*/).some(k=>DOCS[k]))){
         e.textContent=b.replace(/(?:\s*·\s*)?RM[0-9A-Z]{13}/g,'').split(/\s*·\s*/).filter(k=>!DOCS[k.trim()]).join(' · ').trim();citeJoint(e,joint.p);
       }
       return [t, e]; }));
   }
-  $('srsNotice').hidden=!p || !(p.d.asm==='Airbag' || /^(Seat position sensor|Spiral cable|Front seat outer belt|Steering wheel|Center pillar garnish|Front seat back|Roof headlining)/.test(p.d.part));
-  $('apx').hidden = !p || !canApart(p); $('seatGo').hidden = !p || !!SY || !!SU || !seatOf(p); partPins(p); fusePart(p); card(p); wirePanel(p); partLinks(p); labelsNow(); draw();
+  $('srsNotice').hidden=!p || !(p.d.asm==='Airbag' || /^(Seat position sensor|Spiral cable|Front seat outer belt|Steering wheel|Center pillar garnish|Front seat back|Roof headlining|Quarter trim panel|LH lower instrument panel|Lower No\.1 panel|Instrument panel$)/.test(p.d.part));
+  partAction(); $('apx').hidden = !p || !canApart(p); $('seatGo').hidden = !p || !!SY || !!SU || !seatOf(p); partPins(p); fusePart(p); card(p); wirePanel(p); partLinks(p); labelsNow(); draw();
 }
 const PN = /*@@DATA:pn.json*/;
 // the source of each repair: A = 2006 US book, B = 2004 US manual or 4Runner manual, C = Toyota manual for other markets, D = no Toyota procedure on file
@@ -745,7 +808,7 @@ function walk(n) {
   si = n; parts.forEach(p => { p.aim = 0; p.hid = p.hid0; });
   parts.forEach(p => { if (p.lead && steps.indexOf(p.lead) < si) p.hid = true; });
   steps.forEach((q, i) => { if (i < si) { q.hid = true; if (/^AHC damping act/.test(q.d.part)) find(pid(q).replace("damping actuator", "bleeder plug")).forEach(r => { r.hid = true; }); } if (i === si) q.aim = reach(q); }); const q = steps[si]; q.hid = false; only = null;
-  off.delete(q.sys); boxes(); pick(q); show(); const last = steps.at(-1), f = fastOf(q), inside = parts.filter(p => p.lead === q).length; wayOf = q;
+  pick(q); show(); const last = steps.at(-1), f = fastOf(q), inside = parts.filter(p => p.lead === q).length; wayOf = q;
   player(`Exploded view · ${label(last)}`, si, steps.length,
     `${label(q)}. ${loosen(f.l)}${pathWords(q)}${inside ? ` ${inside} smaller part${inside > 1 ? 's' : ''} on it come${inside > 1 ? '' : 's'} along.` : ''}`+(q === last ? ' This is the selected part.' : ''),
     'Illustration only. The order and the directions come from the shapes in the model, not from Toyota. Do not use this animation to remove parts. Choose a repair for the service sequence and safety precautions.');
@@ -774,15 +837,13 @@ ctl.addEventListener('end', clear);
 function look(p, fromOut) { scene.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(p.o), c = b.getCenter(new THREE.Vector3()).add(trav(p, p.aim).sub(trav(p, p.pull)).multiplyScalar(.5)), r = Math.max(.35, b.getSize(new THREE.Vector3()).length(), p.aim > p.pull ? p.aim*.9 : 0), d = cam.position.clone().sub(ctl.target).normalize(); if (fromOut) { const e = p.leg ? p.leg[1] : p.out, m = c.x < 0 ? -1 : 1; d.multiplyScalar(e.x*m < -.5 ? .1 : .35).add(e).add(new THREE.Vector3(e.x*m < -.5 ? 0 : .35*m, .45, 0)); if (d.y < 0 && e.y > -.5) d.y = .3; d.normalize(); if (d.y > .7) { d.y = 0; if (d.length() < .25) d.set(m*.8, 0, c.z > -1.2 ? 1 : -1); d.normalize().multiplyScalar(.74).setY(.67); } d.normalize(); } ctl.target.copy(c); cam.position.copy(c).addScaledVector(d, Math.max(.9, r*2.2)); ctl.update(); draw(); }
 function end() { if (AP) stopApart(); if (!steps) return; steps = null; wayOf = null; fastClear(); parts.forEach(p => { p.aim = 0; p.hid = p.hid0; if (p.dim) { p.dim = false; paint(p, p === sel); } }); show(); playing(); }
 const boxes = () => document.querySelectorAll('#sys input').forEach(i => { i.checked = !off.has(i.value); });
-SYS.forEach(([n]) => { const l = document.createElement('label'), i = document.createElement('input'); i.type = 'checkbox'; i.checked = true; i.value = n; i.onchange = () => { i.checked ? off.delete(n) : off.add(n); only = null; show(); }; l.append(i, n); $('sys').append(l); });
-$('hide').onclick = () => { end(); sel.hid = sel.hid0 = true; only = null; pick(null); show(); };
-$('only').onclick = () => { end(); only = only === sel ? null : sel; show(); if (only) { look(sel); standBack(); } };
-function explode() { stopInspect(); end(); const s = sel; rowIn(s); if ((SY || SU) && plan(s).some(q => q.gh)) { SY ? mode('') : lookAt('car'); pick(s); } parts.forEach(p => { p.hid0 = p.hid; }); steps = plan(sel); parts.forEach(p => { p.lead = null; }); const line = new Set(steps); steps.forEach(q => kit(q).forEach(r => { if (!line.has(r) && !r.lead) r.lead = q; })); playing(); walk(0); $('jn').focus({preventScroll: true}); };
+$('only').onclick = () => { end(); refitPart(sel); only = only === sel ? null : sel; show(); if (only) { look(sel); standBack(); } };
+function explode() { stopInspect(); end(); refitCovers(); const s = sel; rowIn(s); if ((SY || SU) && plan(s).some(q => q.gh)) { SY ? mode('') : lookAt('car'); pick(s); } parts.forEach(p => { p.hid0 = p.hid; }); steps = plan(sel); parts.forEach(p => { p.lead = null; }); const line = new Set(steps); steps.forEach(q => kit(q).forEach(r => { if (!line.has(r) && !r.lead) r.lead = q; })); playing(); walk(0); $('jn').focus({preventScroll: true}); };
 $('jp').onclick = () => job ? step(ji-1) : walk(si-1); $('jn').onclick = () => job ? (ji < job.length-1 ? step(ji+1) : closePlay()) : si < steps.length-1 ? walk(si+1) : closePlay(); $('je').onclick = closePlay;
-$('all').onclick = () => { stopInspect(); end(); unseek(); only = null; off.clear(); parts.forEach(p => { p.hid = p.hid0 = false; }); boxes(); show(); };
+$('all').onclick = () => { stopInspect(); end(); refitCovers(); unseek(); only = null; off.clear(); userHides.clear(); refreshHides(); parts.forEach(p => { p.hid = p.hid0 = false; }); boxes(); show(); };
 $('rem').onclick = explode;
 $('home').onclick = () => inspection ? inspectView(inspection) : job ? step(ji) : steps ? walk(si) : lookAt(SU ? 'all' : 'car'); $('spread').oninput = e => { spread = e.target.value/100; place(); };
-function goPart(p) { end(); nav(''); rowIn(p); only = null; p.hid = p.hid0 = false; off.delete(p.sys); boxes(); show(); pick(p); look(p); seek = p; clear(); }
+function goPart(p) { end(); nav(''); rowIn(p); only = null; revealPart(p); boxes(); show(); pick(p); look(p); seek = p; clear(); }
 $('mpts').onclick = e => { ptG.visible = !ptG.visible; e.currentTarget.setAttribute('aria-pressed', ptG.visible); tag(null); chat(ptG.visible ? 'Click a point to see its size data.' : ''); draw(); };
 // measuring: two clicks give the straight distance and the distance along each axis
 const mk = new THREE.Group(); scene.add(mk); let ms = false, a0 = null, tagAt = null;
@@ -792,15 +853,28 @@ const dot = at => { const m = new THREE.Mesh(new THREE.SphereGeometry(.008, 12, 
 const aim = (x, y) => { const r = R.domElement.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((x-r.left)/r.width*2-1, 1-(y-r.top)/r.height*2), cam); };
 const hit = () => ray.intersectObjects(parts.filter(p => p.o.visible && !p.dim && (!p.gh || p.lit || p.companion)).flatMap(p => p.m.map(q => q[0])), false)[0];
 // A click on a door, its window or handle, or another cover opens or closes it. Small parts on it, such as a mirror or a switch, only get selected.
-const COVER = /^((Front|Rear) door (panel|glass|quarter window|trim board|outside handle|inside handle|inside handle bezel|outside moulding|belt moulding)|Hood (panel|inner panel|insulator)|Hatch (panel|glass|trim panel|assist grip)|Rear window defogger|Back door (outside|inside) (handle|garnish)|Tail gate (panel|trim panel|inside handle)|Glove compartment door|Console box (lid|lock)|Console upper tray|Console folding cup holder|Rear console cup holder|Sliding roof sunshade)$/;
+const COVER = /^((Front|Rear) door (panel|glass|quarter window|trim board|outside handle|inside handle|inside handle bezel|outside moulding|belt moulding)|Hood (panel|inner panel|insulator)|Hatch (panel|glass|trim panel|assist grip)|Rear window defogger|Back door (outside|inside) (handle|garnish)|Tail gate (panel|trim panel|inside handle)|Glove compartment (door|lock (cover|cylinder|handle))|Console box (lid|lock)|Console upper tray|Console folding cup holder|Rear console cup holder|Sliding roof sunshade|Front ash receptacle box|Folding cup holder (tray|ring))$/;
 function coverClick(p) {
-  const g = p.d.grp || p.d.on; if (SY || SU || only || spread || !(g in goal) || !COVER.test(p.d.part)) return;
-  setOpen(g, !!goal[g]); $('tsay').textContent = `${g} ${goal[g] ? 'open' : 'closed'}`; draw();
+  const g=openTarget(p);
+  if(g && !ms && !pinning && !ptG.visible)toggleOpening(g);
 }
-let down = null; const mm = v => [-v.z, v.x, v.y].map(n => Math.round(n*1000));
-R.domElement.addEventListener('pointerdown', e => { down = [e.clientX, e.clientY]; });
+// Vehicle millimetres, in longitudinal, transverse and vertical order.
+const mm = v => [-v.z, v.x, v.y].map(n => Math.round(n*1000));
+let down = null;
+R.domElement.addEventListener('pointerdown', e => {
+  down = e.button || (e.pointerType==='touch' && e.isPrimary===false)
+    ? null : [e.clientX,e.clientY,e.pointerId,e.pointerType==='touch'?10:6];
+});
+const clickTravel=(e,start)=>Math.hypot(e.clientX-start[0],e.clientY-start[1]);
+R.domElement.addEventListener('pointermove', e => {
+  if(down && (e.pointerId!==down[2] || clickTravel(e,down)>down[3]))down=null;
+});
+R.domElement.addEventListener('pointercancel', () => { down=null; });
+R.domElement.addEventListener('lostpointercapture', () => { down=null; });
 R.domElement.addEventListener('pointerup', e => {
-  if (!down || e.button || Math.hypot(e.clientX-down[0], e.clientY-down[1]) > (e.pointerType === 'touch' ? 10 : 6)) return; aim(e.clientX, e.clientY);
+  const start=down;down=null;
+  if (!start || e.button || e.pointerId!==start[2] || clickTravel(e,start)>start[3]) return;
+  aim(e.clientX, e.clientY);
   if (pinning) { const h = hit(); if (h) comment(h.object.userData.p, h.point); else $('note').textContent = 'There is no part at that place. Click on the model.'; return; }
   if (ptG.visible) { const h = ray.intersectObjects(ptG.children, false)[0]; if (h) { const d = h.object.userData, at = h.object.getWorldPosition(new THREE.Vector3()), c = mm(at); if (!ms) { tag(d.pt, at); pick(null); chat(`${d.pt}. ${c[0]} back from the front axle, ${Math.abs(c[1])} ${c[1] < 0 ? 'right' : 'left'} of center, ${c[2]} above the ground. ${d.hole ? d.hole + '. ' : ''}Tolerance \u00b1${d.tol} mm.`); return; } return measure(at); } }
   const h = hit(); if (ms) { if (h) measure(h.point); return; }
@@ -863,6 +937,10 @@ function measure(at) {
 //@@FILE:nav.txt
 //@@FILE:trail.txt
 //@@FILE:panel.txt
+//@@FILE:visibility.txt
+//@@FILE:access.txt
+//@@FILE:moon.txt
+//@@FILE:quarter.txt
 // comments: each one is named by its part and a point on that part, so its pin moves with the part.
 // The name reads: Hood at 410 back, 330 left, 1120 up mm, seen from front left above
 let threads = [], draft = null, hidden = new Set(), todo = null, still = 0;
@@ -903,7 +981,7 @@ async function comment(p, w) {
 }
 function reveal(id) {
   const t = threads.find(q => q.id === id), s = t && spot(t.anchor); if (!s) return; const {p} = s;
-  stopJob(); if (p.gh) SY ? mode('') : lookAt('car'); end(); only = null; p.hid = p.hid0 = false; off.delete(p.sys); boxes(); show(); let at = live(p, s.v), d = 1.6; ray.set(at.clone().addScaledVector(s.eye, .03), s.eye); ray.far = d;
+  stopJob(); if (p.gh) SY ? mode('') : lookAt('car'); end(); only = null; revealPart(p); boxes(); show(); let at = live(p, s.v), d = 1.6; ray.set(at.clone().addScaledVector(s.eye, .03), s.eye); ray.far = d;
   for (const h of ray.intersectObjects(parts.filter(q => q !== p && q.o.visible).flatMap(q => q.m.map(m => m[0])), false)) { const g = h.object.userData.p.d.grp || h.object.userData.p.d.on; if (g in goal && g !== p.d.grp) setOpen(g); else { d = Math.max(.2, h.distance*.9); break; } }
   ray.far = Infinity; hidden.delete(id); ctl.target.copy(at); cam.position.copy(at).addScaledVector(s.eye, d); ctl.update(); draw();
 }
@@ -927,17 +1005,27 @@ const ease = (a, b, k) => Math.abs(b-a) < 1e-3 ? b : a+(b-a)*k; let last = perfo
 // The lower handle is exposed by lifting the hatch first. On closing,
 // clear the interlocking lips and the striker in the opposite order.
 function advanceDoors(k) {
-  let moved=false;
+  let moved=false,refresh=false;
   for (const g in goal) {
     if (open[g] === goal[g]) continue;
-    if (g==='Tail gate' && goal[g] && open.Hatch<.75) continue;
+    if (g==='Tail gate' && goal[g] && (open.Hatch<.75 || open['Spare tire access']>.01)) continue;
+    if (g==='Spare tire access' && goal[g] && open['Tail gate']>.01) continue;
     if (g==='Hatch' && !goal[g] && open['Tail gate']>.02) continue;
     if(g==='Tray cups' && goal[g] && (open['Console lid']<.98 || open['Lower box']>.02))continue;
     if(g==='Lower box' && goal[g] && open['Tray cups']>.02)continue;
     if(g==='Console lid' && !goal[g] && open['Tray cups']>.02)continue;
-    open[g]=ease(open[g],goal[g],k);
+    if(roofParts.includes(g) && goal[g] && open['Roof shade']<.995)continue;
+    if(g==='Roof shade' && !goal[g] && open['Moon roof']>.005)continue;
+    if(movingLids[g]?.bay && goal[g] && open.Hood<.91)continue;
+    if(g==='Fusible links' && goal[g] && open['Battery terminal']<.92)continue;
+    if(g==='Battery terminal' && !goal[g] && open['Fusible links']>.01)continue;
+    if(g==='Hood' && !goal[g] && bayLids.some(id=>open[id]>.01))continue;
+    const old=open[g];
+    open[g]=ease(old,goal[g],k);
+    if(isLoose(g) && (old>=.92)!==(open[g]>=.92))refresh=true;
     moved=true;
   }
+  if(refresh)show();
   return moved;
 }
 R.setAnimationLoop(now => {
@@ -995,8 +1083,11 @@ function wake() {
 try {
   ground.visible = false; sysUI(); pinInit(); fuseInit(); toolUI(); sync();
   tell(); const g = await open3(await pull(MODEL[0])), made = []; piv = g.scene.userData.pivots || g.parser.json.scenes[0].extras.pivots;
+  registerOpenings();
   const files = MODEL.slice(1).map(m => pull(m)); files.forEach(f => f.catch(() => {}));
   for (const n in piv) { groups[n] = new THREE.Group(); groups[n].matrixAutoUpdate = false; car.add(groups[n]); open[n] = goal[n] = 0; }
+  // Removable service covers still travel with the lower door.
+  for(const [g,lid] of Object.entries(movingLids))if(lid.parent)groups[lid.parent].add(groups[g]);
   // Makes one part. The page knows the parts only when all of them are here, in the order of the model.
   const make = o => {
     const d = o.userData, at = d.i; delete d.i;
@@ -1005,6 +1096,7 @@ try {
     const s = SYS.find(q => q[1].includes(d.asm)), p = {o, d, m: [], sys: s ? s[0] : SYS[0][0], home: o.position.clone(), out: new THREE.Vector3(0, 1, 0), pull: 0, aim: 0, hid: false, hid0: false};
     if (d.out) { const v = JSON.parse(d.out); if (Math.hypot(...v) > 0) p.out = V(...v).normalize(); } motionOf(p);
     o.traverse(m => { if (m.isMesh) { m.userData.p = p; p.m.push([m, m.material]); } }); const z = new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).length(); p.far = .2+.45*Math.min(z, 1.6);
+    assignLid(p);
     if (d.spring) {
       p.spring=JSON.parse(d.spring).map(q=>V(...q).multiplyScalar(.001));
       p.springGroup=new THREE.Group();p.springGroup.matrixAutoUpdate=false;
@@ -1032,29 +1124,8 @@ try {
   }
   unpack.stop(); rt.dispose(); for (const m of fresh) m.layers.set(0);
   for (const p of made) if (p) { parts.push(p); byName.has(p.d.part) ? byName.get(p.d.part).push(p) : byName.set(p.d.part, [p]); }
-  const B = [['Hood',['Hood']],['Front doors',['Front door L','Front door R']],
-             ['Rear doors',['Rear door L','Rear door R']],['Hatch',['Hatch']],['Tail gate',['Tail gate']],['Glove box',['Glove box']],
-             ['Console lid',['Console lid']],['Lower box',['Lower box']],['Tray cups',['Tray cups']],['Rear cups',['Rear cups']],
-             ['Roof shade',['Roof shade']]]
-    .map(([name,keys])=>{
-      const b=document.createElement('button');
-      b.type='button'; b.textContent=name; b.keys=keys;
-      b.setAttribute('aria-pressed','false');
-      b.onclick=()=>setOpen(keys[0],!!goal[keys[0]]);
-      return b;
-    });
-  $('open').append(...B);
-  setOpen=(g,shut=false)=>{
-    const b=B.find(q=>q.keys.includes(g));
-    if(!b)return;
-    if(g==='Tail gate' && !shut)setOpen('Hatch');
-    if(g==='Hatch' && shut)setOpen('Tail gate',true);
-    if(g==='Console lid' && shut) { setOpen('Lower box',true); setOpen('Tray cups',true); }
-    if(g==='Lower box' && !shut) { setOpen('Console lid'); setOpen('Tray cups',true); }
-    if(g==='Tray cups' && !shut) { setOpen('Console lid'); setOpen('Lower box',true); }
-    b.keys.forEach(k=>{goal[k]=shut?0:1;});
-    b.setAttribute('aria-pressed',String(!shut));
-  };
+  openingControls();
+  $('fitLink').hidden=!(window.LC_BOOKS && location.protocol==='file:');
   rigUp(g.scene.userData.rig || g.parser.json.scenes[0].extras.rig); height(); place(); show(); wake(); inspectInit(); seatUI(); sync();
   aimLight(); R.render(scene, cam); document.body.classList.remove('filling'); $('load').remove(); $('tsay').textContent = 'The 3D model is ready.'; draw(); setTimeout(useMap, 1500);
 } catch (e) { console.error(e); unpack.stop(); $('msg').textContent = $('poster') ? 'The 3D model did not load' : 'Some 3D parts did not load'; $('mb').textContent = ''; $('amt').textContent = 'The repairs and diagrams still work. Reload the page to try again.'; $('prog').remove(); $('busy').remove(); }

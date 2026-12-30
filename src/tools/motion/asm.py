@@ -11,7 +11,10 @@ A={ # root part: (name on the page, members)
 'Transfer case (HF2A)':('transfer case',r'Transfer (?!breather|ground|shift lever|L pos|neutral)|Transfer shift lever rod|Center differential (?!lock relay|lock ind|lock sw)|High and low'),
 'Automatic transmission (A750F)':('transmission',r'ATF|Brake B\d|Center (carrier|planet)|Clutch C\d|Front (and center|planet|sun)|Input shaft|Intermediate shaft with|One-way|Parking lock|Rear (carrier|planet)|Solenoid lock|Lock-up|Torque converter(?! set)|Transmission (control|drain|front pump|inner|input|oil (pan|pump|strainer)|overflow|pump|refill|solenoid|valve body)'),
 'Front differential':('front differential',r'Front differential (?!mount|support)'),
-'Rear differential carrier':('rear differential',r'Rear differential'),
+# The removable third member carries the gear train. Both oil plugs
+# thread into the pressed housing and stay there with the carrier out.
+'Rear differential carrier':('rear differential',r'Rear differential (?!filler plug|drain plug)'),
+'Rear axle housing':('rear axle housing',r'Rear differential (?:filler|drain) plug$|Rear axle shaft$|Rear stabilizer bar bracket$'),
 'Cylinder head':('cylinder head',r'Camshaft (bearing|drive|housing|oil (feed|seal)|sub|timing (oil|pulley))|Camshaft, |Cylinder head (cover|bolt)|(Exhaust|Intake) valves|Valve springs|Spark plug|VVT-i|Ignition coils|Oil control valve filter'),
 'Cylinder block':('engine block',r'Connecting rod|Piston|Crankshaft($| timing| pulley| position sensor rotor)|No\.[12] oil pan|Oil (pan|strainer)|Rear (crankshaft|oil seal)|Drive plate|Cylinder head gasket'),
 'Intake manifold':('intake manifold',r'Intake (air control|manifold)|ACIS actuator|Throttle (body( gasket)?|valve)$|V-bank cover bracket'),
@@ -55,7 +58,17 @@ A={ # root part: (name on the page, members)
 'Front wheel and tire':('front wheel',r'Front (wheel center|tire press)'),'Rear wheel and tire':('rear wheel',r'Rear (wheel center|tire press)'),
 'Engine room relay block (R/B)':('engine bay fuse and relay box',None),'Engine room relay block No.8':('fuse and relay box No.8',None),
 'Cowl side junction block, left':('left dash fuse box',None),'Cowl side junction block, right':('right dash fuse box',None),
-'Glove compartment door':('glove box',r'Glove (compartment door |box lamp)'),
+# The damper cylinder and lamp are on the fixed panel. Release the
+# cord clip before the bin comes off. The lock rides with the bin.
+'Glove compartment door':('glove box',r'Glove compartment lock '),
+'Center lower cluster finish panel':('lower center fascia',r'Cigarette lighter |Front power outlet|Lighter knob'),
+'Front power outlet':('front outlet',r'Front power outlet cover$'),
+'Rear power outlet':('cargo outlet',r'Rear power outlet cover$'),
+'Cigarette lighter socket':('lighter',r'Lighter knob and element$'),
+'Quarter trim panel':('quarter trim',r'Quarter trim lower board, left|Rear cup holder$|Quarter trim pocket|Rear power outlet$|Rear cooler intake grille|Jack storage lining'),
+'Quarter trim lower board, left':('left quarter board',r'Rear cup holder$|Quarter ash receptacle$'),
+'Rear cup holder':('cup holder',r'Folding cup holder '),
+'Rear door trim board':('rear door trim',r'Rear door ash receptacle$'),
 'Overhead console':('overhead console',r'Front personal|Moon roof switch|Overhead (junction|microphone)|Microphone amp'),
 }
 def members(meta,pid,lo,hi):

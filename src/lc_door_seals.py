@@ -148,6 +148,41 @@ def returns(nm):
     with part(nm+' door panel',nm+' door','traced',12,'hinges','',(0,1,0)):
         latch(nm)
         folding(nm)
+        bridge(nm)
+
+
+def bridge(nm):
+    """Rolled returns connecting the latch recess to the seal track."""
+    from lc_mat import PAINT
+    def fold(name,rows):
+        loft(name,rows,PAINT,G,caps=False,closed=False,mirror=True,sharp=48)
+    if nm=='Front':
+        # Close the upper shoulder over the lock, clear of the cable barrels.
+        fold('upper lock shelf',[
+            [(1624,811,958),(1625,816,959),(1628,821,960),(1656,822,961)],
+            [(1656,808,958),(1656,815,959),(1657,821,960),(1658,823,961)],
+            [(1674,808,958),(1674,816,959),(1674,822,960),(1674,825,961)],
+            [(1693,809,958),(1694,816,959),(1695,823,960),(1696,828,961)],
+            [(1696,811,958),(1696,817,959),(1696,825,960),(1696,835,961)]])
+        # Step out behind the door-mounted bulb along the key cylinder.
+        rows=[]
+        for z,x,y,u,v in ((959,1696,862,1701,879),(993,1695,861,1701,879),
+                (1032,1694,863,1703,877),(1075,1693,861,1705,873),
+                (1110,1698,858,1707,865),(1133,1698,843,1708,855),
+                (1152,1698,837,1709,845)):
+            rows.append([(x-.12,y-3,z),(x,y,z),(x+.4,v-1,z),(x+1.6,v,z),(u,v,z)])
+        fold('key cylinder return',rows)
+    else:
+        # Rounded return under the child protector, above the plunger.
+        fold('arch return lip',[
+             [(2429,860,844),(2454,859,848),(2459,861,852),(2465,865,855)],
+             [(2457,861,843),(2466,854,854),(2478,858,858),(2488,865,861)],
+             [(2483,861,831),(2488,850,856),(2500,851,862),(2514,864,866)],
+             [(2505,861,846),(2509,849,860),(2524,845,865),(2533,857,871)],
+             [(2518,861,854),(2527,849,863),(2539,845,872),(2542,855,875)],
+             [(2526,861,858),(2534,852,861),(2549,845,866),(2559,852,876)],
+             [(2538,861,857),(2548,855,858),(2558,845,864),(2560,852,876)]])
+
 
 
 def folding(nm):
@@ -332,7 +367,137 @@ def opening(nm,objects):
                      for u,h in edge])
     loft('jamb switch recess',rows,PAINT,G,caps=False,mirror=True)
     if rear:
-        box('jamb support',(2518,844.3,793),(2545,854.4,796),PAINT,G,.74,True)
+        arch_land(rows[-1])
+        middle_post()
+    else:
+        front_post()
+
+def jamb_face(name,rows):
+    from lc_mat import PAINT
+    loft(name,rows,PAINT,G,caps=False,closed=False,mirror=True,sharp=52)
+
+def arch_land(switch_edge):
+    # Transverse sections from the inboard flange, around the switch
+    # pocket and striker, to the outside radius of the dogleg.
+    # Height, web, inboard step, land, shoulder, return, skin, skin depth.
+    sections=[
+        (527,2355,865,2368,893,2371,2365,922),
+        (544,2353,868,2369,893,2371,2369,925),
+        (569,2361,866,2378,893,2380,2376,930),
+        (591,2373,861,2389,893,2392,2384,935),
+        (615,2391,854,2397,892,2400,2392,940),
+        (641,2397,845,2402,890,2410,2405,945),
+        (665,2406,844,2411,890,2422,2417,947),
+        (689,2417,844,2428,890,2438,2431,948),
+        (711,2431,844,2447,890,2453,2446,950),
+        (731,2443,844,2460,890,2469,2459,951),
+        (748,2458,844,2479,890,2483,2471,951),
+        (760,2466,844,2493,890,2495,2481,952),
+        (769,2474,844,2512,890,2501,2489,952),
+        (779,2483,844,2533,890,2510,2499,952),
+        (792,2493,844,2533,890,2523,2511,952),
+        (807,2508,844,2533,890,2536,2525,952),
+        (820,2523,844,2533,890,2550,2538,952),
+        (832,2537,844,2533,890,2564,2553,952),
+        (844,2552,844,2559,890,2579,2570,952),
+        (852,2562,844,2574,890,2595,2584,952),
+        (860,2578,844,2621,890,2610,2603,952),
+        (866,2589,844,2640,890,2623,2620,952),
+        (872,2601,844,2644,893,2637,2633,952),
+        (880,2619,844,2645,896,2655,2648,952),
+        (891,2635,844,2645,897,2670,2665,952),
+        (901,2648,844,2645,897,2677,2673,952),
+        (915,2659,844,2645,897,2682,2676,952),
+        (936,2661,845,2645,897,2683,2677,950),
+        (954,2660,845,2645,892,2683,2676,944),
+        (969,2658,844,2645,886,2682,2676,937),
+        (981,2657,844,2645,880,2681,2675,931),
+        (994,2656,844,2659,868,2679,2674,924),
+        (1015,2654,844,2667,861,2678,2673,914),
+        (1047,2648,844,2663,860,2673,2670,905),
+        (1083,2644,844,2665,857,2670,2666,900),
+        (1118,2639,840,2669,856,2664,2660,893),
+        (1145,2643,840,2669,855,2662,2657,885),
+        (1171,2651,842,2664,851,2656,2651,878),
+        (1196,2654,839,2656,849,2647,2643,860),
+        (1217,2648,826,2650,836,2644,2638,850)]
+    from lc_lib import pchip
+    p=np.asarray(sections)
+    zz=np.r_[np.linspace(527,779,64),np.linspace(779,832,14)[1:],
+             np.linspace(832,1217,97)[1:]]
+    sections=np.c_[zz,pchip(p[:,0],p[:,1:])(zz)]
+    # Fair the outer draw along the arch, preserving the rectangular
+    # land behind the switch and its wire passage.
+    h=sections[:,0]
+    c=sections[:,5];e=sections[:,6]
+    k=smooth(594,649,h)*(1-smooth(897,950,h))
+    c[:]=c*(1-k)+(e+9)*k-2.15*smooth(875,904,h)*(1-smooth(929,955,h))
+    for col in (5,6,7):
+        line=sections[:,col]
+        for i in range(6):
+            line[1:-1]=(line[:-2]+2*line[1:-1]+line[2:])*.25
+    allrows=[]
+    for z,x,y,a,b,c,e,v in sections:
+        shoulder=min(850 if z<1150 else y+5,b-5)
+        shoulder=max(shoulder,y+1.6)
+        w=min(10,(v-b)*.4)
+        allrows.append([(x,y-.03,z),(a*.74+x*.26,y+.6,z),(a-.3,shoulder-1.4,z),
+            (a,shoulder,z),(a,b,z),(a+.11*(c-a),b+1.6,z),
+            (c-.18*(c-a),b+w-1.4,z),(c,b+w,z),
+            (c,v-w,z),(e+.37*(c-e),v-1.7,z),(e,v-.4,z)])
+    jamb_face('wheel opening flange',[q[:4] for q in allrows])
+    jamb_face('wheel opening return',[q[4:] for q in allrows])
+    for r in ([q[3:5]for q in allrows if q[0][2]<=779],
+              [q[3:5]for q in allrows if q[0][2]>=832]):
+        jamb_face('rear striker shoulder',r)
+    from lc_mat import PAINT
+    import lc_checks as jc
+    # Leave the switch recess open to the harness behind the post.
+    hole=np.array(switch_edge)[:,1:]
+    jc.plate('switch recess return',[(850,779),(890,779),(890,832),(850,832)],
+             [hole],switch_edge[0][0],.55,PAINT)
+
+def middle_post():
+    # Blend the rear edge of the switch land to the hinge pillar.
+    rows=[]
+    for z,x,t,b,y in [(559,1696,862,1738,840),(592,1697,862,1747,850),
+        (612,1698,861,1758.55,859),
+        (674,1695,862,1758.55,859),(697,1694,863,1760,863),(724,1694,866,1766,860),
+        (760,1697,868,1771,861),(782,1698,868,1771,861),
+        (802,1700,868,1767,855),(831,1712,869,1757,847),
+        (853,1714,869,1753,850),(880,1714,869,1753,860),
+        (895,1714,869,1758,864),(912,1714,869,1752,864),
+        (927,1714,869,1752,864),(949,1714,869,1752,864),(955,1714,869,1752,864),
+        (984,1705,864,1752,839),(1023,1704,862,1754,839),
+        (1074,1704,855,1748,840),(1100,1709,851,1753,839),
+        (1127,1719,846,1764,831)]:
+        rows.append([(x,t-2,z),(x+17,t-.35,z),(x+22,t,z),
+            (b-7,min(t,y+6),z),(b-2,min(t,y+2),z),(b,y-2,z),
+            (b,859 if 880<=z<=955 else 831.8,z)])
+    jamb_face('middle post outer return',rows)
+
+def front_post():
+    # Return the hinge base behind the removable fender.
+    rows=[]
+    for z,x,y,h,t in [(535,652,823,637,879),(573,648,819,639,882),
+             (602,644,819,638,885),(646,644,819,638,890),(695,644,819,636,895),
+             (759,644,819,635,898),(821,645,819,633,900),(865,645,819,632,900),
+             (898,650,819,632,901),(938,650,819,632,900),(955,646,819,632,900),
+             (1008,646,819,633,897),(1078,649,819,636,891),
+             (1100,654,819,641,886),(1124,660,819,647,877),(1144,665,819,652,871)]:
+        if z==898 or z==938:y=853;x=655
+        rows.append([(x-1,y-.9,z),(x,y+1,z),(x-.5,y+3,z),
+            (h+1,t-14,z),(h,t-7,z),(h,t,z)])
+    jamb_face('fender return',rows)
+    rows=[]
+    for z,x,b,y in ((566,689,724,807),(619,689,726,818),(633,689,726,822),
+                     (649,689,726,818),(720,687,717,801),
+                     (828,680,714,800),(878,678,714,800),(943,677,714,800),
+                     (1019,681,714,800),(1058,685,711,799),(1078,688,708,797)):
+        rows.append([(x-4,818,z),(x,817,z),(x+2,815,z),
+                     (x+3,y+3,z),(x+6,y,z),(b-3,y,z),
+                     (b-1,y-1,z),(b,y-3,z),(b,784,z)])
+    jamb_face('kick panel flange',rows)
 
 def switch(nm):
     from lc_lib import bolt
@@ -388,3 +553,81 @@ def terminals(n):
 
 
 
+
+
+def flange_rows(ob,count=4):
+    v=ob.data.vertices
+    co=np.empty(len(v)*3,np.float32)
+    v.foreach_get('co',co)
+    return co.reshape(count,-1,3)*1000.
+
+
+def round_web(ob):
+    # An inward parallel curve doubles back when the turn radius of
+    # the painted skin is less than its inset. Ease those tight returns
+    # before fitting the U-channel. Leave the hinge pads undisturbed.
+    grid=flange_rows(ob)
+    y,x,z=grid[1].T
+    def blend(v):return (np.roll(v,1,0)+2*v+np.roll(v,-1,0))*.25
+    edge=grid[1,:,1:]
+    a=edge-np.roll(edge,1,0)
+    a/=np.maximum(.01,np.linalg.norm(a,axis=1,keepdims=True))
+    corner=np.clip((np.linalg.norm(a-np.roll(a,-1,0),axis=1)-.08)*5,0,1)
+    corner*=1-smooth(550,618,z)+smooth(1210,1370,z)
+    weight=np.maximum.reduce([np.roll(corner,j) for j in range(-6,7)])
+    for j in range(3):weight=blend(weight)
+    for j in (2,3):
+        avg=grid[j]
+        for i in range(20):avg=blend(avg)
+        grid[j]+=weight[:,None]*(avg-grid[j])
+    ob.data.vertices.foreach_set('co',(.001*grid).astype(np.float32).ravel())
+    ob.data.update()
+    return grid
+
+
+def seat(ob,jamb):
+    # The channel grips the bent edge of the body pressing. Rebuild it
+    # after the local reliefs for hinges, strikers and harness grommets.
+    # The rubber bulb is compressed between the frame and door at closure.
+    rows=flange_rows(ob,7)
+    def length(a):return np.linalg.norm(a,axis=-1)[:,None]
+    def unit(a):return a/np.maximum(.001,length(a))
+    foot=jamb[3]
+    web=jamb[2]-foot
+    bottom=(rows[1]+rows[2])*.5
+    normal=np.broadcast_to([np.sign(foot[0,0]),0,0],web.shape)
+    across=(web*normal).sum(axis=-1)[:,None]
+    align=smooth(5,18,across)
+    out=unit(normal+align*(unit(web)-normal))
+    along=np.roll(foot,-1,0)-np.roll(foot,1,0)
+    # Recompute the channel width normal to the smoothed edge.
+    raw=unit(rows[2]-rows[1])
+    wide=unit(np.cross(out,unit(along)))
+    wide*=np.where((raw*wide).sum(axis=-1)[:,None]>0,1,-1)
+    wide=unit(.15*raw+.85*wide)
+    wide=unit(wide-out*(out*wide).sum(axis=-1)[:,None])
+    # Limit the leg lengths under a hinge. Use the original compressed
+    # section wherever a latch land has rolled the web completely flat.
+    # A collapsed web has the seal pushed up against its inner face.
+    # Follow the edge through the compressed region along the rear arch.
+    amount=1-smooth(14,29,length(foot-bottom))
+    amount=np.maximum(amount,1-smooth(5,18,across))
+    amount=np.maximum(amount,np.maximum(smooth(1830,2050,foot[:,1,None]),smooth(1410,1630,foot[:,2,None])))
+    inboard=(1-smooth(1,9,across))
+    foot=foot-inboard*normal*10
+    mid=foot-4.8*out
+    top=foot+np.clip(across-6,1,18)*out
+    new=[top-3.75*wide,mid-3.75*wide,mid+3.75*wide,top+3.75*wide]
+    h=np.clip((across-6)/40,.18,1)
+    new.extend([top+9.5*wide+h*5*out,top+9.5*wide+h*16*out,
+                top+4*wide+h*19.5*out])
+    # The leading return under the roof grip has less space between
+    # the headlining and flange. Taper the inboard heel of the channel.
+    x,z=foot[:,1:2],foot[:,2:3]
+    pinch=smooth(1190,1250,x)*(1-smooth(1296,1335,x))*smooth(1480,1580,z)
+    new[1]+=pinch*(2.1*out+1.35*wide)
+    new[2]+=pinch*(2.1*out-1.35*wide)
+    for section in new[:4]:section[:,2:3]-=pinch*2.3
+    rows+=amount*(np.array(new)-rows)
+    ob.data.vertices.foreach_set('co',(.001*rows).astype(np.float32).ravel())
+    ob.data.update()

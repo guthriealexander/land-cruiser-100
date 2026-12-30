@@ -234,8 +234,27 @@ def cheeks(xf,glove_edge,lower,upper):
                        (out+(front-out)*.148,end-min(5,.08*n)),(out,end)]
                 q.append([(x,s*y,z)for x,y in (strip if s<0 else strip[::-1])])
             loft('center reveal',q,m,G,caps=False,closed=False,sharp=43)
+    # The end of each reveal turns into an apron behind the rolled
+    # console lip. Follow the glove liner and knee cut-out right down
+    # to the top of the console, including the inside lower corners.
+    for sg in (-1,1):
+        apron=[]
+        for z,_,v,w in low:
+            if sg<0 and z>904:break
+            if sg>0 and z>1023:break
+            x=glove_edge(z)-1 if sg<0 else 1057+(z-1040)*.34
+            end=230.6 if sg<0 else 207.2
+            y=w if sg<0 else v
+            apron.append([(x-d,sg*(y+(end-y)*t),z)
+                        for d,t in ((0,0),(.42,.18),(.5,.6),(1,1),(5,1))])
+        if sg<0:
+            # Behind the console roll the lower end of the pad meets
+            # the short return immediately under the glove compartment.
+            apron.insert(0,[(1045,-166.5,860),(1044,-173,860),(1037,-198,861),
+                             (1019,-229,859.8),(1014,-230.6,859.8)])
+        loft('lower dash corner',apron,lower,G,closed=False,caps=False,sharp=39)
     # Swept edge between the controls and the ash receiver.
-    z=[892.42,894.5,898,902.3,903.42]
+    z=[902.2,902.47,902.86,903.19,903.62]
     loft('control panel lower reveal',[[(xf(h)+d,k,h) for h,d in
          zip(z,(-5,-2.2,-.62,-.68,-2.1))] for k in (-134,-116,-91,0,91,116,134)],
          lower,G,caps=False,closed=False,sharp=50)
@@ -270,7 +289,7 @@ def cheeks(xf,glove_edge,lower,upper):
         loft('cap return',panels,upper,G,caps=False,closed=False,sharp=51)
         # Lower corner of the radio surround.
         corner=[]
-        for z,y,w in [(893,128,143),(900,120.94,143),(903.6,120.91,141),
+        for z,y,w in [(893,130,143),(901.6,129,143),(903.6,120.91,141),
                       (906,121.18,122.15),(914,121.18,121.77),(920,121.18,121.77),
                       (933,121.47,121.77)]:
             d=-5.1 if z>903.6 else -1.84

@@ -114,14 +114,18 @@ def kick_wall(lining):
     # One closed ring for each vertical station: outer skin, then inner.
     rings=[np.vstack([a,(a+m)[::-1]]) for a,m in zip(G,n)]
     loft('kick outer wall',rings,lining,'Cabin',mirror=True,sharp=48)
+    import lc_footwell
+    lc_footwell.kick_edges(lining,G)
     for path in (G[:,-1],G[0]):
         tube('kick wall bead',path+.5*(n[:,-1] if len(path)==46 else n[0]),1.5,lining,'Cabin',7,True,transport=True)
 
 def kickpanel(lining):
     """Raised kick trim turns into the sill. Access lid is its own part."""
     panel='Cowl side trim'
-    with part(panel,'Trim','estimated',36,'nut and retaining clips','',(1,0,0),'Front door scuff plate'):
+    with part(panel,'Trim','estimated',36,'retaining clip and clamp','',(1,0,0),'Front door scuff plate'):
         kick_wall(lining)
+        import lc_footwell
+        lc_footwell.cowl(lining)
         outline=fillet(np.array([(705,864),(710,803),(754,754),(864,625),(922,625),(929,700),(937,745),(933,797),
                           (893,819),(842,870),(785,872),(717,869)],float),17,5)
         aperture=fillet(np.array([(749,785),(843,785),(843,851),(749,851)],float),5.8,5)
@@ -132,10 +136,7 @@ def kickpanel(lining):
         for edge,d in ((outline,22),(aperture,5)):
             loft('turned lip',[[(x,y(x,z)+dep,z) for x,z in edge] for dep in (0,d)],
                  lining,'Cabin',caps=False,mirror=True,sharp=50)
-        # Trailing tongue seats beneath the threshold.
-        loft('step return',[[(x,y0,z+rise*float(np.clip((y0-675)/45,0,1))) for y0,z in
-            ((675,632),(687,624),(725,624),(772,619),(779,615),(722,619),(674,621))]
-            for x,rise in ((861,6),(870,3),(886,0),(912,0),(941,0))],lining,'Cabin',mirror=True,sharp=42)
+        lc_footwell.kick_step(lining)
         for x,z in ((732,828),(894,737)):
             lathe('rosette',[(.1,-3),(8,-3),(10,-1.8),(10,0)],NUT,(x,y(x,z),z),'Cabin',16,True)
             lathe('cap',[(0,-5),(4,-5),(6,-4),(6,-3)],lining,(x,y(x,z),z),'Cabin',8,True)

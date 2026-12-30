@@ -37,7 +37,7 @@ A = 'Wiring'; G = 'Wiring'; HERE = os.path.dirname(os.path.abspath(__file__)); T
 P_ = lambda *a: np.array(a, float)
 mir = lambda p: (p[0], -p[1], p[2])
 # ---- places (x rearward, y left, z up). The bundles start and end here
-N = {'AE': (866,236,858), 'SE': (800,500,826), 'TE': (866,644,868), 'DJ': (936,336,1068), 'J5': (978,462,1078), 'KL': (846,694,800), 'JL': (812,704,778), 'MR': (894,280,884),
+N = {'AE': (866,236,858), 'SE': (800,500,826), 'TE': (866,644,868), 'KLtop': (861,701,883), 'DJ': (936,336,1068), 'J5': (978,462,1078), 'KL': (846,694,800), 'JL': (812,704,778), 'MR': (894,280,884),
  'DC': (922,0,1160), 'DR': (932,-550,1119), 'J7': (950,-602,1126), 'JR': (812,-704,778), 'HS': (1156,30,847), 'CS': (1096,330,1016), 'CC': (936,280,1012), 'IG': (1010,300,1032), 'MT': (1001,426,1098), 'DL': (1001,294,837), 'SL': (780,267,998),
  'TRE': (852,494,951), 'GWE': (852,494,979), 'CJC': (760,-712,802), 'YR': (1730,0,719), 'I4': (866,504,1012), 'TM': (954,398,926), 'TL': (1000,446,1008), 'PW': (900,340,700),
  'GL': (590,644,956), 'GR': (590,-602,956), 'GLI': (640,644,956), 'GRI': (640,-602,956), 'EL': (400,704,1090), 'RB': (128,690,1000), 'EE': (300,716,1040), 'BA': (460,455,930), 'MP': (387,352,990), 'BF': (470,392,1010), 'SFL': pickups.NODES['SFL'], 'HFL': (254,484,578), 'FB': (-214,472,1044),
@@ -68,7 +68,7 @@ N |= {'BR': (1263,176,1753), 'OC': (1243,54,1762),
 N.update(cabin06.NODES)
 N['ED']=(214,202,CZ+292)
 # ---- pieces: part name, radius, from, points between, to
-SEG = [('Dash wire', 9, 'AE', [], 'DJ'), ('Dash wire', 11, 'DJ', [], 'J5'), ('Dash wire', 11, 'J5', [(900,620,1090)], 'KL'), ('Dash wire', 8, 'KL', [], 'JL'), ('Engine room No.2 wire, left', 8, 'SE', [], 'KL'), ('Dash wire', 6, 'TE', [], 'KL'), ('Dash wire', 4, 'MR', [], 'AE'),
+SEG = [('Dash wire', 9, 'AE', [], 'DJ'), ('Dash wire', 11, 'DJ', [], 'J5'), ('Dash wire', 11, 'J5', [(900,620,1090)], 'KLtop'), ('Dash wire', 11, 'KLtop', [], 'KL'), ('Dash wire', 8, 'KL', [], 'JL'), ('Engine room No.2 wire, left', 8, 'SE', [], 'KL'), ('Dash wire', 6, 'TE', [], 'KLtop'), ('Dash wire', 4, 'MR', [], 'AE'),
  ('Dash wire', 4, 'SL', [], 'AE'), ('Instrument panel integration wire', 6.1, 'MT', [(995,451,1092),(987,462,1083)], 'J5'), ('Dash wire', 4, 'I4', [], 'J5'), ('Dash wire', 10, 'DJ', [(936,200,1130),(936,120,1144)], 'DC'), ('Dash wire', 10, 'DC', [], 'DR'), ('Dash wire', 6, 'DR', [], 'J7'), ('Dash wire', 8, 'DR', [(880,-690,960)], 'JR'), ('Dash wire', 4, 'DL', [], 'AE'),
  ('Instrument panel integration wire', 6, 'DC', [(960,-60,1000),(1000,-96,820)], 'HS'), ('Instrument panel integration wire', 4, 'HS', [(1300,-60,800)], 'YR'),
  ('Engine room No.2 wire, left', 11, 'KL', [], 'GLI'), ('Engine room No.2 wire, left', 11, 'GLI', [], 'GL'), ('Engine room No.2 wire, left', 11, 'GL', [], 'EL'), ('Engine room No.2 wire, left', 10, 'EL', [], 'RB'), ('Engine room No.2 wire, left', 8, 'EL', [], 'BA'), ('Engine room No.2 wire, left', 5, 'BA', [], 'BF'), ('Engine room No.2 wire, left', 3.5, 'BA', [], 'MP'), ('Engine room No.2 wire, left', 4, 'EL', [], 'EE'), ('Engine room No.2 wire, left', 3.5, 'EL', [], 'SFL'), ('Engine room No.2 wire, left', 3.5, 'EL', [], 'HFL'),
@@ -281,6 +281,8 @@ caudio.wiring(N,SEG)
 nr.wiring(N,SEG)
 import lc_lock_wires as locks68
 locks68.wiring(N,SEG)
+import lc_accessory_wire as aux06
+aux06.wiring(N,SEG)
 key = lambda i: f'{SEG[i][0]}#{SEG[i][2]}>{SEG[i][4]}'
 LINES = {key(i): (r, [N[a], *p, N[b]]) for i, (n, r, a, p, b) in enumerate(SEG) if (a, b) not in (('GLI','GL'), ('GRI','GR'), ('EGI','EG'))}      # these three pass straight through the firewall
 def paths():
@@ -332,6 +334,8 @@ def wires():
                     # lc_alternator.leads alongside the matching sockets.
                     if s[4] in TERMINALS or s[4]=='FL19':continue
                     if s[2]=='BMs' and s[4]=='BM':continue  # on the eye
+                    aux06.bind(s[4],L[i],s[1])
+                    if aux06.branch(s[4],L[i],s[1]):continue
                     if locks68.branch(s[2],s[4],L[i],s[1]):continue
                     if kick.branch(s[2],s[4],L[i],s[1]):continue
                     if taps.branch(s[2],s[4],L[i],s[1]):continue

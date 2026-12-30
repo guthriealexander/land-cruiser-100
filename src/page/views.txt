@@ -2,26 +2,26 @@
 // ---- where each close-up belongs. One row for each group: name, system, views. "view:system" sets another system for one view
 const AREAS = [
   ['dash', 'Dashboard and console', 'interior cabin inside cockpit dash', [
-    ['Dash and gauges', '', 'cabin gauges stack shifters meterrear ipframe ipcolumn'],
-    ['Glove box', '', 'glove tpselect gloveinner gloverelease'],
+    ['Dash and gauges', '', 'cabin gauges stack fronttray outletfront socketwire shifters meterrear ipframe ipcolumn'],
+    ['Glove box', '', 'glove glovelock tpselect gloveinner gloverelease'],
     ['Center console', '', 'consolebox consoledrive consolecups'],
-    ['Driver controls', '', 'leftcontrols footwell pedal:ign handwheel wheelhub spiral column columnplugs keyswitch:body'],
+    ['Driver controls', '', 'leftcontrols kneepanel kicktrim footwell pedal:ign handwheel wheelhub spiral column columnplugs keyswitch:body'],
     ['Air vents', 'air', 'ventL ventR defrost nozzles registerducts footports'],
-    ['Sensors and switches', '', 'sunleft:air sunright roomprobe:air stackplugs integration locks:body switchlead gpstap']]],
+    ['Sensors and switches', '', 'sunleft:air sunright roomprobe:air stackplugs integration locks:body switchlead gpstap navdisc']]],
   ['seats', 'Seats and cargo', 'interior cabin inside trunk', [
-    ['Front seats', 'seat', 'row1 seatL powerseat seatunderside seatpassenger seatdrive lumbar seatwarm seatheatctl seatharness seatsocket seatwarning'],
-    ['Second row', '', 'row2 row2legs row2up row2bolts armdown armhinge topstraps loweranchors crscaps'],
+    ['Front seats', 'seat', 'row1 seatbacks seatL powerseat seatunderside seatpassenger seatdrive lumbar seatwarm seatheatctl seatharness seatsocket seatwarning'],
+    ['Second row', '', 'row2 stepboard row2legs row2up row2bolts armdown armhinge topstraps loweranchors crscaps'],
     ['Third row', '', 'cargo seatfold stowed seatlegs'],
-    ['Cargo area', '', 'emptycargo jack rightboxes kitbands steptrim'],
+    ['Cargo area', '', 'emptycargo jack outletrear lefttrim quartercup wooferbox wooferplug rightboxes kitbands steptrim'],
     ['Seat belts and airbags', '', 'restraints srscenter ipbag bpost beltrail beltheight reel']]],
   ['roof', 'Roof and headliner', 'interior cabin inside overhead sunroof moonroof', [
     ['Switches and lamps', '', 'roof roofcontrols overhead roofmic roomcenter roomrear rcswitch:air rclead:air passRear'],
-    ['Sunroof', '', 'roofshade roofcassette roofguide roofmotor roofdrains roofgutter'],
-    ['Vents and wiring', '', 'vents:air ventmotor roofcircuits roofwire']]],
+    ['Sunroof', '', 'roofslide roofshade roofcassette roofguide roofmotor roofdrains roofgutter'],
+    ['Vents and wiring', '', 'vents:air rearvent ventmotor roofcircuits roofwire']]],
   ['doors', 'Doors and rear gates', 'body exterior outside liftgate tailgate', [
     ['Front doors', 'body', 'driver switch latch doorfront doorlock jambfront frontlockL frontlockR'],
-    ['Rear doors', 'body', 'rearcard doorrear'],
-    ['Hatch and tail gate', 'body', 'tail gateopen liftgate hatchlock lowergate pull taillamp']]],
+    ['Rear doors', 'body', 'rearcard rearinsert doorrear'],
+    ['Hatch and tail gate', 'body', 'tail gateopen tailboard gateseal liftgate hatchtrim hatchlock lowergate gateportL gateportR pull taillamp']]],
   ['bay', 'Engine bay', 'under hood front', [
     ['Engine bay overview', '', 'bay hoodlatch horns'],
     ['Brake booster', 'brk', 'hyd hbbcap brakeplug hbbloom hbbfront hbbpump pkplug'],
@@ -29,7 +29,7 @@ const AREAS = [
     ['Battery', 'sta', 'battery battposts linkplate linkwire linklug'],
     ['Radiator and fan', 'coo', 'radtop radbase radplug radseal capvalve radrh radshoe fanshroud fan fanmount'],
     ['Oil and fluid coolers', 'trn', 'auxcoolers lowerTank oilroute returnloop:str'],
-    ['Headlamps', '', 'lamps sockets']]],
+    ['Headlamps', '', 'lampseal lamps sockets']]],
   ['engine', 'Engine', 'motor 2uz v8', [
     ['Whole engine', 'eng', 'engine'],
     ['Intake and throttle', 'ign', 'intake throttle pcv breathers idleup:str plenum:vvt ports:vvt acisvalves:vvt acisrod:vvt acisvsv:vvt v9:vvt'],
@@ -54,7 +54,7 @@ const AREAS = [
     ['Fuse and relay boxes', '', 'leftfuses rightfuses mainfuses auxfuses leftrelays dashblocks leftblock rightblock htrrelay'],
     ['Engine computer', 'ign', 'ecms ecmwire'],
     ['Diagnostic sockets', '', 'dlc3 dlc1 canjoin'],
-    ['Dash wiring', '', 'dlc alcharness iploom cowlQ lockrx:body doorfeedR'],
+    ['Dash wiring', '', 'dlc alcharness iploom cowlQ lockrx:body doorfeedL doorfeedR'],
     ['Floor and body wiring', '', 'floor harness eb:trn']]],
   ['fuel', 'Fuel and exhaust', 'gas tank', [
     ['Fuel tank and pump', 'fue', 'fueltank fuelaccess fuellines f12lead tanklead fuelpump fuelpickup pumpR fuelfilter filler neck'],
@@ -75,9 +75,9 @@ const AREAS = [
     ['Shock absorber hoses', 'ahc', 'shockF shockR shockmount'],
     ['Height control wiring', 'ahc', 'ridejoin rideharness']]],
   ['under', 'Under the truck', 'underbody underside below bottom chassis', [
-    ['Underbody overview', '', 'under shields spare'],
+    ['Underbody overview', '', 'under shields spare sparelid steprear'],
     ['Transmission', 'trn', 'trans atcover atdrive rearcrank:eng atpump atlines atf atpan atlevel atfilter atsols atplug atswitch'],
-    ['Transfer case and differentials', 'drv', 'hf2 hfcontrols transferguard frontdiff reardiff'],
+    ['Transfer case and differentials', 'drv', 'hf2 hfcontrols transferguard frontdiff rearcarrier diffbench diffstuds diffcase reardiff diffback shaftend'],
     ['Frame and body mounts', '', 'framepads bodystop pad1 pad2 pad3 padtab'],
     ['Trailer hitch', '', 'hitch hitchfeet']]]
 ].map(([id, name, kw, groups]) => ({id, name, kw, groups: groups.map(([n, sys, l]) => ({n, l: l.split(' ').map(q => { const [k, s] = q.split(':'); return {k, sys: s || sys}; })}))}));

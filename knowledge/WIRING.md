@@ -2,7 +2,9 @@
 
 Use the **2006 U.S. UZJ100 with a 2005 production date** for this model. Check the certification label and installed options before selecting a connector. The model assumes a left-hand-drive 2UZ-FE VVT-i, A750F, AHC, navigation, front and rear A/C, rear heat, powered heated seats and tire pressure monitoring. Use the pre-January 2006 seat and restraint drawings. Check the month, VIN and options of your truck.
 
-The local electrical book has an older directory name. The printed identification on the overall diagram and relay sheets is **EM0011U**. Page references below use individual system sheet numbers. Numbered repair links identify 2006 U.S. Toyota RM0010U articles. Check the truck and [current Toyota service information](https://techinfo.toyota.com/) when a variant, change or discrepancy matters.
+Page references below use individual system sheet numbers. Numbered repair links identify 2006 U.S. Toyota RM0010U articles. Check the truck and [current Toyota service information](https://techinfo.toyota.com/) when a variant, change or discrepancy matters.
+
+The complete PDF of the 2006 US wiring book **EM0011U** has 611 pages. The numbers in the **Wiring** tabs count these pages.
 
 ## Reading the viewer
 
@@ -18,7 +20,7 @@ Use [wires.csv](wires.csv) for endpoint names, signals, the complete color seque
 
 ## Drawing guide
 
-The counts below group each distinct circuit once. There are 92 circuits with 780 rows, including 78 rows with a color transition, and 513 checks. Shared circuit views for the diagnostic sockets, engine power, starting, brake switch, vehicle speed and oxygen sensors appear in additional systems. With those links the export contains 101 views, 893 rows and 579 checks. These are selected service circuits. Use the complete book for unlisted equipment.
+The counts below group each distinct circuit once. There are 96 circuits with 810 rows, including 80 rows with a color transition, and 526 checks. Shared circuit views for the diagnostic sockets, engine power, starting, brake switch, vehicle speed and oxygen sensors appear in additional systems. With those links the export contains 105 views, 923 rows and 592 checks. These are selected service circuits. Use the complete book for unlisted equipment.
 
 | Circuit group | Circuits | Rows | Tests | Main EM0011U system drawings |
 | --- | ---: | ---: | ---: | --- |
@@ -38,6 +40,7 @@ The counts below group each distinct circuit once. There are 92 circuits with 78
 | Front and rear climate control | 15 | 128 | 80 | AC-FRO AC-REA ILL |
 | Power seats, heaters and lighting | 7 | 48 | 40 | PST SH ILL SBW |
 | Locks, door inputs and wireless receiver | 4 | 51 | 20 | DLC WDLC IL |
+| Speaker outputs, sockets, lighter and tray lights | 4 | 30 | 13 | AS-NS POS CIL ILL |
 
 For the physical route use engine bay, dash, passenger-side junctions, body and seats. Match engine-room block pins in EJB and relay block No.8, cabin 2-series pins on the left and 3-series on the right. Follow No.4, No.5, No.6 or No.7 as indicated.
 
@@ -139,6 +142,23 @@ Follow IL sheets 1–2. Roof No.1 reaches the overhead junction O5, front map la
 - At the left-hand-drive overhead console check the garage door transmitter on GDO, mirror I22 on AGRM and the microphone circuit on NS sheets 2 and 5. The microphone leads and shield meet the dash harness through IE2. Check for a phone adapter or relocated microphone before comparing wires with the original harness.
 - The rear vent window motors use different routes. On PRQW, **P10 left** connects by BP4 and Pillar No.1. **P11 right** connects by BI1 and Roof No.2. See RM00000195D001X for the lock, motor and glass attachments. Protect the antenna lead where fitted.
 
+## Outlets, speaker wiring and connector housings
+
+Open **Body and door locks → Wiring** for these four circuits. Select a row to follow its path. The cited drawings give the connector views and junctions.
+
+| Location | Connector or route | Combined EM0011U pages |
+| --- | --- | --- |
+| Front outlet | P4 via 2D-5 | POS 407–409 |
+| Console outlet | P5 via 2D-14, Ia2 and IP3. The return uses Ib1 and 3D-23. | POS 407–409 |
+| Cargo outlet | P9 via 2K-6 on the left junction block. The ground is BM. | POS 407–409 |
+| Lighter | C10 via the separate CIG circuit. C11 illuminates the ring. | CIL 200–201 and ILL 301–310 |
+| Ash receptacle lamp | A29 at the removable carrier, wired to 4D-3 and 4D-7 | ILL 301–310 |
+| Woofer and door speakers | Navigation amplifier S6. The four W4 leads pass through IV4 and ID4. | AS-NS 161–170 |
+
+**W4** is below the forward chamber of the left rear speaker box. The model follows the floor loom into the side cavity. The visual bend at the JC22 area is a waypoint. The signal path through IV4 and ID4 is listed separately in the circuit. The adjacent cargo outlet has a different circuit. See also the [interior reference notes](INTERIOR.md).
+
+The connector finder accepts a Toyota code or housing number with or without a hyphen. For example, W4 points to 90980-10795, a four-way female housing, on printed sheet D-53, PDF page 143 of the harness book. The 231 distinct profile references cover 438 of the 509 connector codes. A shared shell does not establish a circuit or terminal function. The 2007 general book is used for shell profiles. Use the 2006 U.S. EWD for conductor colors and cavities. Preserve the illustrated viewing direction when comparing the mating face and wire-entry side.
+
 ## Console and instrument panel
 
 The original navigation console has the D26 six-disc changer. AS-NS shows D26 on the dash harness and R39 on the rear console harness through IP3. The center power outlet P5 shares IP3 per POS. The navigation map drive is under the right front seat and has its own GPS antenna lead from above the left instrument cluster.
@@ -162,6 +182,6 @@ After syncing the harness data, run `python src/tools/check_dash_leads.py`. It u
 
 ## Door inputs and receiver
 
-Select **Body and door locks** for four circuit views. The driver and passenger courtesy inputs are separate. Both rear switches share a signal, so operate them separately with the opposite door closed. The 2006 rear switch bench chart RM000001AFU000X shows two terminals with conflicting conditions. Follow the Data List check in RM0000018AV000X. For D27 see the [left pillar photograph on IH8MUD](https://forum.ih8mud.com/threads/wireless-door-lock-ecu-location-resolved.1131817/). The D27-5 supply test in RM000001DOH000X conflicts with the power feed on the wiring diagram. Leave that voltage test on hold.
+Select **Body and door locks** for eight circuit views. Four cover the door and remote controls. The other four cover the outlet and lighter, their illumination, speaker wiring and the W4 woofer. The driver and passenger courtesy inputs are separate. Both rear switches share a signal, so operate them separately with the opposite door closed. The 2006 rear switch bench chart RM000001AFU000X shows two terminals with conflicting conditions. Follow the Data List check in RM0000018AV000X. For D27 see the [left pillar photograph on IH8MUD](https://forum.ih8mud.com/threads/wireless-door-lock-ecu-location-resolved.1131817/). The D27-5 supply test in RM000001DOH000X conflicts with the power feed on the wiring diagram. Leave that voltage test on hold.
 
-The harness visualization includes 608 branches. The tilt ECU spur intersects the cowl trim in the model. Closely spaced leads may overlap at shared junctions. Use the wiring book for circuit identity and the truck for routing, clip placement and clearances.
+The harness visualization includes 630 branches with 577 reference locations. The GPS lead passes between the Ib1 and IGC dashboard branches. The 217 sampled routes in the nine harness groups passed the clearance check. This does not establish physical insulation or service clearance. The tilt ECU spur intersects the cowl trim in the model. Closely spaced leads may overlap at shared junctions. Use the wiring book for circuit identity and the truck for routing, clip placement and clearances.

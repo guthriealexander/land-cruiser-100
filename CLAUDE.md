@@ -31,6 +31,10 @@ The model on the page has three files. `outside.glb.gz` comes first, so the truc
 
 The files `motion.json`, `pieces.json` and `fast_dir.json` in `src/page` hold the removal directions, the loose pieces and the bolt sides. If you change the shape of a part, make them again as described in `src/tools/motion/README.md`.
 
+## Test the page
+
+Run `python -X utf8 src/page/assemble.py test`, serve the `viewer` folder and open `_t.html?clock=1`. When the model is there, load one script from `src/tests` in the page. For doors, glass and covers, use `access_test.js`, `cargo_test.js`, `visibility_test.js`, `pointer_test.js` and `fit_test.js`.
+
 ## Build the tables
 
 You need Node.js and Python. Make the `out` folder first if it is not there.

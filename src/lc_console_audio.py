@@ -93,15 +93,17 @@ def frame(floor):
                 lathe_v('anchor',(x,y,765),[(4,0),(8,0),(8,1.8),(4,1.8),(4,0)],SHEET,G,20)
 
 def cabinet(floor):
-    with part(BIN,A,'estimated',34,'4 bolts, trim clips',out=Z,
-              move='Front console panel; '+END+'; '+TRAY+'; '+CUBBY+'; '+DVD):
+    with part(BIN,A,'estimated',34,'2 bolts, 6 screws with disc changer',out=Z,
+              move='Front console panel; '+END+'; '+CTRL+'; '+TRAY+'; '+CUBBY+'; '+DVD):
         for s in (1,-1):
             rings=[]
             for x,w,z,t in ((1501,128,893,70),(1519,126,923,71),
                          (1548,120,949,77),(1580,116,956,78),
                          (1700,115,956,78),(1785,118,956,78),
-                         (1856,119,956,78),(1895,118,938,79)):
+                         (1856,119,956,78),(1895,114,948,79)):
                 z0=floor(x,0)+(10 if x>1892 else 3)
+                # A raised lower edge clears the two-port supply duct.
+                if s>0 and x>=1785:z0=max(z0,693.5)
                 # Taper to the lower bridge and back in to the top tray.
                 rings.append([(x,s*y,h)for y,h in ((110,z0),(w,z0+30),
                     (w,779),(w-4,880),(w-5,z-17),(w-11,z-5),
@@ -115,6 +117,9 @@ def cabinet(floor):
         plate('receiver',(1520,-25,931),(1539,25,946),BLACK,2.4)
         plate('catch',(1522,-15,946),(1536,15,948),FACE,1.6)
         plate('rear return',(1880,-81,918),(1895.6,81,938),DASH,4)
+        # Return over the fixed hinge feet. Keep clear of the
+        # independently moving lid, cup rings and upper tray.
+        plate('hinge shroud',(1893.3,-78,936),(1895.7,78,948.9),DASH,1)
         # Storage bin surrounds changer and removable right tray. The rear
         # right recess stays below the tray for the accessory outlet.
         for y in (-78,77):
@@ -212,15 +217,52 @@ def cover(cushion):
             plate('grip',(1505,-13,z),(1507,13,z+1.16),DARK,.4)
 
 def endpanel(charcoal,silver,screen):
-    with part(END,A,'estimated',34,'two screws and clips',out=X):
-        # Clear passages for the retracting holder and controller.
+    with part(END,A,'estimated',34,'two screws and two clips',out=X,move=DRAWER):
+        # One moulded face. Draw the corners back beside the controls,
+        # then roll the upper lip under the opening console lid.
+        from lc_lib import cut
+        sections=[]
+        for z,w,d in ((689,111,1913.2),(692,116,1913.4),(703,119,1913.4),
+                      (775,120,1913.4),(791,119,1913.4),(801,116,1913.4),
+                      (820,114,1913.4),(850,114,1913.4),(913,113,1913.4),
+                      (928,110,1913.2),(937,106,1912.6),(943,102,1910),
+                      (946,97,1908),(950,92,1906.1),(953,89,1903.8),
+                      (956,86,1901.65),(959,82,1900.02),(961,79,1899.15),
+                      (962,75,1898.55)):
+            # Clearance under the rotating hinge is smallest at the
+            # outer edge of the backing plate, then opens up again.
+            back=1896.1+min(1.6,max(0,(z-948)/3))
+            span=d-back
+            edge=[(back,w-1),(back+.2*span,w),
+                  (back+.46*span,w-.7),(back+.7*span,w-3),
+                  (back+.9*span,w-7),(d,w-13)]
+            sections.append([(x,y,z) for x,y in edge]+[(x,-y,z) for x,y in reversed(edge)])
+        face=loft('console rear fascia',sections,DASH,G,sharp=49)
+        cut(box('control opening',(1893,-57.5,835),(1918,57.5,905),DASH,G,2.3),[face])
+        cut(box('slide opening',(1893,-92.5,697),(1918,92.5,778),DASH,G,3),[face])
+        # The two ducts terminate in the heel, under the sliding cup
+        # tray. Keep both passages open through the actual lower panel.
+        heel=box('heel panel',(1907,-106,660.8),(1916,106,694.3),DASH,G,4)
+        for y in (-40,40):
+            cut(box('grille seat',(1904,y-28,668.4),(1920,y+28,685.6),
+                DASH,G,2),[heel])
+            for z in (673.9,679.9):
+                plate('louver',(1907.2,y-28,z),(1915.6,y+28,z+1.9),DASH,.72)
+                plate('louver throat',(1907.15,y-27.4,z-1.3),(1911,y+27.4,z+.3),FACE,.45)
+            plate('divider',(1907.3,y-1.5,668),(1915.7,y+1.5,686),DASH,.62)
         for s in (-1,1):
-            y=s*109
-            plate('corner',(1896,y-10,681),(1913,y+10,933),DASH,5)
-            lo,hi=sorted((s*57,s*107))
-            plate('control reveal',(1896,lo,789),(1913,hi,925),DASH,4)
-        for z0,z1 in ((681,697),(778,835),(905,938)):
-            plate('end rail',(1896,-106,z0),(1913,106,z1),DASH,4)
+            loft('heel corner', [[(x,s*(q+t),z) for x,q in (
+                (1895.9,108),(1898,108),(1905,107),(1912,101),
+                (1914,96),(1905,96),(1896,102))]
+                for z,t in ((660.8,0),(664,3),(692,8),(694.3,8))],DASH,G,sharp=44)
+            # Side screws retain this trim independently of the drawer.
+            from lc_frame import turn
+            p=np.array([1901,s*119.9,774])
+            turn('end screw',p,Y*s,[(-.35,.1),(-.35,4.4),(.7,4.4),
+                 (1.3,3.4),(1.3,.1)],SHEET,16)
+            for u in (X,Z):
+                tube('drive',[p+1.32*s*Y+q*u for q in (-2,2)],.47,FACE,G,7)
+
         for y in (-95,95):
             plate('slide channel',(1774,y-3,732),(1907,y+3,746),FACE,1.4)
             plate('shoe',(1773,y-2,746),(1905,y+2,752),BLACK,.8)
@@ -315,7 +357,7 @@ def changer():
             plate('tab',(1769,y,887),(1776,y+4,900),DARK,.8)
         for x,y,t,w,k in ((1696,52,'MULTI-DISC PLAY',80,5.7),(1696,24,'MAGAZINE INSERTION DIRECTION',108,3.9),
                           (1755,48,'DVD',21,7),(1634,48,'DISC',22,5.4)):
-            ctl.label(t,(x,y,913.36),k,w,STAMP,X,Y)
+            ctl.label(t,(x,y,913.36),k,w,STAMP,-X,Y)
         for edge in ([(1674,32,913.43),(1683,40,913.43),(1711,40,913.43),(1720,32,913.43),
                      (1674,32,913.43)],[(1697,35,913.43),(1697,46,913.43)]):
             tube('orientation',edge,.32,STAMP,G,6)
@@ -326,7 +368,7 @@ def changer():
             (12,4),(14,2),(15,0)],STEEL,G,28)
         plate('cap',(1731,-56,834),(1765,-22,840),BLACK,3.2)
         plate('tab',(1726,-51,836),(1733,-27,841),DARK,1.8)
-        ctl.label('12V',(1748,-39,840.25),6.2,19,ctl.PRINT,X,Y)
+        ctl.label('12V',(1748,-39,840.25),6.2,19,ctl.INK,-X,Y)
 
 WIRE='Rear console box wire'
 DEV={

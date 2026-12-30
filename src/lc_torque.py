@@ -874,7 +874,10 @@ _specs('RM0000018W8000X · RM0000018W9000X · RM000001FUG000X',
 _specs('RM0000018WC000X · RM0000018W9000X · RM000001FUG000X',
     ('Rear bumper reinforcement', 'Two bolts at the reinforcement inside the cover. The step reinforcement and extension brackets use separate hardware.', '20'))
 _specs('RM0000018WC000X · RM0000018W9000X',
-    ('Rear reflex reflector', 'One nut each side securing the reflector to the cover.', '4.9'))
+    ('Rear reflex reflector', 'One nut each side securing the reflector to the cover.', '4.9'),
+    ('Spare wheel carrier lid', 'No.1 cover for the spare tire lowering screw. See the owner’s manual OM60B63U, printed page 278, and bumper reassembly step 3.', ''),
+    ('Rear bumper extension mounting bracket', 'Two nuts on each bracket where it attaches to the back step reinforcement. The side bolts securing the cover have a separate specification.', '12.5'),
+    ('Back step reinforcement', 'Two nuts at each extension bracket. See the separate bracket entries for the setting.', ''))
 _specs('RM0000018W8000X · RM0000018W9000X',
     ('Rear mud guard', 'Each rear mudguard uses one claw, six screws and one clip. No torque specified in the bumper article.', ''))
 _specs('RM0000018W9000X · RM0000018W8000X',
@@ -1415,7 +1418,7 @@ T['GPS antenna'] = ('Two 90159-50098 mounting screws at the antenna above the co
 T['Disc player brackets'] = ('US plate 861701C shows two 91621-40612 fasteners at each support. Keep the handed brackets on their original sides.', '', 'EPC-avamp')
 T['Microphone amplifier cover'] = ('Four 90167-30010 screws shown at the cover in the overhead console.', '', 'EPC-avmic')
 T['Microphone bracket'] = ('Small spring retainer over the factory microphone. Check orientation at the grille before removal.', '', 'EPC-avmic')
-T['Rear seat audio controls'] = ('Three 90159-50144 screws retain the controller in the rear panel. Support the panel while unplugging R39.', '', 'EPC-avmic')
+T['Rear seat audio controls'] = ('Three 90159-50144 screws retain the controller in the rear panel. Support the panel while unplugging R39.', '', 'RM0010U RM000001ATW001X · RM000001ATU001X · EPC-avmic')
 T['Overhead microphone'] = ('Factory microphone at the left grille in the photographed assembly. The later photos show a phone adapter retrofit. Check the original clip and foam before disturbing the cable.', '', 'MUD-mic06')
 T['DVD automatic changer'] = ('Changer D26 fits between the handed supports under the compartment. The photos show a 2006 assembly. The storage conversion in that thread changes the original hardware.', '', 'MUD-console06')
 T['Console folding cup holder'] = ('Page 216. Open the upper lid, pull the cup holder down and support the lid while securing the holder. Check that it locks and fold it up before closing.', '', 'OM60B63U')
@@ -1424,7 +1427,7 @@ T['Console upper tray'] = ('Page 209. Use the lower release to lift the pocket w
 T['Rear console power outlet'] = ('Page 207. The outlet in the navigation console is in the lower compartment. Keep the cap closed when unused.', '', 'OM60B63U')
 T['Console box lid'] = ('Four 93568-54516 screws at the lid trim. The hinge, bump stops and lock have separate callouts.', '', 'EPC-avbox')
 T['Console box lock'] = ('Two 93567-54514 screws at the lock. Distinguish the upper and lower releases.', '', 'EPC-avbox')
-T['Console rear end panel'] = ('Two 90159-50105 screws at the rear panel. Keep the rear controller lead clear.', '', 'EPC-avbox')
+T['Console rear end panel'] = ('Remove the rear cup holder box. Remove two 90159-50105 screws and use a tape-protected tool to release two clips. Support the panel and keep the controller lead clear.', '', 'RM0010U RM000001ATW001X · RM000001ATU001X · EPC-avbox')
 T['Center room lamp bulbs'] = ('Three 12 V 8 W lamps behind the F10 lens. Match the spring contacts and bulb type to the fixture.', '', 'EPC-avdome')
 T['Rear room lamp bulb'] = ('One 12 V 8 W lamp behind the R27 lens. The 81241A callout is for the separate lens.', '', 'EPC-avdome')
 T['Connector A31'] = ('Black six-position automatic light sensor plug. ALC uses cavities 3, 4 and 6. Check housing before ordering.', '', 'EW-ALC')
@@ -1549,3 +1552,79 @@ T['Quarter storage lid, right'] = ('Lift the upper lid from its lower edge. Clos
 T['First-aid compartment cover'] = ('Release at the side finger recess. Secure the cover before driving. See the owner’s manual, pages 214–215.', '', 'OM60B63U · EPC-box06 · PHOTO-quarter06')
 T['Quarter trim pocket No.1, right'] = ('The band retains a warning reflector. The reflector was optional. See the owner’s manual, pages 214–215.', '', 'OM60B63U · EPC-box06 · PHOTO-quarter06')
 T['Quarter trim pocket No.2, right'] = ('The band retains a first-aid kit. The kit was optional. See the owner’s manual, pages 214–215.', '', 'OM60B63U · EPC-box06 · PHOTO-quarter06')
+
+
+# RM0010U. Lower instrument panel, rear interior, hatch and ash receptacles.
+# The numbers given for restraint anchors and the assist grip do not
+# belong to the trim. Keep illustrative hardware out of the torque table.
+def _trim06(name,detail,docs):
+    T[name]=(detail,'',docs)
+
+_panel06='RM0010U RM000001ATV001X · RM000001ATW001X · RM000001ATU001X'
+_rear06='RM0010U RM000001CM3000X · RM000001CM4000X'
+_gate06='RM0010U RM000001BLG000X · RM000001BLH000X'
+_trim06('Front console panel',
+    'Remove the transfer lever knob. Protect the tool tip with tape and release six clips. Support the panel and check the switch leads.',_panel06)
+_trim06('Front console box',
+    'After the center lower panel and ash receptacle retainer, remove two bolts. The No. 4 mounting bracket comes out with the box. See removal step 35 and installation step 9.',_panel06)
+_trim06('Rear console box',
+    'Remove the rear end panel and rear radio controls first. With the disc changer use two bolts and six screws. Without the changer use four bolts and four screws. Check which box is fitted.',_panel06)
+_trim06('Cowl side trim',
+    'Remove the front door scuff plate first. Release the retaining clip. Check the plastic clamp before refitting. Toyota illustrates the driver side.', 'RM0010U RM0000018NM004X · RM0000018NJ004X · EPC-side06')
+_trim06('Lower No.1 panel',
+    'Driver side. One screw and five clips. Protect the trim, support the panel and disconnect its plugs. Observe the SRS precautions and the preceding steps in the panel procedure.',_panel06)
+_trim06('LH lower instrument panel',
+    'Three bolts behind the driver’s No. 1 lower panel. The adjacent trim and column cover use separate hardware.',_panel06)
+_trim06('Ignition key trim ring',
+    'Finish plate at the cylinder. Verify the lip and trim code before replacing.', 'EPC-dash06')
+_trim06('Center lower cluster finish panel',
+    'Five clips. Protect the edges with a taped tool and support the panel when unplugging the wiring. Reconnect before seating the clips.',_panel06)
+_trim06('Front ash receptacle box',
+    'Separate pull-out insert. The retainer screws are behind the insert.',_panel06+' · OM60B63U')
+_trim06('Front ash receptacle retainer',
+    'After the center lower panel, remove the insert. Removal step 34 and installation step 10 specify two screws. The catalog shows three in this area. Check the fitted retainer.',_panel06+' · EPC-ash06')
+_trim06('Cigarette lighter socket',
+    'C10. Keep the power plug separate from C11 for the illumination ring. Let the element cool before handling it.','EWD-CIL06 · EPC-switch06')
+_trim06('Lighter knob and element',
+    'Removable heating element in the lighter. The neighboring accessory outlet takes a separate cover.','OM60B63U · EPC-switch06')
+_trim06('Cigarette lighter illumination',
+    'C11. On the illumination circuit with the ash receptacle lamp. Identify the plug by code and wire colors.','EWD-ILL06 · EPC-switch06')
+_trim06('Ashtray illumination',
+    'A29 on the illumination circuit. Its two wire colors are in reverse pin order from C11.','EWD-ILL06')
+for _pid,_plug in [('Front power outlet','P4'),('Rear power outlet','P9')]:
+    _trim06(_pid,_plug+'. Verify the outlet wiring at the socket. Inspect the separate lid and the retaining tabs.','EWD-POS06 · EPC-switch06')
+    _trim06(_pid+' cover','Hinged protective cover. Match the trim color and socket position.','EPC-switch06')
+for _pid in ('Glove compartment lock cover','Glove compartment lock handle','Glove compartment lock cylinder'):
+    _trim06(_pid,'Fitted to the glove compartment door. The handle, cover and cylinder have separate catalog entries. The damper attaches to the door.',('EPC-lockset06' if _pid.endswith('cylinder') else 'EPC-dash06')+' · RM000001ATW001X')
+_trim06('Rear door ash receptacle',
+    'Side-specific insert beside the window switch. The door trim screws and the switch retainers are separate.','EPC-ash06 · OM60B63U')
+_trim06('Quarter trim panel L',
+    'Follow the SRS and seat-belt precautions. Release the specified floor anchors and the jack cover. Remove two exposed clips, release the remaining clips and unplug the connector as the panel comes away.',_rear06)
+_trim06('Quarter trim panel R',
+    'Follow the SRS and seat-belt precautions. Remove the single exposed clip, release the panel clips and unplug the connector. Take care around the rear air inlet and storage pockets.',_rear06)
+_trim06('Quarter trim panel, upper',
+    'Follow the restraint procedure. The lower trim comes off first. The outer shoulder anchors, covered assist-grip screws, visible clip and garnish retainers are separate. Protect the curtain airbag.',_rear06)
+_trim06('Quarter trim lower board, left',
+    'Seven tapping screws (90164-40105) on the back of the left trim. The grille, folding holder and ash receptacle face the cabin. The holder has separate fasteners.','EPC-side06 · IH8-Quarter06 · PHOTO-board06')
+_trim06('Quarter trim bracket, left',
+    'Support for the left quarter trim. Position and profile are approximate.','EPC-side06')
+_trim06('Quarter ash receptacle',
+    'Left side below the folding cup holder. Separate from both rear door inserts.','EPC-ash06 · PHOTO-board06')
+_trim06('Rear cup holder L',
+    'Single folding holder on the driver side. The tray and hoop are shown separately for movement. See the owner’s manual, pages 216–217.','OM60B63U · EPC-side06')
+_trim06('Rear cup holder R',
+    'Two fixed recesses on the passenger side. See the owner’s manual, pages 216–217.','OM60B63U · EPC-side06')
+for _pid in ('Folding cup holder tray','Folding cup holder ring'):
+    _trim06(_pid,'Part of the left holder. Hinge and guide motion are illustrated. No separate fastener specification confirmed.','OM60B63U · EPC-side06')
+_trim06('Woofer with box',
+    'Behind the left quarter trim. Look for W4 under the forward end of the JBL enclosure. Check the fitted audio package. The mounting ears and fastener positions are approximate.','EWD-AS06 · EPC-speaker06 · IH8-Woofer06 · PHOTO-Woofer06')
+_trim06('Back door inside handle bezel',
+    'Remove the assist grip and its two plugs and screws first. The bezel comes off before the upper window surround.',_gate06)
+_trim06('Center back door garnish',
+    'One surround over the upper glass and sides. After the assist grip and handle bezel, protect the finish and release the garnish with a taped tool.',_gate06)
+_trim06('Hatch trim panel',
+    'Upper liftgate, below the window. Release the center surround first. Protect the trim and support the garnish while freeing the retainers.',_gate06)
+_trim06('Tail gate trim panel',
+    'Lower tailgate. Release the rear mat set plate before separating the trim with a taped tool.',_gate06)
+for _pid in ('Connector Ia2','Connector Ib1'):
+    _trim06(_pid,'Two-way unsealed inline pair. Confirm the mating half and terminal view. The harness book identifies housings only.','EWD-POS06 · IH8-Harness06')

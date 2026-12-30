@@ -88,8 +88,11 @@ def liners():
                if not bad[[i*m+j,i*m+j+1,(i+1)*m+j+1,(i+1)*m+j]].any()]
         import lc_filler
         lc_filler.liner(P,faces,g)
+        import lc_quarter_trim
+        lc_quarter_trim.woofer_seats(INNER,g)
 def doorways():
     import lc_checks as jc
+    flange={}
     with part('Door opening frame', 'Body shell', 'traced', 20, 'welded'):
         for n,D in (('Front',DF),('Rear',DR)):
             jamb=band(n,CAB,s_poly(CAB,D,0,cr),[(-3.5,-15),(-3.5,-56),(30,-56),(30,-104)],INNER)
@@ -97,6 +100,7 @@ def doorways():
             jc.returns(jamb,n)
             jc.body(n)
             import lc_door_seals as perimeter
+            flange[n]=[perimeter.round_web(o) for o in jamb]
             perimeter.opening(n,jamb)
     for n, D in (('Front', DF), ('Rear', DR)):
         with part(n+' door opening trim (seal)', 'Trim', 'estimated', 25, 'pressed on', '', (0, 1, 0)):
@@ -117,6 +121,7 @@ def doorways():
                     for v in section:v.co.x-=np.sign(yy)*.001*shift
                 ob.data.update()
             jc.returns(seals,n,True)
+            for o,edge in zip(seals,flange[n]):perimeter.seat(o,edge)
 
 def shells():
     import lc_checks as jc
@@ -149,9 +154,14 @@ def back():
     with part('Back door opening frame', 'Body shell', 'traced', 25, 'welded'):
         frame=band('o', REAR, b, [(-3,-10),(-3,-64),(34,-64),(34,-112)], INNER, mirror=False)
         gshell.coordinates(frame,gshell.frame_return)
-        gshell.ports(frame,False)
-        gshell.passage(frame,(3754,713,839),(14,20),18)
-    with part('Back door opening trim (seal)', 'Trim', 'estimated', 25, 'pressed on', '', (1, 0, 0)): band('s', REAR, b, [(30.5,-90),(30.5,-117),(38,-117),(38,-90),(44,-84),(44,-72),(38,-68)], SEAL, mirror=False)
+    with part('Back door opening trim (seal)', 'Trim', 'estimated', 25, 'pressed on', '', (1, 0, 0)):
+        seal=band('s',REAR,b,[(30.5,-90),(30.5,-117),(38,-117),(38,-90),
+                             (44,-84),(44,-72),(38,-68)],SEAL,mirror=False)
+    # The sill and seal share stations until the wire passages split
+    # faces on the jamb. Form the matching returns before those cuts.
+    gshell.sill_profile(frame,seal)
+    gshell.ports(frame,False)
+    gshell.passage(frame,(3754,713,839),(14,20),18)
     with part('Hatch panel','Hatch','traced',15,'hinges','',(0,0,1)):
         h=W(1)
         fold=band('e',REAR,h,[(2,-8),(2,-38),(16,-44)],INNER,mirror=False)
@@ -163,6 +173,7 @@ def back():
     with part('Tail gate panel','Tail gate','traced',15,'hinges','',(1,0,0)):
         h=W(-1)
         fold=band('e',REAR,h,[(2,-8),(2,-38),(16,-44)],INNER,mirror=False)
+        locks.lamp_return(fold)
         lining=gshell.low(REAR,h,INNER,G)
         for face in (fold,lining):locks.lower_cut(face)
         locks.lower_seats()

@@ -1,0 +1,81 @@
+// Only explicit Hide actions belong here. Cutaways, repair steps and seat
+// removal are temporary views and must never appear in this undo list.
+// Objects identify exact parts (including side). Strings are system filters.
+const userHides = new Set();
+const hideName = item => typeof item === 'string' ? item+' (group)' : label(item);
+const hiddenForView = p => !job && !steps && userHides.has(p);
+function refreshHides() {
+  const items = [...userHides].reverse(), undo = $('hideUndo'), box = $('hiddenParts');
+  const focused = document.activeElement, i = [...box.children].indexOf(focused);
+  const n = items.length;
+  $('hiddenSet').hidden = undo.hidden = !n;
+  $('tShow').classList.toggle('hasHidden', !!n);
+  $('hiddenCount').textContent = n ? ' ('+n+')' : '';
+  undo.title = n ? 'Show '+hideName(items[0])+' (Ctrl+Z or ⌘Z)' : '';
+  undo.setAttribute('aria-label', n ? 'Undo hide. Show '+hideName(items[0]) : 'Undo hide');
+  box.replaceChildren(...items.map(item => {
+    const b = MK('button'); b.type='button';
+    b.append(MK('span',hideName(item)), MK('b','Show'));
+    b.setAttribute('aria-label','Show '+hideName(item));
+    b.onclick=()=>restoreHide(item);
+    return b;
+  }));
+  if(i>=0 || focused===undo && !n)
+    (i>=0 && n ? box.children[Math.min(i,n-1)] : $('tShow')).focus({preventScroll:true});
+}
+function hideItem(item) {
+  if(!item || job || steps) return;
+  end();
+  if(typeof item==='string')off.add(item);
+  else refitPart(item);
+  userHides.add(item);
+  only=null;
+  if(sel && (item===sel || sel.sys===item)) pick(null);
+  refreshHides(); show();
+  $('tsay').textContent=hideName(item)+' hidden. Use Undo hide or Show/hide to restore it.';
+}
+function revealPart(p) {
+  refitPart(p);
+  p.hid=p.hid0=false;
+  const removed=userHides.delete(p);
+  off.delete(p.sys);
+  if(userHides.delete(p.sys) || removed)refreshHides();
+}
+function restoreHide(item) {
+  if(!userHides.has(item) || job || steps) return;
+  if(AP)stopApart();
+  userHides.delete(item);
+  if(typeof item==='string')off.delete(item);
+  else if(off.delete(item.sys))userHides.delete(item.sys);
+  only=null;
+  boxes(); refreshHides(); show();
+  const cut=typeof item!=='string' && !item.o.visible;
+  $('tsay').textContent=hideName(item)+(cut?' restored. It is outside the current view.':' restored.');
+}
+function undoHide() { restoreHide([...userHides].at(-1)); }
+$('hideUndo').onclick=undoHide;
+$('restoreHidden').onclick=()=>{
+  if(job || steps)return;
+  if(AP)stopApart();
+  userHides.clear(); off.clear(); only=null; boxes(); refreshHides(); show();
+  $('tsay').textContent='Hidden parts and groups restored.';
+  $('all').focus({preventScroll:true});
+};
+addEventListener('keydown',e=>{
+  if(e.defaultPrevented || e.isComposing || e.shiftKey || e.altKey ||
+     !(e.ctrlKey || e.metaKey) || e.key?.toLowerCase()!=='z' || !userHides.size ||
+     job || steps || pinning || document.querySelector('dialog[open]') ||
+     e.target?.isContentEditable || e.target?.closest?.('input,select,textarea,[contenteditable],[role="textbox"]'))return;
+  e.preventDefault(); if(!e.repeat)undoHide();
+});
+SYS.forEach(([n])=>{
+  const l=MK('label'), i=MK('input');
+  i.type='checkbox'; i.checked=true; i.value=n;
+  i.onchange=()=>{
+    if(!i.checked)hideItem(n);
+    else if(userHides.has(n))restoreHide(n);
+    else {off.delete(n);only=null;show();}
+  };
+  l.append(i,n);$('sys').append(l);
+});
+$('hide').onclick=()=>{if(sel){hideItem(sel);$('hideUndo').focus({preventScroll:true});}};

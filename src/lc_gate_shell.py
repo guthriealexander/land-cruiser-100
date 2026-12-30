@@ -116,6 +116,96 @@ def frame_return(v):
     ring[0,m]+=[-3,0,-2]
     ring[1,m]=ring[0,m]+np.array([-.36,0,-.933])*54
 
+
+
+def split_seal():
+    """Bulb seal on the upper flange of the lower gate.
+
+    The inboard run passes forward of both the center striker and the
+    release handle. Ends tuck behind the lamp shoulders.
+    Cross section and station positions are estimates in millimetres.
+    """
+    from lc_mat import RUBBER
+    from lc_lib import loft
+    profile=[(-5.6,.05),(5.6,.05),(6.1,.5),(6.,1.65),(5.1,2.1),
+             (2.5,2.5),(2.4,4.6),(3.1,7.6),(5.25,11.3),
+             (5.7,14.6),(5.3,17.3),(4.1,19.3),(2.2,20.7),
+             (0.,21.1),(-2.3,20.7),(-4.35,19.),(-5.4,17.),
+             (-5.7,14.35),(-5.1,11.6),(-2.8,7.9),(-2.35,5.2),
+             (-2.7,3.),(-4.4,2.5),(-6.,1.7),(-6.15,.6)]
+    rows=[]
+    for y in np.arange(-576.,577.,8.):
+        a=abs(y)
+        x=np.interp(a,[0,60,115,220,330,405,465,510,550,576],
+                      [3839,3841,3845,3845,3841,3831,3821,3814,3810,3808.47])
+        base=999.05
+        # The center garnish curves up beside the latch. Increase the
+        # bulb height under these recesses without moving its mounting lip.
+        rise=np.interp(a,[0,32,48,88,130,176,208,230,253,280,335],
+                       [0,0,1.2,1.2,2.6,4.6,5.1,4.6,3.,1.6,0])
+        rows.append([(x+b,y,base+h+rise*min(1.,max(0.,(h-6.)/14.))) for b,h in profile])
+    loft('split gate weatherstrip',rows,RUBBER,'Openings',sharp=38)
+
+def sill_profile(frame,seal):
+    """Form a recessed lower channel under the lower back door swing.
+
+    The folded lip follows the floor below the rear scuff plate. The
+    lower run has room for the bumper member and the hinge arc. Fade
+    into the unmodified jamb on either side. Stations are illustrative.
+    """
+    def channel(v):
+        rings=v.reshape(4,-1,3)
+        x,y,z=rings[0].copy().T
+        u=np.abs(y)
+        # The lowest point of the modeled sweep is 635 mm at the center.
+        # Return behind the bumper step, rising above the outboard stays.
+        h=np.interp(u,[0,80,200,340,470,590,680,715,740,760],
+                       [630.,631.,636.,646.,654.,657.,658.,663.,688.,720.])
+        xb=np.interp(u,[0,100,275,435,560,650,695,730,753],
+                        [3872,3871,3863,3852,3834,3818,3808,3799,3798])
+        # The spare-wheel hoist rod enters at the rear step beside the
+        # centerline. Pull the edge of the return clear of its angled
+        # path to the carrier (RM0000018W9000X, OM60B63U p. 278).
+        xb-=34.*(1.-smooth(13.,38.,np.abs(y-18.5)))
+        a=1.-smooth(739.,753.,u)
+        w=1.-smooth(710.,730.,z)
+        rings[0,:,0]+=a*w*(xb-x)
+        rings[0,:,2]+=(1.-smooth(693.,728.,z))*(h-z)
+        # Inside the trough, tighten the bend around the gate corners.
+        end=1.-smooth(672.,745.,z)
+        x1=3748.-5.*smooth(495.,685.,u)
+        rings[1,:,0]+=end*(x1-rings[1,:,0])
+        rings[1,:,2]+=end*(h+1.-rings[1,:,2])
+        # Turn the pinch weld up toward each jamb. The outer bend datum
+        # is also the reference for the matching row on the weatherstrip.
+        old=rings[2].copy()
+        w=1.-smooth(706.,793.,z)
+        rings[2,:,0]+=w*(x1-3.-rings[2,:,0])
+        target=np.interp(z,[659.,668.,681.,700.,710.,721.,734.,746.],
+                          [727.,727.2,728.,729.5,731.,735.,740.5,751.5])
+        tilt=(1.-smooth(723.,747.,z))
+        rings[2,:,2]+=tilt*(target-rings[2,:,2])
+        # Both returns narrow beside body mount No.5.
+        shift=rings[2]-old
+        rings[3]+=shift
+        width=1.-.6*smooth(525.,636.,u)*(1.-smooth(727.,769.,z))
+        ref=rings[2,:,0]
+        rings[3,:,0]=ref+width*(rings[3,:,0]-ref)
+        corner=smooth(663.,682.,z)*(1.-smooth(723.,741.,z))
+
+        def rubber(v):
+            strip=v.reshape(7,-1,3)
+            strip+=shift[None,:,:]
+            strip[:,:,0]=ref+width*(strip[:,:,0]-ref)
+            # Ease the inside radius so the adjacent bends in the thick
+            # rubber follow a continuous path around the corner.
+            for _ in range(3):
+                lap=np.roll(strip,1,axis=1)+np.roll(strip,-1,axis=1)-2*strip
+                strip+=.22*corner[None,:,None]*lap
+        coordinates(seal,rubber)
+    coordinates(frame,channel)
+
+
 def upper_return(v):
     # Give the folded edge room to swing past the fixed channel at
     # the original Toyota hinge positions. The seam width is estimated.

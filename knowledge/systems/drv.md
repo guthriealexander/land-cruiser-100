@@ -90,16 +90,16 @@ Use API GL-4 or GL-5, SAE 75W-90. Fill gradually and wait about five minutes. Th
 Transfer oil, steps 1–2. Unit removal, steps 3–4. Compare transmission installation step 7. Chassis, step 5. Owner’s manual p. 342. The forum photos identify the openings.
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) p. 162 · height control
-2. If lifting, follow Toyota’s lift diagram and gear and brake settings for that method. Secure the truck level on rated stands or a locked lift. After securing it, keep the transfer in H, selector in P and parking brake applied. Let the case, exhaust and oil cool enough to handle. Wear eye protection. · RM0000018UP000X Steps 1–3
+1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) p. 162 · height control
+2. If lifting, follow Toyota’s lift diagram and gear and brake settings for that method. Secure the truck level on rated stands or a locked lift. After securing it, keep the transfer in H, selector in P and parking brake applied. Let the case, exhaust and oil cool enough to handle. Wear eye protection. · RM0000018UP000X (General PDF pp. 34–35) Steps 1–3
 3. Support the transfer case protector and remove its three bolts. Leave the crossmember and transmission mount secured. · RM0000018CW000X Step 3
 4. Clean both openings. The filler is on the right side above the drain. Check the tool fit, usually a 24 mm six-point socket on the original plugs. Set a catch pan below. · RM0000018HG000X Step 1
 5. Open the filler first. Stop if the plug will not release. Discard the old gasket. If the oil is low, find the leak. · RM0000018HG000X Step 1(a)
 6. Remove the lower drain plug and its gasket. Collect the oil, inspect it for water or debris and clean the plug and sealing face. Investigate chips or significant contamination before continuing. · RM0000018CW000X Step 4
-7. Fit the drain plug with a new gasket. Start by hand and torque to 37 N·m (27 ft·lbf). · RM000001EZC000X Transfer plugs
-8. Use SAE 75W-90 gear oil, API GL-4 or GL-5. Add it slowly through the upper opening in small amounts. Wait several minutes between additions. Nominal capacity is 1.3 L (1.4 US qt). · RM000001FD2000X Grade and quantity
+7. Fit the drain plug with a new gasket. Start by hand and torque to 37 N·m (27 ft·lbf). · RM000001EZC000X (General PDF p. 239) Transfer plugs
+8. Use SAE 75W-90 gear oil, API GL-4 or GL-5. Add it slowly through the upper opening in small amounts. Wait several minutes between additions. Nominal capacity is 1.3 L (1.4 US qt). · RM000001FD2000X (General PDF p. 137) Grade and quantity
 9. With the truck level, aim for the lower lip of the fill opening. After about five minutes check again. The level must stabilize 0–5 mm (0–0.20 in) below the lip. Correct underfill or overfill. · RM0000018HG000X Steps 2(b)–(c)
 10. Install the filler with a new gasket and torque to 37 N·m (27 ft·lbf). Clean the case and check both seals for leaks. · RM0000018HG000X Step 2(d)
 11. Install the protector. Tighten its three bolts to 28 N·m (21 ft·lbf) per the transfer chapter. Lower safely if raised. Restore AHC on the ground with everyone clear. · RM0000018CW000X Step 3 · installation torque
@@ -110,13 +110,13 @@ Unload it on firm level ground. Switch height control off and stop the engine be
 Verified both plugs at 37 N·m. The transfer unit and torque table give the protector bolts as 28 N·m. Transmission installation gives 29 N·m. Both print 21 ft·lbf. This job uses the transfer chapter for that protector.
 
 - RM0000018HG000X · Transfer OIL • ON-Vehicle Inspection
-- RM000001FD2000X · HF2A Transfer • Lubricant
-- RM000001EZC000X · HF2A Transfer • Torque Specifications
+- RM000001FD2000X (General PDF p. 137) · HF2A Transfer • Lubricant
+- RM000001EZC000X (General PDF p. 239) · HF2A Transfer • Torque Specifications
 - RM0000018CW000X · Transfer Unit • Removal
 - RM0000018ZB000X · Automatic Transmission Assembly • Installation
-- RM0000018UU000X · Chassis • General Maintenance
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UU000X (General PDF pp. 47–48) · Chassis • General Maintenance
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - LC06-drive-service · 2006 Scheduled Maintenance Guide • 5,000, 15,000 and 30,000 miles, pp. 1, 3 and 6 • read the page images
 - [LC06-TFCase](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/transfer_case_extension_housing.html>) · U.S. 2006 catalog • transfer case plugs and gaskets
 - [LC06-TFgear](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/transfer_gear.html>) · U.S. 2006 catalog • transfer gears, sleeves and center differential
@@ -135,41 +135,41 @@ For stock open differentials. All four plugs take 49 N·m with new gaskets. Make
 Chassis, step 6. Differential lubricant and torque tables. Front seal replacement step 5 and rear seal replacement step 18. Compare OM60B63U p. 342. Oil pump component plate shows the main engine guards.
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) p. 162 · height control
-2. If lifting, follow Toyota’s lift diagram and gear and brake settings for that method. Secure the truck level on rated stands or a locked lift. After securing it, keep the transfer in H, selector in P and parking brake applied. Let hot parts cool and protect your eyes. Keep dirt out and provide separate catch pans if comparing the oils. · RM0000018UP000X Steps 1–3
-3. Use API GL-5 hypoid gear oil. Toyota lists SAE 90 above −18 °C (0 °F) and SAE 80W or 80W-90 below. Verify any nonstandard differential before selecting oil. These quantities apply to the original open axles. · RM000001EGT000X Grade and quantity
-4. Clean the rear filler on the back of the axle housing. Open it first with a snug six-point socket, usually 24 mm. Remove its gasket. If it is stuck, stop before draining. · RM0000018UU000X Step 6
+1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) p. 162 · height control
+2. If lifting, follow Toyota’s lift diagram and gear and brake settings for that method. Secure the truck level on rated stands or a locked lift. After securing it, keep the transfer in H, selector in P and parking brake applied. Let hot parts cool and protect your eyes. Keep dirt out and provide separate catch pans if comparing the oils. · RM0000018UP000X (General PDF pp. 34–35) Steps 1–3
+3. Use API GL-5 hypoid gear oil. Toyota lists SAE 90 above −18 °C (0 °F) and SAE 80W or 80W-90 below. Verify any nonstandard differential before selecting oil. These quantities apply to the original open axles. · RM000001EGT000X (General PDF p. 116) Grade and quantity
+4. Clean the rear filler on the back of the axle housing. Open it first with a snug six-point socket, usually 24 mm. Remove its gasket. If it is stuck, stop before draining. · RM0000018UU000X (General PDF pp. 47–48) Step 6
 5. Drain through the lower plug. Discard the gasket. Clean the plug and sealing face. Water, metal pieces or unusual wear call for diagnosis. · RM000001ACW000X Step 2
-6. Start the rear drain plug by hand with a new gasket and torque to 49 N·m (36 ft·lbf). · RM000001EH2000X Rear drain plug
+6. Start the rear drain plug by hand with a new gasket and torque to 49 N·m (36 ft·lbf). · RM000001EH2000X (General PDF p. 232) Rear drain plug
 7. Add oil slowly to the bottom edge of the rear fill opening. Expect about 3.30 L (3.49 US qt). Let it settle. The level must be within 5 mm (0.20 in) of the lower edge. Investigate any low level. · RM000001ACS000X Step 18
-8. Use a new gasket and tighten the rear filler to 49 N·m (36 ft·lbf). Check both plugs for leaks. · RM000001EH2000X Rear filler plug
-9. At the front, remove the No. 2 guard if it obstructs access. Support the main guard and keep the small engine drain service door attached. Both differential plugs face the passenger side. · RM000000PXQ002X Under cover plate
+8. Use a new gasket and tighten the rear filler to 49 N·m (36 ft·lbf). Check both plugs for leaks. · RM000001EH2000X (General PDF p. 232) Rear filler plug
+9. At the front, remove the No. 2 guard if it obstructs access. Support the main guard and keep the small engine drain service door attached. Both differential plugs face the passenger side. · RM000000PXQ002X (EngineHybridSystem PDF pp. 817–831) Under cover plate
 10. Find the recessed filler behind the right inner CV joint and the lower drain farther forward. Clean both sockets thoroughly. The originals usually take a 10 mm hex bit. Seat it fully. · [LC06-FDiff](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_axle_housing_differential.html>) Plug locations
-11. Remove the front filler and gasket before draining. Stop if the filler cannot be opened. · RM0000018UU000X Step 6
+11. Remove the front filler and gasket before draining. Stop if the filler cannot be opened. · RM0000018UU000X (General PDF pp. 47–48) Step 6
 12. Remove the front drain and gasket, collect the oil and inspect it. Clean both plug seats and the drain magnet. · RM000001ADC000X Step 5
-13. Use a new front drain gasket. Hand-start and torque the plug to 49 N·m (36 ft·lbf). · RM000001EH2000X Front drain plug
+13. Use a new front drain gasket. Hand-start and torque the plug to 49 N·m (36 ft·lbf). · RM000001EH2000X (General PDF p. 232) Front drain plug
 14. Fill the front axle slowly to the lower edge. Toyota lists 1.70 L (1.80 US qt) in the repair manual and 1.6 L (1.7 US qt) in the owner’s manual. Let the level settle to within 5 mm of the lower edge with the truck level. · RM000001AD8000X Step 5
-15. Install the front filler with a new gasket and torque to 49 N·m (36 ft·lbf). Check both plugs. If either axle was low or milky, diagnose seal and breather problems. · RM000001EH2000X Front filler plug
+15. Install the front filler with a new gasket and torque to 49 N·m (36 ft·lbf). Check both plugs. If either axle was low or milky, diagnose seal and breather problems. · RM000001EH2000X (General PDF p. 232) Front filler plug
 16. Refit any removed No. 2 main guard with its service door in place. The component plate gives 29 N·m and transmission step 24 gives 28 N·m, both 21 ft·lbf. This is the main guard torque only. · RM0000018ZB000X Step 24
-17. Lower safely if raised. Restore AHC with people clear. If the oil was sound and the truck is leak-free, make a short controlled drive and check again for leaks. Recycle used oil. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) p. 162 · height control
+17. Lower safely if raised. Restore AHC with people clear. If the oil was sound and the truck is leak-free, make a short controlled drive and check again for leaks. Recycle used oil. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) p. 162 · height control
 
 #### Scope and references
 
 The front figure in RM0010U is 1.70 L. Toyota’s U.S. owner’s manual lists 1.6 L. Use the oil height to finish. Both references give 3.3 L for the rear. Removed the unrelated rear-locker capacity. Cross-checked the RH front plug locations against photos.
 
-- RM0000018UU000X · Chassis • General Maintenance
-- RM000001EGT000X · Differential • Lubricant
-- RM000001EH2000X · Differential • Torque Specifications
+- RM0000018UU000X (General PDF pp. 47–48) · Chassis • General Maintenance
+- RM000001EGT000X (General PDF p. 116) · Differential • Lubricant
+- RM000001EH2000X (General PDF p. 232) · Differential • Torque Specifications
 - RM000001ADC000X · Front Differential Carrier Assembly • Removal
 - RM000001AD8000X · Front Differential Side Gear Shaft OIL Seal • Replacement
 - RM000001ACS000X · Rear Differential Carrier OIL Seal • Replacement
 - RM000001ACW000X · Rear Differential Carrier Assembly • Removal
 - RM0000018ZB000X · Automatic Transmission Assembly • Installation
-- RM000000PXQ002X · OIL Pump • Components
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM000000PXQ002X (EngineHybridSystem PDF pp. 817–831) · OIL Pump • Components
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - LC06-drive-service · 2006 Scheduled Maintenance Guide • 5,000, 15,000 and 30,000 miles, pp. 1, 3 and 6 • read the page images
 - [LC06-FDiff](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_axle_housing_differential.html>) · U.S. 2006 catalog • front differential and carrier cover
 - [LC06-RDiff](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/rear_axle_housing_differential.html>) · U.S. 2006 catalog • rear differential and housing
@@ -189,32 +189,32 @@ Four spiders and two sliding yokes. The grease type, locations and fastener torq
 Chassis, step 9. Both reassembly figures at step 5 show the port positions viewed from the rear. Owner’s manual p. 342 lists grease options. Scheduled Maintenance Guide pp. 1 and 3 show special and normal service examples.
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) p. 162 · height control
-2. If lifting, follow Toyota’s lift diagram and gear and brake settings for that method. Secure the truck level on rated stands or a locked lift. After securing it, keep the transfer in H, selector in P and parking brake applied. Keep the shafts stationary. Let the exhaust cool. Use a clean hand grease gun and eye protection. · RM0000018UP000X Steps 1–3
-3. If a fitting or nut is inaccessible, get everyone and all tools clear. Reposition the truck from the driver’s seat only with all shafts secured. Shut down, chock and verify support again before approaching. Clean all six fittings. Inspect the cups, seals, tube and sliding yokes for damage or leakage. · RM0000018UP000X Step 1
-4. The front shaft has a grease fitting in each universal joint. Feed lithium-base NLGI No. 2 chassis grease to each spider slowly. Wipe away expelled grease. Stop for a blocked fitting, binding or unusual resistance. Never use a finger to find a pressure leak. · RM0000018UU000X Step 9
-5. The third fitting on this shaft is on the sliding yoke near the front differential. Use NLGI No. 2 lithium chassis grease or the molybdenum disulfide lithium type Toyota allows here. Use small additions. Never force the shaft to extend with grease. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) p. 342 · grease
-6. Find both spiders on the rear shaft, one at the transfer and one at the axle. Lubricate both with the plain lithium-base NLGI No. 2 chassis grease. Keep grease off the exhaust and brakes. · RM0000018UU000X Step 9
+1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) p. 162 · height control
+2. If lifting, follow Toyota’s lift diagram and gear and brake settings for that method. Secure the truck level on rated stands or a locked lift. After securing it, keep the transfer in H, selector in P and parking brake applied. Keep the shafts stationary. Let the exhaust cool. Use a clean hand grease gun and eye protection. · RM0000018UP000X (General PDF pp. 34–35) Steps 1–3
+3. If a fitting or nut is inaccessible, get everyone and all tools clear. Reposition the truck from the driver’s seat only with all shafts secured. Shut down, chock and verify support again before approaching. Clean all six fittings. Inspect the cups, seals, tube and sliding yokes for damage or leakage. · RM0000018UP000X (General PDF pp. 34–35) Step 1
+4. The front shaft has a grease fitting in each universal joint. Feed lithium-base NLGI No. 2 chassis grease to each spider slowly. Wipe away expelled grease. Stop for a blocked fitting, binding or unusual resistance. Never use a finger to find a pressure leak. · RM0000018UU000X (General PDF pp. 47–48) Step 9
+5. The third fitting on this shaft is on the sliding yoke near the front differential. Use NLGI No. 2 lithium chassis grease or the molybdenum disulfide lithium type Toyota allows here. Use small additions. Never force the shaft to extend with grease. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) p. 342 · grease
+6. Find both spiders on the rear shaft, one at the transfer and one at the axle. Lubricate both with the plain lithium-base NLGI No. 2 chassis grease. Keep grease off the exhaust and brakes. · RM0000018UU000X (General PDF pp. 47–48) Step 9
 7. Find the rear sliding-yoke fitting by the sleeve. On this 2006 layout it is by the transfer. Check the actual shaft if it differs. Use the same light application as on the front sliding yoke. Stop if resistance rises. · RM0000018QU001X Step 5 · fitting orientation
-8. Wipe the fittings and check the joints. Axial play in the spider bearings must be zero. A worn, stiff or loose joint needs repair. Added grease will not correct shaft runout. · RM000001EQE000X Spider bearings
-9. Re-torque the four flange nuts at each end of the front shaft to 80 N·m (59 ft·lbf). Hold the fasteners as needed. Leave the center pinion and output flange nuts alone. · RM000001EQF000X Front flange
-10. For the rear shaft, re-torque four nuts at each end to 106 N·m (78 ft·lbf). Check all four flanges and six fittings before lowering. Restore AHC on the ground with everyone clear. · RM000001EQF000X Rear flange
+8. Wipe the fittings and check the joints. Axial play in the spider bearings must be zero. A worn, stiff or loose joint needs repair. Added grease will not correct shaft runout. · RM000001EQE000X (General PDF p. 245) Spider bearings
+9. Re-torque the four flange nuts at each end of the front shaft to 80 N·m (59 ft·lbf). Hold the fasteners as needed. Leave the center pinion and output flange nuts alone. · RM000001EQF000X (General PDF p. 246) Front flange
+10. For the rear shaft, re-torque four nuts at each end to 106 N·m (78 ft·lbf). Check all four flanges and six fittings before lowering. Restore AHC on the ground with everyone clear. · RM000001EQF000X (General PDF p. 246) Rear flange
 
 #### Scope and references
 
 Replaced the earlier general note with the chassis service chart and both shaft tables. The rear yoke position follows the chassis and grease diagrams and a U.S. 2006 underbody photograph. The fitting and hand-gun precautions are general workshop practice.
 
-- RM0000018UU000X · Chassis • General Maintenance
-- RM000001EQE000X · Propeller Shaft • Service Data
-- RM000001EQF000X · Propeller Shaft • Torque Specifications
+- RM0000018UU000X (General PDF pp. 47–48) · Chassis • General Maintenance
+- RM000001EQE000X (General PDF p. 245) · Propeller Shaft • Service Data
+- RM000001EQF000X (General PDF p. 246) · Propeller Shaft • Torque Specifications
 - RM0000018QR000X · Front Propeller Shaft Assembly • Components
 - RM0000018QU000X · Front Propeller Shaft Assembly • Reassembly
 - RM000001AMA000X · Rear Propeller Shaft Assembly • Components
 - RM0000018QU001X · Rear Propeller Shaft Assembly • Reassembly
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - LC06-drive-service · 2006 Scheduled Maintenance Guide • 5,000, 15,000 and 30,000 miles, pp. 1, 3 and 6 • read the page images
 - [MUD-rear-slip](<https://forum.ih8mud.com/threads/rear-driveshaft-slip-joint-location.585364/>) · Rear slip joint • 2003 and 2005 examples
 - [UZJ100-slip06](<https://bringatrailer.com/wp-content/uploads/2026/10/IMG_1329-scaled-30604.jpeg>) · Underbody photo • July 2005 build, 2006 U.S. truck, gallery image 66
@@ -236,10 +236,10 @@ Use both component plates. Follow front removal steps 1–4 and installation ste
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) p. 162 · height control
-2. If lifting, follow Toyota’s lift diagram and gear and brake settings for that method. Secure the truck level on rated stands or a locked lift. After securing it, keep the transfer in H, selector in P and parking brake applied. Support the shaft separately. A disconnected propeller shaft can defeat Park. Never move or start the truck with a shaft disconnected. · RM0000018UP000X Steps 1–3
+1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) p. 162 · height control
+2. If lifting, follow Toyota’s lift diagram and gear and brake settings for that method. Secure the truck level on rated stands or a locked lift. After securing it, keep the transfer in H, selector in P and parking brake applied. Support the shaft separately. A disconnected propeller shaft can defeat Park. Never move or start the truck with a shaft disconnected. · RM0000018UP000X (General PDF pp. 34–35) Steps 1–3
 3. Use suitable flange holding tools. Do not run the driveline to reach a bolt. The front sequence starts next. For the rear shaft alone continue at step 15. · RM0000018QR000X Front shaft
 4. For the front shaft, support and remove the No. 2 engine under cover. Keep its small service door attached. · RM0000018QS000X Step 1
 5. Support the front shaft at both ends. Paint an index line across each mating flange before unbolting. Photograph the fasteners and the sleeve direction. The slipping end faces the front axle. · RM0000018QS000X Step 2
@@ -261,8 +261,8 @@ Unload it on firm level ground. Switch height control off and stop the engine be
 21. Check the sleeve splines, seal and slip action. Keep both halves indexed. If a yoke has come apart, follow Toyota’s matchmarks and joint phasing. Stop for identification or balancing if its original position is unknown. · RM0000018QU001X Step 3
 22. Clean the flange faces. Support the shaft and align the paint marks at both ends. Refit the original hardware in its original direction. Start all nuts by hand and seat both pilots. · RM000001AMC000X Step 1
 23. Tighten four nuts at the transfer flange to 106 N·m (78 ft·lbf). Tighten four nuts at the rear differential flange to the same 106 N·m. Confirm the marks and washer positions. · RM000001AMC000X Step 1
-24. Verify every fastener, check for clearance and lubricate the three grease points on each serviced shaft. Follow the grease job. Do not move the truck until both shafts are secure and all guards are back on. · RM0000018UU000X Step 9
-25. Return the truck to the ground and restore AHC with everyone clear. Check slowly in a clear area. Stop for any new vibration, binding or noise. Check flange seating, index marks, runout and balance before normal use. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) p. 162 · height control
+24. Verify every fastener, check for clearance and lubricate the three grease points on each serviced shaft. Follow the grease job. Do not move the truck until both shafts are secure and all guards are back on. · RM0000018UU000X (General PDF pp. 47–48) Step 9
+25. Return the truck to the ground and restore AHC with everyone clear. Check slowly in a clear area. Stop for any new vibration, binding or noise. Check flange seating, index marks, runout and balance before normal use. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) p. 162 · height control
 
 #### Related repairs
 
@@ -278,17 +278,17 @@ Verified fasteners at both ends. The front removal and installation texts disagr
 - RM000001AMA000X · Rear Propeller Shaft Assembly • Components
 - RM000001AMB000X · Rear Propeller Shaft Assembly • Removal
 - RM000001AMC000X · Rear Propeller Shaft Assembly • Installation
-- RM000001EQE000X · Propeller Shaft • Service Data
-- RM000001EQF000X · Propeller Shaft • Torque Specifications
+- RM000001EQE000X (General PDF p. 245) · Propeller Shaft • Service Data
+- RM000001EQF000X (General PDF p. 246) · Propeller Shaft • Torque Specifications
 - RM0000018QT000X · Front Propeller Shaft Assembly • Disassembly
 - RM0000018QU000X · Front Propeller Shaft Assembly • Reassembly
 - RM0000018QT001X · Rear Propeller Shaft Assembly • Disassembly
 - RM0000018QU001X · Rear Propeller Shaft Assembly • Reassembly
-- RM0000018UU000X · Chassis • General Maintenance
-- RM000000PXQ002X · OIL Pump • Components
+- RM0000018UU000X (General PDF pp. 47–48) · Chassis • General Maintenance
+- RM000000PXQ002X (EngineHybridSystem PDF pp. 817–831) · OIL Pump • Components
 - RM0000018ZB000X · Automatic Transmission Assembly • Installation
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [LC06-prop](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/propeller_shaft_universal_joint.html>) · U.S. 2006 catalog • propeller shafts and U-joints
 - [MUD-rear-slip](<https://forum.ih8mud.com/threads/rear-driveshaft-slip-joint-location.585364/>) · Rear slip joint • 2003 and 2005 examples
 - [MUD-shaft-marks](<https://forum.ih8mud.com/threads/propeller-shaft-drive-shaft-orientation.1065561/>) · Comparison • orientation varies, retain original matchmarks
@@ -311,22 +311,22 @@ Drive shaft removal steps 1–9, including installation notes. Knuckle installat
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Stored brake pressure**  
 The hydraulic brake booster can retain pressure with the ignition off. Use the specified depressurization sequence before opening a pressurized circuit. Do not drive until bleeding and all functional checks pass. 
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 #### Front left · Front right
 
-1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) p. 162 · height control
-2. Chock both sides of both rear tires. Remove the cosmetic wheel center cap without damaging its clips. Loosen the wheel nuts slightly before lifting. · RM0000018UP000X Step 3
-3. Use the workshop jack and stand diagram. Follow its transmission N and parking brake release instructions only for the jacking phase, with chocks secured. Support the frame at the specified points. Verify stability and secure against movement before work. · RM0000018UP000X Step 3
+1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) p. 162 · height control
+2. Chock both sides of both rear tires. Remove the cosmetic wheel center cap without damaging its clips. Loosen the wheel nuts slightly before lifting. · RM0000018UP000X (General PDF pp. 34–35) Step 3
+3. Use the workshop jack and stand diagram. Follow its transmission N and parking brake release instructions only for the jacking phase, with chocks secured. Support the frame at the specified points. Verify stability and secure against movement before work. · RM0000018UP000X (General PDF pp. 34–35) Step 3
 4. Remove the wheel nuts and the wheel. Protect the tire pressure valve. Keep the nuts clean and dry. · RM0000018RH000X Step 1
 5. Prepare a complete replacement CV shaft for the verified VIN. Have a new inner retaining ring, selectable outer ring, grease cap, fresh cotter pins and the specified separator ready. Keep the suspension hydraulics connected. The torsion bar still loads the arm. · RM0000018RG000X Components and renewal marks
-6. Clean both front axle plugs and confirm the filler can be opened. Provide a catch pan for oil escaping when the inner joint comes out. If draining the axle first, use the differential job and close its drain with a new gasket at 49 N·m. · RM000001EH2000X Front plugs
+6. Clean both front axle plugs and confirm the filler can be opened. Provide a catch pan for oil escaping when the inner joint comes out. If draining the axle first, use the differential job and close its drain with a new gasket at 49 N·m. · RM000001EH2000X (General PDF p. 232) Front plugs
 7. Remove the hose bracket bolt at the steering knuckle. Leave the hydraulic connection sealed. Keep the hose free of tension and do not press the brake pedal while the caliper is off. · RM0000018RH000X Step 2(a)
 8. Remove both caliper mounting bolts and their washers. Hang the caliper securely. Keep dirt and grease off pads and disc. The hose stays connected and slack. It is hidden here for clarity. · RM0000018RH000X Steps 2(b)–(c)
 9. Protect your eyes. Work the metal grease cap off the drive flange with a screwdriver and light hammer taps. Avoid scoring the flange. Discard the old cap. · RM0000018RH000X Step 3(a)
@@ -357,11 +357,11 @@ Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and
 34. Seat a new grease cap evenly on the drive flange. Keep the cap clear of the shaft end. · RM0000018RP000X Step 4(f)
 35. Position the caliper over the disc without twisting the hose. Install the two mounting bolts with both washers and torque to 123 N·m (91 ft·lbf). Verify the pad retaining hardware. · RM0000018RH000X Step 2(b)
 36. Return the brake hose bracket to the knuckle. Tighten its bolt to 28 N·m (21 ft·lbf). Check the hose route and verify that it cannot rub or stretch. · RM0000018RH000X Step 2(a)
-37. Clean the wheel and hub mating surfaces. Seat the wheel, hand-start clean, dry wheel nuts and snug them evenly in a star pattern. Check the brake hose and ABS harness through the steering range. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Pages 283–285 · clean faces and dry threads. Check the hose and lead per the shaft procedure
+37. Clean the wheel and hub mating surfaces. Seat the wheel, hand-start clean, dry wheel nuts and snug them evenly in a star pattern. Check the brake hose and ABS harness through the steering range. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Pages 283–285 · clean faces and dry threads. Check the hose and lead per the shaft procedure
 38. Clear people and tools. Lower using Toyota’s lift instructions with the rear wheels chocked. Tighten the wheel nuts progressively in a star pattern to 131 N·m (97 ft·lbf) with a torque wrench. · RM0000018RH000X Step 1
 39. With AHC still off, secure the truck level and chock it. If lifting again for access, follow Toyota’s lift and stand instructions. Restore the front differential level using GL-5 hypoid oil and the differential job. Fill to within 5 mm of the lower lip. Fit a new gasket and torque the filler to 49 N·m. Check the drain, shaft seal and filler for leaks. · RM000001AD8000X Step 5
-40. Reinstall the wheel cap. Restore AHC on level ground with everyone clear. Before moving, verify pedal feel, brake function, steering, no leaks and normal warning-light checks. Stop for any problem. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) p. 162 · height control
-41. Have a technician verify the ABS wheel-speed signal using the cited VSC operation check, including its Test Mode prerequisites. Use a controlled course. Step 3(d) gives the low-speed response and straight-line deviation checks. Read codes and exit Test Mode before release. · RM000001A5P000X Step 3(d) · sensor check
+40. Reinstall the wheel cap. Restore AHC on level ground with everyone clear. Before moving, verify pedal feel, brake function, steering, no leaks and normal warning-light checks. Stop for any problem. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) p. 162 · height control
+41. Have a technician verify the ABS wheel-speed signal using the cited VSC operation check, including its Test Mode prerequisites. Use a controlled course. Step 3(d) gives the low-speed response and straight-line deviation checks. Read codes and exit Test Mode before release. · RM000001A5P000X (Brake PDF pp. 152–156) Step 3(d) · sensor check
 
 #### Related repairs
 
@@ -375,21 +375,21 @@ This follows the drive shaft route with the knuckle arm unbolted and the hub sti
 - RM0000018RG000X · Front Drive Shaft • Components
 - RM0000018RH000X · Front Drive Shaft • Removal
 - RM0000018RF000X · Front Drive Shaft • Installation
-- RM000001EQG000X · Drive Shaft • Service Data
-- RM000001EQH000X · Drive Shaft • Torque Specifications
+- RM000001EQG000X (General PDF p. 233) · Drive Shaft • Service Data
+- RM000001EQH000X (General PDF p. 234) · Drive Shaft • Torque Specifications
 - RM0000018RX000X · Steering Knuckle • Installation
 - RM0000018RP000X · Front Axle HUB • Installation
-- RM000001EQI000X · Axle • Service Data
+- RM000001EQI000X (General PDF p. 224) · Axle • Service Data
 - RM000001AD8000X · Front Differential Side Gear Shaft OIL Seal • Replacement
-- RM000001EH1000X · Differential • Service Data
-- RM000001EH2000X · Differential • Torque Specifications
-- RM000001EGT000X · Differential • Lubricant
-- RM0000018UU000X · Chassis • General Maintenance
-- RM000001A5P000X · Vehicle Stability Control System • Operation Check
+- RM000001EH1000X (General PDF pp. 229–231) · Differential • Service Data
+- RM000001EH2000X (General PDF p. 232) · Differential • Torque Specifications
+- RM000001EGT000X (General PDF p. 116) · Differential • Lubricant
+- RM0000018UU000X (General PDF pp. 47–48) · Chassis • General Maintenance
+- RM000001A5P000X (Brake PDF pp. 152–156) · Vehicle Stability Control System • Operation Check
 - RM0000018RI000X · Front Drive Shaft • Disassembly
 - RM0000018RJ000X · Front Drive Shaft • Reassembly
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [LC06-CV](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_drive_shaft.html>) · U.S. 2006 catalog • front drive shaft and selective rings
 - [LC06-hub](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_axle_hub.html>) · U.S. 2006 catalog • front hub, drive flange and cap
 - [MUD-CV100](<https://forum.ih8mud.com/threads/front-drive-shaft-differential-leak-oil-seal-dust-cover-replacement.946820/page-10>) · CV service • inboard retaining ring and outer ring photos
@@ -492,19 +492,19 @@ Hub removal steps 1–4 through lock washer removal, then installation steps 2�
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Stored brake pressure**  
 The hydraulic brake booster can retain pressure with the ignition off. Use the specified depressurization sequence before opening a pressurized circuit. Do not drive until bleeding and all functional checks pass. 
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 #### Front left · Front right
 
-1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) p. 162 · height control
-2. Chock both sides of both rear tires. Remove the cosmetic wheel center cap without damaging its clips. Loosen the wheel nuts slightly before lifting. · RM0000018UP000X Step 3
-3. Use the workshop jack and stand diagram. Follow its transmission N and parking brake release instructions only for the jacking phase, with chocks secured. Support the frame at the specified points. Verify stability and secure against movement before work. · RM0000018UP000X Step 3
+1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) p. 162 · height control
+2. Chock both sides of both rear tires. Remove the cosmetic wheel center cap without damaging its clips. Loosen the wheel nuts slightly before lifting. · RM0000018UP000X (General PDF pp. 34–35) Step 3
+3. Use the workshop jack and stand diagram. Follow its transmission N and parking brake release instructions only for the jacking phase, with chocks secured. Support the frame at the specified points. Verify stability and secure against movement before work. · RM0000018UP000X (General PDF pp. 34–35) Step 3
 4. Remove the wheel nuts and the wheel. Protect the tire pressure valve. Keep the nuts clean and dry. · RM0000018RR000X Step 1
 5. Use this adjustment only on a serviceable hub. If the hub is loose, noisy or overheated, inspect the bearings and measure play before adjusting anything. Use the replacement job for a damaged or contaminated set. · RM0000018RU000X Step 1(d)–(e) · dial indicator limits before adjustment
 6. Remove the hose bracket bolt at the steering knuckle. Leave the hydraulic connection sealed. Keep the hose free of tension and do not press the brake pedal while the caliper is off. · RM0000018RR000X Step 2(a)
@@ -534,8 +534,8 @@ Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and
 30. Return the brake hose bracket to the knuckle. Tighten its bolt to 28 N·m (21 ft·lbf). Check the hose route and verify that it cannot rub or stretch. · RM0000018RP000X Step 5(b)
 31. Clean the wheel and hub mating surfaces. Seat the wheel, hand-start clean, dry wheel nuts and snug them evenly in a star pattern. Check the brake hose and ABS harness through the steering range. · RM0000018RP000X Step 6
 32. Clear people and tools. Lower using Toyota’s lift instructions with the rear wheels chocked. Tighten the wheel nuts progressively in a star pattern to 131 N·m (97 ft·lbf) with a torque wrench. · RM0000018RP000X Step 6
-33. Reinstall the wheel cap. Restore AHC on level ground with everyone clear. Before moving, verify pedal feel, brake function, steering, no leaks and normal warning-light checks. Stop for any problem. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) p. 162 · height control
-34. Have a technician verify the ABS wheel-speed signal using the cited VSC operation check, including its Test Mode prerequisites. Use a controlled course. Step 3(d) gives the low-speed response and straight-line deviation checks. Read codes and exit Test Mode before release. · RM000001A5P000X Step 3(d) · sensor check
+33. Reinstall the wheel cap. Restore AHC on level ground with everyone clear. Before moving, verify pedal feel, brake function, steering, no leaks and normal warning-light checks. Stop for any problem. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) p. 162 · height control
+34. Have a technician verify the ABS wheel-speed signal using the cited VSC operation check, including its Test Mode prerequisites. Use a controlled course. Step 3(d) gives the low-speed response and straight-line deviation checks. Read codes and exit Test Mode before release. · RM000001A5P000X (Brake PDF pp. 152–156) Step 3(d) · sensor check
 
 #### Related repairs
 
@@ -549,15 +549,15 @@ Kept the seating torque, low-range adjustment and lock-nut torque distinct. Veri
 - RM0000018RQ000X · Front Axle HUB • Components
 - RM0000018RR000X · Front Axle HUB • Removal
 - RM0000018RP000X · Front Axle HUB • Installation
-- RM000001EQI000X · Axle • Service Data
-- RM000001EQJ000X · Axle • Torque Specifications
+- RM000001EQI000X (General PDF p. 224) · Axle • Service Data
+- RM000001EQJ000X (General PDF p. 225) · Axle • Torque Specifications
 - RM0000018RU000X · Front Axle HUB • ON-Vehicle Inspection
 - RM0000018RS000X · Front Axle HUB • Disassembly
 - RM0000018RT000X · Front Axle HUB • Reassembly
-- RM0000018UU000X · Chassis • General Maintenance
-- RM000001A5P000X · Vehicle Stability Control System • Operation Check
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UU000X (General PDF pp. 47–48) · Chassis • General Maintenance
+- RM000001A5P000X (Brake PDF pp. 152–156) · Vehicle Stability Control System • Operation Check
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - LC06-drive-service · 2006 Scheduled Maintenance Guide • 5,000, 15,000 and 30,000 miles, pp. 1, 3 and 6 • read the page images
 - [LC06-hub](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_axle_hub.html>) · U.S. 2006 catalog • front hub, drive flange and cap
 - [LC06-CV](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_drive_shaft.html>) · U.S. 2006 catalog • front drive shaft and selective rings
@@ -581,19 +581,19 @@ Front axle hub removal 1–4, disassembly 1–4, reassembly 1–6 and installati
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Stored brake pressure**  
 The hydraulic brake booster can retain pressure with the ignition off. Use the specified depressurization sequence before opening a pressurized circuit. Do not drive until bleeding and all functional checks pass. 
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 #### Front left · Front right
 
-1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) p. 162 · height control
-2. Chock both sides of both rear tires. Remove the cosmetic wheel center cap without damaging its clips. Loosen the wheel nuts slightly before lifting. · RM0000018UP000X Step 3
-3. Use the workshop jack and stand diagram. Follow its transmission N and parking brake release instructions only for the jacking phase, with chocks secured. Support the frame at the specified points. Verify stability and secure against movement before work. · RM0000018UP000X Step 3
+1. Work unloaded on firm level ground. Chock the wheels in both directions. Set AHC to normal height, wait for motion to stop, switch height control OFF and verify its lamp. Stop the engine and take the key. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) p. 162 · height control
+2. Chock both sides of both rear tires. Remove the cosmetic wheel center cap without damaging its clips. Loosen the wheel nuts slightly before lifting. · RM0000018UP000X (General PDF pp. 34–35) Step 3
+3. Use the workshop jack and stand diagram. Follow its transmission N and parking brake release instructions only for the jacking phase, with chocks secured. Support the frame at the specified points. Verify stability and secure against movement before work. · RM0000018UP000X (General PDF pp. 34–35) Step 3
 4. Remove the wheel nuts and the wheel. Protect the tire pressure valve. Keep the nuts clean and dry. · RM0000018RR000X Step 1
 5. Prepare both matched bearing sets, inner seal, multipurpose bearing grease and the drivers listed in hub reassembly. Set up a clean bench, soft jaws, eye protection, a hub socket and a spring gauge. Keep the two sides separate. · RM0000018RQ000X Hub plate
 6. Remove the hose bracket bolt at the steering knuckle. Leave the hydraulic connection sealed. Keep the hose free of tension and do not press the brake pedal while the caliper is off. · RM0000018RR000X Step 2(a)
@@ -641,8 +641,8 @@ Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and
 48. Return the brake hose bracket to the knuckle. Tighten its bolt to 28 N·m (21 ft·lbf). Check the hose route and verify that it cannot rub or stretch. · RM0000018RP000X Step 5(b)
 49. Clean the wheel and hub mating surfaces. Seat the wheel, hand-start clean, dry wheel nuts and snug them evenly in a star pattern. Check the brake hose and ABS harness through the steering range. · RM0000018RP000X Step 6
 50. Clear people and tools. Lower using Toyota’s lift instructions with the rear wheels chocked. Tighten the wheel nuts progressively in a star pattern to 131 N·m (97 ft·lbf) with a torque wrench. · RM0000018RP000X Step 6
-51. Reinstall the wheel cap. Restore AHC on level ground with everyone clear. Before moving, verify pedal feel, brake function, steering, no leaks and normal warning-light checks. Stop for any problem. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) p. 162 · height control
-52. Have a technician verify the ABS wheel-speed signal using the cited VSC operation check, including its Test Mode prerequisites. Use a controlled course. Step 3(d) gives the low-speed response and straight-line deviation checks. Read codes and exit Test Mode before release. · RM000001A5P000X Step 3(d) · sensor check
+51. Reinstall the wheel cap. Restore AHC on level ground with everyone clear. Before moving, verify pedal feel, brake function, steering, no leaks and normal warning-light checks. Stop for any problem. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) p. 162 · height control
+52. Have a technician verify the ABS wheel-speed signal using the cited VSC operation check, including its Test Mode prerequisites. Use a controlled course. Step 3(d) gives the low-speed response and straight-line deviation checks. Read codes and exit Test Mode before release. · RM000001A5P000X (Brake PDF pp. 152–156) Step 3(d) · sensor check
 
 #### Related repairs
 
@@ -657,15 +657,15 @@ Verified the inner and outer cup drivers, seal driver, grease packing, soft jaws
 - RM0000018RQ000X · Front Axle HUB • Components
 - RM0000018RR000X · Front Axle HUB • Removal
 - RM0000018RP000X · Front Axle HUB • Installation
-- RM000001EQI000X · Axle • Service Data
-- RM000001EQJ000X · Axle • Torque Specifications
+- RM000001EQI000X (General PDF p. 224) · Axle • Service Data
+- RM000001EQJ000X (General PDF p. 225) · Axle • Torque Specifications
 - RM0000018RU000X · Front Axle HUB • ON-Vehicle Inspection
 - RM0000018RS000X · Front Axle HUB • Disassembly
 - RM0000018RT000X · Front Axle HUB • Reassembly
-- RM0000018UU000X · Chassis • General Maintenance
-- RM000001A5P000X · Vehicle Stability Control System • Operation Check
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UU000X (General PDF pp. 47–48) · Chassis • General Maintenance
+- RM000001A5P000X (Brake PDF pp. 152–156) · Vehicle Stability Control System • Operation Check
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - LC06-drive-service · 2006 Scheduled Maintenance Guide • 5,000, 15,000 and 30,000 miles, pp. 1, 3 and 6 • read the page images
 - [LC06-hub](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_axle_hub.html>) · U.S. 2006 catalog • front hub, drive flange and cap
 - [LC06-CV](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_drive_shaft.html>) · U.S. 2006 catalog • front drive shaft and selective rings
@@ -689,28 +689,28 @@ Owner’s manual pp. 141–143 and CDL pp. 1–3 control the behavior. Use only 
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. Use a clear, level area with a straight path and loose surface. Keep people away from the truck. Confirm matching tires, normal brakes and no wheelspin. Leave cruise control off. Start with the transfer fully in H and the lock button out. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) pp. 141–143
+1. Use a clear, level area with a straight path and loose surface. Keep people away from the truck. Confirm matching tires, normal brakes and no wheelspin. Leave cruise control off. Start with the transfer fully in H and the lock button out. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) pp. 141–143
 2. From the driver’s seat, hold the service brake and start the engine outdoors. With the wheels straight and stopped, push the center lock button in. The VSC OFF light comes on when the request is made. · RM0000018CQ000X Step 1
-3. Wait for the center lock indicator to stay on. Blinking means the change is incomplete. VSC OFF alone does not prove engagement. If cruise was set and switching takes over five seconds, cancel cruise. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) pp. 141–143
+3. Wait for the center lock indicator to stay on. Blinking means the change is incomplete. VSC OFF alone does not prove engagement. If cruise was set and switching takes over five seconds, cancel cruise. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) pp. 141–143
 4. The relay drives the actuator. Fork No. 2 slides the lock sleeve to connect the front output to the center case. If it will not engage, do not force it, spin wheels or make a test turn on firm ground. · RM0000018CZ000X Step 19
-5. Release the button. Check that the center lock and VSC OFF lights both extinguish. If the lock light stays on, use the clear loose area to move straight ahead gently on and off the throttle, or reverse slowly after stopping. Confirm release before normal driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) pp. 141–143
-6. To check L, stop fully with the service brake held. Select N on the automatic and move the transfer lever fully to L. Never shift with a wheel spinning. The 2006 U.S. owner’s manual permits L unlocked. The automatic lock assumption in transfer check 8CQ step 2 conflicts with U.S. wiring. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) pp. 141–143
-7. With the wheels straight and stationary, the same button requests lock and release in L. Confirm both lamps. Stop fully with the brake held, select transmission N and return to H. Confirm positive engagement before selecting P and setting the parking brake. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) pp. 141–143
+5. Release the button. Check that the center lock and VSC OFF lights both extinguish. If the lock light stays on, use the clear loose area to move straight ahead gently on and off the throttle, or reverse slowly after stopping. Confirm release before normal driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) pp. 141–143
+6. To check L, stop fully with the service brake held. Select N on the automatic and move the transfer lever fully to L. Never shift with a wheel spinning. The 2006 U.S. owner’s manual permits L unlocked. The automatic lock assumption in transfer check 8CQ step 2 conflicts with U.S. wiring. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) pp. 141–143
+7. With the wheels straight and stationary, the same button requests lock and release in L. Confirm both lamps. Stop fully with the brake held, select transmission N and return to H. Confirm positive engagement before selecting P and setting the parking brake. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) pp. 141–143
 8. If both modes work and the lights go out, the check is complete. A persistent blink, binding or uncertain range calls for diagnosis before normal use. Stop the engine, chock the truck and keep clear of the driveline. · RM0000018CP000X Tight corner braking row · see owner’s manual pp. 141–143
-9. For a failure, first inspect DIFF 20 A and GAUGE1 10 A using the fuse and wiring views. Check connectors, damaged leads and grounds. Diagnose any short before replacing a fuse. Never increase the rating. · EM0011U-CDL06 Fuse and feed
-10. On a navigation truck the center panel C28 receives GAUGE1 at pin 2. Pin 1 requests release at relay C5-9. Pin 13 requests lock at C5-6. A truck without navigation uses A45. Verify the panel before testing. · EM0011U-CDL06 Panel and relay
+9. For a failure, first inspect DIFF 20 A and GAUGE1 10 A using the fuse and wiring views. Check connectors, damaged leads and grounds. Diagnose any short before replacing a fuse. Never increase the rating. · EM0011U-CDL06 (EM0011U PDF pp. 193–199) Fuse and feed
+10. On a navigation truck the center panel C28 receives GAUGE1 at pin 2. Pin 1 requests release at relay C5-9. Pin 13 requests lock at C5-6. A truck without navigation uses A45. Verify the panel before testing. · EM0011U-CDL06 (EM0011U PDF pp. 193–199) Panel and relay
 11. Only if the separate three-terminal switch matches Toyota’s inspection figure, unplug and isolate it with ignition OFF. Pins 1–2 close only with the button out, 2–3 only with the button in. Pins 1–3 stay open. These are not C28 connector numbers. · RM000001EUJ000X Step 1 · separate switch
-12. Before going underneath, disable height control and secure the truck per Toyota’s lift instructions. Use the connector face shown for the relevant component. Turn ignition OFF and disconnect power before resistance tests. Never jumper the actuator or relay. · RM0000018UP000X Steps 1–3
+12. Before going underneath, disable height control and secure the truck per Toyota’s lift instructions. Use the connector face shown for the relevant component. Turn ignition OFF and disconnect power before resistance tests. Never jumper the actuator or relay. · RM0000018UP000X (General PDF pp. 34–35) Steps 1–3
 13. Unplug the C2 actuator. Measure resistance across motor pins 1 and 5 on the component. Toyota gives 0.3–100 Ω. Check each motor pin to body ground for more than 0.5 MΩ. These checks alone cannot prove the fork moves. · RM000001EUI000X Step 1
-14. Trace the two motor leads from C5-1 to C2-5 and C5-4 to C2-1. Check the two travel-contact circuits at C2-3 and C2-2 and the C2-4 return. The relay bench chart refers to a pin 7 absent from the U.S. vehicle diagram. Stop before powered bench tests. · EM0011U-CDL06 Motor and relay
+14. Trace the two motor leads from C5-1 to C2-5 and C5-4 to C2-1. Check the two travel-contact circuits at C2-3 and C2-2 and the C2-4 return. The relay bench chart refers to a pin 7 absent from the U.S. vehicle diagram. Stop before powered bench tests. · EM0011U-CDL06 (EM0011U PDF pp. 193–199) Motor and relay
 15. If the mechanism operates but indication is wrong, check MET 7.5 A, the meter circuit and D4. D4 grounds the signal when locked. Its two terminals have continuity with the ball depressed in the separate bench check. Do not confuse D4 with the range switches. · RM000001DTS000X Step 1
 16. Leave the actuator installed for these checks. Removal requires correct fork position and resealing. If the D4 switch was removed separately, fit a new gasket and torque it to 37 N·m (27 ft·lbf). Restore all connectors, secure the leads and check transfer oil level and leaks. · RM0000018CZ000X Step 21
 17. With everyone clear, lower and restore AHC. Repeat the stationary and loose-surface checks. If lock or release remains uncertain, stop for a qualified mechanical and electrical check before road use. · RM0000018CQ000X Step 1
@@ -719,8 +719,8 @@ Unload it on firm level ground. Switch height control off and stop the engine be
 
 Resolved a source conflict. Transfer inspection step 2 assumes automatic lock in L. The 2006 U.S. owner’s manual permits L unlocked and the U.S. circuit shows no low-range input to the relay. The bench chart also references a terminal 7 absent from the C5 vehicle diagram. Omitted that powered test and the external-relay shaft test. Corrected P1782 to P2772.
 
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
-- EM0011U-CDL06 · EM0011U • Center differential lock, pp. 1–3. Archive folder labeled EM0010U.
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
+- EM0011U-CDL06 (EM0011U PDF pp. 193–199) · EM0011U • Center differential lock, pp. 1–3. Archive folder labeled EM0010U.
 - RM0000018CO000X · Transfer System • Parts Location
 - RM0000018CP000X · Transfer System • Problem Symptoms Table
 - RM0000018CQ000X · Transfer System • ON-Vehicle Inspection
@@ -728,10 +728,10 @@ Resolved a source conflict. Transfer inspection step 2 assumes automatic lock in
 - RM000001EUI000X · Transfer Actuator • Inspection
 - RM000001DTS000X · Transfer Indicator Switch • Inspection
 - RM0000018CZ000X · Transfer Assembly • Reassembly
-- RM000001EZC000X · HF2A Transfer • Torque Specifications
+- RM000001EZC000X (General PDF p. 239) · HF2A Transfer • Torque Specifications
 - RM0000012UV002X · Automatic Transmission System • P0818
 - RM0000012ZS002X · Automatic Transmission System • P2772
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
 - [LC06-tfswitch](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/switch_relay_computer.html>) · U.S. 2006 catalog • transfer switches No. 1 through No. 3
 
 ## Symptoms

@@ -112,18 +112,18 @@ RM0000013BU004X steps 1–6 and T-SB-0129-08, Land Cruiser 2UZ-FE row, supersede
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
 1. Park level with the transfer in H, selector in P, brake set and wheels secured. Disable AHC before lifting. Support the truck level for the entire check. Keep an operator at the controls. Use only Toyota Genuine ATF WS. · RM0000013BU004X Step 1
-2. Confirm access to the WS plug on the left and verify final closure before draining. RM1071U AT-3-3 gives 39 N·m for the refill plug. This B value needs VIN-specific Toyota confirmation. The two plugs on the pan serve different purposes. The recessed hex checks overflow. The external hex on the bottom drains the pan. · AT05-fill AT-3-3 · verify before work
+2. Confirm access to the WS plug on the left and verify final closure before draining. RM1071U AT-3-3 gives 39 N·m for the refill plug. This B value needs VIN-specific Toyota confirmation. The two plugs on the pan serve different purposes. The recessed hex checks overflow. The external hex on the bottom drains the pan. · AT05-fill (2004 comparison only · RM1071U Automatic Transmission PDF p. 10) 2005 refill closure · compare 2004 AT-3-3 · verify before work
 3. After a pan drain, valve-body job or converter removal, start with the static fill. For a level check or a confirmed factory-filled new transmission, skip to circulation. After hose or output seal work, use Toyota step 3 and confirm the required charge first. Stop if the initial charge is unknown. · RM0000013BU004X Step 1
-4. Static fill only. Engine off. Open the refill and overflow plugs. Keep the drain plug installed. Pump WS through the side port until fluid trickles from the standpipe. Limit nozzle insertion to 30 mm (1.2 in) to protect moving parts. · RM0000013BU004X Steps 2(a)–(b)
+4. Static fill only. Engine off. Open the refill and overflow plugs. Keep the drain plug installed. Pump WS through the side port until fluid trickles from the standpipe. Limit nozzle insertion to 30 mm (1.2 in) to protect moving parts. · RM0000013BU004X Steps 2(a–b) and 6 notice · 30 mm nozzle limit
 5. Temporarily close the overflow. Add the one amount for the job through the side port. Use 1.7 L for pan or drain plug removal, 4.3 L for valve-body removal or 5.4 L for converter removal. These are additions after filling to the standpipe. Never add them together. · RM0000013BU004X Steps 2(c) and 3(a)
 6. Reinstall the refill plug before starting. If the full addition would not fit, idle with A/C off, hold the brake, shift through every range and return to P. Idle 30 seconds. Stop the engine to add only the remainder, then replace the plug. · RM0000013BU004X Steps 3(b)–(c)
 7. Circulation. With both plugs installed, start below 30 °C (86 °F) ATF temperature. Switch the A/C off. Apply the foot brake, idle through the ranges slowly and return to P. Follow Toyota’s circulation step toward 36 °C, then switch off to set up detection mode. · RM0000013BU004X Step 4
@@ -135,19 +135,19 @@ Follow the specified connector face, meter range, key position and disconnection
 13. With engine idling in P, truck level and secure, remove only the overflow plug. Use a catch pan and eye protection. Allow excess to slow to a trickle in the temperature window. Ignore the small initial spill from the tube itself. If the temperature leaves range, close the plug before shutdown, cool and repeat the check. · RM0000013BU004X Steps 6(a)–(c)
 14. If dry, reinstall the overflow plug and stop the engine. Through the side port, nozzle no deeper than 30 mm, add 0.4 L (400 mL, about 0.42 US qt) and refit the plug. The printed 0.21 US qt conflicts with the liters in Toyota’s line. Use the metric amount. Re-establish idle and detection mode, then recheck overflow in range. If it remains dry or leaks, investigate before driving. · RM0000013BU004X Step 6(c) · use liters
 15. At a trickle, with the engine still idling, fit a new gasket and tighten the overflow plug to 20 N·m (15 ft·lbf). Stop the engine. · RM0000013CL002X Pan illustration
-16. If the side plug was disturbed, fit its new O-ring and use the verified closure torque. The earlier U.S. manual gives 39 N·m (29 ft·lbf) here. Check for leaks. Lower safely and restore normal height control before driving. · AT05-fill AT-3-3 · verify by VIN
+16. If the side plug was disturbed, fit its new O-ring and use the verified closure torque. The earlier U.S. manual gives 39 N·m (29 ft·lbf) here. Check for leaks. Lower safely and restore normal height control before driving. · AT05-fill (2004 comparison only · RM1071U Automatic Transmission PDF p. 10) 2005 refill closure · compare 2004 AT-3-3 · verify by VIN
 
 #### Scope and references
 
 Replaced 2004 service amounts and the D-lamp test. Checked 2006 limits against the 2008 bulletin. Corrected the quart conversion and identified the WS plug O-ring. The pan plate confirms both bottom plugs at 20 N·m. Toyota’s 2006 fluid article ends at step 6(c)(7). The final refill plug torque and closing sequence come from RM1071U AT-3-3 and the 2005 instructions. Confirm this B item against current Toyota information for the VIN before loosening a plug.
 
 - RM0000013BU004X · Automatic Transmission Fluid • Adjustment
-- RM000001F8V000X · A750F Automatic Transmission • Lubricant
+- RM000001F8V000X (General PDF p. 91) · A750F Automatic Transmission • Lubricant
 - RM0000013CL002X · Valve Body Assembly • Components
 - RM000000U9U009X · Automatic Transmission System • Precaution
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - T-SB-0129-08 · ATF inspection temperature • Land Cruiser 2006 row, p. 3
-- AT05-fill · 2005 Land Cruiser • Refill plug, O-ring and closure • B
+- AT05-fill (2004 comparison only · RM1071U Automatic Transmission PDF p. 10) · 2005 Land Cruiser • Refill plug, O-ring and closure • B
 - [MUD-AT06](<https://forum.ih8mud.com/threads/2006-transmission-fluid-service.986727/>) · 2006 fluid service • Access photographs only
 - [MUD-A750](<https://forum.ih8mud.com/threads/ws-atf-flush-procedure.447398/>) · WS service • Access and plug identification only
 - [AT-plug](<https://www.toyotapartsdeal.com/oem/toyota~plug~w~head~straight~screw~for~transmission~90341-18059.html>) · 90341-18059 • Refill plug and seal identification
@@ -167,13 +167,13 @@ Catch the fluid still in the pan and strainer after draining. Keep lint and grit
 Removal 1–4, installation 3–8 and unit reassembly 48–50. Use the separate level check, including its B exception for the refill plug.
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 1. Record DTCs, freeze frames and settings. Secure the truck in P and H, set the brake, chock the wheels and switch off AHC before lifting. Switch off the ignition, disconnect battery negative and wait at least 90 seconds. · RM0000013CM003X Step 1
 2. Keep the truck level on a locked lift or correctly placed stands. Let the ATF and exhaust cool. Confirm access to the WS plug on the left and verify final closure before draining. RM1071U AT-3-3 gives 39 N·m for the refill plug. This B value needs VIN-specific Toyota confirmation. · RM0000013CL002X Pan illustration
@@ -185,7 +185,7 @@ Work outdoors away from doors, windows and vents, or use professional exhaust ex
 8. Lubricate a new strainer O-ring with clean ATF WS. Fit it to the strainer, seat the neck in the valve body and tighten the four bolts to 10 N·m (7 ft·lbf). · RM0000013CK003X Step 3
 9. Clean the pan and magnets. Keep grit and lint out. Use the four original magnet positions shown in unit reassembly step 49. Check the standpipe. Leave both gasket faces clean, dry and undamaged. · RM0000013F0002X Step 49
 10. Seat a new pan gasket without adhesive. Start all 20 bolts by hand and tighten evenly to 4.4 N·m (39 in·lbf). Use an inch-pound or suitable low-range torque wrench. · RM0000013CK003X Step 4
-11. Reconnect battery negative. Keep the engine off until the static fill is complete. Follow Toyota’s initialization procedure, deferring movement until reassembly, level and leak checks are complete. A pan or valve-body service alone does not call for a transmission memory reset. · RM0000018UQ000X Step 1 · applicable settings after reconnection
+11. Reconnect battery negative. Keep the engine off until the static fill is complete. Follow Toyota’s initialization procedure, deferring movement until reassembly, level and leak checks are complete. A pan or valve-body service alone does not call for a transmission memory reset. · RM0000018UQ000X (General PDF pp. 21–22) Step 1 · applicable settings after reconnection
 12. Open “Look at the fluid level”. Fill to the overflow with the engine off, close it temporarily, then add 1.7 L of WS for this job. Complete circulation and the 36–46 °C level adjustment. Verify plug closures, leaks and operation before driving. · RM0000013BU004X Steps 1–6
 
 #### Related repairs
@@ -201,7 +201,7 @@ Verified drain torque, 20 pan bolts, four magnets and their layout, four straine
 - RM0000013CK003X · Valve Body Assembly • Installation
 - RM0000013F0002X · Automatic Transmission Unit • Reassembly
 - RM000000U9U009X · Automatic Transmission System • Precaution
-- RM0000018UQ000X · Repair Instruction • Initialization
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
 - RM0000013BU004X · Automatic Transmission Fluid • Adjustment
 - T-SB-0129-08 · ATF inspection temperature • Land Cruiser 2006 row, p. 3
 - [AT-pan](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/transmission_case_oil_pan_atm.html>) · 2006 Land Cruiser • Case and oil pan catalog
@@ -222,16 +222,16 @@ Use RM0000013CO003X and RM0000013FH003X for S1. The individual row at the end of
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 1. Save codes and freeze frames before disconnecting power. Identify the solenoid with Toyota’s chart. A performance code can also indicate a sticking valve body, hydraulic loss or internal slip. Check the circuit, fluid condition and level first. · RM000000W7100FX Chart and diagnostic notes · select the actual code
 2. Open the two valve body plates before starting. Prepare a clean bench and a bolt template. Photograph both clamp positions, colors and lengths as removed. The wire and valve-body chapters disagree on which length goes where. · RM0000013CL002X Plates 1–2 · wire clamp hardware
@@ -259,7 +259,7 @@ Work outdoors away from doors, windows and vents, or use professional exhaust ex
 24. Lubricate a new strainer O-ring with clean ATF WS. Fit it to the strainer, seat the neck in the valve body and tighten the four bolts to 10 N·m (7 ft·lbf). · RM0000013CK003X Step 3
 25. Clean the pan and magnets. Keep grit and lint out. Use the four original magnet positions shown in unit reassembly step 49. Check the standpipe. Leave both gasket faces clean, dry and undamaged. · RM0000013F0002X Step 49
 26. Seat a new pan gasket without adhesive. Start all 20 bolts by hand and tighten evenly to 4.4 N·m (39 in·lbf). Use an inch-pound or suitable low-range torque wrench. · RM0000013CK003X Step 4
-27. Reconnect battery negative. Keep the engine off until the static fill is complete. Follow Toyota’s initialization procedure, deferring movement until reassembly, level and leak checks are complete. A pan or valve-body service alone does not call for a transmission memory reset. · RM0000018UQ000X Step 1 · applicable settings after reconnection
+27. Reconnect battery negative. Keep the engine off until the static fill is complete. Follow Toyota’s initialization procedure, deferring movement until reassembly, level and leak checks are complete. A pan or valve-body service alone does not call for a transmission memory reset. · RM0000018UQ000X (General PDF pp. 21–22) Step 1 · applicable settings after reconnection
 28. Open “Look at the fluid level”. Fill to the overflow with the engine off, close it temporarily, then add 4.3 L of WS for this job. Complete circulation and the 36–46 °C level adjustment. Verify plug closures, leaks and operation before driving. · RM0000013BU004X Steps 1–6
 29. Read fault codes again. Use the confirmation test for the repaired circuit at a suitable test facility only when safe. A recurring code requires diagnosis before further use. · RM000000W7100FX DTC table · follow the individual circuit link
 
@@ -283,8 +283,8 @@ Removed the unsupported in-place shortcut. Cross-checked both disassembly routes
 - RM0000013FH003X · Valve Body • Reassembly
 - RM0000013F0002X · Automatic Transmission Unit • Reassembly
 - RM0000013BZ003X · Transmission Wire • Installation
-- RM000001EUH000X · A750F Automatic Transmission • Torque Specifications
-- RM0000018UQ000X · Repair Instruction • Initialization
+- RM000001EUH000X (General PDF pp. 220–221) · A750F Automatic Transmission • Torque Specifications
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
 - RM0000013BU004X · Automatic Transmission Fluid • Adjustment
 - T-SB-0129-08 · ATF inspection temperature • Land Cruiser 2006 row, p. 3
 
@@ -301,13 +301,13 @@ Identify NT and SP2 before testing. The gear-driven speedometer sender on the tr
 Use the speed sensor plate with step 2 of removal and installation. Step 1 describes the separate gear-driven speedometer sender. Follow P0717 or P0722 for the affected circuit. For V2 stop and confirm current Toyota guidance for this VIN. Compare RM0000013BV002X step 1(d) at 16 N·m with RM0000018CZ000X step 27 at 11 N·m. Compare the live fields in RM000000W7E00IX step 1(g) with the applicable DTC article.
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 1. Record codes and freeze frames first. P0717 points to NT. P0722 points to SP2. Secure the truck, switch off and let the exhaust cool. Support the truck correctly if raised. · RM0000018N9003X NT circuit
 2. NT uses T17 on the left toward the front. Check that the sensor sits flush and the connector is fully engaged before removal. · RM0000013BX002X NT location
@@ -335,7 +335,7 @@ Checked IDs, resistance, sensor locations and O-rings. NT and SP2 use 5.4 N·m e
 - RM000000W7400FX · Automatic Transmission System • Terminals OF ECM
 - RM0000018CX000X · Transfer Assembly • Components
 - RM0000018CZ000X · Transfer Assembly • Reassembly
-- RM000001EZC000X · HF2A Transfer • Torque Specifications
+- RM000001EZC000X (General PDF p. 239) · HF2A Transfer • Torque Specifications
 - RM000000W7E00IX · Automatic Transmission System • Data List / Active Test
 
 ### Review a shop stall test
@@ -354,10 +354,10 @@ Compare RM000000W7A00FX step 1 with RM000001EUG000X and NCF275U p. 89. Separate 
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 1. Stop here for a workshop assessment. A loaded stall test can launch the truck and overheat the ATF. Save the symptoms, fluid level and condition, codes and freeze frames before deciding if testing is justified. · RM000000W7A00FX Step 1 · precautions
-2. The 2006 mechanical test lists D and 2,050–2,350 rpm. The 2006 specification table lists D and R and 2,150 ± 150 rpm. The mechanical article also contradicts itself on test temperature. Do not combine these procedures. Require current Toyota instructions for this VIN. · RM000001EUG000X Stall speed · compare article
+2. The 2006 mechanical test lists D and 2,050–2,350 rpm. The 2006 specification table lists D and R and 2,150 ± 150 rpm. The mechanical article also contradicts itself on test temperature. Do not combine these procedures. Require current Toyota instructions for this VIN. · RM000001EUG000X (General PDF pp. 215–219) Stall speed · compare article
 3. The shop needs open, level, high-traction ground, four wheels chocked, sound brakes, parking and service brakes applied, a tester and a second person watching from outside the vehicle path. Stop at once on any movement. The stall-speed article sets a five-second maximum. · RM000000W7A00FX Step 1
 4. For a low reading, check engine output and converter stator operation. A reading at least 600 rpm below the confirmed standard warrants converter investigation. A high reading in D can reflect low line pressure, forward clutch slip or a one-way clutch fault. · RM000000W7A00FX Step 1
 5. Do not order an F4 clutch from the generic fault list. The 2006 Land Cruiser clutch table lists F1, F2 and F3. Compare with the symptom, time-lag and hydraulic tests. A pressure test has separate tools and criteria. · RM000000W7300GX Diagnostic table
@@ -367,7 +367,7 @@ Work outdoors away from doors, windows and vents, or use professional exhaust ex
 Removed the old full-throttle D and R drill. The test chapter and service table conflict on RPM and range. The test page contradicts itself on temperature and cites an F4 absent from the 2006 clutch list.
 
 - RM000000W7A00FX · Automatic Transmission System • Mechanical System Tests
-- RM000001EUG000X · A750F Automatic Transmission • Service Data
+- RM000001EUG000X (General PDF pp. 215–219) · A750F Automatic Transmission • Service Data
 - RM000000W7B00FX · Automatic Transmission System • Hydraulic Test
 - RM000000W6Z00FX · Automatic Transmission System • HOW TO Proceed With Troubleshooting
 - RM000000W7300GX · Automatic Transmission System • Problem Symptoms Table
@@ -390,32 +390,32 @@ Follow RM0000018ZD000X steps 1–21 and RM0000018ZB000X steps 1–24. For the sh
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Hot coolant**  
-Let the engine and radiator cool completely. Never remove a cap from a hot pressurized cooling system. Collect coolant in a suitable container and keep it away from children and animals. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Let the engine and radiator cool completely. Never remove a cap from a hot pressurized cooling system. Collect coolant in a suitable container and keep it away from children and animals. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 1. Read the assembly, fan, transfer, exhaust and propeller-shaft instructions together. Arrange lifting equipment, engine support, a converter restraint and a helper. Confirm correct fluids, seals and ATF closure before draining. Record DTCs and settings. · RM0000018ZC000X Plates 1–3 · preparation
 2. Park securely, disable AHC before lifting, switch off, disconnect the negative cable and wait at least 90 seconds. Use the factory lift points and support the truck against movement. Let the engine, transmission and exhaust cool. · RM0000018ZD000X Step 1
 3. Remove the air cleaner cap. Release the MAF connection, its wire retainer, air hose and cap clips without straining the duct. Cover the opening and keep dirt out. · RM0000018ZD000X Step 2
 4. Confirm the stands or lift carry the load and the jack is clear. Support and remove both main engine under covers. Keep their smaller service doors with them. · RM0000018ZD000X Step 6
-5. Follow fan removal. Only when cold, remove the radiator cap and drain the radiator and both block drains. Use separate clean containers for coolant, ATF and transfer oil. Hand-close the radiator drain. Each block drain takes 12.7 N·m. · RM000001BL2000X Step 3
-6. Confirm WS refill access. Drain ATF through the pan drain plug, retaining a sample. Keep the overflow plug installed. · RM000001BL2000X Step 4
-7. Reinstall the drain plug with a new gasket at 20 N·m. Track fluid loss from the cooler lines separately. · RM000001BL2000X Step 4
-8. Disconnect the upper radiator hose. Free the reservoir wire clamp, hose, two bolts, tank and grommet. · RM000001BL2000X Steps 5–6
-9. Remove two nuts at the shroud clamps on the discharge line and two bolts at the wire brackets. Leave refrigerant lines sealed. Unclip both ATF hoses from the shroud. With the belt still on, loosen the four coupling-to-bracket nuts at the fan pulley. · RM000001BL2000X Step 7
-10. Relieve the tensioner counterclockwise and slip off the drive belt. The tensioner pulley bolt is left-hand threaded. Keep clear of the spring-loaded arm. · RM000000W6S003X Step 1(a) and hint · left-hand pulley bolt
-11. Remove the three shroud bolts and the four loosened fan pulley nuts. Lift the fan with its coupling, pulley and shroud together, protecting the radiator core. Keep the blade attached to the coupling. · RM000001BL2000X Step 7
+5. Follow fan removal. Only when cold, remove the radiator cap and drain the radiator and both block drains. Use separate clean containers for coolant, ATF and transfer oil. Hand-close the radiator drain. Each block drain takes 12.7 N·m. · RM000001A4O000X (EngineHybridSystem PDF pp. 1–2) Steps 1 and 2(a–b) · fan removal step 3
+6. Confirm WS refill access. Drain ATF through the pan drain plug, retaining a sample. Keep the overflow plug installed. · RM000001BL2000X (EngineHybridSystem PDF pp. 9–10) Step 4
+7. Reinstall the drain plug with a new gasket at 20 N·m. Track fluid loss from the cooler lines separately. · RM0000013CM003X Step 2(b) · fan removal step 4
+8. Disconnect the upper radiator hose. Free the reservoir wire clamp, hose, two bolts, tank and grommet. · RM000001BL2000X (EngineHybridSystem PDF pp. 9–10) Steps 5–6
+9. Remove two nuts at the shroud clamps on the discharge line and two bolts at the wire brackets. Leave refrigerant lines sealed. Unclip both ATF hoses from the shroud. With the belt still on, loosen the four coupling-to-bracket nuts at the fan pulley. · RM000001BL2000X (EngineHybridSystem PDF pp. 9–10) Step 7
+10. Relieve the tensioner counterclockwise and slip off the drive belt. The tensioner pulley bolt is left-hand threaded. Keep clear of the spring-loaded arm. · RM000000W6S003X (EngineHybridSystem PDF p. 648) Step 1(a) and hint · left-hand pulley bolt
+11. Remove the three shroud bolts and the four loosened fan pulley nuts. Lift the fan with its coupling, pulley and shroud together, protecting the radiator core. Keep the blade attached to the coupling. · RM000001BL2000X (EngineHybridSystem PDF pp. 9–10) Step 7
 12. At the upper harness connection in removal step 4, release the connector lock, disconnect that connector and both additional transmission wire plugs, then release the clamp. Mark each position. · RM0000018ZD000X Step 4
 13. Remove the transfer knob. Use a protected trim tool to free the six upper console panel clips. Label and unplug any attached switch leads. Lift the panel, remove all four boot bolts and free the transfer boot. · RM0000018ZD000X Step 5
-14. Follow the exhaust procedure. Let the exhaust cool. Unplug and remove the heated oxygen sensors between the catalyst bricks, right then left, with SST 09224-00010. Identify each bank. Support and release the tailpipe and center section, then the No. 2 crossover. Discard disturbed joint gaskets, nuts and tail clamp. · RM0000018YE000X Steps 1–5
-15. Leave both upstream air–fuel ratio sensors on the manifolds and protect their leads. Support both front pipes. Remove three nuts per manifold, then lower the front pipes with their converters. Discard the gaskets and nuts. · RM0000018YE000X Steps 6–7
+14. Follow the exhaust procedure. Let the exhaust cool. Unplug and remove the heated oxygen sensors between the catalyst bricks, right then left, with SST 09224-00010. Identify each bank. Support and release the tailpipe and center section, then the No. 2 crossover. Discard disturbed joint gaskets, nuts and tail clamp. · RM0000018YE000X (EngineHybridSystem PDF pp. 742–743) Steps 1–5
+15. Leave both upstream air–fuel ratio sensors on the manifolds and protect their leads. Support both front pipes. Remove three nuts per manifold, then lower the front pipes with their converters. Discard the gaskets and nuts. · RM0000018YE000X (EngineHybridSystem PDF pp. 742–743) Steps 6–7
 16. Prevent rolling independently of Park. Matchmark both ends of the front propeller shaft. Support the shaft as you undo four nuts and washers at each flange. Retain the loose bolts and preserve slip-joint phasing. · RM0000018QS000X Step 2
 17. Mark and support the rear propeller shaft in the same manner. Remove the four fasteners at each end and lower the shaft. Keep the two sets of flange hardware separate. · RM000001AMB000X Step 1
 18. Remove the clip and pin at the floor-shift control rod. Before removing the transfer shift rod nut, confirm its refit torque by VIN. The automatic and transfer chapters disagree. Then disconnect both rods and preserve the linkage settings. Treat the transmission as free to move. · RM0000018ZD000X Steps 10–11
@@ -436,14 +436,14 @@ Work outdoors away from doors, windows and vents, or use professional exhaust ex
 33. Use a dial indicator. Maximum drive plate runout is 0.20 mm and maximum converter runout is 0.30 mm when temporarily mounted. Follow RM0000013F2002X for reindexing and replacement. Mark orientation and remove the converter from the drive plate. · RM0000013F2002X Steps 2–3
 34. Leave the drive plate on the crankshaft. Its eight bolts are separate from the six converter bolts. If the plate must come off, stop for current Toyota guidance. The engine procedure gives 49 N·m plus 90°, while the transmission inspection page gives 178 N·m. · RM0000013F2002X Step 2 · torque conflict
 35. Seat the converter fully in the transmission, engaging the pump drive. Measure with a straightedge and vernier caliper as illustrated. Drive plate dimension A is 22.28 mm. Converter mounting face recess from the housing face must exceed 17.1 mm. Measure the actual parts. Stop if either check fails. · RM0000018ZB000X Step 2
-36. Apply multipurpose grease to the transfer adapter oil seal. Support and seat the transfer squarely without forcing the shafts. Tighten its six adapter bolts to 69 N·m (51 ft·lbf). · RM0000018ZB000X Step 3
+36. Apply multipurpose grease to the transfer adapter oil seal. Support and seat the transfer squarely without forcing the shafts. Tighten its six adapter bolts to 69 N·m (51 ft·lbf). · RM0000018CW000X Step 15(b) · reverse order and seal grease in RM0000018CU000X
 37. Restore the five hose connections and harness. Fit six clamps, five connectors and the separate locking connector. Tighten the four attachment bolts to 8.0 N·m (71 in·lbf). Confirm breather routing against the transfer illustration. · RM0000018ZB000X Step 4
 38. Raise and align the unit. Keep the converter seated until the mating faces meet. Never draw the case to the engine with bolts. Return all ten bolts to their original holes. Use the installation step 5 plate. The six A bolts take 71 N·m and the four lower B bolts take 37 N·m. · RM0000018ZB000X Step 5
 39. Refit the wire clamp bolt. Fit the rear mount with its inscribed mark facing backward. Tighten the four mounting bolts to 59 N·m (43 ft·lbf). · RM0000018ZB000X Steps 5–6
 40. Reinstall the crossmember. Tighten its eight bolts to 50 N·m (37 ft·lbf) and both nuts to 74 N·m (54 ft·lbf). Confirm the mount and frame support the assembly before withdrawing either support. · RM0000018ZB000X Step 7(a)
 41. Close the transfer drain with a new gasket at 37 N·m. On level support refill the transfer slowly with SAE 75W-90 GL-4 or GL-5. Use the transfer oil job, including the five-minute level recheck, new filler gasket and 37 N·m closure. Keep WS separate. · RM0000018HG000X Step 2
-42. Return the protector with three bolts. The transmission installation page gives 29 N·m (21 ft·lbf). The transfer chapter gives 28 N·m, also 21 ft·lbf. · RM0000018ZB000X Step 7(b)
-43. Restore clean metal contact at the transfer ground cable. Tighten the bolt to 20 N·m. · RM0000018ZB000X Step 8
+42. Return the protector with three bolts. The transmission installation page gives 29 N·m (21 ft·lbf). The transfer chapter gives 28 N·m, also 21 ft·lbf. · RM0000018ZB000X Step 7(b) · compare transfer protector in RM0000018CW000X step 3(a)
+43. Restore clean metal contact at the transfer ground cable. Tighten the bolt to 20 N·m. · RM0000018ZC000X Drawing 3 · transfer ground, transmission installation step 8
 44. Match each tube to its elbow. Start both tube nuts by hand. Fit the shared clamp and tighten its bolt to 12 N·m. Tighten each tube nut to 34 N·m without SST or 31 N·m with SST 09023-12701 in the illustrated arrangement. These settings apply to tube nuts only. · RM0000018ZB000X Step 9(a–c)
 45. Confirm all six converter bolts are the same length with spring washers. Identify the single 90119-09026 first. A750F calls it green, the engine page black. Both finishes appear in the catalog. Stop if uncertain. Hold the crank pulley bolt with a wrench. Install that bolt first, then the other five. Tighten each to 48 N·m. · RM0000018ZB000X Step 10(a) · compare engine 29(b)
 46. Check the service opening for loose parts, then refit the flywheel housing under cover. Tighten its single bolt to 18 N·m. · RM0000018ZB000X Step 10(b)
@@ -451,14 +451,14 @@ Work outdoors away from doors, windows and vents, or use professional exhaust ex
 48. Refit the floor-shift control rod pin and clip. Use the confirmed torque on the transfer rod nut. The A750F chapter gives 12 N·m, the HF2A chart and lever drawing give 14 N·m. Stop if unresolved. Verify detents, indicated positions and wiring. · RM0000018ZB000X Steps 12–13
 49. Align the rear propeller shaft marks. Reinstall the correct flange hardware and tighten the four nuts at each end to 106 N·m (78 ft·lbf). · RM000001AMC000X Step 1
 50. Align the front propeller shaft marks. Tighten four nuts at each flange to 80 N·m (59 ft·lbf). Recheck all shaft attachments. · RM0000018QQ000X Step 1
-51. Follow the exhaust installation, right front then left. Use a new gasket and three new nuts at each manifold. Tighten to 62 N·m. Confirm that the air–fuel sensor leads remain clear of the exhaust. · RM0000018YC000X Steps 1–2
-52. Refit the No. 2 crossover on its ring and center pipe on three rings. Fit new flange gaskets and nuts at each two-bolt joint. Tighten to 40 N·m. · RM0000018YC000X Steps 3–4
-53. Install the tailpipe with two rings, a new gasket and a new clamp in the illustrated position. Tighten the clamp bolt to 35 N·m. Refit heated oxygen sensors, right then left. Use 44 N·m without SST, or 40 N·m with SST 09224-00010 and a 30 cm wrench as shown. Reconnect. · RM0000018YC000X Steps 5–7
+51. Follow the exhaust installation, right front then left. Use a new gasket and three new nuts at each manifold. Tighten to 62 N·m. Confirm that the air–fuel sensor leads remain clear of the exhaust. · RM0000018YC000X (EngineHybridSystem PDF pp. 740–741) Steps 1–2
+52. Refit the No. 2 crossover on its ring and center pipe on three rings. Fit new flange gaskets and nuts at each two-bolt joint. Tighten to 40 N·m. · RM0000018YC000X (EngineHybridSystem PDF pp. 740–741) Steps 3–4
+53. Install the tailpipe with two rings, a new gasket and a new clamp in the illustrated position. Tighten the clamp bolt to 35 N·m. Refit heated oxygen sensors, right then left. Use 44 N·m without SST, or 40 N·m with SST 09224-00010 and a 30 cm wrench as shown. Reconnect. · RM0000018YC000X (EngineHybridSystem PDF pp. 740–741) Steps 5–7
 54. Fit the transfer boot using four bolts at 5.4 N·m (48 in·lbf). Reconnect the switches and seat all six console clips. Install the transfer knob. · RM0000018ZB000X Step 17
-55. Protect the radiator. Set the fan with its coupling, pulley and shroud together. Start all four pulley nuts. Tighten the three shroud bolts to 5.0 N·m and clip both ATF hoses back into place. · RM000001BKZ000X Step 2
-56. Route the belt per Toyota’s diagram with the No. 2 idler last. Release tension counterclockwise, fit the belt, seat all ribs and check the tensioner mark. Tighten the four fan pulley nuts to 29 N·m. Refit both wire brackets and discharge line clamps at 5.0 N·m each. · RM000000W6P003X Steps 1(a)–(d) · also see fan installation 2(f)–(h)
-57. Seat the grommet and lower tank tab. Refit both tank bolts at 8.0 N·m per fan installation step 3. Restore the reservoir hose, wire clamp and upper radiator hose. Refit the air cleaner cap, hose, clips, harness and MAF plug. · RM000001BKZ000X Steps 3–4
-58. Before starting, follow the coolant and WS refill jobs for the system actually opened. Distinguish a prefilled new transmission from a drained converter. Never run the engine or pump dry. Reconnect battery negative, then perform the specified initialization. · RM000001BKZ000X Steps 5–8
+55. Protect the radiator. Set the fan with its coupling, pulley and shroud together. Start all four pulley nuts. Tighten the three shroud bolts to 5.0 N·m and clip both ATF hoses back into place. · RM000001BKZ000X (EngineHybridSystem PDF pp. 7–8) Step 2
+56. Route the belt per Toyota’s diagram with the No. 2 idler last. Release tension counterclockwise, fit the belt, seat all ribs and check the tensioner mark. Tighten the four fan pulley nuts to 29 N·m. Refit both wire brackets and discharge line clamps at 5.0 N·m each. · RM000000W6P003X (EngineHybridSystem PDF p. 646) Steps 1(a)–(d) · also see fan installation 2(f)–(h)
+57. Seat the grommet and lower tank tab. Refit both tank bolts at 8.0 N·m per fan installation step 3. Restore the reservoir hose, wire clamp and upper radiator hose. Refit the air cleaner cap, hose, clips, harness and MAF plug. · RM000001BKZ000X (EngineHybridSystem PDF pp. 7–8) Steps 3–4
+58. Before starting, follow the coolant and WS refill jobs for the system actually opened. Distinguish a prefilled new transmission from a drained converter. Never run the engine or pump dry. Reconnect battery negative, then perform the specified initialization. · RM000001BKZ000X (EngineHybridSystem PDF pp. 7–8) Steps 5–8
 59. If replacing the transmission assembly, engine or ECM, follow RM000000W7F00EX using the Toyota tester’s RESET MEMORY operation and prescribed learning drive. Disconnecting the battery alone cannot do this. Never reset simply to mask a fault. · RM000000W7F00EX Reset memory
 60. When safe to run, complete coolant bleeding and level checks. Check for exhaust, coolant, ATF and transfer leaks. Let ATF cool for the correct A750F level procedure if necessary. Check shifter and transfer operation before moving. · RM0000018ZB000X Steps 22–23
 61. After static checks, refit both engine under covers. Transmission step 24 gives 28 N·m, the plate 29 N·m, both 21 ft·lbf. Lower safely. Restore AHC, verify brake and range operation, then perform the required road checks in a controlled setting. Recheck levels, leaks and codes. · RM0000018ZB000X Step 24
@@ -476,34 +476,35 @@ Rebuilt in factory order. Added cooling and exhaust dependencies, support points
 - RM0000018ZD000X · Automatic Transmission Assembly • Removal
 - RM0000018ZB000X · Automatic Transmission Assembly • Installation
 - RM0000013F2002X · Torque Converter Clutch AND Drive Plate • Inspection
-- RM000001EUH000X · A750F Automatic Transmission • Torque Specifications
+- RM000001EUH000X (General PDF pp. 220–221) · A750F Automatic Transmission • Torque Specifications
 - RM000000U9U009X · Automatic Transmission System • Precaution
 - RM0000018CW000X · Transfer Unit • Removal
 - RM0000018CU000X · Transfer Unit • Installation
 - RM0000018CV000X · Transfer Unit • Components
-- RM000001EZC000X · HF2A Transfer • Torque Specifications
+- RM000001EZC000X (General PDF p. 239) · HF2A Transfer • Torque Specifications
 - RM0000018CR000X · Transfer Shift Lever Assembly • Components
 - RM0000018HG000X · Transfer OIL • ON-Vehicle Inspection
-- RM000001ATW001X · Instrument Panel Safety PAD • Removal
-- RM000001ATU001X · Instrument Panel Safety PAD • Installation
-- RM000001BL2000X · FAN • Removal
-- RM000001BKZ000X · FAN • Installation
-- RM000000W6S003X · Drive Belt • Removal
-- RM000000W6P003X · Drive Belt • Installation
-- RM000001A4O000X · Coolant • Replacement
-- RM0000018YE000X · Exhaust Pipe • Removal
-- RM0000018YC000X · Exhaust Pipe • Installation
+- RM000001ATW001X (Vehicle Interior PDF pp. 339–343) · Instrument Panel Safety PAD • Removal
+- RM000001ATU001X (Vehicle Interior PDF pp. 333–337) · Instrument Panel Safety PAD • Installation
+- RM000001BL2000X (EngineHybridSystem PDF pp. 9–10) · FAN • Removal
+- RM0000013CM003X · Valve Body Assembly • Removal
+- RM000001BKZ000X (EngineHybridSystem PDF pp. 7–8) · FAN • Installation
+- RM000000W6S003X (EngineHybridSystem PDF p. 648) · Drive Belt • Removal
+- RM000000W6P003X (EngineHybridSystem PDF p. 646) · Drive Belt • Installation
+- RM000001A4O000X (EngineHybridSystem PDF pp. 1–2) · Coolant • Replacement
+- RM0000018YE000X (EngineHybridSystem PDF pp. 742–743) · Exhaust Pipe • Removal
+- RM0000018YC000X (EngineHybridSystem PDF pp. 740–741) · Exhaust Pipe • Installation
 - RM0000018QS000X · Front Propeller Shaft Assembly • Removal
 - RM0000018QQ000X · Front Propeller Shaft Assembly • Installation
 - RM000001AMB000X · Rear Propeller Shaft Assembly • Removal
 - RM000001AMC000X · Rear Propeller Shaft Assembly • Installation
-- RM0000018UQ000X · Repair Instruction • Initialization
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
 - RM000000W7F00EX · Automatic Transmission System • Initialization
 - RM000000W7900FX · Automatic Transmission System • Road Test
 - RM0000013BU004X · Automatic Transmission Fluid • Adjustment
 - T-SB-0129-08 · ATF inspection temperature • Land Cruiser 2006 row, p. 3
-- RM000000W6V003X · Engine Assembly • Components
-- RM000000W6T003X · Engine Assembly • Installation
+- RM000000W6V003X (EngineHybridSystem PDF pp. 653–665) · Engine Assembly • Components
+- RM000000W6T003X (EngineHybridSystem PDF pp. 666–670) · Engine Assembly • Installation
 - [EPC-3502](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/torque_converter_front_oil_pump_chain_atm.html>) · U.S. catalog • Drive plate, converter and front pump (3502)
 - RM0000013F0002X · Automatic Transmission Unit • Reassembly
 - [EPC-3514](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/oil_cooler_tube_atm.html>) · U.S. A750F oil cooler tubes • 3514, illustration 356482

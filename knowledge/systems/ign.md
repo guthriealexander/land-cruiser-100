@@ -85,52 +85,52 @@ Replace at 120,000 miles or 144 months, whichever comes first. Use iridium plugs
 Ignition inspection §§1–2 and both coil articles. Access torques from OCV installation. Owner’s manual pp. 231, 311, 341. Schedule sheet 24, footnote 6.
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. Park in P with the parking brake set and let both aluminum heads cool completely. Gather eight matching iridium plugs and a torque wrench suitable for low settings. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Pages 231, 310–311 and 341 · iridium, no gap adjustment, hot parts and plug selection
-2. Save codes, freeze-frame data and settings. Switch the ignition and lights off. Disconnect and isolate the negative battery cable, then wait at least 90 seconds for the SRS reserve power to discharge. · RM0000017P6001X Step 1 and caution · isolate and wait at least 90 seconds
-3. Remove the two nuts and two bolts. Lift off the V-bank cover. · RM0000017FM001X Step 2(a) · cover fasteners
-4. Label and disconnect the three hoses at the intake connector. Remove both mounting bolts and loosen both clamps. Lift the assembly clear and protect the openings from debris. · RM0000017FM001X Step 3(a)–(c) · hoses, bolts and clamps
-5. Release both engine wire clamps from the left cylinder head cover. Label each coil and connector by cylinder. Pull connectors by the housing after releasing the latch. · RM0000017P6001X Step 4(a) · two LH wire clamps
-6. Disconnect all eight coil plugs. Remove the single bolt from each coil. Lift each coil straight out and keep them in cylinder order. Replace any struck or dropped coil. · RM0000017P6001X Step 5(a)–(b) · dropped coil notice in RM0000017P7001X step 1(b)
+1. Park in P with the parking brake set and let both aluminum heads cool completely. Gather eight matching iridium plugs and a torque wrench suitable for low settings. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Pages 231, 310–311 and 341 · iridium, no gap adjustment, hot parts and plug selection
+2. Save codes, freeze-frame data and settings. Switch the ignition and lights off. Disconnect and isolate the negative battery cable, then wait at least 90 seconds for the SRS reserve power to discharge. · RM0000017P6001X (EngineHybridSystem PDF p. 789) Step 1 and caution · isolate and wait at least 90 seconds
+3. Remove the two nuts and two bolts. Lift off the V-bank cover. · RM0000017FM001X (EngineHybridSystem PDF p. 100) Step 2(a) · cover fasteners
+4. Label and disconnect the three hoses at the intake connector. Remove both mounting bolts and loosen both clamps. Lift the assembly clear and protect the openings from debris. · RM0000017FM001X (EngineHybridSystem PDF p. 100) Step 3(a)–(c) · hoses, bolts and clamps
+5. Release both engine wire clamps from the left cylinder head cover. Label each coil and connector by cylinder. Pull connectors by the housing after releasing the latch. · RM0000017P6001X (EngineHybridSystem PDF p. 789) Step 4(a) · two LH wire clamps
+6. Disconnect all eight coil plugs. Remove the single bolt from each coil. Lift each coil straight out and keep them in cylinder order. Replace any struck or dropped coil. · RM0000017P6001X (EngineHybridSystem PDF p. 789) Step 5(a)–(b) · dropped coil notice in RM0000017P7001X step 1(b)
 7. Protect the open intake. Inspect the plug wells for oil and water. Clear all debris before loosening a plug. If a well is wet, find and address the source. · [DENSO-plugs](<https://am.denso.com/plug-global/precaution/>) Spark plug installation · keeping debris out of the cylinder
-8. Use a 16 mm spark plug socket and extension. Remove each plug squarely, protecting the porcelain and stopping if it binds. Keep debris out of each open cylinder. · RM0000017P7001X Step 1(b)(2) and tool in step 1(d)
-9. Compare the plugs by cylinder for fouling, cracks and damage. Replace a damaged plug or any used plug wider than 1.3 mm (0.051 in). Investigate recurring fouling before installing new parts. · RM0000017P7001X Step 2(c)–(d) · damage and used plug limit
-10. Use DENSO SK20R11 or NGK IFR6A11. The new gap is 1.0–1.1 mm (0.039–0.043 in). Replace an out-of-range plug. Do not bend, file or brush the electrodes. Keep the threads dry and free of anti-seize. · RM0000017P7001X Step 2(c)–(d) · specified plugs and new gap
-11. Start each plug straight by hand in the clean, cool head. Stop at any resistance and check the threads. Seat with a 16 mm plug socket and tighten to 17.5 N·m (13 ft·lbf). · RM0000017P7001X Step 1(d) · 16 mm wrench and spark plug torque
-12. Check the boots for damage and seat each coil fully. Tighten its bolt to 7.5 N·m (66 in·lbf) and lock the connector. · RM0000017P3001X Step 1(a)–(b) · bolt torque and connector
-13. Check all coil plugs are locked. Refit both wire clamps to the left head cover. Route the harness clear of hot or moving parts. · RM0000017P3001X Step 2(a) · two LH wire clamps
-14. Remove the opening covers. Seat the intake connector, tighten both clamp bolts and both mounting bolts to 5.0 N·m (44 in·lbf), then reconnect all three hoses. · RM0000017FJ001X Step 3(a)–(b) · clamps, mounting bolts and hoses
-15. Refit the V-bank cover with its two bolts and two nuts at 7.5 N·m (66 in·lbf). · RM0000017FJ001X Step 4(a) · cover nuts and bolts
-16. With the ignition off, reconnect the negative battery cable. Perform the applicable initialization checks, restore settings and check warning lights. · RM0000017P3001X Steps 5–6 · reconnect and initialize
-17. Before starting, count tools and covers and check the intake and wiring. Run only with effective exhaust extraction or outdoors. Check for an even idle, warning lights and returning codes. Shut off for rough running or a flashing check-engine light. · RM000000TL0006X Misfire description and confirmation pattern · monitor the idle
+8. Use a 16 mm spark plug socket and extension. Remove each plug squarely, protecting the porcelain and stopping if it binds. Keep debris out of each open cylinder. · RM0000017P7001X (EngineHybridSystem PDF pp. 790–792) Step 1(b)(2) and tool in step 1(d)
+9. Compare the plugs by cylinder for fouling, cracks and damage. Replace a damaged plug or any used plug wider than 1.3 mm (0.051 in). Investigate recurring fouling before installing new parts. · RM0000017P7001X (EngineHybridSystem PDF pp. 790–792) Step 2(c)–(d) · damage and used plug limit
+10. Use DENSO SK20R11 or NGK IFR6A11. The new gap is 1.0–1.1 mm (0.039–0.043 in). Replace an out-of-range plug. Do not bend, file or brush the electrodes. Keep the threads dry and free of anti-seize. · RM0000017P7001X (EngineHybridSystem PDF pp. 790–792) Step 2(c)–(d) · specified plugs and new gap
+11. Start each plug straight by hand in the clean, cool head. Stop at any resistance and check the threads. Seat with a 16 mm plug socket and tighten to 17.5 N·m (13 ft·lbf). · RM0000017P7001X (EngineHybridSystem PDF pp. 790–792) Step 1(d) · 16 mm wrench and spark plug torque
+12. Check the boots for damage and seat each coil fully. Tighten its bolt to 7.5 N·m (66 in·lbf) and lock the connector. · RM0000017P3001X (EngineHybridSystem PDF p. 788) Step 1(a)–(b) · bolt torque and connector
+13. Check all coil plugs are locked. Refit both wire clamps to the left head cover. Route the harness clear of hot or moving parts. · RM0000017P3001X (EngineHybridSystem PDF p. 788) Step 2(a) · two LH wire clamps
+14. Remove the opening covers. Seat the intake connector, tighten both clamp bolts and both mounting bolts to 5.0 N·m (44 in·lbf), then reconnect all three hoses. · RM0000017FJ001X (EngineHybridSystem PDF p. 99) Step 3(a)–(b) · clamps, mounting bolts and hoses
+15. Refit the V-bank cover with its two bolts and two nuts at 7.5 N·m (66 in·lbf). · RM0000017FJ001X (EngineHybridSystem PDF p. 99) Step 4(a) · cover nuts and bolts
+16. With the ignition off, reconnect the negative battery cable. Perform the applicable initialization checks, restore settings and check warning lights. · RM0000017P3001X (EngineHybridSystem PDF p. 788) Steps 5–6 · reconnect and initialize
+17. Before starting, count tools and covers and check the intake and wiring. Run only with effective exhaust extraction or outdoors. Check for an even idle, warning lights and returning codes. Shut off for rough running or a flashing check-engine light. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Misfire description and confirmation pattern · monitor the idle
 
 #### Scope and references
 
 Checked the U.S. 2006 interval against the dated guide. Toyota gives a nominal 1.1 mm in the owner’s manual and a 1.0–1.1 mm new range in the inspection. The used limit is 1.3 mm. The coil bolt takes 66 inch-pounds.
 
-- RM0000017P6001X · Ignition Coil • Removal
-- RM0000017P3001X · Ignition Coil • Installation
-- RM0000017FM001X · Camshaft Timing OIL Control Valve Assembly • Removal
-- RM0000017FJ001X · Camshaft Timing OIL Control Valve Assembly • Installation
-- RM0000017P7001X · Ignition System • ON-Vehicle Inspection
-- RM0000018UQ000X · Repair Instruction • Initialization
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
-- RM0000019ZO000X · 2UZ-FE Ignition • Service Data
-- RM0000019ZP000X · 2UZ-FE Ignition • Torque Specifications
-- RM000000TL0006X · SFI System • P0300-P0308
+- RM0000017P6001X (EngineHybridSystem PDF p. 789) · Ignition Coil • Removal
+- RM0000017P3001X (EngineHybridSystem PDF p. 788) · Ignition Coil • Installation
+- RM0000017FM001X (EngineHybridSystem PDF p. 100) · Camshaft Timing OIL Control Valve Assembly • Removal
+- RM0000017FJ001X (EngineHybridSystem PDF p. 99) · Camshaft Timing OIL Control Valve Assembly • Installation
+- RM0000017P7001X (EngineHybridSystem PDF pp. 790–792) · Ignition System • ON-Vehicle Inspection
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000019ZO000X (General PDF p. 207) · 2UZ-FE Ignition • Service Data
+- RM0000019ZP000X (General PDF p. 208) · 2UZ-FE Ignition • Torque Specifications
+- RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) · SFI System • P0300-P0308
 - SMG06-24 · 2006 Land Cruiser Scheduled Maintenance Guide • sheet 24 • 120,000 miles / 144 months
 - [DENSO-plugs](<https://am.denso.com/plug-global/precaution/>) · DENSO • Spark plug installation precautions
 - [NGK-plugs](<https://ngksparkplugs.com/en/resources/5-things-you-should-know-about-spark-plugs>) · NGK • Spark plug installation and threads
 - [MUD-plugs](<https://forum.ih8mud.com/threads/when-to-change-spark-plugs.915754/>) · IH8MUD • Owner reports and the conflicting spark plug intervals
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM000000PDK00EX · SFI System • DTC Check / Clear
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM000000PDK00EX (EngineHybridSystem PDF p. 170) · SFI System • DTC Check / Clear
 
 ### Test for a spark
 
@@ -145,68 +145,68 @@ Trained shop test. Secure a ground fixture, disable all eight injectors and cont
 P0300–P0308 steps 7 and 9, ignition §1, P0351–P0358 steps 1–8, crank-hold circuit and owner’s manual p. 252.
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
 **Fuel and vapor**  
-Keep sparks, flames and hot tools away. Work with ventilation and eye protection. If fuel leaks, stop the pump test and switch off. Do not start or crank the engine. Keep fittings closed, move away and arrange professional pressure relief and repair. Use the normal pressure-release procedure only on a leak-free vehicle. Shield joints and capture residual fuel. RM0000018R6000X · RM0000018R7000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Keep sparks, flames and hot tools away. Work with ventilation and eye protection. If fuel leaks, stop the pump test and switch off. Do not start or crank the engine. Keep fittings closed, move away and arrange professional pressure relief and repair. Use the normal pressure-release procedure only on a leak-free vehicle. Shield joints and capture residual fuel. RM0000018R6000X (EngineHybridSystem PDF pp. 774–777) · RM0000018R7000X (EngineHybridSystem PDF pp. 772–773) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Workshop procedure**  
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
-1. Review all codes and freeze frames first. Use the relevant diagnostic branch. For an active fuel leak, fuel vapor, a flooded cylinder or damaged high-voltage insulation, stop. Never perform this test near a fuel-system repair. · RM0000017P7001X Step 1(a) and notice · read codes first
-2. Work with a trained helper at the key. Outdoors or under effective extraction, chock the wheels, apply the parking brake and select P. Let the engine cool. If you cannot ground the plug securely and stop cranking within two seconds, do not test. · RM000000TL0006X Steps 7(c)–(d) and 9(b) · two-second maximum
-3. Save codes, freeze-frame data and settings. Switch the ignition and lights off. Disconnect and isolate the negative battery cable, then wait at least 90 seconds for the SRS reserve power to discharge. · RM0000017P6001X Step 1 and caution · isolate and wait at least 90 seconds
-4. Remove the two nuts and two bolts. Lift off the V-bank cover. · RM0000017FM001X Step 2(a) · cover fasteners
-5. Label and disconnect the three hoses at the intake connector. Remove both mounting bolts and loosen both clamps. Lift the assembly clear and protect the openings from debris. · RM0000017FM001X Step 3(a)–(c) · hoses, bolts and clamps
-6. Release both engine wire clamps from the left cylinder head cover. Label each coil and connector by cylinder. Pull connectors by the housing after releasing the latch. · RM0000017P6001X Step 4(a) · two LH wire clamps
-7. Disconnect all eight fuel injector connectors. Count four per bank and secure the harness clear. Leave the fuel lines sealed. Do not rely on the fuel pump relay to disable injection. · RM0000017P7001X Step 1(b)(4) · all eight injector connectors
-8. Unlock and disconnect the suspect coil. Remove its bolt and lift out the coil. Clean the well and remove the plug with a 16 mm socket. Check the electrodes, boot, insulator and connector. Keep all other coils installed. · RM0000017P7001X Steps 1(b)(1)–(2) and 2(c)–(d) · coil and plug
-9. Seat the plug in its coil and lock the coil connector. Use an insulated fixture to secure the threaded metal shell to a clean engine ground on the head cover, away from the open cylinder and vapors. Never hold either part while energized. · RM000000TL0006X Steps 7(b)–(c) and 9(b)(1)–(3) · fixture and ground
-10. Confirm all eight injectors remain unplugged, all grounds are sound and no loose object can enter the intake. Remove temporary intake covers and fit the intake connector and hoses before cranking. Keep everyone clear of the fan, belts and test leads. · RM000000TL0006X Steps 7(a)–(c) and 9(b) caution · pre-crank checks
-11. With the key off reconnect the negative cable. From a safe position watch the gap as the helper cranks. Turn the key fully OFF within two seconds. The cranking hold can continue after key release. Never touch the assembly while powered. · RM000000TL0006X Steps 7(d) and 9(b) notice · two-second maximum
-12. With the key off, disconnect the negative cable again and wait at least 90 seconds before moving parts. A spark in air confirms discharge only under these test conditions. With a misfire and spark present, proceed to compression and injector checks. · RM000000TL0006X Steps 7–8 and 10 · spark present branch
-13. For no spark, first confirm the fixture and connector. Repeat the same isolated setup with a known-good plug, then a known-good coil as directed. Keep all eight injectors unplugged for every spark test. Observe the two-second limit on each attempt. · RM000000TL0006X Step 9 · known-good plug, then RM0000017P7001X step 1(c)(2)
-14. If spark is still absent, follow P0351–P0358 in Wiring. For the supply check disconnect all eight coil plugs with power isolated. With power restored and ignition ON, each harness terminal 1 to body ground should read 9–14 V. Switch off after testing. · RM000000TCY005X Step 7(a)–(d) · coil power at I1–I8 terminal 1
-15. Isolate power as before when changing connections. Check terminal 4 grounds and follow Toyota’s connected and disconnected IGT and IGF tests. While a plug is out, keep the fixture grounded and all injectors unplugged. Limit each crank to two seconds. If all cylinders are affected, check ECM power and scan RPM. · RM000000TCY005X Steps 2–6 · IGF and IGT tests · grounds in IS sheets 1–2
-16. Switch off, isolate the negative cable and wait at least 90 seconds. Remove the test fixture. For access, disconnect the intake connector as before and protect openings. Account for all test leads and tools. · RM0000017FM001X Steps 1 and 3 · isolation and intake access
-17. Start each plug straight by hand in the clean, cool head. Stop at any resistance and check the threads. Seat with a 16 mm plug socket and tighten to 17.5 N·m (13 ft·lbf). · RM0000017P7001X Step 1(d) · 16 mm wrench and spark plug torque
-18. Check the boots for damage and seat each coil fully. Tighten its bolt to 7.5 N·m (66 in·lbf) and lock the connector. · RM0000017P3001X Step 1(a)–(b) · bolt torque and connector
-19. Reconnect every injector and confirm that all eight injector latches and all eight coil latches hold. Ensure harnesses are in their clips. · RM0000018R8000X Step 1(l) · reconnect all eight injector connectors
-20. Check all coil plugs are locked. Refit both wire clamps to the left head cover. Route the harness clear of hot or moving parts. · RM0000017P3001X Step 2(a) · two LH wire clamps
-21. Remove the opening covers. Seat the intake connector, tighten both clamp bolts and both mounting bolts to 5.0 N·m (44 in·lbf), then reconnect all three hoses. · RM0000017FJ001X Step 3(a)–(b) · clamps, mounting bolts and hoses
-22. Refit the V-bank cover with its two bolts and two nuts at 7.5 N·m (66 in·lbf). · RM0000017FJ001X Step 4(a) · cover nuts and bolts
-23. With the ignition off, reconnect the negative battery cable. Perform the applicable initialization checks, restore settings and check warning lights. · RM0000017P3001X Steps 5–6 · reconnect and initialize
-24. Record any test-induced codes and clear them only after restoring the circuits. Perform initialization and a controlled restart. Check for returning codes and misfire counts. Shut down for abnormal operation. · RM000000PDK00EX Steps 1 and 2 · record, clear and recheck DTCs
+1. Review all codes and freeze frames first. Use the relevant diagnostic branch. For an active fuel leak, fuel vapor, a flooded cylinder or damaged high-voltage insulation, stop. Never perform this test near a fuel-system repair. · RM0000017P7001X (EngineHybridSystem PDF pp. 790–792) Step 1(a) and notice · read codes first
+2. Work with a trained helper at the key. Outdoors or under effective extraction, chock the wheels, apply the parking brake and select P. Let the engine cool. If you cannot ground the plug securely and stop cranking within two seconds, do not test. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Steps 7(c)–(d) and 9(b) · two-second maximum
+3. Save codes, freeze-frame data and settings. Switch the ignition and lights off. Disconnect and isolate the negative battery cable, then wait at least 90 seconds for the SRS reserve power to discharge. · RM0000017P6001X (EngineHybridSystem PDF p. 789) Step 1 and caution · isolate and wait at least 90 seconds
+4. Remove the two nuts and two bolts. Lift off the V-bank cover. · RM0000017FM001X (EngineHybridSystem PDF p. 100) Step 2(a) · cover fasteners
+5. Label and disconnect the three hoses at the intake connector. Remove both mounting bolts and loosen both clamps. Lift the assembly clear and protect the openings from debris. · RM0000017FM001X (EngineHybridSystem PDF p. 100) Step 3(a)–(c) · hoses, bolts and clamps
+6. Release both engine wire clamps from the left cylinder head cover. Label each coil and connector by cylinder. Pull connectors by the housing after releasing the latch. · RM0000017P6001X (EngineHybridSystem PDF p. 789) Step 4(a) · two LH wire clamps
+7. Disconnect all eight fuel injector connectors. Count four per bank and secure the harness clear. Leave the fuel lines sealed. Do not rely on the fuel pump relay to disable injection. · RM0000017P7001X (EngineHybridSystem PDF pp. 790–792) Step 1(b)(4) · all eight injector connectors
+8. Unlock and disconnect the suspect coil. Remove its bolt and lift out the coil. Clean the well and remove the plug with a 16 mm socket. Check the electrodes, boot, insulator and connector. Keep all other coils installed. · RM0000017P7001X (EngineHybridSystem PDF pp. 790–792) Steps 1(b)(1)–(2) and 2(c)–(d) · coil and plug
+9. Seat the plug in its coil and lock the coil connector. Use an insulated fixture to secure the threaded metal shell to a clean engine ground on the head cover, away from the open cylinder and vapors. Never hold either part while energized. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Steps 7(b)–(c) and 9(b)(1)–(3) · fixture and ground
+10. Confirm all eight injectors remain unplugged, all grounds are sound and no loose object can enter the intake. Remove temporary intake covers and fit the intake connector and hoses before cranking. Keep everyone clear of the fan, belts and test leads. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Steps 7(a)–(c) and 9(b) caution · pre-crank checks
+11. With the key off reconnect the negative cable. From a safe position watch the gap as the helper cranks. Turn the key fully OFF within two seconds. The cranking hold can continue after key release. Never touch the assembly while powered. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Steps 7(d) and 9(b) notice · two-second maximum
+12. With the key off, disconnect the negative cable again and wait at least 90 seconds before moving parts. A spark in air confirms discharge only under these test conditions. With a misfire and spark present, proceed to compression and injector checks. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Steps 7–8 and 10 · spark present branch
+13. For no spark, first confirm the fixture and connector. Repeat the same isolated setup with a known-good plug, then a known-good coil as directed. Keep all eight injectors unplugged for every spark test. Observe the two-second limit on each attempt. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Step 9 · known-good plug, then RM0000017P7001X step 1(c)(2)
+14. If spark is still absent, follow P0351–P0358 in Wiring. For the supply check disconnect all eight coil plugs with power isolated. With power restored and ignition ON, each harness terminal 1 to body ground should read 9–14 V. Switch off after testing. · RM000000TCY005X (EngineHybridSystem PDF pp. 346–353) Step 7(a)–(d) · coil power at I1–I8 terminal 1
+15. Isolate power as before when changing connections. Check terminal 4 grounds and follow Toyota’s connected and disconnected IGT and IGF tests. While a plug is out, keep the fixture grounded and all injectors unplugged. Limit each crank to two seconds. If all cylinders are affected, check ECM power and scan RPM. · RM000000TCY005X (EngineHybridSystem PDF pp. 346–353) Steps 2–6 · IGF and IGT tests · grounds in IS sheets 1–2
+16. Switch off, isolate the negative cable and wait at least 90 seconds. Remove the test fixture. For access, disconnect the intake connector as before and protect openings. Account for all test leads and tools. · RM0000017FM001X (EngineHybridSystem PDF p. 100) Steps 1 and 3 · isolation and intake access
+17. Start each plug straight by hand in the clean, cool head. Stop at any resistance and check the threads. Seat with a 16 mm plug socket and tighten to 17.5 N·m (13 ft·lbf). · RM0000017P7001X (EngineHybridSystem PDF pp. 790–792) Step 1(d) · 16 mm wrench and spark plug torque
+18. Check the boots for damage and seat each coil fully. Tighten its bolt to 7.5 N·m (66 in·lbf) and lock the connector. · RM0000017P3001X (EngineHybridSystem PDF p. 788) Step 1(a)–(b) · bolt torque and connector
+19. Reconnect every injector and confirm that all eight injector latches and all eight coil latches hold. Ensure harnesses are in their clips. · RM0000018R8000X (EngineHybridSystem PDF pp. 749–751) Step 1(l) · reconnect all eight injector connectors
+20. Check all coil plugs are locked. Refit both wire clamps to the left head cover. Route the harness clear of hot or moving parts. · RM0000017P3001X (EngineHybridSystem PDF p. 788) Step 2(a) · two LH wire clamps
+21. Remove the opening covers. Seat the intake connector, tighten both clamp bolts and both mounting bolts to 5.0 N·m (44 in·lbf), then reconnect all three hoses. · RM0000017FJ001X (EngineHybridSystem PDF p. 99) Step 3(a)–(b) · clamps, mounting bolts and hoses
+22. Refit the V-bank cover with its two bolts and two nuts at 7.5 N·m (66 in·lbf). · RM0000017FJ001X (EngineHybridSystem PDF p. 99) Step 4(a) · cover nuts and bolts
+23. With the ignition off, reconnect the negative battery cable. Perform the applicable initialization checks, restore settings and check warning lights. · RM0000017P3001X (EngineHybridSystem PDF p. 788) Steps 5–6 · reconnect and initialize
+24. Record any test-induced codes and clear them only after restoring the circuits. Perform initialization and a controlled restart. Check for returning codes and misfire counts. Shut down for abnormal operation. · RM000000PDK00EX (EngineHybridSystem PDF p. 170) Steps 1 and 2 · record, clear and recheck DTCs
 
 #### Scope and references
 
 The ignition text gives conflicting cranking times. Its two-second limit agrees with both misfire spark tests, so the longer statement was rejected. Sensor values follow the individual DTC and inspection articles.
 
-- RM000000TL0006X · SFI System • P0300-P0308
-- RM0000017P7001X · Ignition System • ON-Vehicle Inspection
-- RM000000TCY005X · SFI System • P0351-P0358
-- RM000000TCW00GX · SFI System • P0335,P0339
-- RM0000017FS001X · Crankshaft Position Sensor • Inspection
-- RM000000YE1005X · SFI System • P0340,P0341,P0345,P0346
-- RM000000TMH005X · SFI System • P1340,P1341
-- RM000000SXP005X · SFI System • Terminals OF ECM
-- RM000000WRO004X · SFI System • Cranking Holding Function Circuit
-- RM0000017P6001X · Ignition Coil • Removal
-- RM0000017P3001X · Ignition Coil • Installation
-- RM0000017FM001X · Camshaft Timing OIL Control Valve Assembly • Removal
-- RM0000017FJ001X · Camshaft Timing OIL Control Valve Assembly • Installation
-- RM0000018UQ000X · Repair Instruction • Initialization
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM000000PDK00EX · SFI System • DTC Check / Clear
-- RM0000018R8000X · Fuel Injector • Installation
-- EW-IS · EM0011U • Ignition (IS), sheets 1–2
+- RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) · SFI System • P0300-P0308
+- RM0000017P7001X (EngineHybridSystem PDF pp. 790–792) · Ignition System • ON-Vehicle Inspection
+- RM000000TCY005X (EngineHybridSystem PDF pp. 346–353) · SFI System • P0351-P0358
+- RM000000TCW00GX (EngineHybridSystem PDF pp. 338–341) · SFI System • P0335,P0339
+- RM0000017FS001X (EngineHybridSystem PDF p. 103) · Crankshaft Position Sensor • Inspection
+- RM000000YE1005X (EngineHybridSystem PDF pp. 342–345) · SFI System • P0340,P0341,P0345,P0346
+- RM000000TMH005X (EngineHybridSystem PDF pp. 444–447) · SFI System • P1340,P1341
+- RM000000SXP005X (EngineHybridSystem PDF pp. 569–575) · SFI System • Terminals OF ECM
+- RM000000WRO004X (EngineHybridSystem PDF pp. 133–137) · SFI System • Cranking Holding Function Circuit
+- RM0000017P6001X (EngineHybridSystem PDF p. 789) · Ignition Coil • Removal
+- RM0000017P3001X (EngineHybridSystem PDF p. 788) · Ignition Coil • Installation
+- RM0000017FM001X (EngineHybridSystem PDF p. 100) · Camshaft Timing OIL Control Valve Assembly • Removal
+- RM0000017FJ001X (EngineHybridSystem PDF p. 99) · Camshaft Timing OIL Control Valve Assembly • Installation
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM000000PDK00EX (EngineHybridSystem PDF p. 170) · SFI System • DTC Check / Clear
+- RM0000018R8000X (EngineHybridSystem PDF pp. 749–751) · Fuel Injector • Installation
+- EW-IS (EM0011U PDF pp. 321–324) · EM0011U • Ignition (IS), sheets 1–2
 
 ### Find a misfire
 
@@ -224,34 +224,34 @@ P0300–P0308 steps 1–18 and Confirmation Driving Pattern. Use the linked insp
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
 **Fuel and vapor**  
-Keep sparks, flames and hot tools away. Work with ventilation and eye protection. If fuel leaks, stop the pump test and switch off. Do not start or crank the engine. Keep fittings closed, move away and arrange professional pressure relief and repair. Use the normal pressure-release procedure only on a leak-free vehicle. Shield joints and capture residual fuel. RM0000018R6000X · RM0000018R7000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Keep sparks, flames and hot tools away. Work with ventilation and eye protection. If fuel leaks, stop the pump test and switch off. Do not start or crank the engine. Keep fittings closed, move away and arrange professional pressure relief and repair. Use the normal pressure-release procedure only on a leak-free vehicle. Shield joints and capture residual fuel. RM0000018R6000X (EngineHybridSystem PDF pp. 774–777) · RM0000018R7000X (EngineHybridSystem PDF pp. 772–773) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. If the check-engine light flashes or the engine shakes severely, stop safely, shut down and arrange service. Continued running can overheat the catalysts. Avoid parking over dry grass or other combustible material. · RM000000TL0006X Description and monitor strategy · flashing MIL
-2. Record codes, pending codes, freeze frames and misfire counters before clearing anything. Diagnose codes outside P0300–P0308 first. P0300 can be the only code at high speed even for a single cylinder. · RM000000TL0006X Inspection hints and step 1 · other codes first
-3. Record MISFIRE RPM, MISFIRE LOAD, temperature and run time. Below 75 °C (167 °F) or within 120 seconds of startup, the fault may be cold-only. Check the PCV hose for damage or disconnection. · RM000000TL0006X Steps 2–3 and step 4 hints · freeze frame and ventilation hose
-4. From front to rear, the driver’s side is Bank 1 with cylinders 1, 3, 5, 7. The passenger side is Bank 2 with 2, 4, 6, 8. P0301–P0308 indicate the cylinder, independently of the firing order. · EW-2UZFEL-P2 Sheet 1 · coil locations I1–I8 from the front
-5. With a Toyota-capable tester clear recorded codes as directed. With ventilation, wheels chocked, brakes applied and the vehicle in P, examine each cylinder count at idle. Stop for a flashing light or severe misfire. Skip driving if the fault is already present. · RM000000TL0006X Step 4(c)–(f) · idle counts and confirmation pattern
-6. For an intermittent fault use the cited professional confirmation procedure. A shift to D or a load test needs a controlled area, a driver at the controls and a second operator or unattended logging. Never watch a scanner while driving. MISFIRE MARGIN above 30% is generally normal. · RM000000TL0006X Step 4(f)–(h) and hints · intermittent miss
-7. Branch on the counts. For one or two affected cylinders, continue with the stationary test. With three or more, skip to the shared checks for intake leakage and timing. Without counts, reproduce the recorded operating conditions only if safe. · RM000000TL0006X Step 4 result table · branches A and B
-8. Stationary test only. In P at idle, a trained operator can briefly command FUEL CUT for the high-count cylinder. Similar counts suggest a persistent misfire. A rise during cut suggests an intermittent miss. End the command immediately. For intermittent misses Toyota proceeds to injector inspection. · RM000000TL0006X Step 5(a)–(e), table and notice · stationary fuel cut
-9. Persistent miss. Switch off, isolate power, wait 90 seconds and let the heads cool. Use the plug removal procedure. Inspect for carbon, cracks and a used gap outside 1.0–1.3 mm. Replace a defective plug and retest. Do not regap. · RM000000TL0006X Step 6(a)–(d) · used gap and deposits
-10. Follow “Test for a spark”. If absent, evaluate a known-good plug, coil, feed and its control circuit. If present, use “Measure the compression” in Engine. Diagnose mechanical leakage before continuing if pressure is low. · RM000000TL0006X Steps 7–9 · spark and compression branches
-11. With normal compression, restore connectors before live checks. Use the cited terminal diagram and approved test leads. Key ON, engine stopped, expect 9–14 V on #10 through #80 relative to E01 (E5-7). A missing feed calls for wiring checks before replacing the injector. · RM000000TL0006X Steps 10–11 · injector drive voltage and wiring
-12. Injector branch. Power off and connector removed, the winding is 13.4–14.2 Ω at 20 °C (68 °F). Resistance alone cannot confirm delivery. Have a fuel-injection shop assess volume, spray and leakage. See “Remove the injectors” for the published volume discrepancy. · RM000001EXY000X Injector resistance table · misfire step 12 for delivery
-13. If the injector passes, follow Toyota’s cold clearance procedure on that cylinder. Intake is 0.15–0.25 mm and exhaust 0.25–0.35 mm. Correct mechanical faults before repeating the test. · RM000000SMC004X Step 13(a)–(c) · cold valve clearance
-14. Shared checks. Inspect the duct, vacuum hoses and manifold for unmetered air. Verify mechanical timing by the service article with the timing belt installed. Stop if the crank and cam marks disagree. Do not rotate either cam independently. · RM000000TL0006X Steps 14–15 · vacuum leakage and timing marks
-15. Check fuel pressure in Fuel and vapor. At cold soak, coolant temperature should match ambient. Warmed up, the diagnostic range is 75–95 °C (167–203 °F). Check the circuit and actual temperature if implausible. · RM000000TL0006X Steps 16–17 · fuel pressure and coolant temperature
-16. Only if operation is safe, chock the wheels, apply both brakes and keep a driver at the controls. With the selector in N, A/C off and coolant at least 75 °C, read MAF. Expect 4–8 g/s at idle and 10–20 g/s at 2,500 rpm. Return to idle, then P. · RM000000TL0006X Step 18(d)–(e) · MAF conditions and readings
-17. After repair, recheck cylinder counts and pending codes using the cited confirmation pattern. Save results before key-off or leaving Check Mode, which can erase data. Shut down and wait at least five seconds. Escalate any returning fault before normal use. · RM000000TL0006X Confirmation driving pattern · record results before key-off
+1. If the check-engine light flashes or the engine shakes severely, stop safely, shut down and arrange service. Continued running can overheat the catalysts. Avoid parking over dry grass or other combustible material. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Description and monitor strategy · flashing MIL
+2. Record codes, pending codes, freeze frames and misfire counters before clearing anything. Diagnose codes outside P0300–P0308 first. P0300 can be the only code at high speed even for a single cylinder. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Inspection hints and step 1 · other codes first
+3. Record MISFIRE RPM, MISFIRE LOAD, temperature and run time. Below 75 °C (167 °F) or within 120 seconds of startup, the fault may be cold-only. Check the PCV hose for damage or disconnection. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Steps 2–3 and step 4 hints · freeze frame and ventilation hose
+4. From front to rear, the driver’s side is Bank 1 with cylinders 1, 3, 5, 7. The passenger side is Bank 2 with 2, 4, 6, 8. P0301–P0308 indicate the cylinder, independently of the firing order. · EW-2UZFEL-P2 (EM0011U PDF pp. 51–54) Sheet 1 · coil locations I1–I8 from the front
+5. With a Toyota-capable tester clear recorded codes as directed. With ventilation, wheels chocked, brakes applied and the vehicle in P, examine each cylinder count at idle. Stop for a flashing light or severe misfire. Skip driving if the fault is already present. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Step 4(c)–(f) · idle counts and confirmation pattern
+6. For an intermittent fault use the cited professional confirmation procedure. A shift to D or a load test needs a controlled area, a driver at the controls and a second operator or unattended logging. Never watch a scanner while driving. MISFIRE MARGIN above 30% is generally normal. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Step 4(f)–(h) and hints · intermittent miss
+7. Branch on the counts. For one or two affected cylinders, continue with the stationary test. With three or more, skip to the shared checks for intake leakage and timing. Without counts, reproduce the recorded operating conditions only if safe. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Step 4 result table · branches A and B
+8. Stationary test only. In P at idle, a trained operator can briefly command FUEL CUT for the high-count cylinder. Similar counts suggest a persistent misfire. A rise during cut suggests an intermittent miss. End the command immediately. For intermittent misses Toyota proceeds to injector inspection. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Step 5(a)–(e), table and notice · stationary fuel cut
+9. Persistent miss. Switch off, isolate power, wait 90 seconds and let the heads cool. Use the plug removal procedure. Inspect for carbon, cracks and a used gap outside 1.0–1.3 mm. Replace a defective plug and retest. Do not regap. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Step 6(a)–(d) · used gap and deposits
+10. Follow “Test for a spark”. If absent, evaluate a known-good plug, coil, feed and its control circuit. If present, use “Measure the compression” in Engine. Diagnose mechanical leakage before continuing if pressure is low. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Steps 7–9 · spark and compression branches
+11. With normal compression, restore connectors before live checks. Use the cited terminal diagram and approved test leads. Key ON, engine stopped, expect 9–14 V on #10 through #80 relative to E01 (E5-7). A missing feed calls for wiring checks before replacing the injector. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Steps 10–11 · injector drive voltage and wiring
+12. Injector branch. Power off and connector removed, the winding is 13.4–14.2 Ω at 20 °C (68 °F). Resistance alone cannot confirm delivery. Have a fuel-injection shop assess volume, spray and leakage. See “Remove the injectors” for the published volume discrepancy. · RM000001EXY000X (General PDF p. 205) Injector resistance table · misfire step 12 for delivery
+13. If the injector passes, follow Toyota’s cold clearance procedure on that cylinder. Intake is 0.15–0.25 mm and exhaust 0.25–0.35 mm. Correct mechanical faults before repeating the test. · RM000000SMC004X (EngineHybridSystem PDF pp. 731–737) Step 13(a)–(c) · cold valve clearance
+14. Shared checks. Inspect the duct, vacuum hoses and manifold for unmetered air. Verify mechanical timing by the service article with the timing belt installed. Stop if the crank and cam marks disagree. Do not rotate either cam independently. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Steps 14–15 · vacuum leakage and timing marks
+15. Check fuel pressure in Fuel and vapor. At cold soak, coolant temperature should match ambient. Warmed up, the diagnostic range is 75–95 °C (167–203 °F). Check the circuit and actual temperature if implausible. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Steps 16–17 · fuel pressure and coolant temperature
+16. Only if operation is safe, chock the wheels, apply both brakes and keep a driver at the controls. With the selector in N, A/C off and coolant at least 75 °C, read MAF. Expect 4–8 g/s at idle and 10–20 g/s at 2,500 rpm. Return to idle, then P. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Step 18(d)–(e) · MAF conditions and readings
+17. After repair, recheck cylinder counts and pending codes using the cited confirmation pattern. Save results before key-off or leaving Check Mode, which can erase data. Shut down and wait at least five seconds. Escalate any returning fault before normal use. · RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) Confirmation driving pattern · record results before key-off
 
 #### Related repairs
 
@@ -264,24 +264,24 @@ Record codes, freeze-frame data and settings first. When a step calls for discon
 
 Replaced the coil-swap road test with freeze frames, cylinder counts and the two Toyota branches. Checked plug, compression, injector, valve, air, timing, pressure, coolant and MAF tests. The no-load MAF check has a specific selector position and temperature.
 
-- RM000000TL0006X · SFI System • P0300-P0308
-- RM000000PDK00EX · SFI System • DTC Check / Clear
-- RM000000PDL00GX · SFI System • Check Mode Procedure
-- RM000000SXS005X · SFI System • Data List / Active Test
-- RM000000TCY005X · SFI System • P0351-P0358
-- RM0000017P7001X · Ignition System • ON-Vehicle Inspection
-- RM0000013K8001X · Engine • ON-Vehicle Inspection
-- RM000000SMC004X · Valve Clearance • Adjustment
-- RM000001F95000X · 2UZ-FE Engine Mechanical • Service Data
-- RM000001EXY000X · 2UZ-FE Fuel • Service Data
-- RM0000018R6000X · Fuel System • Precaution
-- RM0000018R7000X · Fuel System • ON-Vehicle Inspection
-- RM0000018R9000X · Fuel Injector • Inspection
-- RM000000SXP005X · SFI System • Terminals OF ECM
-- RM000000TMR007X · SFI System • ECM Power Source Circuit
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
-- RM0000018UO000X · Repair Instruction • Precaution
-- EW-2UZFEL-P2 · EM0011U • Engine compartment positions (2UZFEL-P2)
+- RM000000TL0006X (EngineHybridSystem PDF pp. 322–333) · SFI System • P0300-P0308
+- RM000000PDK00EX (EngineHybridSystem PDF p. 170) · SFI System • DTC Check / Clear
+- RM000000PDL00GX (EngineHybridSystem PDF p. 131) · SFI System • Check Mode Procedure
+- RM000000SXS005X (EngineHybridSystem PDF pp. 138–146) · SFI System • Data List / Active Test
+- RM000000TCY005X (EngineHybridSystem PDF pp. 346–353) · SFI System • P0351-P0358
+- RM0000017P7001X (EngineHybridSystem PDF pp. 790–792) · Ignition System • ON-Vehicle Inspection
+- RM0000013K8001X (EngineHybridSystem PDF pp. 649–652) · Engine • ON-Vehicle Inspection
+- RM000000SMC004X (EngineHybridSystem PDF pp. 731–737) · Valve Clearance • Adjustment
+- RM000001F95000X (General PDF pp. 197–200) · 2UZ-FE Engine Mechanical • Service Data
+- RM000001EXY000X (General PDF p. 205) · 2UZ-FE Fuel • Service Data
+- RM0000018R6000X (EngineHybridSystem PDF pp. 774–777) · Fuel System • Precaution
+- RM0000018R7000X (EngineHybridSystem PDF pp. 772–773) · Fuel System • ON-Vehicle Inspection
+- RM0000018R9000X (EngineHybridSystem PDF pp. 746–748) · Fuel Injector • Inspection
+- RM000000SXP005X (EngineHybridSystem PDF pp. 569–575) · SFI System • Terminals OF ECM
+- RM000000TMR007X (EngineHybridSystem PDF pp. 171–174) · SFI System • ECM Power Source Circuit
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- EW-2UZFEL-P2 (EM0011U PDF pp. 51–54) · EM0011U • Engine compartment positions (2UZFEL-P2)
 
 ### Replace the camshaft position sensor
 
@@ -296,51 +296,51 @@ Confirm the code, restart history and G2 circuit. Allow the engine and radiator 
 EG052-06 pp. 1–3. C31 removal §§1–7 and installation §§1–9. Timing §§18–19 and §§9–10. Coolant §§1–3. Cooling system §1.
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
 **Hot coolant**  
-Let the engine and radiator cool completely. Never remove a cap from a hot pressurized cooling system. Collect coolant in a suitable container and keep it away from children and animals. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Let the engine and radiator cool completely. Never remove a cap from a hot pressurized cooling system. Collect coolant in a suitable container and keep it away from children and animals. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Workshop procedure**  
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
-1. Record all current and pending codes and freeze frames. Ask whether the engine is hard to restart after a hot shutdown. This job is for the powered C31 cam sensor, with its own lead through the driver-side No.3 cover. · EG052-06 Page 3, steps 1–2 · DTCs and hot restart history
-2. Identify the signal before buying parts. P1340 and P1341 refer to C31. P0340 or P0341 concerns the LH VVT pickup C34. P0345 or P0346 concerns RH C35. Check the matching plug and latch before replacing a sensor. · EW-2UZFEL-P1 Sheet 1 · C31, C34 and C35 positions
-3. Toyota EG052-06 applies to 2005–06 Land Cruisers. With P0335 or P1340 and a reported hot restart problem, Toyota directs replacement of C31. P0335 alone does not establish a failed crank pickup. · EG052-06 Page 1 and page 3, steps 2–3 · C31 replacement branch
-4. If a code repeats after clearing but the hot no-start cannot be reproduced, the bulletin calls for a scope check against the P1340 trace. In this branch replace C31 only if the signal differs. Refer unsafe or intermittent operation to a shop. · EG052-06 Page 3, step 2 hint · repeat code without a hot no-start
-5. For normal P1340/P1341 diagnosis use Wiring. With the key OFF, unplug C31. Switch ON and check harness VC at terminal 3 to body ground, 4.5–5.0 V. Switch OFF to reconnect. A trained technician can compare G2 at ECM E7-19 to E7-29 at idle using protected scope leads. Never resistance-test this powered sensor. · RM000000TMH005X Steps 1(a)–(d) and 2(a)(1) · supply and G2 trace
-6. If the supply, waveform or installation is suspect, follow the cited circuit checks and inspect the LH timing pulley signal teeth as directed before choosing parts. Do not turn the engine with the starter for a visual inspection. · RM000000TMH005X Steps 3–5 · wiring, installation and LH signal teeth
-7. For access below, unload the vehicle on firm level ground, chock the wheels and turn height control off if fitted. Use Toyota’s lifting and support procedure, including the parking brake and transmission instructions for your lifting method. Never rely on a jack or AHC for support. · RM0000018UP000X Steps 1–3 · loading, lift, jack and support points
-8. Switch off the ignition and lights. Disconnect and isolate the negative battery cable. Wait at least 90 seconds for the SRS reserve power to discharge. · RM0000017FQ001X Step 1 and caution · disconnect and wait at least 90 seconds
-9. Let the engine and radiator cool completely. With eye protection and a catch pan in place, remove the radiator cap only when cold and unpressurized. Loosen the radiator drain and both block plugs. Leave the larger block fittings installed. Contain all coolant away from people and animals. · RM000001A4O000X Step 1(a)–(b) and caution · cold cap and three drains
-10. Close the radiator drain by hand. Tighten each block drain plug to 12.7 N·m (9 ft·lbf). Clean up spills and keep coolant off both belts. · RM000001A4O000X Step 2(a)–(b) · radiator and block plugs
-11. Remove two nuts and two bolts. Lift the V-bank cover off. · RM0000017FM001X Step 2(a) · V-bank cover
-12. Mark and disconnect all three hoses at the intake air connector. Remove the two bolts and loosen both clamp bolts. Lift the duct clear and cover both openings against dirt. · RM0000017FM001X Step 3(a)–(c) · hoses, bolts and clamps
-13. Mark the spring clamp position. Disconnect the upper No.1 radiator hose for access. Catch residual coolant and keep the hose clear of the timing cover. · RM000000V2L003X Step 4(a) · No.1 radiator hose
-14. Inspect the oil cooler pipe at the LH cover. If it retains or obstructs the cover, follow timing removal step 18. Remove its cap nut and bolt, then free the pipe and its three bypass hose connections as shown. Mark each hose first. Do not strain the pipe or pull against a fastener. · RM000000SLE004X Step 18(a)–(c) · pipe attachment and three hoses
-15. Release both engine harness clips on the LH cover. Unlock C31 and pull the housings apart. Release the sensor lead from its own clip and work its grommet out of the cover without damaging the wire. · RM000000SLE004X Step 19(a)–(d) · two wire clamps, C31, lead and grommet
-16. Remove the four LH cover bolts. Release the cover from the timing plate and cam bearing cap. Undo the sensor-wire clip and connector holder and feed the plug through the opening. Remove the cover and account for the gasket. Leave the belt and pulley installed. · RM000000SLE004X Step 19(e)–(i) · four bolts, clamp, holder and cover
-17. Remove the mounting bolt and the separate hex-base stud bolt. Carefully withdraw C31 together with the lead and grommet. Protect the belt and keep foreign material out of the drive. · RM0000017FQ001X Step 7(a) · sensor bolt and stud bolt
-18. Compare the replacement lead and connector. Seat the sensor squarely at the LH cam pulley. Tighten its mounting bolt and stud bolt to 7.5 N·m (66 in·lbf) each. Keep the lead away from the rotating parts. · RM0000017FN001X Step 1(a) · both mounting torques
-19. Fit the gasket to the LH cover. Feed the C31 lead through its hole without twisting it. Engage the cover on the plate and bearing cap. Make sure the lead is clear, then tighten the four bolts to 7.5 N·m each. · RM000000SLB004X Step 9(a)–(c) · gasket, lead and four cover bolts
-20. Seat the grommet fully, fit the plug in its holder and reconnect C31. Clip its lead to the cover. Return the engine harness to both clamps. Check the lower branch to C3 for clearance from every belt and pulley. · RM000000SLB004X Step 9(d)–(h) · grommet, holder, plug and clamps
-21. If the oil cooler pipe was freed, match all three bypass hose connections to timing installation step 10 and restore their clamps. Secure the pipe with its cap nut and bolt at 7.5 N·m each. · RM000000SLB004X Step 10(a)–(b) · three hoses, cap nut and bolt
-22. Reconnect the upper radiator hose fully and return the spring clamp to its original seat behind the pipe bead. Inspect both ends. · RM000000V2H003X Step 7(a) · No.1 radiator hose
-23. Remove the temporary intake covers. Seat the intake connector. Tighten the two mounting bolts and both clamp bolts to 5.0 N·m (44 in·lbf) and reconnect the three hoses. · RM0000017FJ001X Step 3(a)–(b) · intake connector
-24. Install the V-bank cover with its two nuts and two bolts at 7.5 N·m (66 in·lbf). Recheck hose and wire routing, guards and tools. · RM0000017FJ001X Step 4(a) · V-bank cover
-25. Clear the underside and lower the truck safely if raised. Keep the engine off. With the ignition off, reconnect the negative cable and complete the applicable Toyota initialization checks. Restore settings and check the warning lamps. Restore normal height control at ground level as applicable. Do not start until filled. · RM0000017FN001X Steps 6–7 · reconnect and initialize
-26. Use “Change the coolant” in Cooling to complete the fill and bleed. Start by filling the cold radiator with Toyota Super Long Life Coolant or equivalent and bring the reservoir to FULL. Recheck hose fill while cold. Install the pressure cap before the warm-up. · RM000001A4O000X Step 2(c)–(f) · cold fill and pressure cap
-27. Complete the MAX HOT bleed and ambient-temperature recheck in Cooling. Use exhaust extraction or work outdoors. Stay clear of the fan and belts. Stop for steam, leaks or high temperature. Never open a hot cap. Follow “Find a leak with pressure” to verify the repair. · RM000001A4O000X Steps 2(g)–(i) and 3 · bleed, cool, recheck and inspect for leaks
-28. After safe operation and leak checks, clear recorded fault codes. For EG052-06, road-test for at least 10 minutes if safe, then scan for pending codes. Recheck hot starting and the cold coolant level. Investigate any recurrence before normal use. · EG052-06 Page 3, steps 4–5 · ten-minute drive and pending DTCs
+1. Record all current and pending codes and freeze frames. Ask whether the engine is hard to restart after a hot shutdown. This job is for the powered C31 cam sensor, with its own lead through the driver-side No.3 cover. · EG052-06 (Toyota EG052-06 PDF pp. 1–3) Page 3, steps 1–2 · DTCs and hot restart history
+2. Identify the signal before buying parts. P1340 and P1341 refer to C31. P0340 or P0341 concerns the LH VVT pickup C34. P0345 or P0346 concerns RH C35. Check the matching plug and latch before replacing a sensor. · EW-2UZFEL-P1 (EM0011U PDF pp. 47–50) Sheet 1 · C31, C34 and C35 positions
+3. Toyota EG052-06 applies to 2005–06 Land Cruisers. With P0335 or P1340 and a reported hot restart problem, Toyota directs replacement of C31. P0335 alone does not establish a failed crank pickup. · EG052-06 (Toyota EG052-06 PDF pp. 1–3) Page 1 and page 3, steps 2–3 · C31 replacement branch
+4. If a code repeats after clearing but the hot no-start cannot be reproduced, the bulletin calls for a scope check against the P1340 trace. In this branch replace C31 only if the signal differs. Refer unsafe or intermittent operation to a shop. · EG052-06 (Toyota EG052-06 PDF pp. 1–3) Page 3, step 2 hint · repeat code without a hot no-start
+5. For normal P1340/P1341 diagnosis use Wiring. With the key OFF, unplug C31. Switch ON and check harness VC at terminal 3 to body ground, 4.5–5.0 V. Switch OFF to reconnect. A trained technician can compare G2 at ECM E7-19 to E7-29 at idle using protected scope leads. Never resistance-test this powered sensor. · RM000000TMH005X (EngineHybridSystem PDF pp. 444–447) Steps 1(a)–(d) and 2(a)(1) · supply and G2 trace
+6. If the supply, waveform or installation is suspect, follow the cited circuit checks and inspect the LH timing pulley signal teeth as directed before choosing parts. Do not turn the engine with the starter for a visual inspection. · RM000000TMH005X (EngineHybridSystem PDF pp. 444–447) Steps 3–5 · wiring, installation and LH signal teeth
+7. For access below, unload the vehicle on firm level ground, chock the wheels and turn height control off if fitted. Use Toyota’s lifting and support procedure, including the parking brake and transmission instructions for your lifting method. Never rely on a jack or AHC for support. · RM0000018UP000X (General PDF pp. 34–35) Steps 1–3 · loading, lift, jack and support points
+8. Switch off the ignition and lights. Disconnect and isolate the negative battery cable. Wait at least 90 seconds for the SRS reserve power to discharge. · RM0000017FQ001X (EngineHybridSystem PDF p. 95) Step 1 and caution · disconnect and wait at least 90 seconds
+9. Let the engine and radiator cool completely. With eye protection and a catch pan in place, remove the radiator cap only when cold and unpressurized. Loosen the radiator drain and both block plugs. Leave the larger block fittings installed. Contain all coolant away from people and animals. · RM000001A4O000X (EngineHybridSystem PDF pp. 1–2) Step 1(a)–(b) and caution · cold cap and three drains
+10. Close the radiator drain by hand. Tighten each block drain plug to 12.7 N·m (9 ft·lbf). Clean up spills and keep coolant off both belts. · RM000001A4O000X (EngineHybridSystem PDF pp. 1–2) Step 2(a)–(b) · radiator and block plugs
+11. Remove two nuts and two bolts. Lift the V-bank cover off. · RM0000017FM001X (EngineHybridSystem PDF p. 100) Step 2(a) · V-bank cover
+12. Mark and disconnect all three hoses at the intake air connector. Remove the two bolts and loosen both clamp bolts. Lift the duct clear and cover both openings against dirt. · RM0000017FM001X (EngineHybridSystem PDF p. 100) Step 3(a)–(c) · hoses, bolts and clamps
+13. Mark the spring clamp position. Disconnect the upper No.1 radiator hose for access. Catch residual coolant and keep the hose clear of the timing cover. · RM000000V2L003X (EngineHybridSystem PDF pp. 22–23) Step 4(a) · No.1 radiator hose
+14. Inspect the oil cooler pipe at the LH cover. If it retains or obstructs the cover, follow timing removal step 18. Remove its cap nut and bolt, then free the pipe and its three bypass hose connections as shown. Mark each hose first. Do not strain the pipe or pull against a fastener. · RM000000SLE004X (EngineHybridSystem PDF pp. 727–730) Step 18(a)–(c) · pipe attachment and three hoses
+15. Release both engine harness clips on the LH cover. Unlock C31 and pull the housings apart. Release the sensor lead from its own clip and work its grommet out of the cover without damaging the wire. · RM000000SLE004X (EngineHybridSystem PDF pp. 727–730) Step 19(a)–(d) · two wire clamps, C31, lead and grommet
+16. Remove the four LH cover bolts. Release the cover from the timing plate and cam bearing cap. Undo the sensor-wire clip and connector holder and feed the plug through the opening. Remove the cover and account for the gasket. Leave the belt and pulley installed. · RM000000SLE004X (EngineHybridSystem PDF pp. 727–730) Step 19(e)–(i) · four bolts, clamp, holder and cover
+17. Remove the mounting bolt and the separate hex-base stud bolt. Carefully withdraw C31 together with the lead and grommet. Protect the belt and keep foreign material out of the drive. · RM0000017FQ001X (EngineHybridSystem PDF p. 95) Step 7(a) · sensor bolt and stud bolt
+18. Compare the replacement lead and connector. Seat the sensor squarely at the LH cam pulley. Tighten its mounting bolt and stud bolt to 7.5 N·m (66 in·lbf) each. Keep the lead away from the rotating parts. · RM0000017FN001X (EngineHybridSystem PDF p. 94) Step 1(a) · both mounting torques
+19. Fit the gasket to the LH cover. Feed the C31 lead through its hole without twisting it. Engage the cover on the plate and bearing cap. Make sure the lead is clear, then tighten the four bolts to 7.5 N·m each. · RM000000SLB004X (EngineHybridSystem PDF pp. 722–726) Step 9(a)–(c) · gasket, lead and four cover bolts
+20. Seat the grommet fully, fit the plug in its holder and reconnect C31. Clip its lead to the cover. Return the engine harness to both clamps. Check the lower branch to C3 for clearance from every belt and pulley. · RM000000SLB004X (EngineHybridSystem PDF pp. 722–726) Step 9(d)–(h) · grommet, holder, plug and clamps
+21. If the oil cooler pipe was freed, match all three bypass hose connections to timing installation step 10 and restore their clamps. Secure the pipe with its cap nut and bolt at 7.5 N·m each. · RM000000SLB004X (EngineHybridSystem PDF pp. 722–726) Step 10(a)–(b) · three hoses, cap nut and bolt
+22. Reconnect the upper radiator hose fully and return the spring clamp to its original seat behind the pipe bead. Inspect both ends. · RM000000V2H003X (EngineHybridSystem PDF pp. 15–16) Step 7(a) · No.1 radiator hose
+23. Remove the temporary intake covers. Seat the intake connector. Tighten the two mounting bolts and both clamp bolts to 5.0 N·m (44 in·lbf) and reconnect the three hoses. · RM0000017FJ001X (EngineHybridSystem PDF p. 99) Step 3(a)–(b) · intake connector
+24. Install the V-bank cover with its two nuts and two bolts at 7.5 N·m (66 in·lbf). Recheck hose and wire routing, guards and tools. · RM0000017FJ001X (EngineHybridSystem PDF p. 99) Step 4(a) · V-bank cover
+25. Clear the underside and lower the truck safely if raised. Keep the engine off. With the ignition off, reconnect the negative cable and complete the applicable Toyota initialization checks. Restore settings and check the warning lamps. Restore normal height control at ground level as applicable. Do not start until filled. · RM0000017FN001X (EngineHybridSystem PDF p. 94) Steps 6–7 · reconnect and initialize
+26. Use “Change the coolant” in Cooling to complete the fill and bleed. Start by filling the cold radiator with Toyota Super Long Life Coolant or equivalent and bring the reservoir to FULL. Recheck hose fill while cold. Install the pressure cap before the warm-up. · RM000001A4O000X (EngineHybridSystem PDF pp. 1–2) Step 2(c)–(f) · cold fill and pressure cap
+27. Complete the MAX HOT bleed and ambient-temperature recheck in Cooling. Use exhaust extraction or work outdoors. Stay clear of the fan and belts. Stop for steam, leaks or high temperature. Never open a hot cap. Follow “Find a leak with pressure” to verify the repair. · RM000001A4O000X (EngineHybridSystem PDF pp. 1–2) Steps 2(g)–(i) and 3 · bleed, cool, recheck and inspect for leaks
+28. After safe operation and leak checks, clear recorded fault codes. For EG052-06, road-test for at least 10 minutes if safe, then scan for pending codes. Recheck hot starting and the cold coolant level. Investigate any recurrence before normal use. · EG052-06 (Toyota EG052-06 PDF pp. 1–3) Page 3, steps 4–5 · ten-minute drive and pending DTCs
 
 #### Related repairs
 
@@ -350,29 +350,29 @@ The steps describe the service sequence. Read the cited instructions for tool se
 
 Verified the bulletin’s diagnostic branches, the linked LH four-bolt cover, two engine-wire clips, sensor holder, separate sensor lead, bolt and stud. The sensor article jumps directly to the LH cover. The full timing service separately releases the oil cooler pipe first. Inspect that attachment before moving the cover. The IH8MUD LX470 report concerns the separate VVT pickup and its plug.
 
-- RM0000018KC000X · Camshaft Position Sensor • Components
-- RM0000017FQ001X · Camshaft Position Sensor • Removal
-- RM0000017FN001X · Camshaft Position Sensor • Installation
-- EG052-06 · Toyota • EG052-06 • P0335/P1340 and intermittent hot restart difficulty • 2005–06 U.S. Land Cruiser • pp. 1–3
-- RM000000TMH005X · SFI System • P1340,P1341
-- RM000000TCW00GX · SFI System • P0335,P0339
-- RM000000YE1005X · SFI System • P0340,P0341,P0345,P0346
-- RM000000SXP005X · SFI System • Terminals OF ECM
-- RM0000017FM001X · Camshaft Timing OIL Control Valve Assembly • Removal
-- RM0000017FJ001X · Camshaft Timing OIL Control Valve Assembly • Installation
-- RM000000V2L003X · Radiator • Removal
-- RM000000V2H003X · Radiator • Installation
-- RM000000SLE004X · Timing Belt • Removal
-- RM000000SLB004X · Timing Belt • Installation
-- RM000001A4O000X · Coolant • Replacement
-- RM000000V1Q009X · Cooling System • ON-Vehicle Inspection
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- RM0000018UQ000X · Repair Instruction • Initialization
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018KC000X (EngineHybridSystem PDF pp. 92–93) · Camshaft Position Sensor • Components
+- RM0000017FQ001X (EngineHybridSystem PDF p. 95) · Camshaft Position Sensor • Removal
+- RM0000017FN001X (EngineHybridSystem PDF p. 94) · Camshaft Position Sensor • Installation
+- EG052-06 (Toyota EG052-06 PDF pp. 1–3) · Toyota • EG052-06 • P0335/P1340 and intermittent hot restart difficulty • 2005–06 U.S. Land Cruiser • pp. 1–3
+- RM000000TMH005X (EngineHybridSystem PDF pp. 444–447) · SFI System • P1340,P1341
+- RM000000TCW00GX (EngineHybridSystem PDF pp. 338–341) · SFI System • P0335,P0339
+- RM000000YE1005X (EngineHybridSystem PDF pp. 342–345) · SFI System • P0340,P0341,P0345,P0346
+- RM000000SXP005X (EngineHybridSystem PDF pp. 569–575) · SFI System • Terminals OF ECM
+- RM0000017FM001X (EngineHybridSystem PDF p. 100) · Camshaft Timing OIL Control Valve Assembly • Removal
+- RM0000017FJ001X (EngineHybridSystem PDF p. 99) · Camshaft Timing OIL Control Valve Assembly • Installation
+- RM000000V2L003X (EngineHybridSystem PDF pp. 22–23) · Radiator • Removal
+- RM000000V2H003X (EngineHybridSystem PDF pp. 15–16) · Radiator • Installation
+- RM000000SLE004X (EngineHybridSystem PDF pp. 727–730) · Timing Belt • Removal
+- RM000000SLB004X (EngineHybridSystem PDF pp. 722–726) · Timing Belt • Installation
+- RM000001A4O000X (EngineHybridSystem PDF pp. 1–2) · Coolant • Replacement
+- RM000000V1Q009X (EngineHybridSystem PDF p. 3) · Cooling System • ON-Vehicle Inspection
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [MUD-C35](<https://forum.ih8mud.com/threads/p0345-camshaft-position-sensor-a-circuit-bank-2.1344099/>) · IH8MUD • 2006 LX470 owner follow-up on P0345 and a loose bank 2 sensor plug
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM000000PDK00EX · SFI System • DTC Check / Clear
-- EW-2UZFEL-P1 · EM0011U • Engine compartment positions (2UZFEL-P1)
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM000000PDK00EX (EngineHybridSystem PDF p. 170) · SFI System • DTC Check / Clear
+- EW-2UZFEL-P1 (EM0011U PDF pp. 47–50) · EM0011U • Engine compartment positions (2UZFEL-P1)
 
 ### Replace the crankshaft position sensor
 
@@ -387,55 +387,55 @@ Save codes first. A hot restart complaint with P0335 or P1340 can direct service
 C3 removal §§1–3, inspection §1 and installation §§1–4. Timing removal §3 and installation §28. Oil pump plate 1. EG052-06 pp. 1–3.
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Workshop procedure**  
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
-1. Save codes and freeze frames, including engine speed. P0335 or P0339 can involve the C3 pickup, wiring or NE plate. Zero or unusually low scan RPM while the engine turns is a clue. Check for the EG052-06 hot restart case with P0335 or P1340 first. · RM000000TCW00GX Inspection procedure hints · ENGINE SPD and freeze frame
-2. For access below, unload the vehicle on firm level ground, chock the wheels and turn height control off if fitted. Use Toyota’s lifting and support procedure, including the parking brake and transmission instructions for your lifting method. Never rely on a jack or AHC for support. · RM0000018UP000X Steps 1–3 · loading, lift, jack and support points
-3. Switch off the ignition and lights. Disconnect and isolate the negative battery cable. Wait at least 90 seconds for the SRS reserve power to discharge. · RM0000017FU001X Step 1 and caution · disconnect and wait at least 90 seconds
-4. Let the exhaust and engine cool. The front jacking point is on this cover. Confirm the truck rests on stands or a lift at Toyota’s specified points and the jack is clear before loosening the cover. Support the No.1 cover while removing its five bolts. Lower it with the small service covers attached. Confirm any nonstandard armor separately. · RM0000018UP000X Step 3(g) · front jack point, then RM000000SLE004X step 3(a)
-5. Find the pickup on the oil pump next to the crank pulley. Trace its harness up the LH front of the engine. Check clips, chafing and connector damage. Release the C3 lock and unplug by the housing. · RM0000017FU001X Step 3(a) · unplug C3, shown on 2UZFEL-P1 sheet 1
-6. With C3 disconnected, measure across the two sensor terminals. The cold winding at approximately −10 to 50 °C should read 1,630–2,740 Ω. The hot range at approximately 50 to 100 °C is 2,065–3,225 Ω. Replace an out-of-range pickup. · RM0000017FS001X Step 1(a) and notice · cold and hot resistance
-7. If it passes, follow P0335/P0339 through the harness and installation checks. The signal pair is C3-1 to E7-21 and C3-2 to E7-20. Preserve polarity and shielding. Check for damage to the 34-tooth plate as directed. Opening the timing drive is a separate procedure. · RM000000TCW00GX Wiring diagram and steps 2–4 · NE pair, mounting and signal plate
-8. If replacement is indicated, clean away debris. Remove the single retaining bolt and withdraw the sensor without levering against the pulley or dropping dirt into the opening. · RM0000017FU001X Step 3(b) · bolt and sensor
-9. Check that the bore, mounting face and seal are clean and intact. Seat the pickup fully without forcing it. Tighten its one bolt to 6.5 N·m (57 in·lbf). · RM0000017FR001X Step 1(a) · retaining bolt torque
-10. Lock the C3 plug. Return the branch to its retainers and verify clearance from the crank pulley, drive belt, adjacent pipes and sharp edges. · RM0000017FR001X Step 1(b) · reconnect C3
-11. Support the No.1 main guard while starting its five original bolts by hand. Tighten all five to 29 N·m (21 ft·lbf) per the crank sensor and oil pump drawings. This value excludes the small access doors. · RM0000018KE000X Component drawing · five No.1 under-cover bolts
-12. Remove tools and clear everyone from underneath. Lower the truck safely. With the ignition off, reconnect the negative cable and complete the applicable Toyota initialization checks. Restore settings and check the warning lamps. Restore height control at ground level as applicable. · RM0000017FR001X Steps 2–4 · guard, battery and initialization
-13. Secure the truck in P with the parking brake applied. Start outdoors or with exhaust extraction. Check for normal scan RPM, warning lights and leaks. After recording results, clear codes as directed, confirm the repair and check pending codes. Follow the diagnostic tree for any recurrence. · RM000000PDK00EX Steps 1 and 2 · record, clear and recheck codes
+1. Save codes and freeze frames, including engine speed. P0335 or P0339 can involve the C3 pickup, wiring or NE plate. Zero or unusually low scan RPM while the engine turns is a clue. Check for the EG052-06 hot restart case with P0335 or P1340 first. · RM000000TCW00GX (EngineHybridSystem PDF pp. 338–341) Inspection procedure hints · ENGINE SPD and freeze frame
+2. For access below, unload the vehicle on firm level ground, chock the wheels and turn height control off if fitted. Use Toyota’s lifting and support procedure, including the parking brake and transmission instructions for your lifting method. Never rely on a jack or AHC for support. · RM0000018UP000X (General PDF pp. 34–35) Steps 1–3 · loading, lift, jack and support points
+3. Switch off the ignition and lights. Disconnect and isolate the negative battery cable. Wait at least 90 seconds for the SRS reserve power to discharge. · RM0000017FU001X (EngineHybridSystem PDF p. 105) Step 1 and caution · disconnect and wait at least 90 seconds
+4. Let the exhaust and engine cool. The front jacking point is on this cover. Confirm the truck rests on stands or a lift at Toyota’s specified points and the jack is clear before loosening the cover. Support the No.1 cover while removing its five bolts. Lower it with the small service covers attached. Confirm any nonstandard armor separately. · RM0000018UP000X (General PDF pp. 34–35) Step 3(g) · front jack point, then RM000000SLE004X step 3(a)
+5. Find the pickup on the oil pump next to the crank pulley. Trace its harness up the LH front of the engine. Check clips, chafing and connector damage. Release the C3 lock and unplug by the housing. · RM0000017FU001X (EngineHybridSystem PDF p. 105) Step 3(a) · unplug C3, shown on 2UZFEL-P1 sheet 1
+6. With C3 disconnected, measure across the two sensor terminals. The cold winding at approximately −10 to 50 °C should read 1,630–2,740 Ω. The hot range at approximately 50 to 100 °C is 2,065–3,225 Ω. Replace an out-of-range pickup. · RM0000017FS001X (EngineHybridSystem PDF p. 103) Step 1(a) and notice · cold and hot resistance
+7. If it passes, follow P0335/P0339 through the harness and installation checks. The signal pair is C3-1 to E7-21 and C3-2 to E7-20. Preserve polarity and shielding. Check for damage to the 34-tooth plate as directed. Opening the timing drive is a separate procedure. · RM000000TCW00GX (EngineHybridSystem PDF pp. 338–341) Wiring diagram and steps 2–4 · NE pair, mounting and signal plate
+8. If replacement is indicated, clean away debris. Remove the single retaining bolt and withdraw the sensor without levering against the pulley or dropping dirt into the opening. · RM0000017FU001X (EngineHybridSystem PDF p. 105) Step 3(b) · bolt and sensor
+9. Check that the bore, mounting face and seal are clean and intact. Seat the pickup fully without forcing it. Tighten its one bolt to 6.5 N·m (57 in·lbf). · RM0000017FR001X (EngineHybridSystem PDF p. 104) Step 1(a) · retaining bolt torque
+10. Lock the C3 plug. Return the branch to its retainers and verify clearance from the crank pulley, drive belt, adjacent pipes and sharp edges. · RM0000017FR001X (EngineHybridSystem PDF p. 104) Step 1(b) · reconnect C3
+11. Support the No.1 main guard while starting its five original bolts by hand. Tighten all five to 29 N·m (21 ft·lbf) per the crank sensor and oil pump drawings. This value excludes the small access doors. · RM0000018KE000X (EngineHybridSystem PDF p. 102) Component drawing · five No.1 under-cover bolts
+12. Remove tools and clear everyone from underneath. Lower the truck safely. With the ignition off, reconnect the negative cable and complete the applicable Toyota initialization checks. Restore settings and check the warning lamps. Restore height control at ground level as applicable. · RM0000017FR001X (EngineHybridSystem PDF p. 104) Steps 2–4 · guard, battery and initialization
+13. Secure the truck in P with the parking brake applied. Start outdoors or with exhaust extraction. Check for normal scan RPM, warning lights and leaks. After recording results, clear codes as directed, confirm the repair and check pending codes. Follow the diagnostic tree for any recurrence. · RM000000PDK00EX (EngineHybridSystem PDF p. 170) Steps 1 and 2 · record, clear and recheck codes
 
 #### Scope and references
 
 Checked the two C3 coil-temperature ranges, E7 signal pair, 34-tooth rotor, single 6.5 N·m sensor bolt and five No.1 under-cover bolts. The main guard value is shown on the crankshaft sensor and oil pump component plates. The two small access doors have different fasteners.
 
-- RM0000018KE000X · Crankshaft Position Sensor • Components
-- RM0000017FU001X · Crankshaft Position Sensor • Removal
-- RM0000017FS001X · Crankshaft Position Sensor • Inspection
-- RM0000017FR001X · Crankshaft Position Sensor • Installation
-- RM000000TCW00GX · SFI System • P0335,P0339
-- RM000000TMH005X · SFI System • P1340,P1341
-- RM000000SXP005X · SFI System • Terminals OF ECM
-- EG052-06 · Toyota • EG052-06 • P0335/P1340 and intermittent hot restart difficulty • 2005–06 U.S. Land Cruiser • pp. 1–3
-- RM000000SLE004X · Timing Belt • Removal
-- RM000000SLB004X · Timing Belt • Installation
-- RM000000PXQ002X · OIL Pump • Components
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- RM0000018UQ000X · Repair Instruction • Initialization
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM000000PDK00EX · SFI System • DTC Check / Clear
-- EW-2UZFEL-P1 · EM0011U • Engine compartment positions (2UZFEL-P1)
+- RM0000018KE000X (EngineHybridSystem PDF p. 102) · Crankshaft Position Sensor • Components
+- RM0000017FU001X (EngineHybridSystem PDF p. 105) · Crankshaft Position Sensor • Removal
+- RM0000017FS001X (EngineHybridSystem PDF p. 103) · Crankshaft Position Sensor • Inspection
+- RM0000017FR001X (EngineHybridSystem PDF p. 104) · Crankshaft Position Sensor • Installation
+- RM000000TCW00GX (EngineHybridSystem PDF pp. 338–341) · SFI System • P0335,P0339
+- RM000000TMH005X (EngineHybridSystem PDF pp. 444–447) · SFI System • P1340,P1341
+- RM000000SXP005X (EngineHybridSystem PDF pp. 569–575) · SFI System • Terminals OF ECM
+- EG052-06 (Toyota EG052-06 PDF pp. 1–3) · Toyota • EG052-06 • P0335/P1340 and intermittent hot restart difficulty • 2005–06 U.S. Land Cruiser • pp. 1–3
+- RM000000SLE004X (EngineHybridSystem PDF pp. 727–730) · Timing Belt • Removal
+- RM000000SLB004X (EngineHybridSystem PDF pp. 722–726) · Timing Belt • Installation
+- RM000000PXQ002X (EngineHybridSystem PDF pp. 817–831) · OIL Pump • Components
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM000000PDK00EX (EngineHybridSystem PDF p. 170) · SFI System • DTC Check / Clear
+- EW-2UZFEL-P1 (EM0011U PDF pp. 47–50) · EM0011U • Engine compartment positions (2UZFEL-P1)
 
 ## Symptoms
 

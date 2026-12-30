@@ -1,4 +1,8 @@
-import numpy as np, json, re, collections
+import numpy as np, json, re, collections, os
+
+def motion_jobs(default):
+    return max(1,min(default,int(os.environ.get('LC_MOTION_JOBS',default))))
+
 from scipy.spatial import ConvexHull, QhullError, cKDTree
 from pathlib import Path
 R=Path(__file__).resolve().parents[2].joinpath('page').as_posix()+'/'

@@ -4,6 +4,11 @@ import time; t0=time.time()
 import move as M; from move import *
 S_='S'; RAD='radial'
 T_=[ # name pattern, direction, then (distance mm, second direction)
+(r'Front ash receptacle box$',(1,0,.151),None),
+(r'Rear door ash receptacle$',(0,0,1),None),
+(r'(Glove compartment lock (cover|handle|cylinder)|Front power outlet|Cigarette lighter socket|Lighter knob and element)$',(1,0,0),None),
+(r'(Quarter trim lower board, left|Woofer with box|Rear power outlet|Quarter ash receptacle)$',(0,-1,0),None),
+(r'(Quarter trim panel(, upper)?|Rear cup holder)$',(0,(S_,-1),0),None),
 (r'Alternator$',(-1,0,0),(140,(0,0,1))),(r'Starter motor$',(-1,0,0),(110,'auto')),
 (r'A/C compressor$',(0,.7,-.7),None),(r'Automatic transmission',(1,0,0),(120,(0,0,-1))),(r'Transfer case \(HF2A\)$',(1,0,0),(110,(0,0,-1))),
 (r'Torque converter$',(-1,0,0),None),
@@ -36,7 +41,7 @@ def chk(i):
     ids=ids0; a=blockers(P,ids,d,L,skip); b=blockers(P+(d*L).astype(np.float32),ids,leg[1],420.,skip) if leg else None
     o=np.array(json.loads(meta[i]['out']),float); h=blockers(P,ids,o/np.linalg.norm(o),420.,skip); return i,a,b,h,o,leg
 if __name__=='__main__':
-    with Pool(12) as po: R_=sorted(po.map(chk,W,chunksize=1),key=lambda r:r[0])
+    with Pool(motion_jobs(12)) as po: R_=sorted(po.map(chk,W,chunksize=1),key=lambda r:r[0])
     nm=lambda d:'+'.join(f"{'rear front left right up down'.split()[2*k+(v<0)]}{abs(v):.1f}" for k,v in enumerate(d) if abs(v)>.2)
     for i,a,b,h,o,leg in R_: W[i]=(W[i][0],leg)
     for i,a,b,h,o,leg in R_:

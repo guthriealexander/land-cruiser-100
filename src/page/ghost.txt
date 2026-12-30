@@ -6,7 +6,7 @@ const GHOST = {k: 1, shown: false, layer: 5, set: new Set(), mat: new THREE.Shad
   // what stands between you and the parts is cut away. Light comes from the upper left of the picture
   fragmentShader: 'uniform vec3 tint; uniform float cut, k; varying vec3 n, v; void main() { if (v.z < cut) discard; vec3 N = normalize(n)*(gl_FrontFacing ? 1. : -1.); float f = 1.-abs(dot(N, normalize(v))), a = .08+.34*max(0., dot(N, normalize(vec3(-.35, .75, .55))))+.18*f*f*f; a = 1.-exp(-1.7*k*a); gl_FragColor = vec4(tint*a, a); }'
 })};
-const ghosted = p => p.d.asm !== 'Wiring' && !gone(p) && !(p.hid && !trainHidden.has(p)) && !(!SY && !SU && off.has(p.sys)) && !(AP && (p === AP.p || AP.kit.has(p))) &&
+const ghosted = p => !hiddenForView(p) && !setAside(p) && p.d.asm !== 'Wiring' && !gone(p) && !(p.hid && !trainHidden.has(p)) && !(!SY && !SU && off.has(p.sys)) && !(AP && (p === AP.p || AP.kit.has(p))) &&
   !(p.dim && p.o.visible) && (!p.o.visible || p.gh && p !== sel && !p.lit && !p.companion);
 const standBack = () => { if (GHOST.k) { cam.position.sub(ctl.target).multiplyScalar(1.7).add(ctl.target); ctl.update(); draw(); } };          // room to see where the part sits
 function render3() {

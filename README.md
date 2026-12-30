@@ -8,12 +8,12 @@ The truck in the model has the 4.7 L 2UZ-FE engine with VVT-i, the A750F automat
 
 | Contents | Amount |
 |---|---|
-| Parts that you can select | 2,124 |
+| Parts that you can select | 2,150 |
 | Systems | 16 |
 | Repairs, step by step in 3D | 85 |
-| Electrical circuits | 92 |
+| Electrical circuits | 96 |
 
-On the page, you can take a part apart, remove it step by step, read what each wire does, and move, fold or take out the seats. The removal directions come from the shapes in the model and from workshop practice, not from Toyota. When a view shows only some parts, the rest of the truck stays in gray around them. A slider sets how strong it is.
+On the page, you can take a part apart, remove it step by step, read what each wire does, and move, fold or take out the seats. The removal directions come from the shapes in the model and from workshop practice, not from Toyota. When a view shows only some parts, the rest of the truck stays in gray around them. A slider sets how strong it is. You can also open the moonroof, the rear quarter windows and the service covers, and **Undo hide** brings back the last part that you hid.
 
 > **Warning:** Before you work on a truck, compare each step, torque and pin with the Toyota manual for your VIN. Wrong values can cause injury or damage. Airbags, brake pressure, AHC pressure, fuel and refrigerant are dangerous.
 
@@ -61,7 +61,7 @@ On Windows, use `python` instead of `python3`. The command packs the finished pa
 
 The main body and frame points come from published dimensions. Other shapes come from drawings and photos, so they are estimates. Each part in the page shows its source and its tolerance. Do not make parts from this model without your own measurements.
 
-Not every value has a source for 2006. [Open points](knowledge/OPEN-POINTS.md) lists the values that are not settled.
+Not every value has a source for 2006. [Open points](knowledge/OPEN-POINTS.md) lists the values that are not settled. The [model guide](knowledge/MODEL.md) and the [interior guide](knowledge/INTERIOR.md) say what was compared with photos and drawings, and what is still an estimate.
 
 The repair steps name the Toyota article that they come from, for example RM0000018DJ000X. This repository contains no manual pages and no links to copied manuals. You can read the articles in the [Toyota Technical Information System](https://techinfo.toyota.com/).
 

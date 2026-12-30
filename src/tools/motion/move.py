@@ -20,7 +20,7 @@ def firsts(i):
 FI=[firsts(i) for i in range(n)]
 SOFT=re.compile(r'\b(wire|hose|cable|cord|weatherstrip|seal|boot|harness|leads?|strap|belt)\b',re.I)
 soft=np.array([.15 if (m['asm']=='Wiring' or SOFT.search(m['part'])) else 1. for m in meta])
-HINGE={'Hood','Hatch','Tail gate','Front door L','Front door R','Rear door L','Rear door R','Console lid','Tray cups','Lower box','Glove box','Rear cups','Roof shade'}
+HINGE={'Hood','Hatch','Tail gate','Front door L','Front door R','Rear door L','Rear door R','Console lid','Tray cups','Lower box','Glove box','Rear cups','Roof shade','Third-row cup','Third-row ring','Ashtray'}
 gr=[m.get('grp') if m.get('grp') in HINGE else (m.get('on') if m.get('on') in HINGE else '') for m in meta]      # doors, hood and hatch stand open while you work
 # --- what moves with a part
 BADC=re.compile(r'\b(tubes?|hoses?|pipes?|wire|cables?|clamps?|bolts?|fasteners|gasket|O-ring|washers?|dipstick|guide|covers?|belt|supports?|brackets?|carpet|headlining|seals?|insulator|caps|frame|panel|house|rail|crossmember|set|weatherstrip|duct|opening|locks?|jets?|trim|mount.*|garnish|protector|tray)\b',re.I)
@@ -127,7 +127,7 @@ def work(i):
     return i,dict(d=path[0],leg=leg,near=round(float(b[1]),2),far=round(float(b[2]),2),k=b[4],who=b[5],hand=hand and [round(float(hand[0]),2),round(float(hand[1]),2)],mv=mv)
 if __name__=='__main__':
     t0=time.time()
-    with Pool(12) as po: res=dict(po.imap_unordered(work,sorted(range(n),key=lambda i:-len(S[i])),chunksize=4))
+    with Pool(motion_jobs(12)) as po: res=dict(po.imap_unordered(work,sorted(range(n),key=lambda i:-len(S[i])),chunksize=4))
     json.dump(dict(pid=pid,res=[res[i] for i in range(n)],par={pid[i]:pid[j] for i,j in par.items()}),open('move.json','w'))
     h=[r for r in res.values() if r['hand']]; ang=[np.degrees(np.arccos(np.clip(np.dot(r['d'],np.array(json.loads(meta[i]['out']))/max(1e-9,np.linalg.norm(json.loads(meta[i]['out'])))),-1,1))) for i,r in res.items()]
     print(round(time.time()-t0),'s; free now (near<.3): hand',sum(r['hand'][0]<.3 for r in h),'of',len(h),' calculated',sum(r['near']<.3 for r in res.values()),'of',n,' far free: hand',sum(r['hand'][1]<.5 for r in h),'calculated',sum(r['far']<.5 or (r['leg'] and r['leg'][2]<.5) or False for r in res.values()),' two legs',sum(bool(r['leg']) for r in res.values()))

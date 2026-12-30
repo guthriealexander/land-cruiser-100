@@ -464,7 +464,7 @@ def final(who,C,Rg,side,pin,A_,first,bore):
             ph = math.atan2(np.dot(Y.le,c),np.dot(Y.up,c))+slope(f)
             return [Y.p(f*(a-h*r/length),f*(r+h*a/length),w+ph) for w,h in pitch]
         outer = a+1.2*mod
-        c0,c1 = .62*r,.97*r
+        c0,c1 = (.62 if front else .53)*r,.97*r
         run = lambda x,rad: [Y.p(x,rad,w) for w,h in pitch]
         # Restore radial order at the inner edge to avoid a twisted bore.
         edge = ring_face(.70)
@@ -486,8 +486,8 @@ def final(who,C,Rg,side,pin,A_,first,bore):
         for i in range(count):
             w = TAU*(i+.5)/count
             f = Y.off((.545 if front else .565)*Rg,w)
-            f.rod(b-16,b-10.5,5.8 if front else 6.3,BOLT,6)
-            f.tube(b-10.5,b-9,3.2,6.5,STEEL,14)
+            f.rod(b-16,b-10.5,5.8 if front else 8.1,BOLT,6)
+            f.tube(b-10.5,b-9,3.2,6.5 if front else 8.4,STEEL,14 if front else 16)
         if front:
             for j in range(5):
                 w = TAU*(j+.5)/5
@@ -499,11 +499,16 @@ def final(who,C,Rg,side,pin,A_,first,bore):
             w = TAU*j/4
             prof = [(-b,.455),(-b,.53),(-b*.6,.50),(-6,.49),(-6,.54),
                     (6,.54),(6,.49),(b*.6,.50),(b,.53),(b,.455)]
-            loft('carrier web',[[cage.p(t,z0*Rg,q) for t,z0 in prof]
+            web = loft('carrier web',[[cage.p(t,z0*Rg,q) for t,z0 in prof]
                 for q in np.linspace(w-.43,w+.43,9)],CAST,G,sharp=25)
+            if not front:
+                cut(tube('cross shaft bore',[cage.p(0,r,w) for r in (48,72)],7.35,CAST,G,20),[web])
         for j in range(8):
             v = cage.off(.45*Rg,TAU*(j+.5)/8)
-            v.rod(-b-13,-b-7,5,BOLT,6)
+            v.rod(-b-13,-b-7,5 if front else 8,BOLT,6)
+        if not front:
+            import lc_rear_axle as axle06
+            axle06.case_bearings(C,bore)
     with part(f'{who} differential drive pinion',A_,'estimated',40,
               'companion flange nut and bearing preload','',tuple(d),f'{who} propeller shaft'):
         pitch = [(side*math.pi/2+TAU*(i+t+.5)/Tp,h*mod)
@@ -515,13 +520,17 @@ def final(who,C,Rg,side,pin,A_,first,bore):
         rear = at(1)+4
         rings = [[X.p(rear,root,w) for w,h in pitch]]+[pin_face(f) for f in face]
         loft('spiral pinion',rings,FORGE,G,sharp=24)
-        X.rod(rear-.1,L,root*.88,FORGE,28)
-        radius = 36 if front else 40
-        X.ring([(L-26,root*.87),(L-26,21),(L-12.5,21),(L-10,28),(L-6,radius+9),
-                (L+3,radius+9),(L+3,root*.87)],FORGE,36)
-        for i in range(4):
-            X.off(radius,TAU*i/4+.78).rod(L-12,L-6,8.1,BOLT,6)
-        X.rod(L,L+2.9,15,BOLT,6)
+        X.rod(rear-.1,L if front else L-13,root*.88,FORGE,28)
+        if front:
+            radius = 36
+            X.ring([(L-26,root*.87),(L-26,21),(L-12.5,21),(L-10,28),(L-6,radius+9),
+                    (L+3,radius+9),(L+3,root*.87)],FORGE,36)
+            for i in range(4):
+                X.off(radius,TAU*i/4+.78).rod(L-12,L-6,8.1,BOLT,6)
+            X.rod(L,L+2.9,15,BOLT,6)
+        else:
+            axle06.pinion_bearings(C,root*.88)
+            axle06.companion(C,root*.88)
     mod = Rg*.30/8
     v = P_(0,0,1)
     for s,n in ((1,'left'),(-1,'right')):

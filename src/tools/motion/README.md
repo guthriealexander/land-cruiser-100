@@ -12,3 +12,5 @@ Run each command in an empty work folder. `T` is the path of this folder.
 6. Find the side on which each bolt comes out: `python -X utf8 T/bolts.py`. This command writes `src/page/fast_dir.json`.
 
 The list `T_` in `motion.py` holds the directions that were set by hand. The other directions come from the shapes in the model, not from Toyota.
+
+On Windows, each worker loads the mesh data separately. Set LC_MOTION_JOBS to a smaller positive number such as 4 to limit the number of workers when memory is tight.

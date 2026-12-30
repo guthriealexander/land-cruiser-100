@@ -391,6 +391,16 @@ def overlay(places, segments):
         via = [d(1064,844,982),d(1064,812,981),d(1056,811,976),d(1038,811,979)]
         via += [d(1016,810,983),d(1010,799,984)] if s==1 else [d(999,810,984),d(979,805,984)]
         add(switch,rocker,4.0 if s==1 else 2.85,via)
+        # Audio branches follow the visible service tails in lc_door_looms.
+        # Keep the tweeter and main speaker separate after the common tap.
+        from lc_door_looms import PINS, AUDIO
+        split='FDaudio'+side
+        marker(split,d(*AUDIO['Fspeaker'][0]))
+        add(switch,split,4.,via[:3])
+        for outlet,code in [('Fspeaker','F8' if s==1 else 'F9'),
+                            ('Ftweeter','T13' if s==1 else 'T14')]:
+            marker(code,d(*PINS[outlet][0]))
+            add(split,code,2.55,[d(*p) for p in AUDIO[outlet][1:]])
         add(stem,key,2.85,[d(1532,859,970),d(1576,864,997),d(1593,860,1008),
                            d(1614,850,1015),d(1644,873,1022),d(1654,881,1031)])
         add(stem,mate,4.35,[d(1535,859,906)])
@@ -413,3 +423,11 @@ def overlay(places, segments):
            d(2014,839,1041),d(2070,861,1038),d(2115,863,1023),d(2167,856,990),
            d(2250,851,959),d(2330,847,906),d(2395,859,908),d(2485,867,920),
            d(2515,878,909),d(2522,878,896)])
+
+        rs='R19' if s==1 else 'R20'
+        marker(rs,d(*PINS['Rspeaker'][0]))
+        add(boot,rs,2.55,[d(*p) for p in (
+           (1850,848,933),(1912,843,969),(1972,836,1030),(2014,839,1041),
+           (2070,861,1038),(2115,863,1023),(2167,856,990),(2250,851,959),
+           (2267,838,940),(2268,814,938),(2202,814,938),(2132,813,945),
+           (2042,813,947),*AUDIO['Rspeaker'])])

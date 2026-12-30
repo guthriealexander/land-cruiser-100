@@ -377,7 +377,7 @@ def reservoir():
             box('bayonet',RV+[-8,j*21-1.7,95],RV+[8,j*21+1.7,98],pc,G,.6)
         # Raised fill marks on the inboard side of the tank.
         for h,t in ((58,'HOT'),(32,'COLD')):
-            label(t,RV+[14,42.15,h],4.1,23,ink,(-1,0,0),(0,0,1),G)
+            label(t,RV+[14,42.15,h],4.1,23,ink,(1,0,0),(0,0,1),G)
             for z in (h-5,h+5):
                 box('level',RV+[-.5,40,z-.47],RV+[26,42.23,z+.47],pc,G,.42)
         # Suction elbow below the tank and return nipple on the side.

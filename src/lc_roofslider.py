@@ -3,8 +3,9 @@
 RM000001BG5001X through BG9001X, Toyota U.S. EPC 6153 plates 2/4.
 The glass thickness and component counts follow the catalog and service
 drawings. Rail sections, guides, cable pitch, drain bends, clip locations
-and the shade arc are illustrative. Check actual body openings and use the
-service drawings for adjustment.
+and the opening arcs are illustrative. The viewer uses one full slide cycle,
+without tilt or the intermediate stop described in OM60B63U pp. 31-32.
+Check actual body openings and use the service drawings for adjustment.
 """
 import math
 import numpy as np
@@ -35,6 +36,10 @@ RAIL=mat('Roof track lining',(54,57,63),.47,.36)
 NYLON=mat('Acetal guide',(205,200,175),.08,.44)
 COVER=mat('Rail cover',(24,25,28),.09,.49)
 SLEEVE=mat('Moonroof drain',(99,111,101),.06,.41)
+# These two materials separate the vertical cam followers and cable
+# cores from the rail shoes in the viewer. Each remains a single part.
+LIFT=mat('Moonroof lift tab',(104,109,114),.81,.39)
+CORE=mat('Moonroof drive strand',(60,63,68),.52,.4)
 PIVOT=(2049,0,-6082)
 SWEEP=2.54
 
@@ -43,27 +48,35 @@ def track(x,y,d=25.2):
     r=7931-.000080*np.asarray(y)**2-d
     return PIVOT[2]+np.sqrt(r*r-(np.asarray(x)-PIVOT[0])**2)
 
+def slide_height(x,y):
+    return track(x,y,0)
+
 def shade(pill,cloth):
     with part(SHADE,A,'estimated',25,'Slides between the guide rails',out=(1,0,0),
               move=TROUGH+'; '+STOP):
         edge=resample(rect(1567.5,0,236.8,435.8,55,12),10)
         grip=rect(1394,0,22,63,8,8)
         p,f=triangulate([edge,grip],24)
-        mesh('shade',np.c_[p,track(*p.T,26.45)],[q[::-1] for q in f],cloth,G,45)
-        mesh('shade back',np.c_[p,track(*p.T,23.95)],f,cloth,G,45)
-        loft('edge',[np.c_[edge,track(*edge.T,d)] for d in (26.45,23.95)],
+        def panel_height(q,d):
+            # The front of the board is slightly higher, riding over
+            # the rolled headliner and clearing the front shade shoes.
+            rise=np.clip((1650-q[:,0])/105,0,1)
+            return track(*q.T,d-(1.58 if d>27 else .48)*rise)
+        mesh('shade',np.c_[p,panel_height(p,28.15)],[q[::-1] for q in f],cloth,G,45)
+        mesh('shade back',np.c_[p,panel_height(p,26.35)],f,cloth,G,45)
+        loft('edge',[np.c_[edge,panel_height(edge,d)] for d in (28.15,26.35)],
              pill,G,caps=False)
         layers=[]
         for w,b,r,t in [(26,67,11,26.8),(25,66,10,27.6),(21,62,8,28.2),
                         (19,60,7,27.2),(18,59,6,21.5),(15,56,5,18.1)]:
             a=rect(1394,0,w,b,r,8)
-            layers.append(np.c_[a,track(*a.T,t)])
+            layers.append(np.c_[a,track(*a.T,t+.14)])
         loft('pull',layers,pill,G,caps=False,sharp=35)
         loft('pocket',[layers[-1],layers[-1]+[0,0,1.3]],DARK,G)
         for sign in (-1,1):
             for x in (1422,1715):
                 y=sign*436
-                bx('shade shoe',(x,y,track(x,y)),(29,6,3.3),NYLON,.6)
+                bx('shade shoe',(x,y,track(x,y,26.7 if x>1600 else 25.3)),(26,6,1.55),NYLON,.6)
 
 def bx(n,c,d,m,r=.5,lr=False):
     a=np.asarray(c); b=np.array(d)*.5
@@ -118,7 +131,7 @@ def glazing(tint):
                 z=float(level(x,y))
                 # Nuts below the slider tabs. The stud stays in the glass carrier.
                 lathe_v('post',(x,y,z),[(.15,-7.4),(4.7,-7.4),(4.7,-9.66),
-                    (2.84,-9.66),(2.84,-18.5),(2.1,-19.2),(.15,-19.2)],COAT,G,14)
+                    (2.84,-9.66),(2.84,-16.95),(2.1,-17.35),(.15,-17.35)],COAT,G,14)
                 slab('flange',circle(x,y,6,24),[circle(x,y,3.1,24)],
                      STEEL,11.61,lambda p,h:h-z+12.25,s=1.8)
                 bolt((x,y,z-12.25),6,'z',-1,G,STEEL,name='Nut')
@@ -144,15 +157,16 @@ def rail():
          (430,28.65),(439.75,28.65),(439.75,22.23),(430,22.23)],
          x,RAIL,True,h=top)
     # Water channel to the outside, lift carrier in the middle.
-    profile=[(440.9,21.1),(447,21.1),(447,27.5),(469,27.5),(469,7.1),
+    profile=[(440.9,22.6),(447,22.6),(447,27.5),(469,27.5),(469,7.1),
              (471,7.1),(471,25.2),(487.4,25.2),(487.4,5.8),(491,5.8),
              (491,7),(489,7),(489,27.2),(471,27.2),(471,29.3),
-             (445.4,29.3),(445.4,22.6),(440.9,22.6)]
-    form('guide',profile,x,COAT,True)
-    form('carrier track',[(446.9,26.8),(446.9,14.9),(450,14.9),
-         (450,16.3),(448.5,16.3),(448.5,25.8),(467.4,25.8),
+             (445.4,29.3),(445.4,24.1),(440.9,24.1)]
+    form('guide',profile,x,COAT,True,
+         h=lambda u,v:np.where(v<=469,top(u,v),level(u,v)))
+    form('carrier track',[(446.9,26.8),(446.9,21.2),(450,21.2),
+         (450,22.5),(448.5,22.5),(448.5,26.2),(467.4,26.2),
          (467.4,16.3),(465.5,16.3),(465.5,14.9),(469,14.9),
-         (469,27.5),(447,27.5)],x,RAIL,True)
+         (469,27.5),(447,27.5)],x,RAIL,True,h=top)
     # The channel end plates include nipples for the four hoses.
     for x,sign in ((1338,-1),(2207,1)):
         z=float(level(x,479))-17
@@ -237,18 +251,18 @@ def brackets():
 def sliders():
     with part(TRIM,A,'estimated',27,'Two claws',out=(0,-.4,-1),move='Roof headlining'):
         # Recessed covers over the four glass retaining nuts.
-        form('garnish',[(403,10),(405,10),(405,19.5),(421,19.5),
-                 (421,17.9),(423,17.9),(423,20.9),(403,20.9)],
+        form('garnish',[(403,10),(405,10),(405,17.7),(421,17.7),
+                 (421,16.8),(423,16.8),(423,18.5),(403,18.5)],
              np.linspace(1406,1732,24),COVER,True)
         for x in (1432,1706):
             z=float(level(x,422))
-            bx('claw',(x,422,z-16.9),(7,1.6,3),COVER,.22,True)
+            bx('claw',(x,422,z-16.3),(7,1.6,3),COVER,.22,True)
             bx('hook',(x,422.6,z-15),(7,3,1.3),COVER,.25,True)
     with part(TROUGH,A,'estimated',28,'Two end hooks behind the sliding glass',
               out=(0,0,1),move=CASSETTE):
-        form('rear trough',[(1786,12.6),(1786,17.8),(1818,17.8),
-             (1818,7.4),(1816.4,7.4),(1816.4,16.15),(1787.5,16.15),
-             (1787.5,12.6)],np.linspace(-444.9,444.9,48),COAT,across=True)
+        form('rear trough',[(1786,16.8),(1786,19.5),(1818,19.5),
+             (1818,7.4),(1816.4,7.4),(1816.4,18.1),(1787.5,18.1),
+             (1787.5,16.8)],np.linspace(-444.9,444.9,48),COAT,across=True)
         for x in (1789,1813):
             z=float(level(x,457))
             bx('shoe',(x,457,z-20),(9,12,4.2),NYLON,.72)
@@ -257,13 +271,13 @@ def sliders():
             form('channel arm',[(442*s,18.3),(442*s,19.5),(445*s,19.5),
                     (445*s,14.3),(454*s,14.3),(454*s,18.4),(455.4*s,18.4),
                     (455.4*s,13),(443.8*s,13),(443.8*s,18.3)],
-                    np.linspace(1733,1817,9),RAIL)
+                    np.linspace(1733,1817,9),RAIL,h=slide_height)
     with part(STOP,A,'estimated',25,'One retaining screw on each side',
               out=(0,0,1),move=TROUGH):
         h=float(level(2172,457))
         bx('shade stop',(2172,443,h-10.6),(15,38,3.3),COVER,.8,True)
         bx('socket',(2172,457,h-17.3),(9,9,11.8),COVER,.7,True)
-        z=track(2172,427,25)
+        z=track(2172,427,27.1)
         bx('arm',(2172,426,(z+h-10.6)*.5),(8,3.5,h-10.6-z),COVER,.65,True)
         bx('bumper',(2172,431,z),(8,10,3.3),RUBBER,.69,True)
         screw(2172,457,h-8.95)
@@ -272,12 +286,19 @@ def sliders():
         x=2195
         z=float(level(x,457))
         bx('guide rail stop',(x,457,z-19.5),(12,10.5,10.4),NYLON,.9,True)
+        # Seat the moulded stop on the curved bottom of the carrier
+        # track. The tapped shoulder above follows the outer roof.
+        sole=rect(x,457,5.15,4.38,.83)
+        pad=rect(x,457,4.82,4.05,.55)
+        loft('rail stop foot',[np.c_[pad,track(*pad.T,26.16)],
+             np.c_[sole,track(*sole.T,25.77)],
+             np.c_[sole,np.full(len(sole),z-24.46)]],NYLON,G,mirror=True)
         bx('latch shoulder',(x,457,z-13.1),(14,12,2.5),RAIL,.5,True)
         screw(x,457,z-11.85)
     with part(GUIDE,A,'estimated',27,'Two screws',out=(0,0,1),move=WIND):
         x,y=1379,458
         form('guide block',[(451,17.15),(465,17.15),(465,23.3),
-                 (463.8,25),(452.2,25),(451,23.3)],
+                 (463.8,24.35),(452.2,24.35),(451,23.3)],
                  np.linspace(x-16,x+16,5),NYLON,True)
         for i in (-9,9):
             screw(x+i,y,float(level(x+i,y))-17.2)
@@ -293,21 +314,36 @@ def sliders():
         bx('heel',(x+18,y,float(level(x+18,y))-21),(7,5.8,7),NYLON,.85,True)
     with part(WIND,A,'estimated',26,'Two pivot screws',out=(0,0,1),move=CABLE):
         # Deflector lies under the glass in the closed reference pose.
-        form('folded deflector',[(1339,13.6),(1342,13.2),(1355,13.4),
-             (1358,14.9),(1357,15.9),(1354,14.6),(1343,14.6),
-             (1339.5,15.1)],np.linspace(-405,405,46),COAT,across=True)
+        form('folded deflector',[(1343,14.5),(1346,14.1),(1355,14.3),
+             (1358,15.8),(1357,16.8),(1354,15.5),(1347,15.5),
+             (1343.5,16.0)],np.linspace(-396,396,46),COAT,across=True)
         for side in (-1,1):
-            arm=np.array([[1353,402],[1365,416],[1377,422],[1389,429],
-                          [1399,434],[1401,439],[1403,442]],float)
+            arm=np.array([[1353,393],[1365,409],[1377,418],[1389,426],
+                          [1398,434],[1400,438],[1401.25,440]],float)
             arm[:,1]*=side
-            ring=np.array([(-3.7,-.7),(3.7,-.7),(3.7,.7),(-3.7,.7)])
-            p=np.concatenate([np.c_[arm+u,level(*(arm+u).T)-14.2+t][None]
-                     for u,t in zip(ring[:,0,None]*[0,1],ring[:,1])],axis=0)
+            profile=np.array([(-3.7,-.7),(3.7,-.7),(3.7,.7),(-3.7,.7)])
+            offset=np.array([0,.8,1.25,1.2,.55,.02,0])
+            p=np.concatenate([np.c_[arm+u,level(*(arm+u).T)-15.6+t-offset][None]
+                     for u,t in zip(profile[:,0,None]*[0,1],profile[:,1])],axis=0)
             loft('folded link',np.swapaxes(p,0,1),COAT,G)
-            head=np.array([1403,442*side,float(level(1403,442))])
-            lathe_v('bearing',head,[(2,-13.7),(3.65,-13.7),(3.65,-18.7),
-                 (2,-18.7),(2,-13.7)],RAIL,G,16)
-            screw(1403,442*side,head[2]-15.8,1,False)
+            # Bushes rotate about the transverse pin. The vertical
+            # screws and hinge brackets stay on the stationary rails.
+            center=np.array([1403,442*side,1794.1])
+            ring('deflector bearing',center,np.array([0,side,0]),
+                 [(1.3,-2.35),(2.7,-2.35),(2.7,2.9),(1.3,2.9),(1.3,-2.35)],
+                 RAIL,False)
+
+def deflector_mounts():
+    for side in (-1,1):
+        x,y,z=1403,442*side,1794.1
+        center=np.array([x,y,z])
+        ring('pivot pin',center,np.array([0,side,0]),
+             [(.1,-2.6),(1.1,-2.6),(1.1,4.8),(.1,4.8),(.1,-2.6)],
+             STEEL,False)
+        bx('deflector hinge',(1405,445.95*side,z-2.6),(9.5,1.4,9.0),RAIL,.46)
+        bx('mounting foot',(1408,444.1*side,z-7.6),(12,5.2,2.0),RAIL,.45)
+        bx('boss',(1410,444.1*side,z-3.4),(5,5.2,7),COAT,.8)
+        screw(1410,444.1*side,z,1,False)
 
 def trolley(which):
     for x in (1432,1706):
@@ -315,25 +351,26 @@ def trolley(which):
         # nuts are on the glass, the tabs on the cable lift mechanism.
         # The formed lip leaves clearance below the roof opening fold.
         slab('retainer',rect(x,420,18,12,3),[circle(x,414,3.4,16)],
-             STEEL,10.35,11.38,which,5)
-        form('link',[(426,11.2),(426,14.2),(452,14.2),(452,13),
-             (427.5,13),(427.5,11.2)],np.linspace(x-14,x+14,5),STEEL,which)
-        form('vertical tab',[(444,14),(444,19),(445,19),(445,14),
-                 (451,14),(451,20),(452.4,20),(452.4,13.2),(444,13.2)],
-             np.linspace(x-15,x+15,5),RAIL,which)
-        z=float(level(x,441))
-        # Heads face the opening through the garnish.
-        bolt((x,444,z-16.1),3.0,'y',-1,G,STEEL,'Screw',which)
-        form('carrier base',[(451,18.8),(464,18.8),(464,24.4),(451,24.4)],
-             np.linspace(x-17,x+17,4),NYLON,which)
+             LIFT,10.35,11.38,which,5)
+        form('link',[(426,11.2),(426,12.8),(452,12.8),(452,11.7),
+             (427.5,11.7),(427.5,11.2)],np.linspace(x-14,x+14,5),LIFT,which)
+        form('vertical tab',[(444,12.3),(444,14.1),(445,14.1),(445,12.3),
+             (451,12.3),(451,17.95),(452.4,17.95),(452.4,12.1),(444,12.1)],
+             np.linspace(x-15,x+15,5),LIFT,which)
+        z=float(track(x,441,0))
+        # The outboard shoe runs on the track. The inboard tab follows
+        # the short settling stroke of the glass.
+        bolt((x,445,z-16.0),3.0,'y',-1,G,STEEL,'Screw',which)
+        form('carrier base',[(451,17),(464,17),(464,24.4),(451,24.4)],
+             np.linspace(x-17,x+17,4),NYLON,which,h=slide_height)
     form('lift bar',[(451,20),(462,20),(462,17),(463.5,17),(463.5,21.8),
-             (451,21.8)],np.linspace(1430,1744,20),RAIL,which)
+             (451,21.8)],np.linspace(1430,1744,20),RAIL,which,h=slide_height)
     for x in (1482,1671):
-        z=float(level(x,457.5))-21.5
+        z=float(track(x,457.5,21.5))
         bx('slider',(x,457.5,z),(20,14.4,6),NYLON,.82,which)
     for x in (1460,1491,1659,1730):
         y=457
-        z=float(level(x,y))-19.8
+        z=float(track(x,y,19.8))
         lathe_v('rivet',(x,y,z),[(.15,0),(3,0),(3,1),(2,1.5),
                 (.15,1.5)],STEEL,G,12,which)
 
@@ -398,11 +435,11 @@ def cables():
             q=feed(s)
             if s<0:q[:,1]*=-1
             trolley(side)
-            tube('cable core',q,1.66,RAIL,G,12,side,transport=True)
-            # A short exposed winding runs between the guide tube
-            # and the carrier ferrule on each cable.
+            tube('cable core',q,1.66,CORE,G,12,side,transport=True)
+            # Exposed turns next to each carrier ferrule. The modeled
+            # core pays out as the carriage travels along its rail.
             tail=q[-8:]
-            t=np.linspace(tail[0,0]+3,tail[-1,0],250)
+            t=np.linspace(1409.5,tail[-1,0],200)
             a=(t-tail[0,0])*2*np.pi/3.9
             u=np.c_[t,tail[0,1]+1.85*np.sin(a),
                     np.interp(t,*tail[:,[0,2]].T)+1.85*np.cos(a)]
@@ -418,6 +455,7 @@ def hardware():
               out=(0,0,-1),move='Roof headlining; '+GL+'; '+DRIVE+'; Rear cooler air duct'):
         rail()
         header()
+        deflector_mounts()
     # Mirrored geometry still belongs to one removable cassette.
     for o in bpy.data.objects:
         if o.get('pid')in (CASSETTE+' L',CASSETTE+' R'):o['pid']=CASSETTE

@@ -49,6 +49,7 @@ def feet(side,ys,floor):
                      (u,y+k*9,v),G,20)
     with seatname('leg cover',side,(-.75,0,.6)):
         for y in ys:
+            if abs(y)>500:riser_trim(y,floor)
             sections=[]
             for x,r,h in ((2082,20,28),(2091,24,33),(2117,25,34),(2143,25,31),
                           (2164,25,29),(2184,24,28),(2199,20,14)):
@@ -76,10 +77,11 @@ def feet(side,ys,floor):
     with seatname('cushion',side):
         for y in ys:
             # Ears attached to the cushion frame pivot around the fixed pin.
-            prism('pivot ear',[(2119,757),(2125,751),(2136,750),(2144,758),
+            ear=prism('pivot ear',[(2119,757),(2125,751),(2136,750),(2144,758),
                 (2172,781),(2197,782),(2197,795),(2121,795)],y-6,y+6,DARK,G,2)
+            cut(tube('pivot relief',[(u,y-8,v),(u,y+8,v)],8.65,DARK,G,24),[ear])
             plate('attachment',2153,y,88,30,780,785,BLACK,2)
-            for x in (2130,2181):bolt((x,y,780),8,'z',-1,G,STEEL)
+            for x in (2151,2181):bolt((x,y,780),8,'z',-1,G,STEEL)
 def strikers():
     with part(L+' floor striker','Floor','estimated',40,out=(0,0,1),move=L+' lock cover'):
         for _,_,_,_,ys in ROW:
@@ -132,9 +134,11 @@ def stored(side,ys):
             plate('flat',x,y,67,44,761,763,DASH,.8)
     with seatname('cushion',side):
         for y in ys:
-            plate('stowage recess',2291,y,99,68,790,797,RECESS,3)
+            # Leave the removable cap a half-millimetre of running
+            # clearance at the back wall and on each spring finger.
+            plate('stowage recess',2291,y,99,68,793.5,797.3,RECESS,1.5)
             for k in (-1,1):
-                plate('spring finger',2291+44*k,y,5,30,769,796,BLACK,1.7)
+                plate('spring finger',2291+44.5*k,y,5,30,769,796,BLACK,1.7)
         y=381 if side=='L' else -381
         plate('band pocket',2492,y,53,58,761,781,RECESS,3)
         plate('band slot',2492,y,21,39,760,763,BLACK,1)
@@ -225,6 +229,51 @@ def markers(shell,y0,w,start,h):
             tube('seat symbol',[patch(y+dy,z+dz,2) for dy,dz in a],.67,PRINT,G,8)
         tube('symbol',[patch(y-1,z+3,d) for d in (1.61,2.25)],1.54,PRINT,G,14)
 
+
+def outboard(side):
+    """RM0010U A8N / A8S. The reclining remote-control knob belongs on
+    the forward underside, ahead of the pivoting seatback hardware.
+    The lower shield and lever travel with the cushion when it tumbles.
+    """
+    from lc_lib import fillet
+    from lc_seat_power import STAMP
+    s=1 if side=='L' else -1
+    # Section stations follow the corner of the cushion, then narrow
+    # inboard of the wheel arch beneath the rear edge.
+    rings=[]
+    for x,w,z in ((2091,578,803),(2096,609,790),(2106,616,782),
+                   (2119,619,776),(2140,623,775),(2194,625,775),
+                   (2244,626,775),(2318,626,775),(2356,623,777),
+                   (2380,615,780),(2403,600,783),(2432,577,784),
+                   (2482,564,784),(2512,555,787),(2539,541,797)):
+        rings.append([(x,s*(w-y),h) for y,h in (
+            (1,817),(0,z+8),(1,z+4),(4,z+1),(8,z),
+            (19,z),(21,z+2),(20,z+4),(8,z+4),(5,z+6),(4,817))])
+    loft('rail trim',rings,TRIM,G,sharp=50)
+    # The lever projects just beyond the reveal under the side hide.
+    plate('lever stem',2227,s*614,27,24,769.8,790,RECESS,2)
+    plate('release tab',2227,s*629,47,18,756,779,DASH,6.8)
+    arrow=np.array([(-12,0),(-3,5.4),(-3,2.4),(11.4,2.4),
+                    (11.4,-2.4),(-3,-2.4),(-3,-5.4)])
+    prism('forward mark',arrow+[2227,767.5],*sorted((s*637.95,s*638.55)),STAMP,G,.16)
+    # End plates fold over both pivots and the underside of the rail.
+    x=2128
+    arc=np.array([(-22,47),(-20,3),(-16,-10),(-9,-16),(0,-19),
+                 (12,-23),(25,-31),(38,-29),(58,-12),(80,22),(80,45)])
+    prism('link cover',fillet(arc+[x,761],6,4),*sorted((s*622.4,s*626.4)),TRIM,G,1.1)
+
+def riser_trim(y,floor):
+    # U-shaped leg trim follows the fixed side of the hinge. Its radial
+    # relief exposes the pin and leaves the center of the fork open.
+    for k in (-1,1):
+        from lc_lib import fillet
+        top=[(2090,628),(2096,663),(2106,703),(2114,726),(2124,738),
+             (2131,741),(2144,741),(2160,736),(2177,719),(2190,701)]
+        bottom=[(x,floor(x,y)+5) for x,_ in reversed(top)]
+        profile=fillet(top+bottom,4,2)
+        prism('riser wrap',profile,*sorted((y+k*21.6,y+k*26.3)),TRIM,G,.5)
+
+
 def make(floor):
     lower_anchors()
     tether_floor()
@@ -232,11 +281,25 @@ def make(floor):
     for side,a,b,ys,latches in ROW:
         feet(side,ys,floor)
         locks(side,latches)
-        stored(side,[230,315] if side=='L' else [-338])
+        caps=[230,315] if side=='L' else [-338]
+        stored(side,caps)
         with seatname('cushion',side):
+            outboard(side)
             plate('undertray',2310,(a+b)/2,382,b-a-92,796,804,TRIM,4)
             for x in (2211,2254,2314,2359,2400):
-                plate('rib',x,(a+b)/2,6,b-a-112,792,799,TRIM,2)
+                # Stop the pressed ribs at the edges of the cap sockets.
+                start=a+56
+                if abs(x-2291)<52:
+                    for center in caps:
+                        end=center-34
+                        plate('rib',x,(start+end)/2,6,end-start,792,799,TRIM,2)
+                        start=center+34
+                end=b-56
+                plate('rib',x,(start+end)/2,6,end-start,792,799,TRIM,2)
             for y in (a+57,b-57):
-                plate('outer rail',2307,y,379,24,779,799,RECESS,4)
+                if abs(y)>500:
+                    plate('outer rail',2245,y,255,24,779,799,RECESS,4)
+                    plate('inner return',2428,np.sign(y)*553,139,23,786,800,RECESS,4)
+                else:
+                    plate('outer rail',2307,y,379,24,779,799,RECESS,4)
                 for x in (2178,2440):bolt((x,y,779),8,'z',-1,G,SATIN)

@@ -2,6 +2,21 @@
 const WL = @@WIR@@;                                                          // places and wire paths in the truck, from lc_wiring.py
 // unit key -> [name in the diagram, part in the model, place]
 const WU = {
+  AUP: ['Stereo amp','Stereo component amplifier','S6'],
+  SUBW: ['Woofer','Woofer with box','W4'],
+  FSL: ['LF door speaker','Front door speaker L','F8'],
+  FSR: ['RF door speaker','Front door speaker R','F9'],
+  TWL: ['LH tweeter','Front door tweeter L','T13'],
+  TWR: ['RH tweeter','Front door tweeter R','T14'],
+  RSL: ['LR door speaker','Rear door speaker L','R19'],
+  RSR: ['RR door speaker','Rear door speaker R','R20'],
+  CIG: ['Lighter','Cigarette lighter socket','C10'],
+  ALS: ['Ashtray lamp','Ashtray illumination','A29'],
+  LRG: ['Lighter ring','Cigarette lighter illumination','C11'],
+  POF: ['Front outlet','Front power outlet','P4'],
+  POC: ['Console outlet','Rear console power outlet','P5'],
+  POL: ['Cargo outlet','Rear power outlet','P9'],
+  JBC: ['Junction block No.4','Junction block No.4','J4C'],
   DMS: ["Master switch","Front door power window switch L","P12"],
   DKS: ["Driver key","Front door unlock switch L","D18"],
   DKR: ["Passenger key","Front door unlock switch R","D19"],
@@ -68,6 +83,7 @@ const WU = {
   DV: ['Air injection driver', 'Air injection control driver', 'aid'], AQ: ['Air pump', 'Air injection pump', 'aip'], EQ: ['Electric valve', 'Air injection control valve, electric', 'aiv'], AZ: ['Air pressure sensor', 'Air pressure sensor (air injection)', 'aps'], VX: ['Vacuum valve, left', 'Air injection vacuum valve (VSV) L', 'as1'], VY: ['Vacuum valve, right', 'Air injection vacuum valve (VSV) R', 'as2'], QT: ['Translate ECU', 'Translate ECU', 'TRE'], QG: ['Gateway ECU', 'Gateway ECU', 'GWE'], QJ: ['CAN junction connector', 'CAN junction connector', 'CJC'], QP: ['Canister pump module', 'Canister pump module', 'CPMC']};
 // connector or junction -> place in the truck. The first digit of a junction block pin tells the block
 const WPL = {
+  IP3:'IP3', Ia2:'Ia2', Ib1:'Ib1',
   BL5:"BL5", IC2:"IC2", IY2:"IY2", BS1:"BS1", BT1:"BT1", BA3:"BA3", BA4:"BA4", BC3:"BC3", BC4:"BC4",
   '5D':'J5D','6D':'J6D','7D':'J7D',BM3: "BM3", BO3: "BO3", BN1: "BN1", Ba1: "Ba1", J18: "JC18", J19: "JC18", J20: "JC20", J21: "JC20", IF2: "IF2", J6: "JC6",
   Id4:'Id4', Ig1:'Ig1', IQ2:'IQ2', Ii1:'Ii1', Ij1:'Ij1', J12: 'JC12',
@@ -104,6 +120,65 @@ DKB:B3-1 E W-B BQ2-10 > G4:BM`,
       ["D18 and D19 cylinder switches","DLC sheets 2 and 6, switches isolated","Terminal 3 is common. Terminal 2 is LOCK and 1 is UNLOCK. B3 has a different pinout."],
       ["P12 supply","Meter on connected switch to P12-2, RM0000018AG000X §1","P12-9 and P12-10 each 10–14 V. P12-20 also 10–14 V with ignition ON."],
       ["Conflicting labels","Check the individual KL, KUL and UL2 rows","DLC shows KEYE on P12-3, SGND on P12-13 and D19-1 for unlock. Keep those distinctions when reading the terminal table."]
+    ]},
+  woofer: {n:'Cargo woofer · amplifier S6 to W4',
+    t:'EM0011U AS-NS sheet 4 and BodyL-P2. Two separate pairs feed one boxed woofer behind the left third-row grille. Each crosses the passenger kick connector IV4 and the driver kick connector ID4. The four leads are blue with distinct stripes. Both minus leads go back to the amplifier. Neither is a chassis ground.',
+    w: `AUP:S6-6 WFL+ L-W IV4-33 ID4-41 > SUBW:W4-2
+AUP:S6-15 WFL− L-Y IV4-34 ID4-42 > SUBW:W4-4
+AUP:S6-5 WFR+ L-B IV4-35 ID4-39 > SUBW:W4-1
+AUP:S6-14 WFR− L-R IV4-36 ID4-40 > SUBW:W4-3`,
+    c:[
+      ['No bass, door speakers working','White four-way W4','Compare the two pairs at the enclosure. Black and red stripes go to pins 1 and 3. White and yellow stripes go to pins 2 and 4.'],
+      ['Before removing the left panel','Find the jack cover and the separate outlet lead','P9 powers the 12 V socket. W4 connects to the woofer box behind the panel. Check both harnesses for pinching when refitting the trim.']
+    ]},
+  speakers: {n:'Door speakers and tweeters · with navigation',
+    t:'EM0011U AS-NS sheets 3–4. Follow the front left pair through the navigation ECU. It can interrupt this channel for voice guidance. Front tweeters share the door speakers’ pairs with reversed cavity numbers. Circuit colors follow the wire from the amplifier toward the speaker.',
+    w: `AUP:S6-2 FL+ P > NAV:N2-1
+AUP:S6-9 FL− V > NAV:N2-10
+NAV:N2-2 AUO+ P IV3-3 IC2-2 > FSL:F8-1
+NAV:N2-11 AUO− V IV3-4 IC2-1 > FSL:F8-2
+NAV:N2-2 AUO+ P IV3-3 IC2-2 > TWL:T13-2
+NAV:N2-11 AUO− V IV3-4 IC2-1 > TWL:T13-1
+AUP:S6-1 FR+ LG IV3-1 IY2-2 > FSR:F9-1
+AUP:S6-8 FR− L IV3-2 IY2-1 > FSR:F9-2
+AUP:S6-1 FR+ LG IV3-1 IY2-2 > TWR:T14-2
+AUP:S6-8 FR− L IV3-2 IY2-1 > TWR:T14-1
+AUP:S6-4 RL+ B IV4-31 ID4-37 BA3-3 > RSL:R19-1
+AUP:S6-11 RL− Y IV4-32 ID4-38 BA3-2 > RSL:R19-2
+AUP:S6-3 RR+ R BC3-3 > RSR:R20-1
+AUP:S6-10 RR− W BC3-2 > RSR:R20-2`,
+    c:[
+      ['Driver side only','Factory navigation','Check service mode for diagnostic codes first, then compare voice guidance with audio. Follow the left speaker diagnosis below before testing the harness.'],
+      ['Left speaker and tweeter','Power off. Disconnect F8 and T13. Test the harness only.','F8-1 to T13-2 and F8-2 to T13-1 each below 1 Ω. Each F8 lead to body ground 10 kΩ or higher.'],
+      ['Navigation input','Power off. Disconnect N2 and S6. Test the harness only.','N2-1 to S6-2 and N2-10 to S6-9 each below 1 Ω. Each of these N2 leads to body ground 10 kΩ or higher.'],
+      ['Passenger rear door','Locate BC3 at the center pillar','Red changes to black at pin 3 and white changes to yellow at pin 2. The colors at the speaker match those at the left door, but the floor wire colors differ.'],
+      ['One front tweeter silent','Compare the main speaker on that door','Check the shared pair before the door split. The positive feed uses pin 1 on the main speaker and pin 2 on the tweeter. Do not ground speaker outputs.']
+    ]},
+  sockets: {n: '12 V outlets and lighter',
+    t: 'EM0011U POS 1–3 and CIL 1–2. The three outlets share fuse 29. The lighter uses fuse 30. Toyota limits all power outlets together to 120 W at 12 V (OM60B63U p.207). The connector colors below refer to housings. The lines show the wire colors. Compare cavity numbers on the mating face and keep tools clear of the socket center.',
+    w: `JL:PWR-OUTLET-15A ACC G-R 2D-5 > POF:P4-2
+POF:P4-1 E W-B J11-A 2D-2 > G1:IF
+JL:PWR-OUTLET-15A ACC G-R 2D-14 Ia2-1 IP3-18 > POC:P5-2
+POC:P5-1 E W-B IP3-2 Ib1-1 3D-23 > G2:II
+JL:PWR-OUTLET-15A ACC G-R 2K-6 > POL:P9-2
+POL:P9-1 E W-B > G4:BM
+JL:CIG-15A ACC GR 2D-1 > CIG:C10-2
+CIG:C10-1 E W-B J11-A 2D-2 > G1:IF`,
+    c: [
+      ['All three outlets','PWR OUTLET · 15 A','Compare all three with a known good low-power accessory in ACC or ON. If only one is out, follow its branch and ground. Switch off before inspecting the fuse.'],
+      ['Dashboard pair','C10 gray and P4 white','Both have diagonal cavities. The lighter has a gray feed. The front outlet has a green wire with a red stripe. Both share the white and black return at J11.'],
+      ['Rear console','P5 by the console box','Trace the feed through Ia2 and IP3. The return crosses IP3 and Ib1 to the passenger side block and ground II. The socket lives inside the console bin on navigation models.'],
+      ['Cargo area','P9 in the left rear quarter','Follow floor wire No.1 from 2K and the local return to BM. This ground differs from the front and console returns.']
+    ]},
+  traylamp: {n: 'Lighter and ashtray lighting',
+    t: 'EM0011U ILL sheet 3. This view follows the two lamps back to junction block No.4. The green lighting feed and white wire with green stripe occupy opposite cavity numbers on A29 and C11. The return belongs to the illumination circuit. Do not jumper it to ground.',
+    w: `JBC:4A-13 ILL+ G > LRG:C11-2
+LRG:C11-1 ILL- W-G > JBC:4A-11
+JBC:4D-3 ILL+ G > ALS:A29-1
+ALS:A29-2 ILL- W-G > JBC:4D-7`,
+    c: [
+      ['Both lamps dark','Check the other panel lights','Compare brightness with the other controls as the rheostat moves. A working 12 V socket does not confirm the lighting feed.'],
+      ['One lamp dark','A29 white or C11 gray','Use the connector face and the stripe to identify the individual lamp branch. Compare the corresponding supply and return at block No.4 in ILL 3.']
     ]},
   actuators: {n: "Door lock motors and latch feedback",
     t: "Lock wiring follows the doors and hatch in their closed positions on the factory navigation layout. The front latches use separate short leads through BS1 and BT1. The driver motor uses ACTD. Both rear doors and the hatch share LSR. Check the 25 A DOOR fuse and ECU feeds before isolating a load. Leave airbag wiring alone. EM0011U DLC 3–5, GP 1, 3–4, BodyL-W1. RM0010U RM000001A0K000X, RM000001A0L000X, RM0000019OM000X, RM0000019OQ000X and RM0000019OU000X.",
@@ -1203,6 +1278,8 @@ for (const circuits of Object.values(WIR)) for (const c of Object.values(circuit
 // Each entry names the terminal AFTER which the color changes. An
 // empty key gives the upstream color when the row labels the load.
 const wireChanges = {
+  "AUP:S6-3>RSR:R20-1": {"BC3-3":"B"},
+  "AUP:S6-10>RSR:R20-2": {"BC3-2":"Y"},
   "ME:C15-4>FSN:F12-2": {"2K-19":"Y-B"},
   "ME:C15-6>FSN:F12-1": {"2K-21":"Y-R"},
   "ME:C15-2>FSN:F12-3": {"2K-13":"Y-G"},
@@ -1326,7 +1403,7 @@ WL.seg.forEach(([a,b,r,p]) => {
   (wadj[a] ||= []).push([b,L,P,r]);
   (wadj[b] ||= []).push([a,L,[...P].reverse(),r]);
 });
-const wireGates = new Set(('IC2 IY2 BS1 BT1 BA3 BA4 BC3 BC4 2I 2J 3I 3J 2Q 3Q IPLx IPRx EA1 EA2 EB1 EB2 EB3 EC1 EC2 ED1 EE2 EF1 EG1 EH1 Bb1 Bb2 Bc1 Bc2 BM2 BM3 BO2 BO3 BN1 Ba1 BP3 BP4 BH1 BH2 BY1 BZ1 BQ2 BD2 BD3 BD4 BF2 BF3 BF4 BL1 BL3 BL4 BL5 BW1 BB1 ERB IN2 IX1 IX2 If1 IU1 IU2 IU3 IU4 IM2 IW3 IQ2 II3 II4 II5 IH2 J22 Ia3 Ia4 Ic2 Ig1 Id1 Id3 Id4 IF2 Ii1 Ij1 IA2 ID3 ID4 ID5 IV3 IV4').split(' '));
+const wireGates = new Set(('IP3 Ia2 Ib1 IC2 IY2 BS1 BT1 BA3 BA4 BC3 BC4 2I 2J 3I 3J 2Q 3Q IPLx IPRx EA1 EA2 EB1 EB2 EB3 EC1 EC2 ED1 EE2 EF1 EG1 EH1 Bb1 Bb2 Bc1 Bc2 BM2 BM3 BO2 BO3 BN1 Ba1 BP3 BP4 BH1 BH2 BY1 BZ1 BQ2 BD2 BD3 BD4 BF2 BF3 BF4 BL1 BL3 BL4 BL5 BW1 BB1 ERB IN2 IX1 IX2 If1 IU1 IU2 IU3 IU4 IM2 IW3 IQ2 II3 II4 II5 IH2 J22 Ia3 Ia4 Ic2 Ig1 Id1 Id3 Id4 IF2 Ii1 Ij1 IA2 ID3 ID4 ID5 IV3 IV4').split(' '));
 const wireWayCache = new Map();
 function wway(a,z) {
   if(a===z) return [];
@@ -1383,8 +1460,11 @@ const wireSide = (node,ref) => {
 function wireLeg(node,adjacent,color,ref) {
   if(/^[23]Q-/.test(ref)&&color==='SB'&&node!==adjacent)return ref.slice(0,2);
   if(/^[23][IJ]-/.test(ref)&&/^(P12|D18|D19|D20|BS1|BT1)$/.test(adjacent))return ref.slice(0,2);
-  // EM0011U InpaneL-W2, five Dash-to-Dash pairs. Associations
+  // EM0011U InpaneL-W2, Dash-to-Dash pairs. Associations
   // select the two sides of a modeled pair in the loom.
+  if(node==='IP3')return adjacent==='P5'?'CLB':'CLA';
+  if(node==='Ia2')return adjacent==='IP3'?'DLB':'DJ';
+  if(node==='Ib1')return adjacent==='IP3'?'IGC':'DRA';
   if(node==='Ia3')return adjacent==='C28'?'DLB':'DJ';
   if(node==='Ia4')return adjacent==='IN2'||(adjacent==='DLR'&&/^Ia4-[23]$/.test(ref))?'DLB':'DJ';
   if(node==='Ic2')return adjacent==='GWE'?'DLB':'DLC';
@@ -1595,6 +1675,7 @@ function wireDia() {
   });
   $('wdia').innerHTML = `<svg viewBox="0 0 ${W} ${y+8}" role="group" aria-label="Wiring diagram, ${C.n}">${s}</svg>`; units('#wdia'); $$('#wdia .wr').forEach(g => { const f = () => wirePick(+g.dataset.i); g.onclick = f; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
   { const r = L.map((w, i) => wireRow({w}, () => wirePick(i))), n = L.length > 7 ? 5 : L.length; $('wlist').replaceChildren(...r.slice(0, n)); $('wlist2').replaceChildren(...r.slice(n)); $('wmore').hidden = n === L.length; $('wmore').open = false; $('wmore').firstChild.textContent = `${L.length-n} more wires`; }
+  showDrawings(SY,wc);
   $('wt').textContent = C.t; $('whv').hidden = !C.hv; $('wtest').innerHTML = `<caption class="sr">Tests for this circuit</caption><thead><tr><th>Measure at</th><th>Condition</th><th>Correct value</th></tr></thead><tbody>${C.c.map(r => `<tr>${r.map(t => `<td>${t}</td>`).join('')}</tr>`).join('')}</tbody>`;
 }
 function wireSet(k, look3d) { wc = k; ww = -1; $('wsel').value = k; $('wcir').hidden = !k; ghosts(); if (!k) { wireOff(); labelsNow(); draw(); return; } wireDia(); wireText(); wire3d(); if (look3d) wireLook(); }

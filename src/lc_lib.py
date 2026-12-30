@@ -175,7 +175,7 @@ def mesh(name, V, F, mat, group='Body', sharp=35, mirror=False, recalc=False):
         if k: FNUM[0] += 1; me.attributes.new('fst', 'INT', 'FACE').data.foreach_set('value', [FNUM[0]*10+k]*len(me.polygons))
         objs.append(ob)
     return objs if mirror else objs[0]
-def panel(name, patch, loops, mat, group='Body', flip=1, off=0, spacing=18, hem=12, r=1.6, mirror=True, step=9, crown=0, perforations=()):
+def panel(name, patch, loops, mat, group='Body', flip=1, off=0, spacing=18, hem=12, r=1.6, mirror=True, step=9, crown=0, perforations=(), hole_hem=None):
     """trimmed piece of a patch with a rounded, folded edge. loops are in patch parameters."""
     loops = [resample(ccw(L), step) for L in loops]; true = [loops[0]]+loops[1:]
     ins = [offset(loops[0], r)]+[offset(h, -r) for h in loops[1:]]
@@ -192,7 +192,8 @@ def panel(name, patch, loops, mat, group='Body', flip=1, off=0, spacing=18, hem=
         L = ccw(L); I = ccw(I); hole = L is not true[0] and len(true) > 1 and not np.array_equal(ccw(true[0]), L)
         nn = patch.normal(L, flip); pl = patch(L); pi = patch(ccw(I))+patch.normal(ccw(I), flip)*off
         if len(pi) != len(pl): continue
-        A = pi; B = pl+nn*(off-r*.9); C = pl+nn*(off-hem); m = len(L); V += [A, B, C]
+        depth = hole_hem if hole and hole_hem is not None else hem
+        A = pi; B = pl+nn*(off-r*.9); C = pl+nn*(off-depth); m = len(L); V += [A, B, C]
         for a, b in ((0, 1), (1, 2)):
             for i in range(m):
                 j = (i+1) % m; f = (k+a*m+i, k+b*m+i, k+b*m+j, k+a*m+j)

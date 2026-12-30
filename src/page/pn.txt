@@ -17,3 +17,70 @@ function card(p) {
   $('pln').textContent = p.d.part; $('pls').textContent = [p.d.side ? p.d.side[0].toUpperCase()+p.d.side.slice(1)+' side' : '', p.d.asm].filter(Boolean).join(', '); $('plp').replaceChildren(...(n ? [e.in ? `Part of the ${e.in}, number ` : 'Toyota part number ', s] : [e.in ? 'Part of the '+e.in+'. See Part details.' : 'No number selected. See Part details.']));
   $('pld').onclick = () => { document.body.classList.add('part'); if (innerWidth < 900) scrollTo({top: $('part').getBoundingClientRect().top+scrollY-stage.clientHeight, behavior: calm.matches ? 'auto' : 'smooth'}); else $('part').closest('aside').scrollTop = 0; };
 }
+
+// U.S. UZJ100L plates. No network requests until a link is followed.
+const trimPlates = [
+  ['rearaxle',/^(Rear axle housing$|Rear differential )/],
+  ['ash',/^(Front ash receptacle|Rear door ash|Quarter ash|Ashtray illumination)/],
+  ['switch',/^(Cigarette lighter|Lighter knob|Front power outlet|Rear (?:console )?power outlet)/],
+  ['carpet',/^(?:Front|Cargo) floor carpet$/],
+  ['console',/^(?:Front console (?:box|panel)|Rear console (?:box|cup holder|mounting bracket)|Console (?:box (?:lid|hinge|lock)|rear end panel|storage tray|upper tray|folding cup holder))$/],
+  ['wire',/^(?:Connector I[a-z]\d|Dash wire$|Instrument panel (?:integration|No\.3) wire$|Rear console box wire$|Floor No\.\d wire$|(?:Front|Rear) door wire$|Back door (?:upper|lower) wire$)/],
+  ['speaker',/^(?:Woofer with box|(?:Front|Rear) door speaker|Front door tweeter)$/],
+  ['dash',/^(?:Instrument panel$|Lower No\.[12] panel|LH lower instrument panel|Instrument panel under cover|Center lower cluster finish panel|Glove compartment (?:door|lock (?:cover|handle)|damper)|Ignition key trim ring)/],
+  ['side',/^(?:Quarter trim|Tail gate scuff plate|Front pillar garnish|Center pillar garnish|Cowl side trim|Jack storage cover|Rear cup holder|Folding cup holder|(?:Front|Rear) door scuff plate)/],
+  ['roof',/^Roof headlining/],
+  ['grips',/^(?:Sun visor|Double visor|Visor holder|Hatch assist grip|Assist grip, (?:front|rear|third row))/],
+  ['belttrim',/^(?:Front|Rear) door belt moulding/],
+  ['glassguide',/^Rear door glass channel/],
+  ['frontdoor',/^Front door (?:panel|trim board|trim screw caps|frame bracket garnish|glass|weatherstrip|service hole cover)/],
+  ['reardoor',/^Rear door (?:panel|trim board|glass|weatherstrip|service hole cover|quarter window)/],
+  ['lift',/^(?:Hatch (?:trim panel|glass|panel)|Tail gate (?:trim panel|panel|service hole cover)|Center back door garnish)/],
+  ['hatchlock',/^Back door inside handle bezel$/],
+  ['lockset',/^Glove compartment lock cylinder$/]
+];
+// Mirror each plate with the model-year parts list. No VIN is inferred.
+const trimLists = {
+  rearaxle:'LC06-RDiff',
+  carpet:'EPC-list-carpet',
+  console:'EPC-list-console',
+  ash:'EPC-list-ash',
+  belttrim:'EPC-list-belttrim',
+  dash:'EPC-glove2006',
+  frontdoor:'EPC-D-FP',
+  glassguide:'EPC-list-glassguide',
+  grips:'EPC-list-grips',
+  hatchlock:'EPC-list-hatchlock',
+  lift:'EPC-list-lift',
+  lockset:'EPC-list-lockset',
+  reardoor:'EPC-D-RP',
+  roof:'EPC-list-roof',
+  side:'EPC-list-side',
+  switch:'EPC-D-SW',
+  wire:'EPC-loom2006'
+};
+// Keep the part card and the searchable source register in sync.
+function partCatalogEntries(p) {
+  const n=p.d.part;
+  const list=id=>[id,'2006 U.S. parts list'];
+  if(/^Rear axle (?:shaft|hub)$/.test(n))return [list('LC06-rearhub')];
+  if(/^(Rear bumper (?:reinforcement|extension mounting bracket|cover)|Back step reinforcement|Rear reflex reflector|Spare wheel carrier lid)$/.test(n))
+    return [list('EPC-list-rearstep')];
+  if(/^Fuel filler (door|pipe|cap)$/.test(n))return [list('EPC-list-fuelneck')];
+  const k=trimPlates.find(([,pat])=>pat.test(n))?.[0];
+  if(!k)return [];
+  const id='EPC-'+k+'06',record=DOCS[id];
+  if(!record)return [];
+  const title=record[2]==='Amayama'?'Amayama diagram '+record[0].split(' • ')[1]:'Speaker diagram';
+  const links=[[id,title+(k==='wire'&&n.startsWith('Connector ')?' (harness layout)':'')]];
+  if(trimLists[k])links.push(list(trimLists[k]));
+  return links;
+}
+function partDiagram(node,p) {
+  partCatalogEntries(p).forEach(([key,label],i)=>{
+    const a=evidenceLink(key);
+    a.textContent=label;
+    a.setAttribute('aria-label',label+' · '+p.d.part+' (opens in a new tab)');
+    node.append(i?' · ':document.createElement('br'),a);
+  });
+}

@@ -27,12 +27,40 @@ def frame(c,u,v):
     n=np.cross(a,b)
     return (lambda x,y,z:o+x*a+y*b+z*n)
 
+# These harnesses use frame(u, v, cross(u, v)) on both halves.
+# Vehicle -> scene is (y, z, -x), a reflection. Looking toward a plug
+# from the wire side with v up, screen right is -u. This already
+# supplies the mirror relative to the Toyota mating-face drawing.
+# Keep custom cowl J/B axes and separate front-face views independent.
+_FRAME_ENTRY = frozenset({
+    # AV
+    'T20', 'T21', 'T22', 'S6', 'S7', 'N2', 'N3', 'N4',
+    'D26', 'R39', 'P5',
+    # kick
+    'IA2', 'ID3', 'ID5', 'ID4', 'IV3', 'IV4',
+    # door
+    'IC2', 'IY2',
+    # pillar
+    'BA3', 'BC3', 'BA4', 'BC4',
+    # dash
+    'Ia2', 'Ib1', 'Ia3', 'Ia4', 'Ic2', 'Id1', 'Id3',
+    # floor
+    'BB1', 'BD2', 'BD3', 'BD4', 'BF2', 'BF3', 'BF4', 'BL1',
+    'BL3', 'BL4', 'BL5', 'BW1', 'IP3', 'Ig1',
+    # roof
+    'IE2', 'BR1', 'BI1', 'O5', 'F11', 'M3', 'I22', 'M2',
+    'F10', 'R27', 'P10', 'P11',
+    # tail
+    'BH1', 'BH2', 'BP3', 'BP4', 'BQ2', 'BY1', 'BZ1',
+})
+
 def centers(code,w,h,which=0,back=True):
     """Fit the factual diagram to an illustrative insert. Flip only when
     looking at the wire-entry side of that same half."""
     p=np.array([q[1:] for q in CAV[code][0][2+which]],float)
     d=np.ptp(p,axis=0); c=(np.min(p,axis=0)+np.max(p,axis=0))*.5
-    a=(p-c)*np.array([(-1 if back else 1),-1])*np.array([w,h])/(d+[104,127])
+    xsign=-1 if back and code not in _FRAME_ENTRY else 1
+    a=(p-c)*np.array([xsign,-1])*np.array([w,h])/(d+[104,127])
     sz=min(w*96/(d[0]+104),h*112/(d[1]+127))
     if len(a)>1:
         delta=np.linalg.norm(a[:,None]-a[None,:],axis=-1)
@@ -208,17 +236,28 @@ def check():
              for t,s in ((14.7,.42),(17,.42),(17.18,.13),(16.75,-.09),(15,-.13))],
              DARK,G,caps=False,sharp=22)
         box('recess',(x+a-w,y+b-h,z+14.94),(x+a+w,y+b+h,z+15.16),INK,G,.2)
-    tube('hinge',[(x-24,y-8,z+13),(x-24,y+8,z+13)],1.8,LOCK,G,14)
+    # The hinge seats along the bottom of the weather skirt. A higher
+    # pivot drives the rear lip through the D1 terminal wells.
+    tube('hinge',[(x-24,y-8,z+8),(x-24,y+8,z+8)],1.25,LOCK,G,14)
 
 def check_lid():
     from lc_controls import label
     x,y,z=150,-716,1020
-    loft('D1 weather cap',[[(u+x,v+y,z+t) for u,v in rrect(-a,a,-b,b,2.2,3)]
+    from lc_lib import cut
+    # Draft the inside of the catch edge clear of the rear terminal
+    # mold as the cap begins to swing open.
+    rim=loft('D1 weather cap',[[(u+x,v+y,z+t) for u,v in
+         rrect(-a,23.35 if t==8 and a<23 else a,-b,b,2.2,3)]
          for a,b,t in ((24,16,8),(24,16,21),(23.1,15.1,22),(22.6,14.6,20),(22.6,14.6,8))],
          BLACK,G,caps=False,sharp=29)
+    # Open the skirt around the fixed pin, including its end faces.
+    cut(tube('hinge relief',[(x-24,y-8.25,z+8),(x-24,y+8.25,z+8)],
+             1.44,BLACK,G,16),[rim])
+    for s in (-1,1):
+        tube('knuckle',[(x-24,y+s*h,z+8) for h in (8.32,11.85)],1.55,BLACK,G,16)
     box('cover',(x-23.2,y-15.2,z+19.8),(x+23.2,y+15.2,z+22),BLACK,G,1.45)
     box('catch',(x+22.8,y-5,z+5),(x+26,y+5,z+16),DARK,G,.9)
-    label('DIAGNOSIS',(x,y,z+22.07),3.45,35,LOCK,(1,0,0),(0,1,0),G)
+    label('DIAGNOSIS',(x,y,z+22.07),3.45,35,LOCK,(-1,0,0),(0,1,0),G)
 
 def dlc3():
     # D7 connector drawing 90980-11665. EM0010U places the wider edge

@@ -1,16 +1,16 @@
 # Using the 2006 Land Cruiser model
 
-Run **Open manual.cmd** in the project folder. It opens a local page. Leave the console open until you finish. The viewer includes its own Three.js files. The source links in these notes require a connection.
+
 
 ## Identify the truck first
 
-This model represents a U.S. left-hand-drive 2006 UZJ100 with the 4.7 L VVT-i 2UZ-FE, A750F, a two-speed transfer case and AHC. The model assumes a 2005 production date. That selects the **before January 2006** diagrams for the front seats, belt reminder and restraints. It does not identify an October or November 2005 parts split. Check the driver's door certification label, VIN, installed equipment and connector keys before ordering or disconnecting anything.
+This model represents a U.S. left-hand-drive 2006 UZJ100 with the 4.7 L VVT-i 2UZ-FE, A750F, a two-speed transfer case and AHC. The model assumes a 2005 production date. That selects the **before January 2006** diagrams for the front seats, belt reminder and restraints. For changes during 2005, including the fuel door lock in September and the rear bumper reinforcement in October, see the [production table](PARTS.md#production-changes). Check the driver's door certification label, VIN, installed equipment and connector keys before ordering or disconnecting anything.
 
 The model shows factory navigation, a roof rack, running boards, side airbags and curtains. These illustrate the equipment in a comparable U.S. truck. The actual navigation and side-airbag options are unconfirmed. Compare the center stack, RSCA OFF switch, airbag labels and build data. The wiring index covers more configurations than the one drawn in 3D.
 
 ## Find an area
 
-Press **Browse** and choose **Areas of the truck**, or type the name of the area in the search box. Click **Whole truck** in the breadcrumbs to clear a cutaway. The toolbar on the picture has the work light. The fuse map and the pin locator are in the **Wiring** tabs, in the search and in the area **Fuses, computers and wiring**. A local URL ending in `?view=columnplugs`, `?pin=A14` or `?fuse=45` goes directly to the corresponding area, connector or fuse.
+Press **Browse** and choose **Areas of the truck**, or type the name of the area in the search box. Click **Whole truck** in the breadcrumbs to clear a cutaway. The toolbar on the picture has the work light. The fuse map and the pin locator are in the **Wiring** tabs, in the search and in the area **Fuses, computers and wiring**. An address that ends in `?view=columnplugs`, `?pin=A14` or `?fuse=45` goes directly to the corresponding area, connector or fuse.
 
 | What to look for | Views to try | What the model shows |
 |---|---|---|
@@ -27,6 +27,29 @@ Press **Browse** and choose **Areas of the truck**, or type the name of the area
 | Transmission and transfer | `atf`, `atlevel`, `atpan`, `atfilter`, `atsols`, `atswitch`, `hf2`, `hfcontrols` | Refill on the driver side, separate drain and overflow, strainer, valve body, selector shaft, range switch and center-lock actuator |
 | Underside | `under`, `shields`, `oilports`, `oilfilter`, `drain`, `oilpan`, `pickup`, `fueltank`, `spare` | Under covers and access plates, sump, filter, pickup, tank bands, fuel lines and spare carrier |
 
+### Interior service views
+
+Open **Browse** and choose the area. The identifiers below also identify the camera in the source.
+
+| Area | View identifiers | What to look for |
+| --- | --- | --- |
+| Dash and gauges | `fronttray`, `socketwire` | Sliding insert, retainer, lighter and outlet. Turn the assembly around to see the connectors. |
+| Driver controls and glove box | `kneepanel`, `glovelock` | Steel plate behind the driver trim and the lock components carried by the glove box. |
+| Rear doors | `rearinsert` | Door switch and ash receptacle. Left and right parts differ. |
+| Cargo area | `lefttrim`, `quartercup`, `wooferbox`, `wooferplug` | Left inset, folding tray and ring, W4 and the fixed speaker box. The right holder has two fixed wells. |
+| Hatch and tail gate | `hatchtrim` | Surround, handle bezel, screw and clip locations on the upper hatch. |
+
+The [interior review](INTERIOR.md) lists the drawing groups, fastener distinctions and remaining approximations.
+
+## Inspect panel fit and access
+
+The [interior notes](INTERIOR.md) list the searchable view names.
+
+- Choose **Open** for individual doors, windows, hinged lids and 16 lift-off covers. Each of the 20 **View** buttons in the two cover groups opens a close-up with an action to close or refit that item. Some views hide nearby parts for access. **Close all** preserves the camera. **Whole truck** leaves a cutaway.
+- Use **Hide** on a selected part. **Undo hide** or **Ctrl+Z** (**⌘Z** on Mac) restores the most recent item. **Show/hide** lists individual parts and groups in reverse order. The manual keeps your choices separate from temporary removal and repair views.
+- For the rear step, try `sparelid`, `steprear` and `spare`. For the roof and quarter windows, try `roofslide`, `rearvent` and `ventmotor`. The moonroof shows the full slide. Tilt and the intermediate stop are omitted. The vent angle and travel are estimates.
+- The [2006 reference vehicle](https://bringatrailer.com/listing/2006-toyota-land-cruiser-37/) has a receiver under the bumper. The model retains that layout. Confirm your truck’s hitch, bumper and trim before matching replacement parts.
+
 ## How to read the geometry
 
 **Location and function.** This is an illustrated service locator. Toyota's component drawings establish part identities, order and relative locations. Photo comparisons inform the shapes, materials and orientation. Dimensions, bend radii, hidden brackets, small hardware, hose lengths, battery size, exact clip locations and moving clearances remain estimates unless separately dimensioned in a cited source. Do not fabricate from the model or select lift points, fasteners or tool access by scale. Parts may be grouped for selection. Count the fasteners in the applicable service procedure.
@@ -42,13 +65,13 @@ The reference truck is a [2006 U.S. AHC and navigation example, lot 74073](https
 ### Interior and doors
 
 - OM60B63U pp. 2–6, 44–48 and 198. Compare pedal assembly (RM000001961000X), column parts (RM000001BYC002X), light switch (RM000001A40000X), climate control (RM0000018T4000X) and amplifier terminals (RM0000018NR000X). The display arrangement represents the navigation model. The accelerator sensor is integral to the pedal.
-- See the local RM0010U Vehicle Interior front-seat plates for production **before** January 2006. Compare second row LH (RM000001A8N000X), second row RH (RM000001A8S000X), third row (RM000001BSE000X), seat locks and legs (RM000001BSF000X) and headlining (RM000001CM3000X). The alternate cargo poses approximate the rear stop and stowed positions.
+- See the RM0010U Vehicle Interior front-seat plates for production **before** January 2006. Compare second row LH (RM000001A8N000X), second row RH (RM000001A8S000X), third row (RM000001BSE000X), seat locks and legs (RM000001BSF000X) and headlining (RM000001CM3000X). The alternate cargo poses approximate the rear stop and stowed positions.
 - Front door (RM0000018PC000X), rear door (RM0000018PG000X), back door (RM000001BLG000X), back door support (RM0000018Q7000X) and [IH8MUD's actuator discussion](https://forum.ih8mud.com/threads/door-lock-actuator-replacement.237827/). The crossed front regulator and single rear lift arm differ. The upper hatch opens first. The striker and number plate stay on the lower gate.
 - SRS locations (RM000000XF8008X), curtain (RM000001BGX001X), center sensor (RM000001BH1002X), front sensors (RM000001BH5001X), pillar sensors (RM000001BH9001X), rear sensors (RM000001BHD001X), driver position sensor (RM000001CDJ001X) and Toyota precautions (RM000001BCS001X). The early driver sensor is S17. Later occupant-classification wiring does not describe the illustrated truck.
 
 ### Electrical layout
 
-The local wiring collection is named **EM0010U** on disk. The overall and relay PDFs in that collection print **EM0011U**, consistent with the RM foreword (RM0000010EW00GX). Keep the original folder name for file references. System and routing sheets are identified by their own filenames.
+The wiring drawings come from the 2006 US book **EM0011U**.
 
 - Under `ewd/contents`, compare the engine, instrument panel and body routing drawings with the circuit and connector figures. In particular use `BodyL-P1`, `BodyL-P2`, `BodyL-W1` and `SRS-BE` for the roof, early restraint and door branches. The navigation version uses BH1 and BH2 at the upper back door. Select the correct variant in the diagram before comparing a plug.
 - Relay section F includes EJB pp. 22–23, CJB-LH pp. 28–32, CJB-RH pp. 40–45, junction blocks 4–7 pp. 52, 56, 60 and 64, and box 8 p. 68. Compare OM60B63U pp. 345–347. Position 3 is shown for AHC per AHCS and EJB on this equipped truck despite the owner's table calling it unused. Empty positions can vary with equipment.
@@ -68,11 +91,15 @@ No comparison photo, copied factory plate or complete manual is embedded in the 
 
 Use the current viewer to inspect the battery fusible link assembly, rear cooler valve, door lock receiver, transmission and engine wiring. In the cabin, R8 is the overhead rear air conditioning control. Compare EM0011U BodyL-P2, AC-REA sheets 6–8 and OM60B63U page 198. For the front passenger airbag brace, consult the cited Toyota dashboard and airbag procedures. The frequently quoted forum torque for these two fasteners conflicts with both factory procedures.
 
+Use `rearcarrier` for the assembled rear axle, `diffbench` to separate the carrier, `diffstuds` for the flange, `diffback` for the plugs and breather, `diffcase` for the ring gear and bearing caps, and `reardiff` for the gears. [Amayama 4101](https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/chassis/4101) shows the carrier on the propeller shaft side of the housing. The second drawing shows the gasket, two lengths of studs and the housing. The [U.S. 2006 parts list](https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/rear_axle_housing_differential.html) distinguishes the casting from the complete carrier and shows the 41-tooth ring and 10-tooth pinion. The [wheel end](https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/rear_axle_shaft_hub.html) is semi-floating. The model lets you select the bearing end and shaft separately to see their positions. On the truck the shaft includes the wheel flange. Confirm axle code and fitted differential before ordering.
+
 The driveline model shows the converter, front pump, transfer pipes and separate drive plate joints. The gearbox transition angle and internal running clearances are illustrative. For the 2006-specific source register and review outstanding items, see [the repair index](OPEN-POINTS.md) and [parts table](parts.csv). Use [Wiring](WIRING.md) for cable routing limitations.
 
 ## Checks on the delivered model
 
-- All 2,124 selectable parts carry identifiers. The shape-source tags identify 1,797 estimates, 297 traced shapes, 15 Toyota references and 15 other published references. See [the 107 reference points](../model/measured_points.csv) for coordinates and tolerances. An exact fastener specification does not guarantee an exact shape.
-- All 942 tested joints remained connected. Height and articulation samples retained some existing intersections, including at the rear lower arm and axle housing. Do not infer suspension travel limits from this model.
-- The fit check reduced intersecting pairs from 1,339 to 691. Of these, 44 were estimated at 4 mm or more, including 12 at 12 mm or more. These include simplified seals, stacked trim, upholstery, body panels and lamp housings. See [each pair and location](../model/clashes.csv). The values estimate mesh overlap and do not measure actual interference on the vehicle.
-- Browser files are split into two compressed GLBs. For a general 3D editor use [the full GLB](../model/land_cruiser_100_2006_us.glb) or [Blender model](../model/land_cruiser_100_2006_us.blend). The interactive functions are in the viewer.
+- The 2,150 selectable parts have 1,675 distinct labels. The shape tags record 1,813 estimates, 307 traced shapes, 15 Toyota references and 15 other published references. The [107 reference locations](../model/measured_points.csv) give 212 coordinates when both sides are counted. An exact fastener specification does not guarantee an exact shape.
+- All 1,000 tested joints stayed connected at rest, including 17 checked within the rear axle and seven around the bumper step. Separate checks cover the six upper console clips, eight points across the woofer opening and fourteen accessory terminal positions on both sides of their plugs.
+- The ten steering and ride-height combinations produced no new overlap pairs among the 268 moving parts tested. Nine contact pairs remain at the neutral position, including shock fasteners and the speed sensor leads. Do not infer suspension travel limits from the model.
+- Fitting reduced intersecting pairs from 1,292 to 667. Of those, 24 measured at least 4 mm in the model. The two estimates over 12 mm concern the left seatback heater and the hood insulation. The previous version had 690 intersecting pairs, 36 of at least 4 mm and six of at least 12 mm. See [the overlap report](../model/clashes.csv) for the pair and location. The estimates include stacked trim, upholstery, body panels and lamp housings. They do not measure actual interference on the vehicle.
+- The fitted split-gate seam blocked 34,503 sampled sightlines. With the step cap removed, 805 parallel samples of the hoist approach cleared the body and bumper. These checks use the model’s geometry. They do not establish weather sealing, tool dimensions or physical access on the truck.
+- The browser loads three compressed GLBs, with 408 exterior parts first. For a general 3D editor use [the full GLB](https://github.com/guthriealexander/land-cruiser-100/releases/latest) or [Blender model](https://github.com/guthriealexander/land-cruiser-100/releases/latest). Use the interactive manual for opening panels, tracing wires, locating terminals and following walkthroughs.

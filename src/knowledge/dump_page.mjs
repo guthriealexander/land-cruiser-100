@@ -12,6 +12,11 @@ const S = stub(), args = ['THREE', 'OrbitControls', 'GLTFLoader', 'RoomEnvironme
 const tail = `
 ;for (const r of __rows) { const side = r.Side || undefined; parts.push({d: {part: r.Part, side, asm: r.Assembly, fix: r.Fasteners, tq: r['Torque N.m'], page: r['Torque source page'], first: r['Likely in the way']}, m: []}); }
 const out = {systems: {}, wiring: {}, units: Object.fromEntries(Object.entries(WU).map(([k, v]) => [k, {name: v[0], part: v[1]}])), codeCircuit: CW, partText: {}, pn: PN, fast: typeof FAST === 'object' ? Object.fromEntries(Object.entries(FAST).map(([k, l]) => [k, l.length])) : {}, fadd: FADD, fk: FK};
+out.catalogByPart=Object.fromEntries(parts.map(p=>{
+  const refs=partCatalogEntries(p).map(([id])=>id);
+  for(const id of refs)if(!DOCS[id]?.[1])throw Error('Unknown plate on '+pid(p)+' '+id);
+  return [pid(p),refs];
+}).filter(([,ids])=>ids.length));
 out.sources=DOCS; out.safety=safetyNotes; out.articleBase=articleBase;
 for (const [k, D] of Object.entries(VW)) {
   const J = {};
@@ -22,7 +27,7 @@ for (const [k, D] of Object.entries(VW)) {
       t:s.t, off:Object.keys(s.m||{}), show:s.s||[], hide:s.o||[],
       restore:s.r||[], reset:!!s.b, angle:s.a, frame:s.v||[],
       context:s.context, cam:s.cam, acis:s.acis, throttle:s.throttle, eye:s.eye, close:s.close,
-      isolated:s.isolated, original:s.original, see:s.see, section:s.section
+      isolated:s.isolated, original:s.original, see:s.see, section:s.section, pdf:s.see?manualPage(s.see,s.section):""
     }));
     J[n]={source:PROC[k]?.[n] || null,side,steps:stepsFor(w),warn:D.jobWarn?.[n] || D.warn || ''};
     if(side) {
@@ -49,7 +54,9 @@ for (const s in WIR) {
       const transitions=w.k.filter(ref=>changes[ref]).map(ref=>[ref,changes[ref]]);
       return {...w,colors:wireCode(w),transitions};
     });
-    out.wiring[s][c] = {name: C.n, text: C.t, hv: !!C.hv, wires, tests: C.c};
+    const drawings=circuitDrawings(s,c);
+    if (!drawings.length) throw new Error('Missing electrical drawing '+s+'.'+c);
+    out.wiring[s][c] = {drawings, name: C.n, text: C.t, hv: !!C.hv, wires, tests: C.c};
   }
 }
 for (const n of new Set(parts.map(p => p.d.part))) { const w = what(n); if (w) out.partText[n] = w; }

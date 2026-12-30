@@ -295,25 +295,9 @@ def susp():
     # rear axle: four links, lateral rod, coils, stabilizer clamped to the axle and hung from the frame
     asm = 'Rear suspension'; ax = H['rax'][0]; RY = -100; g, ga, i, ia, j, ja, rst, rsb = (H[k] for k in ('g','ga','i','ia','j','ja','rst','rsb'))
     with part('Rear axle housing', asm, 'published', 10, 'links and springs', out=(0, 0, -1)):
-        tube('tube', [(ax,-741.2,hub),(ax,-260,hub),(ax,260,hub),(ax,741.2,hub)], 43, BLACK, G, 28); R = []
-        for y, r in ((-210,45),(-165,72),(-105,120),(-50,134),(0,137),(50,138),(80,128),(112,76),(160,45)): R.append([(ax+r*math.cos(t)*(.99 if math.cos(t) > 0 else 1), y+RY, hub+r*math.sin(t)) for t in np.linspace(0, TAU, 32, endpoint=False)])
-        loft('banjo', R, BLACK, G)
-        cut(tube('cutter', [(ax,-800,hub),(ax,800,hub)], 35, BLACK, G, 24)); C = [(y, r-8) for y, r in ((-190,56),(-165,72),(-105,120),(-50,134),(0,137),(50,138),(80,128),(108,76),(130,60))]; cut(loft('cutter', [[(ax+r*math.cos(t)*(.99 if math.cos(t) > 0 else 1.06), y+RY, hub+r*math.sin(t)) for t in np.linspace(0, TAU, 32, endpoint=False)] for y, r in C], BLACK, G))
-        # Carrier register. Open the front face before fitting the flange,
-        # leaving clearance for the pinion, shafts and final-drive parts.
-        cut(box('carrier face',(ax-180,RY-211,hub-170),(ax-53.72,RY+211,hub+170),BLACK,G))
-        cut(tube('carrier opening',[(ax-70,RY,hub),(ax-27,RY,hub)],122.1,BLACK,G,64))
-        turn('carrier flange',(ax-53.82,RY,hub),(1,0,0),
-             [(0,122.6),(0,149.85),(5,149.85),(9,145),(16,136),(16,122.6)],BLACK,64)
-        for t in np.linspace(0,TAU,10,endpoint=False):
-            y=RY+140*math.cos(t)
-            z=hub+140*math.sin(t)
-            cut(tube('stud bore',[(ax-55,y,z),(ax-33,y,z)],5.3,BLACK,G,16))
-        # Separate machined lands for the two plugs and their gaskets.
-        turn('filler boss',(ax+128,RY,hub+4),(1,0,0),[(0,9.4),(0,17.5),(8,17.5),(10.5,15.6),(10.5,9.4)],BLACK,32)
-        turn('drain boss',(ax+20,RY,hub-126),(0,0,-1),[(0,9.4),(0,17.5),(9,17.5),(11.3,15.6),(11.3,9.4)],BLACK,32)
-        cut(tube('filler bore',[(ax+110,RY,hub+4),(ax+150,RY,hub+4)],9.2,BLACK,G,32))
-        cut(tube('drain bore',[(ax+20,RY,hub-147),(ax+20,RY,hub-101)],9.2,BLACK,G,32))
+        import lc_rear_axle as axle06
+        axle06.housing(ax,RY,hub)
+        lc_brakes.axle_ears()
         for s in (1, -1):
             e = lambda q: np.array(q, float)*[1, s, 1]; bx = lambda n, p, q, bv=3: box(n, np.minimum(e(p), e(q)), np.maximum(e(p), e(q)), BLACK, G, bv)
             # Rear wheel stations, mm from centre. The removable bearing
@@ -329,19 +313,14 @@ def susp():
             turn('sensor mount',axis+ray*36+tang*18,ray,[(0,3.1),(0,7),(20,7),(20,3.1)],BLACK,16)
             for a in (55,125,235,305):
                 cx,cz=lc_brakes.at(ax,64,a)
-                cut(tube('stud bore',[(cx,s*755,cz),(cx,s*770,cz)],6.6,BLACK,G,16))
+                cut(tube('stud bore',[(cx,s*742,cz),(cx,s*770,cz)],6.6,BLACK,G,22))
             bx('spring pad', (2736,392,hub+38), (2886,528,hub+50)); turn('spring boss', (2811,s*460,hub+50), (0,0,1), [(0,46),(14,42),(14,.1)], BLACK, 28)
-            if s > 0: lc_brakes.axle_ears()
-            # Bent ears wrap around the tube without entering the bore.
-            saddle=[(ax+39*math.cos(t),hub+39*math.sin(t)) for t in np.linspace(-.31,-2.94,13)]
-            link_profile=[(ga[0]-32,ga[2]-26),(ga[0]+20,ga[2]-30),(ga[0]+48,hub-26)]+saddle
-            for y in (ga[1]-33,ga[1]+28):
-                prism('lower link ear',np.array(link_profile),*sorted((s*y,s*(y+5))),BLACK,G,1)
-            for y in (ia[1]-33, ia[1]+28): prism('upper link ear', np.array([(ia[0]-28,ia[2]+22),(ia[0]+24,ia[2]+24),(ia[0]+62,hub+30),(ia[0]+34,hub+20),(ia[0]-6,hub+18)]), *sorted((s*y, s*(y+5))), BLACK, G, 1)
+            axle06.ears(ax,s,hub,ga,ia)
             lc_shock.rear_mount(s)
             lc_stabilizer.rear_seat(s)
         lc_lateral.axle(ja)
-    with part('Rear differential carrier', asm, 'estimated', 40, '10 nuts', out=(-1, 0, 0)): lathe_x('dc', (ax, RY, hub), [(122,-54),(150,-54),(150,-72),(140,-76),(112,-100),(76,-170),(50,-215),(50,-225),(24,-225),(24,-216),(42,-206),(66,-166),(95,-94),(122,-74),(122,-54)], DARK, G, 32); [bolt((ax-73, RY+140*math.cos(t), hub+140*math.sin(t)), 10, 'x', -1, G, STEEL) for t in np.linspace(0, TAU, 10, endpoint=False)]
+    with part('Rear differential carrier', asm, 'estimated', 40, '10 nuts', out=(-1, 0, 0)):
+        axle06.carrier(ax,RY,hub)
     for n, p, q, r in (('Rear lower control arm', g, ga, 22), ('Rear upper control arm', i, ia, 18)):
         with part(n, asm, 'traced', 12, 'bolt and nut each end', out=(0, 1, -.4)):
             u = (q-p)/np.linalg.norm(q-p); tube('rod', [p+u*(r+4), q-u*(r+4)], r, BLACK, G, 20, True); [bush(e, (0,1,0), r+9, 22, True, 14, 19) for e in (p, q)]
@@ -430,7 +409,8 @@ def driveline():
     shields.carrier()
     import lc_impact
     lc_impact.impact()
-    with part('Rear bumper reinforcement', 'Rear body', 'estimated', 30, '6 bolts', out=(1, 0, 0)): loft('rb', [[(x-22,y,642),(x+22,y,642),(x+22,y,662),(x-22,y,662)] for y in np.linspace(-640, 640, 21) for x in [3896-30*(abs(y)/640)**2]], STEEL, G); box('stay', (3780,566,624), (3876,628,662), BLACK, G, 4, True)
+    import lc_rear_step
+    lc_rear_step.structure()
     with part('Tow hitch receiver','Rear body','estimated',65,out=(0,0,-1)):
         lc_mounts.receiver()
 SECTIONS = [frame, susp, seats, driveline]

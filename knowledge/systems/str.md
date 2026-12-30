@@ -82,32 +82,32 @@ Use ATF DEXRON II or III. The AHC reservoir needs its own specified suspension f
 Power steering on-vehicle inspection, steps 2–3. Owner’s manual pp. 319–320.
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. Park level. With the engine stopped, check the fluid against the HOT or COLD marks as appropriate. Fill with ATF DEXRON II or III. Use a clean funnel. Correct any gross leak first and keep the reservoir supplied throughout. · RM0000018MT000X Steps 2(a) and 3(a–b), fluid and level
-2. Unload on level ground. Disable AHC if fitted. Keep the engine off and wait for all movement to end. For a shop jack, chock as shown before releasing the parking brake and selecting transmission N. Use Toyota’s lift and stand points. Stay clear of the drop path. Raise both front wheels clear of the ground. · RM0000018MT000X Step 2(b), front stands
-3. Keep the engine stopped with the steering unlocked. Turn the wheel slowly from stop to stop several times. Recheck the fluid. · RM0000018MT000X Step 2(c)(1), engine stopped
-4. Lower safely, secure in P with the parking brake applied, clear tools and secure all hoses. Idle a few minutes with exhaust extraction or outdoors. Keep hands and clothing away from the fan and belt. Stop immediately for a leak, lost supply or abnormal noise. · RM0000018MT000X Step 2(d–e), lower and idle
-5. While idling, hold one stop for 2–3 seconds, then the other for 2–3 seconds. Repeat several times. Avoid overheating. Release the wheel and stop the engine. · RM0000018MT000X Step 2(f–g), 2–3 second holds
-6. Check for foam or cloudy fluid and recheck the level. Bleed again if air remains. If aeration requires two bleeds, look for leaks, including suction-side air entry. Never check for a pressurized leak with your hand. · RM0000018MT000X Step 2(h–i), air and leaks
-7. For the level check, idle and sweep the wheel several times to warm fluid to 80 °C (176 °F). Do not hold the stops. With no foam or emulsion present, note the level at idle, stop, wait a few minutes and remeasure. · RM0000018MT000X Step 3(c–h), hot level comparison
-8. The level may rise at most 5 mm (0.20 in). Bleed again for a larger rise. Verify the final level, dry connections and normal assist in both directions. Restore AHC if fitted after supports are clear. · RM0000018MT000X Step 3(h–i), 5 mm maximum rise
+1. Park level. With the engine stopped, check the fluid against the HOT or COLD marks as appropriate. Fill with ATF DEXRON II or III. Use a clean funnel. Correct any gross leak first and keep the reservoir supplied throughout. · RM0000018MT000X (Steering PDF pp. 21–23) Steps 2(a) and 3(a–b), fluid and level
+2. Unload on level ground. Disable AHC if fitted. Keep the engine off and wait for all movement to end. For a shop jack, chock as shown before releasing the parking brake and selecting transmission N. Use Toyota’s lift and stand points. Stay clear of the drop path. Raise both front wheels clear of the ground. · RM0000018MT000X (Steering PDF pp. 21–23) Step 2(b), front stands
+3. Keep the engine stopped with the steering unlocked. Turn the wheel slowly from stop to stop several times. Recheck the fluid. · RM0000018MT000X (Steering PDF pp. 21–23) Step 2(c)(1), engine stopped
+4. Lower safely, secure in P with the parking brake applied, clear tools and secure all hoses. Idle a few minutes with exhaust extraction or outdoors. Keep hands and clothing away from the fan and belt. Stop immediately for a leak, lost supply or abnormal noise. · RM0000018MT000X (Steering PDF pp. 21–23) Step 2(d–e), lower and idle
+5. While idling, hold one stop for 2–3 seconds, then the other for 2–3 seconds. Repeat several times. Avoid overheating. Release the wheel and stop the engine. · RM0000018MT000X (Steering PDF pp. 21–23) Step 2(f–g), 2–3 second holds
+6. Check for foam or cloudy fluid and recheck the level. Bleed again if air remains. If aeration requires two bleeds, look for leaks, including suction-side air entry. Never check for a pressurized leak with your hand. · RM0000018MT000X (Steering PDF pp. 21–23) Step 2(h–i), air and leaks
+7. For the level check, idle and sweep the wheel several times to warm fluid to 80 °C (176 °F). Do not hold the stops. With no foam or emulsion present, note the level at idle, stop, wait a few minutes and remeasure. · RM0000018MT000X (Steering PDF pp. 21–23) Step 3(c–h), hot level comparison
+8. The level may rise at most 5 mm (0.20 in). Bleed again for a larger rise. Verify the final level, dry connections and normal assist in both directions. Restore AHC if fitted after supports are clear. · RM0000018MT000X (Steering PDF pp. 21–23) Step 3(h–i), 5 mm maximum rise
 
 #### Scope and references
 
 Checked the split between engine-off sweeps and idling on the ground, the 2–3 second holds, the second aeration check and the warm idle-to-stopped level change. The 10-second limit belongs to the gauge tests.
 
-- RM0000018MT000X · Power Steering System • ON-Vehicle Inspection
-- RM000001F8W000X · Power Steering • Service Data
-- RM0000018MP000X · Power Steering System • Problem Symptoms Table
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018MT000X (Steering PDF pp. 21–23) · Power Steering System • ON-Vehicle Inspection
+- RM000001F8W000X (General PDF p. 243) · Power Steering • Service Data
+- RM0000018MP000X (Steering PDF p. 25) · Power Steering System • Problem Symptoms Table
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [EPC-PS-tube](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/power_steering_tube.html>) · U.S. parts listing • Steering hoses and pressure feed tube
 - [EPC-PS-return](<https://www.toyotapartsdeal.com/oem/toyota~hose~return~no~1~44412-60280.html>) · ToyotaPartsDeal • No. 1 return hose 44412-60280 • 44412D, 2002–07 U.S. Land Cruiser
 - [MUD-PS-photos](<https://forum.ih8mud.com/threads/scored-2007-unicorn-the-holy-grail-of-100-series.1043138/page-10#post-11649824>) · IH8MUD • Late-model pump, air control valve and hose routing
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
 
 ### Replace a tie rod end
 
@@ -125,24 +125,24 @@ Steering knuckle removal step 4 and installation step 2. Rack installation step 
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 #### Front left · Front right
 
-1. Unload on level ground. Disable AHC if fitted. Keep the engine off and wait for all movement to end. For a shop jack, chock as shown before releasing the parking brake and selecting transmission N. Use Toyota’s lift and stand points. Stay clear of the drop path. Remove the front wheel on the repair side. · RM0000018UP000X Steps 1 and 3, chocks and supports
-2. Mark the tie rod end relative to the threaded rack end. Record the exposed length. Loosen the locknut while counterholding the end. · RM0000018O5000X Steps 13(a–b) and 14, matchmarks
+1. Unload on level ground. Disable AHC if fitted. Keep the engine off and wait for all movement to end. For a shop jack, chock as shown before releasing the parking brake and selecting transmission N. Use Toyota’s lift and stand points. Stay clear of the drop path. Remove the front wheel on the repair side. · RM0000018UP000X (General PDF pp. 34–35) Steps 1 and 3, chocks and supports
+2. Mark the tie rod end relative to the threaded rack end. Record the exposed length. Loosen the locknut while counterholding the end. · RM0000018O5000X (Steering PDF pp. 15–16) Steps 13(a–b) and 14, matchmarks
 3. Discard the cotter pin and remove the castle nut. Use SST 09628-62011 to separate the stud from the knuckle arm. Protect the rubber boot and keep clear as the taper releases. · RM0000018RZ000X Step 4(a–b), cotter pin and SST
-4. Count turns while unscrewing the tie rod end. Remove the locknut. Check the threads and the stud seat for damage. · RM0000018O5000X Steps 13(b) and 14, end and locknut
-5. Thread the locknut and replacement tie rod end onto the rack end. Use the marks, length and count only to get close. Check for adequate thread engagement. · RM0000018O2000X Step 2(a), align tie rod ends
+4. Count turns while unscrewing the tie rod end. Remove the locknut. Check the threads and the stud seat for damage. · RM0000018O5000X (Steering PDF pp. 15–16) Steps 13(b) and 14, end and locknut
+5. Thread the locknut and replacement tie rod end onto the rack end. Use the marks, length and count only to get close. Check for adequate thread engagement. · RM0000018O2000X (Steering PDF pp. 8–9) Step 2(a), align tie rod ends
 6. Fit the tie rod end to the knuckle arm. Torque the castle nut to 122 N·m (90 ft·lbf). If the cotter hole misses, advance up to 60° to align it. Never back off. Fit a new cotter pin. · RM0000018RX000X Step 2(a–b), nut and new cotter pin
-7. Secure both locknuts before lowering. Snug the wheel nuts in a star, lower safely and secure the truck. Tighten in a star to 131 N·m (97 ft·lbf). Restore AHC if fitted. On an alignment rack, confirm normal unloaded ride height, tire pressures and alignment before setting toe. Keep people clear while height control operates. · RM000001EH6000X Hub nut torque
-8. Check rack end lengths differ by at most 3 mm. Release boot clamps and undo the locknuts as needed. Turn both rack ends equally to set total toe-in to 0°06′ ± 12′ or 1 ± 2 mm at Toyota’s measurement points. Aim for the center. · RM000001ADP000X Steps 5 and 6(a–d), toe-in
-9. Torque both tie rod locknuts to 55 N·m (41 ft·lbf). Seat the boots without twist and fit the clamps. Recheck toe, steering wheel center, smooth travel and turning angles in both directions. Correct any fault before driving. · RM000001ADP000X Steps 6(e–g) and 7, locknuts and angle
-10. After alignment adjustment, clear the stored yaw and deceleration zero points using a Toyota-capable tester at DLC3. Ignition ON, engine stopped. Keep the vehicle still on a surface sloping less than 1°, wheel straight and selector in P. · RM000001A55000X Steps 4 and 5(a–c), tester and setup
-11. Enter VSC test mode without starting or moving the truck. Wait at least two seconds. Verify VSC TRAC blinks, then turn the ignition off. If it fails, diagnose, clear and repeat. Confirm normal warning lights and steering before any road check. · RM000001A55000X Step 5(d–f), test mode and VSC TRAC
+7. Secure both locknuts before lowering. Snug the wheel nuts in a star, lower safely and secure the truck. Tighten in a star to 131 N·m (97 ft·lbf). Restore AHC if fitted. On an alignment rack, confirm normal unloaded ride height, tire pressures and alignment before setting toe. Keep people clear while height control operates. · RM000001EH6000X (General PDF p. 260) Hub nut torque
+8. Check rack end lengths differ by at most 3 mm. Release boot clamps and undo the locknuts as needed. Turn both rack ends equally to set total toe-in to 0°06′ ± 12′ or 1 ± 2 mm at Toyota’s measurement points. Aim for the center. · RM000001ADP000X (Suspension PDF pp. 20–23) Steps 5 and 6(a–d), toe-in
+9. Torque both tie rod locknuts to 55 N·m (41 ft·lbf). Seat the boots without twist and fit the clamps. Recheck toe, steering wheel center, smooth travel and turning angles in both directions. Correct any fault before driving. · RM000001ADP000X (Suspension PDF pp. 20–23) Steps 6(e–g) and 7, locknuts and angle
+10. After alignment adjustment, clear the stored yaw and deceleration zero points using a Toyota-capable tester at DLC3. Ignition ON, engine stopped. Keep the vehicle still on a surface sloping less than 1°, wheel straight and selector in P. · RM000001A55000X (Brake PDF pp. 135–136) Steps 4 and 5(a–c), tester and setup
+11. Enter VSC test mode without starting or moving the truck. Wait at least two seconds. Verify VSC TRAC blinks, then turn the ignition off. If it fails, diagnose, clear and repeat. Confirm normal warning lights and steering before any road check. · RM000001A55000X (Brake PDF pp. 135–136) Step 5(d–f), test mode and VSC TRAC
 
 #### Related repairs
 
@@ -154,17 +154,17 @@ Compared the taper puller, castle nut, new pin and permitted advance with the U.
 
 - RM0000018RZ000X · Steering Knuckle • Removal
 - RM0000018RX000X · Steering Knuckle • Installation
-- RM0000018O4000X · Power Steering Gear • Components
-- RM0000018O5000X · Power Steering Gear • Removal
-- RM0000018O2000X · Power Steering Gear • Installation
-- RM000001F8X000X · Power Steering • Torque Specifications
-- RM000001ADP000X · Front Wheel Alignment • Adjustment
-- RM000001A55000X · Vehicle Stability Control System • Calibration
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018O4000X (Steering PDF pp. 1–3) · Power Steering Gear • Components
+- RM0000018O5000X (Steering PDF pp. 15–16) · Power Steering Gear • Removal
+- RM0000018O2000X (Steering PDF pp. 8–9) · Power Steering Gear • Installation
+- RM000001F8X000X (General PDF p. 244) · Power Steering • Torque Specifications
+- RM000001ADP000X (Suspension PDF pp. 20–23) · Front Wheel Alignment • Adjustment
+- RM000001A55000X (Brake PDF pp. 135–136) · Vehicle Stability Control System • Calibration
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [EPC-PS-gear](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_steering_gear_link.html>) · U.S. parts listing • Rack, boots and tie rods
 - [MUD-PS-rack](<https://forum.ih8mud.com/threads/how-to-replace-your-own-steering-rack.560104/page-37>) · IH8MUD • 100 Series steering rack access and torque discrepancies
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- RM000001EH6000X · Tire AND Wheel • Torque Specifications
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- RM000001EH6000X (General PDF p. 260) · Tire AND Wheel • Torque Specifications
 
 ### Replace a rack boot
 
@@ -182,28 +182,28 @@ Gear disassembly steps 1–3 and reassembly steps 13–14. See the separate gear
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 #### Front left · Front right
 
-1. Unload on level ground. Disable AHC if fitted. Keep the engine off and wait for all movement to end. For a shop jack, chock as shown before releasing the parking brake and selecting transmission N. Use Toyota’s lift and stand points. Stay clear of the drop path. Remove the front wheel on the repair side. · RM0000018UP000X Steps 1 and 3, chocks and supports
-2. Mark the tie rod end relative to the threaded rack end. Record the exposed length. Loosen the locknut while counterholding the end. · RM0000018O5000X Steps 13(a–b) and 14, matchmarks
+1. Unload on level ground. Disable AHC if fitted. Keep the engine off and wait for all movement to end. For a shop jack, chock as shown before releasing the parking brake and selecting transmission N. Use Toyota’s lift and stand points. Stay clear of the drop path. Remove the front wheel on the repair side. · RM0000018UP000X (General PDF pp. 34–35) Steps 1 and 3, chocks and supports
+2. Mark the tie rod end relative to the threaded rack end. Record the exposed length. Loosen the locknut while counterholding the end. · RM0000018O5000X (Steering PDF pp. 15–16) Steps 13(a–b) and 14, matchmarks
 3. Discard the cotter pin and remove the castle nut. Use SST 09628-62011 to separate the stud from the knuckle arm. Protect the rubber boot and keep clear as the taper releases. · RM0000018RZ000X Step 4(a–b), cotter pin and SST
-4. Count turns while unscrewing the tie rod end. Remove the locknut. Check the threads and the stud seat for damage. · RM0000018O5000X Steps 13(b) and 14, end and locknut
-5. This is a boot-only access variant. Toyota’s full method has the gear off, supported with SST 09630-00014 and 09631-00142 in a vise, and the two turn tubes removed. If access is restricted, use that method and its pipe and seal procedures. · RM0000018O6000X Steps 1–2, bench setup and tubes
-6. Label the side. Release the outer clip and loosen the inner clamp with pliers. Remove clip, boot and clamp without nicking the shaft or sealing seats. · RM0000018O6000X Step 3(a–c), boot and retainers
-7. Check for fluid inside the bellows, corrosion, damaged rack surfaces or ball socket play. Find and correct the cause before sealing. A leaking hydraulic seal needs gear service. Keep the vent hole clear of grease. · RM0000018O3000X Step 1(a–b), rack wear and damage
-8. Protect the threads while fitting the new boot. Seat both lips without twist. Crimp a fresh inner clamp with pliers as illustrated. Refit the outer clip. Verify the vent stays open. · RM0000018O7000X Step 13(a–d), vent and new clamp
-9. Thread the locknut and original tie rod end onto the rack end. Use the marks, length and count only to get close. Check for adequate thread engagement. · RM0000018O2000X Step 2(a), align tie rod ends
+4. Count turns while unscrewing the tie rod end. Remove the locknut. Check the threads and the stud seat for damage. · RM0000018O5000X (Steering PDF pp. 15–16) Steps 13(b) and 14, end and locknut
+5. This is a boot-only access variant. Toyota’s full method has the gear off, supported with SST 09630-00014 and 09631-00142 in a vise, and the two turn tubes removed. If access is restricted, use that method and its pipe and seal procedures. · RM0000018O6000X (Steering PDF pp. 4–6) Steps 1–2, bench setup and tubes
+6. Label the side. Release the outer clip and loosen the inner clamp with pliers. Remove clip, boot and clamp without nicking the shaft or sealing seats. · RM0000018O6000X (Steering PDF pp. 4–6) Step 3(a–c), boot and retainers
+7. Check for fluid inside the bellows, corrosion, damaged rack surfaces or ball socket play. Find and correct the cause before sealing. A leaking hydraulic seal needs gear service. Keep the vent hole clear of grease. · RM0000018O3000X (Steering PDF p. 7) Step 1(a–b), rack wear and damage
+8. Protect the threads while fitting the new boot. Seat both lips without twist. Crimp a fresh inner clamp with pliers as illustrated. Refit the outer clip. Verify the vent stays open. · RM0000018O7000X (Steering PDF pp. 10–14) Step 13(a–d), vent and new clamp
+9. Thread the locknut and original tie rod end onto the rack end. Use the marks, length and count only to get close. Check for adequate thread engagement. · RM0000018O2000X (Steering PDF pp. 8–9) Step 2(a), align tie rod ends
 10. Fit the tie rod end to the knuckle arm. Torque the castle nut to 122 N·m (90 ft·lbf). If the cotter hole misses, advance up to 60° to align it. Never back off. Fit a new cotter pin. · RM0000018RX000X Step 2(a–b), nut and new cotter pin
-11. Secure both locknuts before lowering. Snug the wheel nuts in a star, lower safely and secure the truck. Tighten in a star to 131 N·m (97 ft·lbf). Restore AHC if fitted. On an alignment rack, confirm normal unloaded ride height, tire pressures and alignment before setting toe. Keep people clear while height control operates. · RM000001EH6000X Hub nut torque
-12. Check rack end lengths differ by at most 3 mm. Release boot clamps and undo the locknuts as needed. Turn both rack ends equally to set total toe-in to 0°06′ ± 12′ or 1 ± 2 mm at Toyota’s measurement points. Aim for the center. · RM000001ADP000X Steps 5 and 6(a–d), toe-in
-13. Torque both tie rod locknuts to 55 N·m (41 ft·lbf). Seat the boots without twist and fit the clamps. Recheck toe, steering wheel center, smooth travel and turning angles in both directions. Correct any fault before driving. · RM000001ADP000X Steps 6(e–g) and 7, locknuts and angle
-14. After alignment adjustment, clear the stored yaw and deceleration zero points using a Toyota-capable tester at DLC3. Ignition ON, engine stopped. Keep the vehicle still on a surface sloping less than 1°, wheel straight and selector in P. · RM000001A55000X Steps 4 and 5(a–c), tester and setup
-15. Enter VSC test mode without starting or moving the truck. Wait at least two seconds. Verify VSC TRAC blinks, then turn the ignition off. If it fails, diagnose, clear and repeat. Confirm normal warning lights and steering before any road check. · RM000001A55000X Step 5(d–f), test mode and VSC TRAC
+11. Secure both locknuts before lowering. Snug the wheel nuts in a star, lower safely and secure the truck. Tighten in a star to 131 N·m (97 ft·lbf). Restore AHC if fitted. On an alignment rack, confirm normal unloaded ride height, tire pressures and alignment before setting toe. Keep people clear while height control operates. · RM000001EH6000X (General PDF p. 260) Hub nut torque
+12. Check rack end lengths differ by at most 3 mm. Release boot clamps and undo the locknuts as needed. Turn both rack ends equally to set total toe-in to 0°06′ ± 12′ or 1 ± 2 mm at Toyota’s measurement points. Aim for the center. · RM000001ADP000X (Suspension PDF pp. 20–23) Steps 5 and 6(a–d), toe-in
+13. Torque both tie rod locknuts to 55 N·m (41 ft·lbf). Seat the boots without twist and fit the clamps. Recheck toe, steering wheel center, smooth travel and turning angles in both directions. Correct any fault before driving. · RM000001ADP000X (Suspension PDF pp. 20–23) Steps 6(e–g) and 7, locknuts and angle
+14. After alignment adjustment, clear the stored yaw and deceleration zero points using a Toyota-capable tester at DLC3. Ignition ON, engine stopped. Keep the vehicle still on a surface sloping less than 1°, wheel straight and selector in P. · RM000001A55000X (Brake PDF pp. 135–136) Steps 4 and 5(a–c), tester and setup
+15. Enter VSC test mode without starting or moving the truck. Wait at least two seconds. Verify VSC TRAC blinks, then turn the ignition off. If it fails, diagnose, clear and repeat. Confirm normal warning lights and steering before any road check. · RM000001A55000X (Brake PDF pp. 135–136) Step 5(d–f), test mode and VSC TRAC
 
 #### Related repairs
 
@@ -213,21 +213,21 @@ Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and
 
 Verified the vent, clamp and clip, tie rod sequence and alignment. Field reports inform access and leak recognition only. Use original-style hardware.
 
-- RM0000018O4000X · Power Steering Gear • Components
-- RM0000018O5000X · Power Steering Gear • Removal
-- RM0000018O6000X · Power Steering Gear • Disassembly
-- RM0000018O3000X · Power Steering Gear • Inspection
-- RM0000018O7000X · Power Steering Gear • Reassembly
-- RM0000018O2000X · Power Steering Gear • Installation
+- RM0000018O4000X (Steering PDF pp. 1–3) · Power Steering Gear • Components
+- RM0000018O5000X (Steering PDF pp. 15–16) · Power Steering Gear • Removal
+- RM0000018O6000X (Steering PDF pp. 4–6) · Power Steering Gear • Disassembly
+- RM0000018O3000X (Steering PDF p. 7) · Power Steering Gear • Inspection
+- RM0000018O7000X (Steering PDF pp. 10–14) · Power Steering Gear • Reassembly
+- RM0000018O2000X (Steering PDF pp. 8–9) · Power Steering Gear • Installation
 - RM0000018RZ000X · Steering Knuckle • Removal
 - RM0000018RX000X · Steering Knuckle • Installation
-- RM000001ADP000X · Front Wheel Alignment • Adjustment
-- RM000001A55000X · Vehicle Stability Control System • Calibration
+- RM000001ADP000X (Suspension PDF pp. 20–23) · Front Wheel Alignment • Adjustment
+- RM000001A55000X (Brake PDF pp. 135–136) · Vehicle Stability Control System • Calibration
 - [EPC-PS-gear](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_steering_gear_link.html>) · U.S. parts listing • Rack, boots and tie rods
 - [MUD-PS-boot](<https://forum.ih8mud.com/threads/steering-rack-boot-replacment.1123518/>) · IH8MUD • Owner experience with bellows access and trapped fluid
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- RM000001EH6000X · Tire AND Wheel • Torque Specifications
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- RM000001EH6000X (General PDF p. 260) · Tire AND Wheel • Torque Specifications
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 
 ### Replace the pump
 
@@ -245,32 +245,32 @@ Vane pump component plate, removal steps 1–8, installation steps 1–9 and on-
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. With the engine cool, prevent starting and let hydraulic pressure dissipate. Compare the new unit, pulley and inlet fittings. Verify the pressure bolt torque for the installed assembly before loosening it. · RM0000018NY000X Figure 1, pressure feed union and gaskets
-2. Unload on level ground. Disable AHC if fitted. Keep the engine off and wait for all movement to end. For a shop jack, chock as shown before releasing the parking brake and selecting transmission N. Use Toyota’s lift and stand points. Stay clear of the drop path. Remove the No.1 and No.2 engine under covers in that order. The pump article lists seven and eight bolts. Keep the service panels with their respective covers and record actual hardware. · RM0000018NZ000X Steps 1–2, engine under covers
-3. Unplug the air flow meter. Label and disconnect attached hoses, loosen the duct clamp and remove the three air cleaner bolts. Lift out the air cleaner and duct together. Protect the open intake. · RM0000018NZ000X Step 3(a–d), air cleaner
-4. Record the belt route. Turn the tensioner counterclockwise to unload it. Slip the belt off, ease the tensioner back and inspect the ribs, edges and cords. Replace for missing chunks, fraying or excessive wear. · RM0000018NZ000X Step 4(a), belt and tensioner
-5. Mark the pair of idle-up vacuum hoses at the air control valve on the pressure tube. Release both clips and detach the hoses. Inspect for power steering fluid in the vacuum lines and for damaged nipples. · RM0000018NZ000X Step 5(a), vacuum hose clips
-6. Clean the ports. Wear eye protection and catch the fluid. Release the clip and detach the low-pressure reservoir-to-pump hose. The pump text calls this the return hose. Its component drawing identifies the suction port. · RM0000018NZ000X Step 6(a), reservoir hose
-7. Remove the pressure tube union bolt and discard both gaskets. Support the line with its air control valve attached. Cap the ports against dirt. Do not loosen the larger pressure port union below it. · RM0000018NZ000X Step 7(a), union bolt and two gaskets
-8. Support the pump and remove its three mounting bolts. Take out the pump complete with pulley and shaft. A center bolt shown in the bench test is temporary. Leave it out in service. · RM0000018NZ000X Step 8(a), three pump bolts
-9. Install the complete pump on clean mounting faces. Start all three bolts, then tighten them to 17 N·m (13 ft·lbf). Verify the pulley lines up. · RM0000018NW000X Step 1(a), pump mounting torque
-10. Fit one new gasket on each side of the pressure tube eye. Keep the stopper against the pump body. Toyota’s installation step and plate give 50 N·m (37 ft·lbf) for the union bolt. The summary gives 56 N·m. Resolve applicability before tightening. · RM0000018NW000X Step 2(a) and hint, union and stopper
-11. Refit the pump inlet hose and spring clip. Reconnect both labeled idle-up hoses and clips. Check seating and clearance from the pulley and belt. · RM0000018NW000X Steps 3–4, low-pressure and vacuum hoses
-12. Turn the tensioner counterclockwise to install the belt on its recorded route. Ease it back, check every groove and confirm the tensioner is within range. · RM0000018NW000X Step 5(a), belt installation
-13. Remove the intake protection. Refit the cleaner and duct with three bolts. Secure the clamp, every hose and the meter connector. Refit No.2 and No.1 under covers and lower safely. Fill and bleed before use. · RM0000018NW000X Steps 6–9, air cleaner, shields and bleed
-14. Park level. With the engine stopped, check the fluid against the HOT or COLD marks as appropriate. Fill with ATF DEXRON II or III. Use a clean funnel. Correct any gross leak first and keep the reservoir supplied throughout. · RM0000018MT000X Steps 2(a) and 3(a–b), fluid and level
-15. Unload on level ground. Disable AHC if fitted. Keep the engine off and wait for all movement to end. For a shop jack, chock as shown before releasing the parking brake and selecting transmission N. Use Toyota’s lift and stand points. Stay clear of the drop path. Raise both front wheels clear of the ground. · RM0000018MT000X Step 2(b), front stands
-16. Keep the engine stopped with the steering unlocked. Turn the wheel slowly from stop to stop several times. Recheck the fluid. · RM0000018MT000X Step 2(c)(1), engine stopped
-17. Lower safely, secure in P with the parking brake applied, clear tools and secure all hoses. Idle a few minutes with exhaust extraction or outdoors. Keep hands and clothing away from the fan and belt. Stop immediately for a leak, lost supply or abnormal noise. · RM0000018MT000X Step 2(d–e), lower and idle
-18. While idling, hold one stop for 2–3 seconds, then the other for 2–3 seconds. Repeat several times. Avoid overheating. Release the wheel and stop the engine. · RM0000018MT000X Step 2(f–g), 2–3 second holds
-19. Check for foam or cloudy fluid and recheck the level. Bleed again if air remains. If aeration requires two bleeds, look for leaks, including suction-side air entry. Never check for a pressurized leak with your hand. · RM0000018MT000X Step 2(h–i), air and leaks
-20. For the level check, idle and sweep the wheel several times to warm fluid to 80 °C (176 °F). Do not hold the stops. With no foam or emulsion present, note the level at idle, stop, wait a few minutes and remeasure. · RM0000018MT000X Step 3(c–h), hot level comparison
-21. The level may rise at most 5 mm (0.20 in). Bleed again for a larger rise. Verify the final level, dry connections and normal assist in both directions. Restore AHC if fitted after supports are clear. · RM0000018MT000X Step 3(h–i), 5 mm maximum rise
+1. With the engine cool, prevent starting and let hydraulic pressure dissipate. Compare the new unit, pulley and inlet fittings. Verify the pressure bolt torque for the installed assembly before loosening it. · RM0000018NY000X (Steering PDF pp. 26–27) Figure 1, pressure feed union and gaskets
+2. Unload on level ground. Disable AHC if fitted. Keep the engine off and wait for all movement to end. For a shop jack, chock as shown before releasing the parking brake and selecting transmission N. Use Toyota’s lift and stand points. Stay clear of the drop path. Remove the No.1 and No.2 engine under covers in that order. The pump article lists seven and eight bolts. Keep the service panels with their respective covers and record actual hardware. · RM0000018NZ000X (Steering PDF p. 33) Steps 1–2, engine under covers
+3. Unplug the air flow meter. Label and disconnect attached hoses, loosen the duct clamp and remove the three air cleaner bolts. Lift out the air cleaner and duct together. Protect the open intake. · RM0000018NZ000X (Steering PDF p. 33) Step 3(a–d), air cleaner
+4. Record the belt route. Turn the tensioner counterclockwise to unload it. Slip the belt off, ease the tensioner back and inspect the ribs, edges and cords. Replace for missing chunks, fraying or excessive wear. · RM0000018NZ000X (Steering PDF p. 33) Step 4(a), belt and tensioner
+5. Mark the pair of idle-up vacuum hoses at the air control valve on the pressure tube. Release both clips and detach the hoses. Inspect for power steering fluid in the vacuum lines and for damaged nipples. · RM0000018NZ000X (Steering PDF p. 33) Step 5(a), vacuum hose clips
+6. Clean the ports. Wear eye protection and catch the fluid. Release the clip and detach the low-pressure reservoir-to-pump hose. The pump text calls this the return hose. Its component drawing identifies the suction port. · RM0000018NZ000X (Steering PDF p. 33) Step 6(a), reservoir hose
+7. Remove the pressure tube union bolt and discard both gaskets. Support the line with its air control valve attached. Cap the ports against dirt. Do not loosen the larger pressure port union below it. · RM0000018NZ000X (Steering PDF p. 33) Step 7(a), union bolt and two gaskets
+8. Support the pump and remove its three mounting bolts. Take out the pump complete with pulley and shaft. A center bolt shown in the bench test is temporary. Leave it out in service. · RM0000018NZ000X (Steering PDF p. 33) Step 8(a), three pump bolts
+9. Install the complete pump on clean mounting faces. Start all three bolts, then tighten them to 17 N·m (13 ft·lbf). Verify the pulley lines up. · RM0000018NW000X (Steering PDF p. 31) Step 1(a), pump mounting torque
+10. Fit one new gasket on each side of the pressure tube eye. Keep the stopper against the pump body. Toyota’s installation step and plate give 50 N·m (37 ft·lbf) for the union bolt. The summary gives 56 N·m. Resolve applicability before tightening. · RM0000018NW000X (Steering PDF p. 31) Step 2(a) and hint · conflicting vane pump summary in RM000001F8X000X
+11. Refit the pump inlet hose and spring clip. Reconnect both labeled idle-up hoses and clips. Check seating and clearance from the pulley and belt. · RM0000018NW000X (Steering PDF p. 31) Steps 3–4, low-pressure and vacuum hoses
+12. Turn the tensioner counterclockwise to install the belt on its recorded route. Ease it back, check every groove and confirm the tensioner is within range. · RM0000018NW000X (Steering PDF p. 31) Step 5(a), belt installation
+13. Remove the intake protection. Refit the cleaner and duct with three bolts. Secure the clamp, every hose and the meter connector. Refit No.2 and No.1 under covers and lower safely. Fill and bleed before use. · RM0000018NW000X (Steering PDF p. 31) Steps 6–9, air cleaner, shields and bleed
+14. Park level. With the engine stopped, check the fluid against the HOT or COLD marks as appropriate. Fill with ATF DEXRON II or III. Use a clean funnel. Correct any gross leak first and keep the reservoir supplied throughout. · RM0000018MT000X (Steering PDF pp. 21–23) Steps 2(a) and 3(a–b), fluid and level
+15. Unload on level ground. Disable AHC if fitted. Keep the engine off and wait for all movement to end. For a shop jack, chock as shown before releasing the parking brake and selecting transmission N. Use Toyota’s lift and stand points. Stay clear of the drop path. Raise both front wheels clear of the ground. · RM0000018MT000X (Steering PDF pp. 21–23) Step 2(b), front stands
+16. Keep the engine stopped with the steering unlocked. Turn the wheel slowly from stop to stop several times. Recheck the fluid. · RM0000018MT000X (Steering PDF pp. 21–23) Step 2(c)(1), engine stopped
+17. Lower safely, secure in P with the parking brake applied, clear tools and secure all hoses. Idle a few minutes with exhaust extraction or outdoors. Keep hands and clothing away from the fan and belt. Stop immediately for a leak, lost supply or abnormal noise. · RM0000018MT000X (Steering PDF pp. 21–23) Step 2(d–e), lower and idle
+18. While idling, hold one stop for 2–3 seconds, then the other for 2–3 seconds. Repeat several times. Avoid overheating. Release the wheel and stop the engine. · RM0000018MT000X (Steering PDF pp. 21–23) Step 2(f–g), 2–3 second holds
+19. Check for foam or cloudy fluid and recheck the level. Bleed again if air remains. If aeration requires two bleeds, look for leaks, including suction-side air entry. Never check for a pressurized leak with your hand. · RM0000018MT000X (Steering PDF pp. 21–23) Step 2(h–i), air and leaks
+20. For the level check, idle and sweep the wheel several times to warm fluid to 80 °C (176 °F). Do not hold the stops. With no foam or emulsion present, note the level at idle, stop, wait a few minutes and remeasure. · RM0000018MT000X (Steering PDF pp. 21–23) Step 3(c–h), hot level comparison
+21. The level may rise at most 5 mm (0.20 in). Bleed again for a larger rise. Verify the final level, dry connections and normal assist in both directions. Restore AHC if fitted after supports are clear. · RM0000018MT000X (Steering PDF pp. 21–23) Step 3(h–i), 5 mm maximum rise
 
 #### Related repairs
 
@@ -280,24 +280,24 @@ Work outdoors away from doors, windows and vents, or use professional exhaust ex
 
 Verified the two idle-up hoses and low-pressure inlet, two new pressure seals and stopper, three mounting bolts and complete pump with pulley. The temporary pulley shaft bolt belongs only to the rotating torque test. Check VIN and the October 2005 seal kit change.
 
-- RM0000018NY000X · Vane Pump • Components
-- RM0000018NZ000X · Vane Pump • Removal
-- RM0000018NW000X · Vane Pump • Installation
-- RM000001F8X000X · Power Steering • Torque Specifications
-- RM0000018MT000X · Power Steering System • ON-Vehicle Inspection
-- RM0000018O0000X · Vane Pump • Disassembly
-- RM0000018NX000X · Vane Pump • Inspection
-- RM000001902000X · Vane Pump • Replacement
-- RM0000018O1000X · Vane Pump • Reassembly
-- RM000001F8W000X · Power Steering • Service Data
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018NY000X (Steering PDF pp. 26–27) · Vane Pump • Components
+- RM0000018NZ000X (Steering PDF p. 33) · Vane Pump • Removal
+- RM0000018NW000X (Steering PDF p. 31) · Vane Pump • Installation
+- RM000001F8X000X (General PDF p. 244) · Power Steering • Torque Specifications
+- RM0000018MT000X (Steering PDF pp. 21–23) · Power Steering System • ON-Vehicle Inspection
+- RM0000018O0000X (Steering PDF p. 28) · Vane Pump • Disassembly
+- RM0000018NX000X (Steering PDF pp. 29–30) · Vane Pump • Inspection
+- RM000001902000X (Steering PDF p. 34) · Vane Pump • Replacement
+- RM0000018O1000X (Steering PDF p. 32) · Vane Pump • Reassembly
+- RM000001F8W000X (General PDF p. 243) · Power Steering • Service Data
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 - [EPC-PS-pump](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/vane_pump_reservoir_power_steering.html>) · U.S. parts listing • Vane pump and reservoir
 - [EPC-PS-tube](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/power_steering_tube.html>) · U.S. parts listing • Steering hoses and pressure feed tube
 - [EPC-PS-air](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/engine_fuel_tool/vacuum_piping.html>) · U.S. parts listing • Idle-up valve and vacuum hoses
 - [MUD-PS-photos](<https://forum.ih8mud.com/threads/scored-2007-unicorn-the-holy-grail-of-100-series.1043138/page-10#post-11649824>) · IH8MUD • Late-model pump, air control valve and hose routing
 - [MUD-PS-pulley](<https://forum.ih8mud.com/threads/2uz-power-steering-pump-pulley-bolt.1356067/>) · IH8MUD • Power steering pump pulley and temporary bolt
 - [MUD-PS-shaft](<https://forum.ih8mud.com/threads/r-and-r-steering-pump-pulley-nut-torque.1134004/>) · IH8MUD • Power steering shaft and pulley identification
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
 
 ### Remove the steering gear
 
@@ -315,55 +315,55 @@ Gear installation step 4. Column removal steps 1–3 and 14, installation steps 
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Lifting a truck with AHC**  
-Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Unload it on firm level ground. Switch height control off and stop the engine before jacking. Use Toyota’s support diagram for your lift type. Never use a plate lift. For a shop jack and stands, chock as shown in §3 before releasing the parking brake and selecting N. When raising just one end, block both sides of the wheels staying on the ground. Follow the separate chocking directions for lifting both ends and for lowering. For an emergency wheel change, follow the owner’s manual instead. Confirm stable support on the prescribed stands or a locked lift. The front jack point is on the under cover. Transfer the load completely to the prescribed supports and clear the jack before disturbing any guard. Never go under a jack-supported truck. AHC OFF does not release hydraulic pressure. See the owner’s manual, p. 162. RM0000018UP000X (General PDF pp. 34–35) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Airbags and pretensioners**  
-Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X
+Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X (General PDF pp. 23–33)
 
 **Hot coolant**  
-Let the engine and radiator cool completely. Never remove a cap from a hot pressurized cooling system. Collect coolant in a suitable container and keep it away from children and animals. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Let the engine and radiator cool completely. Never remove a cap from a hot pressurized cooling system. Collect coolant in a suitable container and keep it away from children and animals. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Engine running**  
-Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Work outdoors away from doors, windows and vents, or use professional exhaust extraction. Keep loose clothing, hands, wires and tools away from the fan, belts and hot surfaces. Keep clear of the underside during any change in height. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. Shop work. Obtain the SRS, cooling, oil filter and alignment instructions first. Resolve the return tube torque and shaft-position conflicts listed here for this truck before strip-down. Have replacement mounting hardware, seals and fluids ready. · RM0000018JN000X Steps 1–2, steering and SRS precautions
-2. Record faults before power loss. Park on level ground, secure the vehicle and center front wheels. Set AHC to N and switch height control off if equipped. Turn ignition OFF, disconnect and isolate battery negative. Wait at least 90 seconds before SRS work. · RM0000018O5000X Steps 1–2, 90-second wait and alignment
-3. Confirm front wheels are straight. Follow the SRS precautions. Take off the lower wheel covers. Loosen both captive T30 screws until their grooves catch in the cases. Support the pad by hand without tension on the harness. · RM000001BGJ001X Step 2(a–d), wheel covers and T30 screws
-4. Release the two airbag connector locks as illustrated. Disconnect both connectors and the horn lead. Remove the pad and store it trim face up on a stable surface. Never probe an airbag circuit or reuse a dropped or damaged pad. · RM0000018NM004X Step 2(d–e) and caution, pad storage
-5. Unplug the wheel connector, remove the nut, then matchmark the wheel and main shaft. Use puller set 09950-50013. Keep the cable and column centered and secured. Never allow them to spin with the rack disconnected. · RM0000018NM004X Step 3(a–d), marks and puller
-6. With AHC disabled, chock and use a suitable lift or follow the shop jack instructions. Secure the frame on the specified supports. Clear the front jack point before disturbing any guard. Remove both front wheels. Remove under covers No.1 and No.2. No.1 has seven bolts. Toyota lists six on No.2 removal but eight on installation. Record every position. · RM0000018O5000X Steps 5–6, engine under covers
+1. Shop work. Obtain the SRS, cooling, oil filter and alignment instructions first. Resolve the return tube torque and shaft-position conflicts listed here for this truck before strip-down. Have replacement mounting hardware, seals and fluids ready. · RM0000018JN000X (Steering PDF p. 78) Steps 1–2, steering and SRS precautions
+2. Record faults before power loss. Park on level ground, secure the vehicle and center front wheels. Set AHC to N and switch height control off if equipped. Turn ignition OFF, disconnect and isolate battery negative. Wait at least 90 seconds before SRS work. · RM0000018O5000X (Steering PDF pp. 15–16) Steps 1–2, 90-second wait and alignment
+3. Confirm front wheels are straight. Follow the SRS precautions. Take off the lower wheel covers. Loosen both captive T30 screws until their grooves catch in the cases. Support the pad by hand without tension on the harness. · RM000001BGJ001X (Vehicle Interior PDF p. 907) Step 2(a–d), wheel covers and T30 screws
+4. Release the two airbag connector locks as illustrated. Disconnect both connectors and the horn lead. Remove the pad and store it trim face up on a stable surface. Never probe an airbag circuit or reuse a dropped or damaged pad. · RM0000018NM004X (Steering PDF pp. 74–76) Step 2(d–e) and caution, pad storage
+5. Unplug the wheel connector, remove the nut, then matchmark the wheel and main shaft. Use puller set 09950-50013. Keep the cable and column centered and secured. Never allow them to spin with the rack disconnected. · RM0000018NM004X (Steering PDF pp. 74–76) Step 3(a–d), marks and puller
+6. With AHC disabled, chock and use a suitable lift or follow the shop jack instructions. Secure the frame on the specified supports. Clear the front jack point before disturbing any guard. Remove both front wheels. Remove under covers No.1 and No.2. No.1 has seven bolts. Toyota lists six on No.2 removal but eight on installation. Record every position. · RM0000018O5000X (Steering PDF pp. 15–16) Steps 5–6, engine under covers
 7. Remove both tie rod end cotter pins and castle nuts. Separate both ends with SST 09628-62011 without damaging the boots. Leave the ends on the rack for now. · RM0000018RZ000X Step 4(a–b), taper separation
-8. Let the engine cool fully. Follow the 2UZ oil and coolant drain procedures, including pressure and disposal precautions. Remove the oil filter per the cooler procedure. Unplug the oil pressure sender and disconnect both oil cooler coolant hoses. Leave the cooler union bolt in place. Catch residual fluids. · RM00000110H001X Steps 3–6(a), drains, filter and hoses
-9. Remove both bolts and the nut holding the filter bracket. Retain the compressor stay and remove the cooler and bracket. Discard the bracket seal. Check the sealing face. The steering article calls this an O-ring and lubrication calls it a gasket. · RM000000SJZ002X Step 5(a–d), filter bracket and gasket
-10. Observe Toyota’s No.2 shaft figure. The gear removal hint says full right at this point, after requiring wheel removal. Verify access and centering with Toyota for this build. Guard the spiral cable and keep the disconnected column secured. · RM0000018O5000X Opening notice and step 10 hint
-11. Mark the No.2 intermediate shaft and control valve shaft. Loosen A. Remove B and C. Separate the shaft from the valve and sliding yoke without levering on the valve or disturbing the reference position. · RM0000018NM004X Step 14(a–c), intermediate shaft
-12. With the engine off and pressure relieved, clean the fittings and catch fluid. Remove the pressure-feed bolt and discard its gasket. Disconnect the return with SST 09023-38401. Support and cap both lines. Check for the tube clamp bolt shown in installation step 3 and release it before moving the gear. · RM0000018O5000X Steps 11–12, pressure and return lines
-13. Mark both tie rod ends relative to their rack ends, record lengths and loosen the locknuts. Remove the ends and locknuts. Keep left and right separate. · RM0000018O5000X Steps 13–14, left and right tie rod ends
-14. Support the gear. Remove and discard both mounting bolt, nut and washer sets. Shift the gear to the vehicle right to free the left end from the member. Withdraw it left end first. The display separates it for visibility. · RM0000018O5000X Step 15(a) and hint, gear removal
-15. Verify the gear is centered. Slide it to the right, then left into position without damaging boots or lines. Install two NEW bolt, nut and washer sets and torque to 120 N·m (89 ft·lbf). · RM0000018O2000X Step 1(a) and hint, new mounts
-16. Refit locknuts and tie rod ends at the marks. A new rack may have different starting lengths. Set engagement and secure the locknuts for handling. Final torque follows toe adjustment. · RM0000018O2000X Step 2(a–b), locknuts after toe
-17. Secure both lines to the gear with the tube clamp. Torque its bolt to 18 N·m (13 ft·lbf). Start the return union by hand. Stop for Toyota confirmation of the exact fitting and tool. The gear plate lists 44 N·m direct and 40 with SST. Step 4 lists 50 N·m with SST 09023-38401 parallel to a 300 mm wrench. · RM0000018O2000X Steps 3–4 and SST hint, clamp and return
-18. After resolving and securing the return union, use a new gasket at the pressure feed. Seat the tube stopper against the gear and torque its union bolt to 42 N·m (31 ft·lbf). Verify both tubes clear moving parts. · RM0000018O2000X Step 5(a) and hint, feed tube stopper
-19. Slide the No.2 shaft onto the aligned splines at the original marks. Ensure each bolt engages its relief. Install C, then B, then tighten A, each to 34 N·m (25 ft·lbf). Verify positive engagement and centering. · RM0000018NJ004X Step 7(a–d), shaft bolts C, B and A
-20. Fit a new bracket gasket. Install the compressor stay, oil cooler and bracket with two bolts and the nut at 18 N·m. Secure both coolant hoses with their clips and reconnect the sender. · RM000000SJW002X Step 7(a–d), bracket gasket and stay
-21. Fit a new filter with a clean oiled gasket. From gasket contact use 17.2 N·m or, where tool access prevents that, another ¾ turn. Use a new gasket and tighten the drain plug to 39 N·m. Refill the oil and cooling system per the cited 2UZ procedures before starting. · RM000000PXT002X Steps 3–4, filter, plug and refill
+8. Let the engine cool fully. Follow the 2UZ oil and coolant drain procedures, including pressure and disposal precautions. Remove the oil filter per the cooler procedure. Unplug the oil pressure sender and disconnect both oil cooler coolant hoses. Leave the cooler union bolt in place. Catch residual fluids. · RM00000110H001X (EngineHybridSystem PDF p. 811) Steps 3–6(a), drains, filter and hoses
+9. Remove both bolts and the nut holding the filter bracket. Retain the compressor stay and remove the cooler and bracket. Discard the bracket seal. Check the sealing face. The steering article calls this an O-ring and lubrication calls it a gasket. · RM000000SJZ002X (EngineHybridSystem PDF pp. 839–840) Step 5(a–d), filter bracket and gasket
+10. Observe Toyota’s No.2 shaft figure. The gear removal hint says full right at this point, after requiring wheel removal. Verify access and centering with Toyota for this build. Guard the spiral cable and keep the disconnected column secured. · RM0000018O5000X (Steering PDF pp. 15–16) Opening notice and step 10 hint
+11. Mark the No.2 intermediate shaft and control valve shaft. Loosen A. Remove B and C. Separate the shaft from the valve and sliding yoke without levering on the valve or disturbing the reference position. · RM0000018NM004X (Steering PDF pp. 74–76) Step 14(a–c), intermediate shaft
+12. With the engine off and pressure relieved, clean the fittings and catch fluid. Remove the pressure-feed bolt and discard its gasket. Disconnect the return with SST 09023-38401. Support and cap both lines. Check for the tube clamp bolt shown in installation step 3 and release it before moving the gear. · RM0000018O5000X (Steering PDF pp. 15–16) Steps 11–12, pressure and return lines
+13. Mark both tie rod ends relative to their rack ends, record lengths and loosen the locknuts. Remove the ends and locknuts. Keep left and right separate. · RM0000018O5000X (Steering PDF pp. 15–16) Steps 13–14, left and right tie rod ends
+14. Support the gear. Remove and discard both mounting bolt, nut and washer sets. Shift the gear to the vehicle right to free the left end from the member. Withdraw it left end first. The display separates it for visibility. · RM0000018O5000X (Steering PDF pp. 15–16) Step 15(a) and hint, gear removal
+15. Verify the gear is centered. Slide it to the right, then left into position without damaging boots or lines. Install two NEW bolt, nut and washer sets and torque to 120 N·m (89 ft·lbf). · RM0000018O2000X (Steering PDF pp. 8–9) Step 1(a) and hint, new mounts
+16. Refit locknuts and tie rod ends at the marks. A new rack may have different starting lengths. Set engagement and secure the locknuts for handling. Final torque follows toe adjustment. · RM0000018O2000X (Steering PDF pp. 8–9) Step 2(a–b), locknuts after toe
+17. Secure both lines to the gear with the tube clamp. Torque its bolt to 18 N·m (13 ft·lbf). Start the return union by hand. Stop for Toyota confirmation of the exact fitting and tool. The gear plate lists 44 N·m direct and 40 with SST. Step 4 lists 50 N·m with SST 09023-38401 parallel to a 300 mm wrench. · RM0000018O2000X (Steering PDF pp. 8–9) Steps 3–4 and SST hint · compare RM0000018O4000X drawing 1 and RM000001F8X000X
+18. After resolving and securing the return union, use a new gasket at the pressure feed. Seat the tube stopper against the gear and torque its union bolt to 42 N·m (31 ft·lbf). Verify both tubes clear moving parts. · RM0000018O2000X (Steering PDF pp. 8–9) Step 5(a) and hint, feed tube stopper
+19. Slide the No.2 shaft onto the aligned splines at the original marks. Ensure each bolt engages its relief. Install C, then B, then tighten A, each to 34 N·m (25 ft·lbf). Verify positive engagement and centering. · RM0000018NJ004X (Steering PDF pp. 70–71) Step 7(a–d), shaft bolts C, B and A
+20. Fit a new bracket gasket. Install the compressor stay, oil cooler and bracket with two bolts and the nut at 18 N·m. Secure both coolant hoses with their clips and reconnect the sender. · RM000000SJW002X (EngineHybridSystem PDF pp. 834–837) Step 7(a–d), bracket gasket and stay
+21. Fit a new filter with a clean oiled gasket. From gasket contact use 17.2 N·m or, where tool access prevents that, another ¾ turn. Use a new gasket and tighten the drain plug to 39 N·m. Refill the oil and cooling system per the cited 2UZ procedures before starting. · RM000000PXT002X (EngineHybridSystem PDF pp. 815–816) Steps 3–4, filter, plug and refill
 22. Fit the tie rod end to the knuckle arm. Torque the castle nut to 122 N·m (90 ft·lbf). If the cotter hole misses, advance up to 60° to align it. Never back off. Fit a new cotter pin. Repeat on the other side. Refit all covers and leave the front supported for centering. · RM0000018RX000X Step 2(a–b), nut and new cotter pin
-23. With rack and front wheels straight, turn the spiral cable slowly counterclockwise by hand until resistance increases. Never force it or turn it by the harness. Turn clockwise about 2½ turns to align the marks. Stop if travel, alignment or condition is uncertain. · RM000001BGB001X Step 8(a–b), spiral cable centering
-24. Align the wheel and shaft marks. Follow the column article, tightening the wheel nut to 50 N·m (37 ft·lbf) and reconnecting the plug. Check center mechanically. The gear article lists bleeding before battery reconnection. Complete column and SRS work before a powered bleed. · RM0000018NJ004X Step 19(a–c), wheel, nut and connector
-25. Support the undamaged pad. Fully engage both airbag plugs and locks and the horn connector. Check wires are clear and both screw grooves captured. Seat the pad and torque the two T30 screws to 8.8 N·m (78 in·lbf). Fit the lower covers. · RM000001BGG001X Step 1(a–f), steering pad
-26. Ignition off, follow SRS precautions and reconnect battery negative. Inspect the pad and perform initialization. At key ON the SRS lamp must light for about six seconds and go out. Stop for any fault. With engine off, refit the wheels and snug the nuts in a star. Keep the front supported. · RM000001BGG001X Steps 2–5, battery, inspection and SRS
-27. Verify levels and fasteners. Follow “Bleed the system”, including engine-off sweeps and the final hot level check. On lowering, secure the truck and torque wheel nuts in a star to 131 N·m before starting. Bleed the cooling system. Check oil level, oil pressure and leaks. Stop for any fault. · RM0000018MT000X Steps 2–3, bleed and hot level
-28. Confirm tire pressures and normal unloaded ride height on an alignment rack. Check front alignment and steering wheel center before adjusting toe. · RM000001ADP000X Steps 1–5, front alignment
-29. Check rack end lengths differ by at most 3 mm. Release boot clamps and undo the locknuts as needed. Turn both rack ends equally to set total toe-in to 0°06′ ± 12′ or 1 ± 2 mm at Toyota’s measurement points. Aim for the center. · RM000001ADP000X Steps 5 and 6(a–d), toe-in
-30. Torque both tie rod locknuts to 55 N·m (41 ft·lbf). Seat the boots without twist and fit the clamps. Recheck toe, steering wheel center, smooth travel and turning angles in both directions. Correct any fault before driving. · RM000001ADP000X Steps 6(e–g) and 7, locknuts and angle
-31. After alignment adjustment, clear the stored yaw and deceleration zero points using a Toyota-capable tester at DLC3. Ignition ON, engine stopped. Keep the vehicle still on a surface sloping less than 1°, wheel straight and selector in P. · RM000001A55000X Steps 4 and 5(a–c), tester and setup
-32. Enter VSC test mode without starting or moving the truck. Wait at least two seconds. Verify VSC TRAC blinks, then turn the ignition off. If it fails, diagnose, clear and repeat. Confirm normal warning lights and steering before any road check. · RM000001A55000X Step 5(d–f), test mode and VSC TRAC
+23. With rack and front wheels straight, turn the spiral cable slowly counterclockwise by hand until resistance increases. Never force it or turn it by the harness. Turn clockwise about 2½ turns to align the marks. Stop if travel, alignment or condition is uncertain. · RM000001BGB001X (Vehicle Interior PDF p. 897) Step 8(a–b), spiral cable centering
+24. Align the wheel and shaft marks. Follow the column article, tightening the wheel nut to 50 N·m (37 ft·lbf) and reconnecting the plug. Check center mechanically. The gear article lists bleeding before battery reconnection. Complete column and SRS work before a powered bleed. · RM0000018NJ004X (Steering PDF pp. 70–71) Step 19(a–c), wheel, nut and connector
+25. Support the undamaged pad. Fully engage both airbag plugs and locks and the horn connector. Check wires are clear and both screw grooves captured. Seat the pad and torque the two T30 screws to 8.8 N·m (78 in·lbf). Fit the lower covers. · RM000001BGG001X (Vehicle Interior PDF p. 905) Step 1(a–f), steering pad
+26. Ignition off, follow SRS precautions and reconnect battery negative. Inspect the pad and perform initialization. At key ON the SRS lamp must light for about six seconds and go out. Stop for any fault. With engine off, refit the wheels and snug the nuts in a star. Keep the front supported. · RM000001BGG001X (Vehicle Interior PDF p. 905) Steps 2–5, battery, inspection and SRS
+27. Verify levels and fasteners. Follow “Bleed the system”, including engine-off sweeps and the final hot level check. On lowering, secure the truck and torque wheel nuts in a star to 131 N·m before starting. Bleed the cooling system. Check oil level, oil pressure and leaks. Stop for any fault. · RM0000018MT000X (Steering PDF pp. 21–23) Steps 2–3, bleed and hot level · wheel nuts in OM60B63U p. 285
+28. Confirm tire pressures and normal unloaded ride height on an alignment rack. Check front alignment and steering wheel center before adjusting toe. · RM000001ADP000X (Suspension PDF pp. 20–23) Steps 1–5, front alignment
+29. Check rack end lengths differ by at most 3 mm. Release boot clamps and undo the locknuts as needed. Turn both rack ends equally to set total toe-in to 0°06′ ± 12′ or 1 ± 2 mm at Toyota’s measurement points. Aim for the center. · RM000001ADP000X (Suspension PDF pp. 20–23) Steps 5 and 6(a–d), toe-in
+30. Torque both tie rod locknuts to 55 N·m (41 ft·lbf). Seat the boots without twist and fit the clamps. Recheck toe, steering wheel center, smooth travel and turning angles in both directions. Correct any fault before driving. · RM000001ADP000X (Suspension PDF pp. 20–23) Steps 6(e–g) and 7, locknuts and angle
+31. After alignment adjustment, clear the stored yaw and deceleration zero points using a Toyota-capable tester at DLC3. Ignition ON, engine stopped. Keep the vehicle still on a surface sloping less than 1°, wheel straight and selector in P. · RM000001A55000X (Brake PDF pp. 135–136) Steps 4 and 5(a–c), tester and setup
+32. Enter VSC test mode without starting or moving the truck. Wait at least two seconds. Verify VSC TRAC blinks, then turn the ignition off. If it fails, diagnose, clear and repeat. Confirm normal warning lights and steering before any road check. · RM000001A55000X (Brake PDF pp. 135–136) Step 5(d–f), test mode and VSC TRAC
 
 #### Related repairs
 
@@ -374,44 +374,44 @@ Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and
 
 Compared the shaft A/B/C sequence, new mounting sets, pressure stopper, oil cooler and seal work. Gear removal says wheel off first then suggests full right. Reassembly lists bleeding before power is restored. The guide secures the column and completes SRS reassembly using its own articles before powered bleeding. Confirm the installed under-cover bolt count.
 
-- RM0000018O4000X · Power Steering Gear • Components
-- RM0000018O5000X · Power Steering Gear • Removal
-- RM0000018O2000X · Power Steering Gear • Installation
-- RM000001F8X000X · Power Steering • Torque Specifications
-- RM0000018JN000X · Steering System • Precaution
-- RM0000018MO000X · Power Steering System • Precaution
-- RM000001BCS001X · Airbag System • Precaution
-- RM000001BGJ001X · Steering PAD • Removal
-- RM000001BGG001X · Steering PAD • Installation
-- RM0000018NM004X · Steering Column Assembly • Removal
-- RM0000018NJ004X · Steering Column Assembly • Installation
-- RM000001BGC001X · Spiral Cable • Inspection
-- RM000001BGB001X · Spiral Cable • Installation
-- RM000000XFD00BX · Airbag System • Diagnosis System
-- RM0000018UQ000X · Repair Instruction • Initialization
+- RM0000018O4000X (Steering PDF pp. 1–3) · Power Steering Gear • Components
+- RM0000018O5000X (Steering PDF pp. 15–16) · Power Steering Gear • Removal
+- RM0000018O2000X (Steering PDF pp. 8–9) · Power Steering Gear • Installation
+- RM000001F8X000X (General PDF p. 244) · Power Steering • Torque Specifications
+- RM0000018JN000X (Steering PDF p. 78) · Steering System • Precaution
+- RM0000018MO000X (Steering PDF p. 24) · Power Steering System • Precaution
+- RM000001BCS001X (Vehicle Interior PDF p. 756) · Airbag System • Precaution
+- RM000001BGJ001X (Vehicle Interior PDF p. 907) · Steering PAD • Removal
+- RM000001BGG001X (Vehicle Interior PDF p. 905) · Steering PAD • Installation
+- RM0000018NM004X (Steering PDF pp. 74–76) · Steering Column Assembly • Removal
+- RM0000018NJ004X (Steering PDF pp. 70–71) · Steering Column Assembly • Installation
+- RM000001BGC001X (Vehicle Interior PDF p. 896) · Spiral Cable • Inspection
+- RM000001BGB001X (Vehicle Interior PDF p. 897) · Spiral Cable • Installation
+- RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) · Airbag System • Diagnosis System
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
 - RM0000018RZ000X · Steering Knuckle • Removal
 - RM0000018RX000X · Steering Knuckle • Installation
-- RM000001A4O000X · Coolant • Replacement
-- RM000000PXT002X · OIL Filter • Replacement
-- RM000000SJZ002X · OIL Pump • Removal
-- RM000000SJW002X · OIL Pump • Installation
-- RM00000110H001X · Engine OIL Cooler • Removal
-- RM00000110F001X · Engine OIL Cooler • Installation
-- RM0000018MT000X · Power Steering System • ON-Vehicle Inspection
-- RM000001ADP000X · Front Wheel Alignment • Adjustment
-- RM000001A55000X · Vehicle Stability Control System • Calibration
+- RM000001A4O000X (EngineHybridSystem PDF pp. 1–2) · Coolant • Replacement
+- RM000000PXT002X (EngineHybridSystem PDF pp. 815–816) · OIL Filter • Replacement
+- RM000000SJZ002X (EngineHybridSystem PDF pp. 839–840) · OIL Pump • Removal
+- RM000000SJW002X (EngineHybridSystem PDF pp. 834–837) · OIL Pump • Installation
+- RM00000110H001X (EngineHybridSystem PDF p. 811) · Engine OIL Cooler • Removal
+- RM00000110F001X (EngineHybridSystem PDF p. 810) · Engine OIL Cooler • Installation
+- RM0000018MT000X (Steering PDF pp. 21–23) · Power Steering System • ON-Vehicle Inspection
+- RM000001ADP000X (Suspension PDF pp. 20–23) · Front Wheel Alignment • Adjustment
+- RM000001A55000X (Brake PDF pp. 135–136) · Vehicle Stability Control System • Calibration
 - [EPC-PS-gear](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_steering_gear_link.html>) · U.S. parts listing • Rack, boots and tie rods
 - [EPC-PS-wheel](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/steering_wheel.html>) · U.S. parts listing • Wheel and build date changes
 - [EPC-PS-column](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/steering_column_shaft.html>) · U.S. parts listing • Steering column and shafts
 - [MUD-PS-rack](<https://forum.ih8mud.com/threads/how-to-replace-your-own-steering-rack.560104/page-37>) · IH8MUD • 100 Series steering rack access and torque discrepancies
 - [MUD-PS-install](<https://forum.ih8mud.com/threads/scored-2007-unicorn-the-holy-grail-of-100-series.1043138/page-9#post-11649784>) · IH8MUD • Installed rack pressure bolt, flare and replacement gasket
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM0000018UP000X · Repair Instruction • Vehicle Lift AND Support Locations
-- RM000001EH6000X · Tire AND Wheel • Torque Specifications
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
-- RM000001BGI001X · Steering Pad • Components
-- RM000001BYC002X · Steering Column Assembly • Components
-- EW-SRS-BE · EM0011U • SRS, before January 2006 (SRS-BE)
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM0000018UP000X (General PDF pp. 34–35) · Repair Instruction • Vehicle Lift AND Support Locations
+- RM000001EH6000X (General PDF p. 260) · Tire AND Wheel • Torque Specifications
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM000001BGI001X (Vehicle Interior PDF p. 899) · Steering Pad • Components
+- RM000001BYC002X (Steering PDF pp. 62–66) · Steering Column Assembly • Components
+- EW-SRS-BE (EM0011U PDF pp. 462–470) · EM0011U • SRS, before January 2006 (SRS-BE)
 - [EPC-PS-column-455044A](<https://msk1.japancars.ru/index.php?area=US&blk_id=4501&cat=791450&pn=4528060610&route=catalog%2Ftoyota>) · U.S. parts plate • Upper and lower intermediate shafts, coupling and column, 455044A
 - [EPC-PS-tube06](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/power_steering_tube.html>) · U.S. 2006 power steering tubes • Pressure and return assembly
 - [MUD-PS-clamp](<https://forum.ih8mud.com/threads/scored-2007-unicorn-the-holy-grail-of-100-series.1043138/page-9#post-11649784>) · Tube support near steering gear • Late U.S. 100 Series
@@ -432,29 +432,29 @@ Steering system repair steps 1–2. Alignment steps 5–7. VSC calibration steps
 The steps describe the service sequence. Read the cited instructions for tool setups, diagrams, test branches and prerequisites before starting. Use qualified service when the specified equipment or training is unavailable. 
 
 **Returning to service**  
-Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Before moving the vehicle, confirm the wheel and brake fasteners, pedal feel and all system checks. Restore normal height control on the ground with everyone clear. [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
-1. For a truck that tracks straight with an off-center wheel, check steering free play first, 40 mm maximum. Rule out low tires, pull, worn joints, wrong ride height, damage, an off-center rack or a misindexed shaft. Confirm alignment and safe steering before a road check. · RM0000018JP000X Step 1(a–b), free play before road check
-2. Apply masking tape to the top center of the steering wheel and the upper column cover. Pick a safe, flat, straight test route with room to stop. · RM0000018JQ000X Step 1(a), masking tape
-3. Maintain a straight course for 100 m (328 ft) at 56 km/h (35 mph). Note the wheel position that keeps the truck straight. Stop safely before drawing the first continuous line across both pieces of tape. Preserve the observed position. · RM0000018JQ000X Step 1(b–c), straight-course mark
-4. Bring the wheel visually to center using its top edge, upper cover and horizontal SRS lettering. With the cover line as datum, make a second line on the wheel tape. Record direction and the distance between those two wheel marks. Use the metric reference of 1 mm ≈ 1°. The printed inch conversion is inconsistent. · RM0000018JQ000X Step 1(d–g), center and metric reference
-5. Secure the truck on the alignment rack at normal height. If lifting, first disable AHC and use proper supports. Matchmark each tie rod end and rack end. Use a paper gauge at the points shown in the repair figure and record both end-to-screw distances. · RM0000018JQ000X Step 2(a–b), paper gauge
-6. Release both boot clips and loosen the two tie rod locknuts. Correct the angle by turning the two rack ends equally in opposite directions, lengthening one side and shortening the other. One full turn moves each end 1.5 mm and corrects about 12° at the wheel. · RM0000018JQ000X Step 2(c–e), equal opposite turns
-7. Tighten both locknuts to 55 N·m (41 ft·lbf). Recheck the two paper-gauge lengths differ by at most 1.5 mm. Refit both clips with the boots untwisted. Check total toe-in, turning angles and wheel center again. Restore AHC after clearing the supports. · RM0000018JQ000X Step 2(f–g), torque, length and clips
-8. After alignment adjustment, clear the stored yaw and deceleration zero points using a Toyota-capable tester at DLC3. Ignition ON, engine stopped. Keep the vehicle still on a surface sloping less than 1°, wheel straight and selector in P. · RM000001A55000X Steps 4 and 5(a–c), tester and setup
-9. Enter VSC test mode without starting or moving the truck. Wait at least two seconds. Verify VSC TRAC blinks, then turn the ignition off. If it fails, diagnose, clear and repeat. Confirm normal warning lights and steering before any road check. · RM000001A55000X Step 5(d–f), test mode and VSC TRAC
-10. Check for faults and verify center on the safe straight course. If it still pulls or requires a large correction, stop and diagnose suspension, rack center and alignment. Do not reindex a centered steering wheel to mask the fault. · RM0000018JQ000X Step 1, repeat the position check
+1. For a truck that tracks straight with an off-center wheel, check steering free play first, 40 mm maximum. Rule out low tires, pull, worn joints, wrong ride height, damage, an off-center rack or a misindexed shaft. Confirm alignment and safe steering before a road check. · RM0000018JP000X (Steering PDF p. 77) Step 1(a–b), free play before road check
+2. Apply masking tape to the top center of the steering wheel and the upper column cover. Pick a safe, flat, straight test route with room to stop. · RM0000018JQ000X (Steering PDF pp. 80–81) Step 1(a), masking tape
+3. Maintain a straight course for 100 m (328 ft) at 56 km/h (35 mph). Note the wheel position that keeps the truck straight. Stop safely before drawing the first continuous line across both pieces of tape. Preserve the observed position. · RM0000018JQ000X (Steering PDF pp. 80–81) Step 1(b–c), straight-course mark
+4. Bring the wheel visually to center using its top edge, upper cover and horizontal SRS lettering. With the cover line as datum, make a second line on the wheel tape. Record direction and the distance between those two wheel marks. Use the metric reference of 1 mm ≈ 1°. The printed inch conversion is inconsistent. · RM0000018JQ000X (Steering PDF pp. 80–81) Step 1(d–g), center and metric reference
+5. Secure the truck on the alignment rack at normal height. If lifting, first disable AHC and use proper supports. Matchmark each tie rod end and rack end. Use a paper gauge at the points shown in the repair figure and record both end-to-screw distances. · RM0000018JQ000X (Steering PDF pp. 80–81) Step 2(a–b), paper gauge
+6. Release both boot clips and loosen the two tie rod locknuts. Correct the angle by turning the two rack ends equally in opposite directions, lengthening one side and shortening the other. One full turn moves each end 1.5 mm and corrects about 12° at the wheel. · RM0000018JQ000X (Steering PDF pp. 80–81) Step 2(c–e), equal opposite turns
+7. Tighten both locknuts to 55 N·m (41 ft·lbf). Recheck the two paper-gauge lengths differ by at most 1.5 mm. Refit both clips with the boots untwisted. Check total toe-in, turning angles and wheel center again. Restore AHC after clearing the supports. · RM0000018JQ000X (Steering PDF pp. 80–81) Step 2(f–g), torque, length and clips
+8. After alignment adjustment, clear the stored yaw and deceleration zero points using a Toyota-capable tester at DLC3. Ignition ON, engine stopped. Keep the vehicle still on a surface sloping less than 1°, wheel straight and selector in P. · RM000001A55000X (Brake PDF pp. 135–136) Steps 4 and 5(a–c), tester and setup
+9. Enter VSC test mode without starting or moving the truck. Wait at least two seconds. Verify VSC TRAC blinks, then turn the ignition off. If it fails, diagnose, clear and repeat. Confirm normal warning lights and steering before any road check. · RM000001A55000X (Brake PDF pp. 135–136) Step 5(d–f), test mode and VSC TRAC
+10. Check for faults and verify center on the safe straight course. If it still pulls or requires a large correction, stop and diagnose suspension, rack center and alignment. Do not reindex a centered steering wheel to mask the fault. · RM0000018JQ000X (Steering PDF pp. 80–81) Step 1, repeat the position check
 
 #### Scope and references
 
 Both comparison marks belong on the wheel tape. The 1.5 mm paper-gauge limit for centering differs from the 3 mm rack end difference in toe adjustment. Included the two zero points after adjustment.
 
-- RM0000018JQ000X · Steering System • Repair
-- RM0000018JP000X · Steering System • ON-Vehicle Inspection
-- RM0000018JN000X · Steering System • Precaution
-- RM000001ADP000X · Front Wheel Alignment • Adjustment
-- RM000001A55000X · Vehicle Stability Control System • Calibration
-- RM0000018O2000X · Power Steering Gear • Installation
+- RM0000018JQ000X (Steering PDF pp. 80–81) · Steering System • Repair
+- RM0000018JP000X (Steering PDF p. 77) · Steering System • ON-Vehicle Inspection
+- RM0000018JN000X (Steering PDF p. 78) · Steering System • Precaution
+- RM000001ADP000X (Suspension PDF pp. 20–23) · Front Wheel Alignment • Adjustment
+- RM000001A55000X (Brake PDF pp. 135–136) · Vehicle Stability Control System • Calibration
+- RM0000018O2000X (Steering PDF pp. 8–9) · Power Steering Gear • Installation
 - [EPC-PS-gear](<https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_steering_gear_link.html>) · U.S. parts listing • Rack, boots and tie rods
 
 ## Symptoms

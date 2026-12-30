@@ -128,18 +128,27 @@ def pivots():
     PIV['Roof shade']=dict(p=moon.PIVOT,axis=(0,1,0),sign=1,max=moon.SWEEP)
     for name in ('Console lid','Lower box','Tray cups'):
         PIV[name]=dict(p=caudio.PIVOT,axis=(0,1,0),sign=1,max=caudio.ANGLE)
+    import lc_small_trim as lower06
+    import lc_quarter_trim as qtr
+    PIV['Third-row cup']=dict(p=(qtr.CX,qtr.CY,qtr.CZ),axis=(1,0,0),sign=1,max=90)
+    PIV['Third-row ring']=dict(p=(qtr.CX,qtr.CY+12,qtr.RZ),axis=(1,0,0),sign=-1,max=90,drop=qtr.SLIDE)
+    PIV['Ashtray']=dict(p=(0,0,0),axis=(0,0,1),sign=1,max=0,
+                       slide=(lower06.PULL,0,round(lower06.PULL*lower06.SLOPE,3)))
     PIV['Rear cups']=dict(p=(0,0,0),axis=(0,0,1),sign=1,max=0,
                           slide=(caudio.STROKE,0,0))
     PIV[lc_glove.M] = dict(p=lc_glove.PIVOT,axis=(0,1,0),sign=1,max=lc_glove.ANGLE)
     PIV['Hood'] = dict(p=HPIV, axis=(0,1,0), sign=1, max=48); PIV['Hatch'] = dict(p=(A[0]+14, 0, A[2]+2), axis=(0,1,0), sign=-1, max=78); PIV['Tail gate'] = dict(p=(D[0]-28, 0, D[2]), axis=(0,1,0), sign=1, max=88)
 FIXED = r'hinge|striker|scuff|opening|Hood support|Hatch support|stay$|Tail gate stay|Hood lock|scuff plate'
 def group(pid, asm):
-    if pid=='Glove compartment door':return 'Glove box'
+    if pid=='Glove compartment door' or pid.startswith('Glove compartment lock '):return 'Glove box'
     if pid=='Sliding roof sunshade':return 'Roof shade'
     if pid in ('Console box lid','Console box lock'):return 'Console lid'
     if pid=='Console upper tray':return 'Lower box'
     if pid=='Console folding cup holder':return 'Tray cups'
     if pid=='Rear console cup holder':return 'Rear cups'
+    if pid=='Folding cup holder tray':return 'Third-row cup'
+    if pid=='Folding cup holder ring':return 'Third-row ring'
+    if pid=='Front ash receptacle box':return 'Ashtray'
     # The lock in the hatch closes onto a striker fixed to the lower leaf.
     # Side jamb strikers are fixed to the body.
     if ' door hinge leaf, ' in pid:return asm+' '+pid[-1]

@@ -14,31 +14,32 @@ Grades describe the main source. Read each repair’s scope notes for exceptions
 
 ## Withheld settings
 
-- **Drive plate and ring gear** · Hold for confirmation. Leave the eight crankshaft bolts in place. Engine installation step 28 and transmission inspection step 2 disagree. Confirm the current Toyota procedure by VIN before removal. The six converter bolts are a separate joint. RM000000W6T003X step 28 and RM0000013F2002X step 2 specify different methods and values. RM000000W6T003X · RM0000013F2002X
-- **Drive plate mounting bolts** · Leave the eight crank bolts in place. Engine installation step 28 and transmission inspection step 2 disagree. Confirm the current Toyota instruction by VIN before disturbing this joint. RM000000W6T003X step 28 and RM0000013F2002X step 2 specify different methods and values. RM000000W6T003X · RM0000013F2002X
-- **Hood hinge leaf** · Hold for confirmation. The hood chapter gives 18 N·m on the hood side. The engine installation procedure gives 13 for those four bolts. Support the hood.  RM0000018O8000X · RM000001F8Y000X · RM000000W6T003X · RM000001F96000X
-- **Lower arm pivot bolt, front** · Stop and verify by VIN. The drawing shows 167 N·m and step 7(a) and the table give 230 N·m. No pivot setting is selected here.  RM000001AE8000X · RM000001AE9000X · RM000001AE5000X · RM000001EH4000X
-- **Lower arm pivot bolt, rear** · Stop and verify by VIN. The drawing shows 167 N·m and step 7(a) and the table give 230 N·m. No pivot setting is selected here.  RM000001AE8000X · RM000001AE9000X · RM000001AE5000X · RM000001EH4000X
+- **Drive plate and ring gear** · Hold for confirmation. Leave the eight crankshaft bolts in place. Engine installation step 28 and transmission inspection step 2 disagree. Confirm the current Toyota procedure by VIN before removal. The six converter bolts are a separate joint. RM000000W6T003X step 28 and RM0000013F2002X step 2 specify different methods and values. RM000000W6T003X (EngineHybridSystem PDF pp. 666–670) · RM0000013F2002X
+- **Drive plate mounting bolts** · Leave the eight crank bolts in place. Engine installation step 28 and transmission inspection step 2 disagree. Confirm the current Toyota instruction by VIN before disturbing this joint. RM000000W6T003X step 28 and RM0000013F2002X step 2 specify different methods and values. RM000000W6T003X (EngineHybridSystem PDF pp. 666–670) · RM0000013F2002X
+- **Hood hinge leaf** · Hold for confirmation. The hood chapter gives 18 N·m on the hood side. The engine installation procedure gives 13 for those four bolts. Support the hood.  RM0000018O8000X (Vehicle Exterior PDF p. 23) · RM000001F8Y000X (General PDF p. 235) · RM000000W6T003X (EngineHybridSystem PDF pp. 666–670) · RM000001F96000X (General PDF pp. 201–203)
+- **Lower arm pivot bolt, front** · Stop and verify by VIN. The drawing shows 167 N·m and step 7(a) and the table give 230 N·m. No pivot setting is selected here.  RM000001AE8000X (Suspension PDF p. 1) · RM000001AE9000X (Suspension PDF p. 4) · RM000001AE5000X (Suspension PDF p. 3) · RM000001EH4000X (General PDF p. 256)
+- **Lower arm pivot bolt, rear** · Stop and verify by VIN. The drawing shows 167 N·m and step 7(a) and the table give 230 N·m. No pivot setting is selected here.  RM000001AE8000X (Suspension PDF p. 1) · RM000001AE9000X (Suspension PDF p. 4) · RM000001AE5000X (Suspension PDF p. 3) · RM000001EH4000X (General PDF p. 256)
 - **No.1 vehicle speed sensor** · Hold for confirmation. The speedometer sensor bolt differs between RM0000013BV002X (16 N·m) and the transfer section RM0000018CZ000X (11 N·m).  RM0000013BV002X · RM0000018CZ000X
-- **Power steering return hose** · Rack to cooler section. Stop and confirm Toyota SST setup before installation. Gear plate lists 44 direct and 40 with SST. Installation step 4 lists 50 with SST.  RM0000018O4000X · RM0000018O2000X · RM000001F8X000X
-- **Purge valve (VSV for EVAP)** · One manifold bolt. Withheld pending confirmation of the mount and current Toyota data. Both component drawings and the emission table show 18 N·m. The intake table lists 7.5 N·m. Installation step 1(a) gives no torque.  RM0000018C4000X · RM0000018RA000X · RM0000019V4000X · RM0000019V6000X · RM0000017S7001X
-- **Rear No.1 seat inner belt R** · Hold for confirmation. RH seat plate and step 19 show 43 N·m. The general belt page lists 42 without identifying this RH seat fastener.  RM000001A8S000X · RM000001A8U000X · RM000001FDL000X · RM000001904001X
-- **Steering rack guide** · Bench preload procedure only. 25 is initial, then return 19° and adjust by measured turning preload. Plate says 70 direct, 51 with SST. Step 11 says 52 and disagrees on wrench length. Confirm setup with Toyota.  RM0000018O4000X · RM0000018O7000X · RM000001F8X000X
-- **Transfer shift lever rod** · Hold for confirmation. Nut to outer lever differs between RM0000018ZB000X (12 N·m) and the transfer chart (14 N·m).  RM000001EZC000X · RM0000018ZB000X
-- **Transmission refill plug** · Hold for confirmation. The 2006 fluid article stops before final closure. Verify by VIN before opening the plug. The seal and torque in the earlier U.S. procedure are for comparison only. RM1071U, AT-3, step 8 gives 39 N·m for the 2004 refill plug. The 2005 procedure calls for a new O-ring. Check the 2006 closure procedure by VIN. RM0000013BU004X · AT05-fill
+- **Power steering return hose** · Rack to cooler section. Stop and confirm Toyota SST setup before installation. Gear plate lists 44 direct and 40 with SST. Installation step 4 lists 50 with SST.  RM0000018O4000X (Steering PDF pp. 1–3) · RM0000018O2000X (Steering PDF pp. 8–9) · RM000001F8X000X (General PDF p. 244)
+- **Purge valve (VSV for EVAP)** · One manifold bolt. Withheld pending confirmation of the mount and current Toyota data. Both component drawings and the emission table show 18 N·m. The intake table lists 7.5 N·m. Installation step 1(a) gives no torque.  RM0000018C4000X (EngineHybridSystem PDF pp. 77–78) · RM0000018RA000X (EngineHybridSystem PDF pp. 744–745) · RM0000019V4000X (General PDF p. 194) · RM0000019V6000X (General PDF p. 210) · RM0000017S7001X (EngineHybridSystem PDF p. 80)
+- **Rear No.1 seat inner belt R** · Hold for confirmation. RH seat plate and step 19 show 43 N·m. The general belt page lists 42 without identifying this RH seat fastener.  RM000001A8S000X (Vehicle Interior PDF pp. 448–449) · RM000001A8U000X (Vehicle Interior PDF pp. 450–452) · RM000001FDL000X (General PDF p. 248) · RM000001904001X (Vehicle Interior PDF p. 482)
+- **Steering rack guide** · Bench preload procedure only. 25 is initial, then return 19° and adjust by measured turning preload. Plate says 70 direct, 51 with SST. Step 11 says 52 and disagrees on wrench length. Confirm setup with Toyota.  RM0000018O4000X (Steering PDF pp. 1–3) · RM0000018O7000X (Steering PDF pp. 10–14) · RM000001F8X000X (General PDF p. 244)
+- **Transfer shift lever rod** · Hold for confirmation. Nut to outer lever differs between RM0000018ZB000X (12 N·m) and the transfer chart (14 N·m).  RM000001EZC000X (General PDF p. 239) · RM0000018ZB000X
+- **Transmission refill plug** · Hold for confirmation. The 2006 fluid article stops before final closure. Verify by VIN before opening the plug. The seal and torque in the earlier U.S. procedure are for comparison only. RM1071U, AT-3, step 8 gives 39 N·m for the 2004 refill plug. The 2005 procedure calls for a new O-ring. Check the 2006 closure procedure by VIN. RM0000013BU004X · AT05-fill (2004 comparison only · RM1071U Automatic Transmission PDF p. 10)
 
 ## Special cases and partial settings
 
-- **AHC line, accumulator to control valve** · Use the component views to identify the smaller accumulator line. The table reverses the port names. RM000001DU0000X · RM000001DU1000X · RM000001DTW000X · RM000001FX3000X
-- **AHC line, attenuator to accumulator** · Use the component views to identify the larger accumulator line. The table reverses the port names. RM000001DU4000X · RM000001DU5000X · RM000001DU0000X · RM000001DU1000X · RM000001FX3000X
-- **Automatic transmission (A750F)** · The A750F procedure and table agree on the larger bolts. The engine installation page rounds them to 72 N·m. RM0000018ZB000X · RM000001EUH000X · RM000000W6T003X
-- **Brake booster accumulator** · Use SI units. Toyota’s imperial conversion differs. RM0000019ZF000X · RM000001EZE000X
-- **Front lower suspension arm** · Ball joint only. The lower arm pivots are on hold. RM000001AE9000X · RM000001AE8000X · RM000001EH4000X · RM0000018RX000X
-- **Fuel filter** · The line joint is identified. The filter bracket setting has no direct backing here. RM0000018R6000X
-- **Rear No.1 seat inner belt** · Left section only. The right buckle uses a different installation and has a source conflict. RM000001A8U001X · RM000001904001X · RM000001FDL000X
-- **Steering turn pressure tubes** · Direct value from the drawing. Step 6 covers the control valve, not the tube unions. RM0000018O4000X · RM0000018O7000X
-- **Transfer case protector** · The transmission drawing gives 29 N·m. Both chapters print 21 ft·lbf. Verify the joint on the truck. RM0000018CW000X · RM000001EZC000X · RM0000018ZB000X
-- **Water pump** · Use SI units from the pump drawing. The alternate units in installation conflict. RM000000V25003X · RM000000V27003X
+- **AHC line, accumulator to control valve** · Use the component views to identify the smaller accumulator line. The table reverses the port names. RM000001DU0000X (Suspension PDF p. 175) · RM000001DU1000X (Suspension PDF p. 179) · RM000001DTW000X (Suspension PDF p. 167) · RM000001FX3000X (General PDF p. 257)
+- **AHC line, attenuator to accumulator** · Use the component views to identify the larger accumulator line. The table reverses the port names. RM000001DU4000X (Suspension PDF p. 189) · RM000001DU5000X (Suspension PDF p. 192) · RM000001DU0000X (Suspension PDF p. 175) · RM000001DU1000X (Suspension PDF p. 179) · RM000001FX3000X (General PDF p. 257)
+- **Automatic transmission (A750F)** · The A750F procedure and table agree on the larger bolts. The engine installation page rounds them to 72 N·m. RM0000018ZB000X · RM000001EUH000X (General PDF pp. 220–221) · RM000000W6T003X (EngineHybridSystem PDF pp. 666–670)
+- **Brake booster accumulator** · Use SI units. Toyota’s imperial conversion differs. RM0000019ZF000X (Brake PDF pp. 35–36) · RM000001EZE000X (General PDF p. 227)
+- **Front lower suspension arm** · Ball joint only. The lower arm pivots are on hold. RM000001AE9000X (Suspension PDF p. 4) · RM000001AE8000X (Suspension PDF p. 1) · RM000001EH4000X (General PDF p. 256) · RM0000018RX000X
+- **Fuel filter** · The line joint is identified. The filter bracket setting has no direct backing here. RM0000018R6000X (EngineHybridSystem PDF pp. 774–777)
+- **Rear No.1 seat inner belt** · Left section only. The right buckle uses a different installation and has a source conflict. RM000001A8U001X (Vehicle Interior PDF pp. 441–444) · RM000001904001X (Vehicle Interior PDF p. 482) · RM000001FDL000X (General PDF p. 248)
+- **Rear bumper extension mounting bracket** · Use 12.5 N·m from the metric entry and drawing. The U.S. reassembly text gives an inconsistent ft·lbf conversion. Confirm the installed fasteners. RM0000018WC000X (Vehicle Exterior PDF p. 48) · RM0000018W9000X (Vehicle Exterior PDF pp. 44–45)
+- **Steering turn pressure tubes** · Direct value from the drawing. Step 6 covers the control valve, not the tube unions. RM0000018O4000X (Steering PDF pp. 1–3) · RM0000018O7000X (Steering PDF pp. 10–14)
+- **Transfer case protector** · The transmission drawing gives 29 N·m. Both chapters print 21 ft·lbf. Verify the joint on the truck. RM0000018CW000X · RM000001EZC000X (General PDF p. 239) · RM0000018ZB000X
+- **Water pump** · Use SI units from the pump drawing. The alternate units in installation conflict. RM000000V25003X (EngineHybridSystem PDF pp. 34–35) · RM000000V27003X (EngineHybridSystem PDF pp. 28–32)
 
 Read the [torque notes](TORQUE.md) together with the [attachment references](torque_sources.csv). The setting at a joint and the reading on a wrench with an extension can differ. Follow the specified tool length and orientation.
 
@@ -48,7 +49,7 @@ Read the [torque notes](TORQUE.md) together with the [attachment references](tor
 - The [parts guide](PARTS.md) identifies equipment and catalog assumptions. A number can refer to the larger supplied assembly.
 - The [model notes](MODEL.md) explain which dimensions and movements are approximate. A model gap cannot certify real-world clearance or a lifting point.
 
-## Names without a unique Toyota number (305)
+## Names without a unique Toyota number (310)
 
 See the reason in the number note column of [parts.csv](parts.csv).
 
@@ -66,6 +67,7 @@ See the reason in the number note column of [parts.csv](parts.csv).
 - Air duct (vent)
 - Air pressure sensor hose
 - Air tube gaskets
+- Ashtray illumination
 - Blower motor wire
 - Body ECU
 - Body mount seat 2
@@ -86,6 +88,7 @@ See the reason in the number note column of [parts.csv](parts.csv).
 - Center differential lock indicator switch
 - Center room lamp lens
 - Check connector cover
+- Cigarette lighter illumination
 - Connector BA3
 - Connector BA4
 - Connector BB1
@@ -161,8 +164,10 @@ See the reason in the number note column of [parts.csv](parts.csv).
 - Connector IX1
 - Connector IX2
 - Connector IY2
+- Connector Ia2
 - Connector Ia3
 - Connector Ia4
+- Connector Ib1
 - Connector Ic2
 - Connector Id1
 - Connector Id3
@@ -335,6 +340,7 @@ See the reason in the number note column of [parts.csv](parts.csv).
 - Sliding roof guide rail stopper
 - Sliding roof rear drip channel
 - Sliding roof wind deflector
+- Spare wheel carrier lid
 - Spark plug tubes
 - Starter drive housing
 - Starter end cover

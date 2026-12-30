@@ -1,0 +1,90 @@
+// Power quarter vents. RM00000195D001X shows the front mounts,
+// body-side motor and lock at the trailing edge. The inspection opening,
+// seal deflection and reach of the simplified arm are estimates.
+function quarterStep(p) {
+  const s=p.d.side==='right'?-1:1;
+  const name=s>0?'Left quarter window':'Right quarter window';
+  const f=open[name]||0;
+  if(!p.vent && !f)return;
+  const glass=p.d.part==='Quarter window', scale=p.o.scale.x;
+  const v=new THREE.Vector3(), n=v.clone();
+  if(!p.vent) {
+    const meshes=[];
+    const basis=new THREE.Matrix4().compose(p.home,p.o.quaternion,p.o.scale);
+    // Blender may suffix material names when panels are linked from
+    // another section. A missing material must not stop the frame loop.
+    const baseName=mat=>mat.name.replace(/\.\d+$/,'');
+    const pane=glass && p.m.find(([,mat])=>baseName(mat)==='Privacy glass')?.[0].geometry.attributes.position;
+    const rim=[];
+    if(pane)for(let i=0;i<pane.count;i++)rim.push(v.fromBufferAttribute(pane,i).clone());
+    for(const [mesh,mat] of p.m) {
+      const material=baseName(mat);
+      if(material!=='Black trim' && (glass || material!=='Steel'))continue;
+      const g=mesh.geometry, {position,normal}=g.attributes;
+      const pos=new THREE.BufferAttribute(new Float32Array(3*position.count),3);
+      const norm=new THREE.BufferAttribute(new Float32Array(3*normal.count),3);
+      const weight=new Float32Array(position.count);
+      for(let i=0;i<position.count;i++) {
+        v.fromBufferAttribute(position,i);
+        if(glass) {
+          // Only the soft inner return beds inward as the pane lifts.
+          // The black molding's outer seam stays on the body opening.
+          let d=(.019/scale)**2;
+          for(const point of rim)d=Math.min(d,v.distanceToSquared(point));
+          weight[i]=THREE.MathUtils.clamp((.019-scale*Math.sqrt(d))/.008,0,1);
+          // Leave room for the rear roof drain along the upper C-pillar.
+          // Only the deep edge of the return is restrained by this guide.
+          v.multiplyScalar(scale).add(p.home).multiplyScalar(1000);
+          const clamp=u=>THREE.MathUtils.clamp(u,0,1);
+          weight[i]*=1-.55*clamp((1257-.316*v.y-s*v.x)/8)
+                         *clamp((2700+v.z)/40)*clamp((70-Math.abs(1594-v.y))/40);
+        } else {
+          // lc_navroof.quarter: the shoe, screw and distal arm ring are
+          // ahead of x=3395. The next ring is the sleeve at the bend.
+          const x=-1000*(v.z*scale+p.home.z);
+          if(x<3395)weight[i]=1;
+          else if(material==='Steel' && x<3411)weight[i]=2;
+        }
+      }
+      g.setAttribute('position',pos);
+      g.setAttribute('normal',norm);
+      if(glass)mesh.matrixAutoUpdate=false;
+      meshes.push({mesh,g,position,normal,pos,norm,weight});
+    }
+    p.vent={basis,local:basis.clone().invert(),meshes};
+  }
+  const state=p.vent;
+  if(state.last===f)return;
+  state.last=f;
+  const motion=turn(name,f);
+  const release=THREE.MathUtils.smoothstep(f,0,.08);
+  for(const {mesh,g,position,normal,pos,norm,weight} of state.meshes) {
+    if(glass) {
+      // Counter the pane rotation on the fixed seal only.
+      if(f)mesh.matrix.copy(state.local).multiply(motion.clone().invert()).multiply(state.basis);
+      else mesh.matrix.identity();
+      mesh.matrixWorldNeedsUpdate=true;
+    }
+    for(let i=0;i<position.count;i++) {
+      v.fromBufferAttribute(position,i);
+      n.fromBufferAttribute(normal,i);
+      if(f && weight[i]) {
+        if(glass)v.x-=s*.0087*release*weight[i]/scale;
+        else if(weight[i]===2) {
+          // Set the guide just inside the lip. The outer end extends
+          // with the glass while its drive housing and pin stay fixed.
+          v.z+=.011*release/scale;
+          v.x-=s*.004*release/scale;
+        } else {
+          v.multiplyScalar(scale).add(p.home).applyMatrix4(motion).sub(p.home).multiplyScalar(1/scale);
+          n.transformDirection(motion);
+        }
+      }
+      pos.setXYZ(i,v.x,v.y,v.z);
+      norm.setXYZ(i,n.x,n.y,n.z);
+    }
+    pos.needsUpdate=norm.needsUpdate=true;
+    g.computeBoundingSphere();
+    g.computeBoundingBox();
+  }
+}

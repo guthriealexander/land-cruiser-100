@@ -118,7 +118,7 @@ function fuseShow(n,focusSlot=false){
   show.textContent='Show '+f.name+' in 3D';
   show.onclick=()=>{
     if(!p||job||steps)return;
-    $('fuseDialog').close();end();nav('');p.hid=p.hid0=false;off.delete(p.sys);
+    $('fuseDialog').close();end();nav('');revealPart(p);
     boxes();inspectView(view);pick(p);
   };
 }

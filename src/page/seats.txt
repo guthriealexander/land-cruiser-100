@@ -4,7 +4,7 @@
 const SEATS = {L1: "Driver's seat", R1: 'Front passenger seat', L2: 'Second row, left', R2: 'Second row, right', L3: 'Third row, left', R3: 'Third row, right'};
 const SG = {}, SN = {}; for (const k in SEATS) { SG[k] = {s: 0, r: 0, f: 0, t: 0, u: 0}; SN[k] = {...SG[k]}; }
 const SLID = /^(Front seat (cushion|cushion frame|cushion shield|inner shields|heater mat|front lift motor|rear lift motor|slide motor|recline motor|power drive|inner belt|wire)|Power seat switch( knobs)?|Lumbar support switch|Passenger seat belt reminder sensor)$/, LEAN = /^(Front seat (back|back board|headrest|armrest|lumbar adjuster)|Front seatback (frame|heater)|Seat side airbag.*|Seat No\.2 wire)$/;
-const ROW2B = /^Rear No\.1 seat (back|back board|headrest|armrest bushings|armrest hinge|armrest hinge covers|center armrest|center belt)$/, ROW2C = /^Rear No\.1 seat (cushion|hook cover (inner|outer)|inner belt|lock|lock cover|lower anchor(s| cover))$/, ROW2F = /^Rear No\.1 seat (hinge|leg cover)$/;
+const ROW2B = /^Rear No\.1 seat (back|back board|headrest|armrest bushings|armrest hinge|armrest hinge covers|center armrest|center belt)$/, ROW2C = /^Rear No\.1 seat (cushion|hook cover (inner|outer)|inner belt|lock|lower anchor(s| cover))$/, ROW2F = /^Rear No\.1 seat (hinge|leg cover|lock cover)$/;
 const seatOf = p => { const n = p.d.part, s = p.d.side === 'right' || n.startsWith('Passenger') ? 'R' : 'L'; return SLID.test(n) || LEAN.test(n) || n === 'Front seat adjuster' || n === 'Front seat track covers' ? s+1 : ROW2B.test(n) || ROW2C.test(n) || ROW2F.test(n) ? s+2 : rowThree(p) ? s+3 : ''; };
 // The third row can also be out of the truck. The outer belts and the floor hooks belong to the body and stay
 const OUT3 = {L: false, R: false}, side3 = p => p.d.side === 'right' ? 'R' : 'L', gone = p => (OUT3.L || OUT3.R) && !SY && !SU && !job && !inspection && rowThree(p) && OUT3[side3(p)];
@@ -19,23 +19,92 @@ const atRest = v => !v.s && !v.r && !v.f && !v.t && !v.u;
 function seatLimit(k) {                                                  // the room that the seat has in the model
   const rear = SG[k[0]+2], room = k[1] === '1' && (rear.f || rear.t); return {s0: k === 'L1' ? -90 : -120, s1: room ? -80 : 120, r0: -20, r1: s => room ? 0 : Math.min(45, Math.round(36-.14*s))};
 }
+// The front recliner shaft is shared with lc_seat_power.power_train.
+// The pocket board leans as a unit. The flexible skirt and harness tails
+// below it follow the sliding pan at their bottom ends, including plugs.
+const frontPivot = [1795, 882];
+function seatFlex(p, degrees) {
+  if ((p.flexAngle || 0) === degrees) return;
+  const cloth = p.d.part === 'Front seat back', high = cloth ? .882 : .885, low = cloth ? .715 : .774;
+  const scale = p.o.scale.x, y0 = (frontPivot[1]*.001-p.home.y)/scale, z0 = (-frontPivot[0]*.001-p.home.z)/scale;
+  if (!p.flexEnds) {
+    p.flexEnds = [];
+    for (const [m] of p.m) {
+      if (p.extra?.some(row => row[0] === m)) continue;
+      const g = p.whole?.get(m) || m.geometry, pos = g.getAttribute('position'), ids = [], weights = [];
+      for (let i = 0; i < pos.count; i++) {
+        const t = Math.min(1, (high-p.home.y-pos.getY(i)*scale)/(high-low));
+        if (t > 0) { ids.push(i); weights.push(t*t*(3-2*t)); }
+      }
+      if (!ids.length) continue;
+      // Compressed GLB coordinates are normalized integers. The inverse
+      // hinge can take them outside that range. Always deform from rest.
+      const attrs = ['position','normal'].map(key => {
+        const a = g.getAttribute(key), data = new Float32Array(a.count*3);
+        for (let j=0; j<a.count; j++) { data[3*j]=a.getX(j); data[3*j+1]=a.getY(j); data[3*j+2]=a.getZ(j); }
+        const live = new THREE.BufferAttribute(data.slice(), 3);
+        g.setAttribute(key, live);
+        if (g !== m.geometry) m.geometry.setAttribute(key, live);
+        return [data, live];
+      });
+      p.flexEnds.push({g, ids, weights, attrs});
+    }
+  }
+  const angle = degrees*Math.PI/180, c = Math.cos(angle)-1, s = Math.sin(angle);
+  for (const {g, ids, weights, attrs} of p.flexEnds) {
+    for (let k = 0; k < attrs.length; k++) {
+      const [data, live] = attrs[k], dst = live.array;
+      for (let j=0; j<ids.length; j++) {
+        const i = ids[j]*3, w = weights[j], y = data[i+1]-(k ? 0 : y0), z = data[i+2]-(k ? 0 : z0);
+        // The skirt drapes down from the rotating edge instead of
+        // sweeping through the fixed lift plates as a rigid extension.
+        const drape = !k && cloth ? (1-w)*y*s : 0;
+        dst[i+1] = data[i+1]+w*(c*y-s*z)-drape*s;
+        dst[i+2] = data[i+2]+w*(s*y+c*z)+drape*(1+c);
+      }
+      live.needsUpdate = true;
+    }
+    g.computeBoundingSphere(); g.boundingBox = null;
+  }
+  p.flexAngle = degrees;
+}
 function seatApply(on) {                                                 // front and second row. third.txt does the third row
   for (const p of parts) {
     const n = p.d.part, a = SLID.test(n), b = !a && LEAN.test(n), c = ROW2B.test(n), e = !c && ROW2C.test(n); if (!a && !b && !c && !e) continue;
-    const k = seatOf(p), v = SN[k]; if (!on || atRest(v)) { if (on && p.seatPose) seatWrap(p).identity(); else if (p.seatPose && (a || b || c && n !== 'Rear No.1 seat center armrest' || n === 'Rear No.1 seat lock cover')) seatWrap(p).identity(); continue; }
+    const k = seatOf(p), v = SN[k];
+    if (b && /^(Front seat back$|Front seatback heater$|Seat side airbag|Seat No\.2 wire$)/.test(n)) seatFlex(p,on ? v.r : 0);
+    if (!on || atRest(v)) { if (on && p.seatPose) seatWrap(p).identity(); else if (p.seatPose && (a || b || c && n !== 'Rear No.1 seat center armrest')) seatWrap(p).identity(); continue; }
     const M = seatWrap(p).identity();
-    if (a || b) { M.copy(seatTr(v.s, 0, 0)); if (b) M.multiply(seatHinge(v.r, 1765, 833)); continue; }
+    if (a || b) { M.copy(seatTr(v.s, 0, 0)); if (b) M.multiply(seatHinge(v.r, ...frontPivot)); continue; }
     M.copy(seatHinge(-70*v.t, 2132, 761)); if (c) { M.multiply(seatHinge(-108*v.f, 2540, 1020)); if (n.endsWith('headrest')) M.multiply(seatTr(-23*v.f, 0, -55*v.f)); }
   }
 }
-function advanceSeats(k) { let m = false; for (const q in SG) for (const a in SG[q]) if (SN[q][a] !== SG[q][a]) { const d = Math.abs(SG[q][a]-SN[q][a]) < (a === 's' || a === 'r' ? .3 : .003); SN[q][a] = d ? SG[q][a] : SN[q][a]+(SG[q][a]-SN[q][a])*k*.6; m = true; } if (m && !inspection) { setThirdPose(''); draw(); if (seek && !Object.keys(SG).some(q => Object.keys(SG[q]).some(a => SN[q][a] !== SG[q][a]))) clear(); } return m; }
+function advanceSeats(k) {
+  // k is an exponential blend over one frame. Rescale its time constant,
+  // keeping the target exact for reduced motion and after a long frame.
+  const blend=k>=1?1:k<=0?0:1-(1-k)**.6;
+  let moved=false;
+  for(const key in SG)for(const axis in SG[key]){
+    const target=SG[key][axis], delta=target-SN[key][axis];
+    if(!delta)continue;
+    const limit=(axis==='s'||axis==='r') ? .3 : .003;
+    SN[key][axis]=blend===1||Math.abs(delta)<limit?target:SN[key][axis]+blend*delta;
+    moved=true;
+  }
+  if(moved&&!inspection){
+    setThirdPose('');
+    draw();
+    if(seek&&!Object.keys(SG).some(q=>Object.keys(SG[q]).some(a=>SN[q][a]!==SG[q][a])))clear();
+  }
+  return moved;
+}
 let seatNow = 'L1', seatUse = true;
 function seatMode() { const on = !SY && !SU && !job && !steps; if (on === seatUse || !parts.length) return; seatUse = on; if (!inspection && Object.values(SN).some(v => !atRest(v))) setThirdPose(''); }      // a system page or a repair shows all seats in place
 function seatSet(k, v) {
   Object.assign(SG[k], v); let say = '';
   if (k[1] === '2') { if (SG[k].t) SG[k].f = 1; const q = k[0]+1, g = SG[q], l = seatLimit(q); if ((SG[k].f || SG[k].t) && (g.s > l.s1 || g.r > 0)) { g.s = Math.min(g.s, l.s1); g.r = Math.min(g.r, 0); say = 'The front seat moves forward to make room.'; } }
   if (k[1] === '1') { const l = seatLimit(k), g = SG[k], s = g.s, r = g.r; g.s = Math.max(l.s0, Math.min(l.s1, g.s)); g.r = Math.max(l.r0, Math.min(l.r1(g.s), g.r)); if (g.s < s && l.s1 < 0) say = 'The folded seat behind limits the travel.'; else if (g.r < r) say = 'The seat behind limits the angle.'; }
-  if (calm.matches) advanceSeats(9); draw(); seatDraw(say);
+  if (calm.matches && advanceSeats(1)) place(); draw(); seatDraw(say);
 }
 function seatView(k) {                                                   // look at the seat from its own side and fade what is in the way
   if (inspection) return; const p = find({1: 'Front seat cushion', 2: 'Rear No.1 seat cushion', 3: OUT3[k[0]] ? 'Rear seat lock striker' : 'Rear No.2 seat cushion'}[k[1]]+' '+k[0])[0]; if (!p) return; scene.updateMatrixWorld(true);
@@ -60,6 +129,6 @@ function seatUI() {
   $$('#seatB button').forEach((b, i) => { b.onclick = () => { const h = seatNow[0]; if (seatNow[1] === '3' && (i === 3) !== OUT3[h]) { rowOut(h === 'L' ? i === 3 : OUT3.L, h === 'R' ? i === 3 : OUT3.R); if (i !== 3) seatView(seatNow); } if (i < 3) seatSet(seatNow, seatNow[1] === '2' ? {f: +(i > 0), t: +(i === 2)} : {f: +(i > 0), u: +(i === 2)}); }; });
   $('seatOut').onclick = () => { const on = !(OUT3.L && OUT3.R); stopApart(); if (seatNow[1] !== '3') seatPick('L3'); rowOut(on, on); seatView(seatNow); };
   $('seatAll').onclick = () => { for (const k of ['L2', 'R2', 'L3', 'R3']) seatSet(k, k[1] === '2' ? {f: 1, t: 1} : {f: 1, u: 1}); seatDraw('All rear seats are folded. The front seats moved forward.'); };
-  $('seat0').onclick = () => { if (OUT3.L || OUT3.R) rowOut(false, false); for (const k in SG) SG[k] = {s: 0, r: 0, f: 0, t: 0, u: 0}; if (calm.matches) advanceSeats(9); draw(); seatDraw('All seats are back in place.'); };
+  $('seat0').onclick = () => { if (OUT3.L || OUT3.R) rowOut(false, false); for (const k in SG) SG[k] = {s: 0, r: 0, f: 0, t: 0, u: 0}; if (calm.matches && advanceSeats(1)) place(); draw(); seatDraw('All seats are back in place.'); };
   $('seatGo').onclick = () => { if (sel) seatOpen(seatOf(sel) || 'L1'); }; seatDraw('');
 }

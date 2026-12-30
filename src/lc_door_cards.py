@@ -56,7 +56,7 @@ LOW=[
  (1151,726,1668,1814,2584,748),(1151,726,1668,1814,2584,765)]
 
 # Trailing edge by height. It follows the door weatherstrip (see
-# lc_door_seals.track) about 12 mm inside the bulb. Above the arch it stops
+# lc_door_seals.track) with a narrow reveal. Above the arch it stops
 # short of the body-side seal and pillar trim. The lock striker sets the limit
 # from 900 to 1000 mm, because the edge passes it as the door opens.
 TAIL_R=[(582,2236),(585,2252),(589,2268),(595,2284),(604,2297),(612,2305),
@@ -112,21 +112,11 @@ def line(rear,i):
             if i>=35:
                 Y=blend(Y,787.5,ramp(40,41,i)*(1-ramp(1125,1148,z))*(1-ramp(1997,2084,x)))
             if 651<=z<=902:Y+=ramp(2270,2401,x)*ramp(632,677,z)*(1-ramp(771,862,z))*10
-        if rear and x>b-85 and i>=26:
-            Y-=ramp(b-85,b-3,x)*19*ramp(32,36,i)*(1-ramp(42,46,i))
-        if 9<=i<46:
-            # Edge radius into the inboard-facing bead. The rear edge
-            # must leave space for the mechanism below the waist.
-            rise=blend(16,26,ramp(829,914,z))*(1-ramp(995,1080,z)*.48)
+        if 9<=i<46 and x-a<b-x:
+            # Shallow rolling radius at the speaker and front hinge.
             if rear:
-                end=1-ramp(0,37 if x-a<b-x else 71,side)
-                level=784 if x-a<b-x else 778
-                Y=blend(Y,level,.79*end*ramp(849,916,z)*(1-ramp(994,1020,z)))
-            elif x-a>b-x:
-                Y=blend(Y,781,.82*(1-ramp(1,62,side))*ramp(849,912,z)*(1-ramp(990,1017,z)))
-            if x-a<b-x:
-                rise=11 if not rear else 16
-            Y+=rise*(1-ramp(-6,31,side))
+                Y=blend(Y,784,.79*(1-ramp(0,37,side))*ramp(849,916,z)*(1-ramp(994,1020,z)))
+            Y+=(16 if rear else 11)*(1-ramp(-6,31,side))
         if i>=36 and i<=40:
             # Positive return behind the switch, clear of both socket backs.
             Y+=ramp(35,37,i)*(1-ramp(38,41,i))*5
@@ -143,38 +133,107 @@ def line(rear,i):
             Y=blend(Y,788+2*ramp(1146,1151,z),wrap)
             H-=27*wrap
         if not rear:Y+=float(kick_relief(x,H))
-        return (x,Y,H)
+        if z>=864:
+            Y+=16*ramp(2245 if rear else 1230,2440 if rear else 1485,x)*ramp(894,957,H)*(1-ramp(974,1010,H))*(1-ramp(750,782,Y))
+        if x>b-128 and 8<=i<=47:
+            # Blend the switch shelf directly into the jamb-side rib of
+            # the arm pad. Hold a flush face under the trailing upright
+            # instead of turning the shelf edge back out through the rib.
+            q=1-ramp(4,120,b-x)
+            if 27<=i<=42:
+                H=blend(H,898+(1068-898)*(i-26)/16,q)
+            target=float(np.interp(H,
+                [625,665,705,736,772,822,849,869,886,903,920,937,957,974,1057,1116,1147],
+                [775,766,769,765,766,772,770,761,743,730,724,721,720,731,741,738,748]))
+            if rear:
+                # The lower riser and the outboard seat belt pass just
+                # inside this arc. Roll the lip around both.
+                target+=23*ramp(628,663,H)*(1-ramp(693,764,H))
+                target+=22*ramp(918,978,H)*(1-ramp(1104,1149,H))
+            radius=1-ramp(-3,20,b-x)
+            Y=blend(Y,target+(7+5*(1-ramp(844,919,H)))*radius,q*ramp(620,670,z))
+        if rear:
+            Y+=4.5*ramp(2265,2304,x)*ramp(638,666,H)*(1-ramp(694,747,H))
+        if rear and x<a+42 and 25<=i<=46:
+            # The switch boss stops at the flat strip ahead of the switch.
+            q=1-ramp(2,40,x-a)
+            if 27<=i<=42:H=blend(H,911+(1068-911)*(i-26)/16,q)
+            Y=blend(Y,787+6*(1-ramp(-3,16,x-a)),q*ramp(850,941,z)*(1-ramp(1106,1147,z)))
+        if rear:
+            # The upper leading corner meets the underside of the rail.
+            nose=(1-ramp(1813,1853,x))*ramp(1120,1147,H)
+            Y=blend(Y,775.5+(3 if i==len(LOW)-1 else 0),nose)
+        # Scallop the trailing rim to clear the jamb switch and striker
+        # through the first ten degrees of opening, on both sides.
+        if rear:
+            tuck=11*ramp(874,919,H)*(1-ramp(968,1040,H))
+        else:
+            tuck=14*ramp(685,759,H)+5*ramp(800,867,H)
+            tuck*=1-ramp(940,990,H)
+        return (x-tuck*(1-ramp(16,92,b-x)),Y,H)
     return [point(a+d) for d in ts]
+
+# Seating lines of the card returns at the painted jamb. Measured against
+# the shaped lands in lc_door_seals.folding. Positions are estimates.
+# (height, depth, fore/aft shift) in the closed-door coordinate frame.
+BACK_R=[
+ (582,844,0),(589,853,-4),(604,855,-9),(620,853,-16),
+ (652,836,-15),(694,833,-17),(746,840,-12),(796,849,-7),
+ (833,850,-8),(855,851,-10),(867,852,-6),(877,841,-5),
+ (898,841,-3),(914,842,-1),(970,842,-4),(998,834,-3),
+ (1038,819,-2),(1066,817,0),(1103,811,0),(1121,803,0),
+ (1146,789,0),(1151,787,0)]
+BACK_F=[
+ (582,844,0),(589,850,-5),(617,833,-11),(657,828,-11),
+ (716,824,-8),(760,820,-7),(794,818,-5),(817,811,-3),
+ (833,806,-1),(875,806,-1),(961,806,-1),(980,821,-1),
+ (992,822,-1),(1032,821,-1),(1075,817,0),(1105,811,0),
+ (1121,805,0),(1146,790,0),(1151,787,0)]
+LEAD_R=[
+ (582,844,0),(601,842,3),(630,822,7),(661,812,9),
+ (718,812,9),(991,814,8),(1050,815,8),(1090,814,6),
+ (1121,804,2),(1146,792,0),(1151,789,0)]
+LEAD_F=[
+ (582,840,0),(595,837,2),(605,815,4),(621,813,4),(665,803,9),
+ (722,802,11),(1020,802,11),(1067,799,6),(1115,798,2),
+ (1124,796,1)]
+
+def trim_edge(rear,side,rows):
+    # A rolled radius on the cabin side, then a shallow stepped lip
+    # that bears against the door. Keep a narrow shadow line under it.
+    xz=(BACK_R if rear else BACK_F) if side>0 else (LEAD_R if rear else LEAD_F)
+    height,depth,shift=zip(*xz)
+    edge=[]
+    for row in rows:
+        x,y,z=row[-1 if side>0 else 0]
+        d=max(.3,float(np.interp(z,height,depth))-y)
+        b=float(np.interp(z,height,shift))
+        rr=side*min(d*.25,3.2)
+        # Narrow raised land at the edge of the rolled trim.
+        edge.append([(x+s*rr+b*t,y+f*d,z) for f,s,t in (
+            (0,0,0),(.042,.68,0),(.11,1,0),(.50,1,0),
+            (.81,.97,.60),(.88,1.25,.77),(.93,1.55,.87),
+            (.96,1.48,.96),(1,1,1),(1,.18,1))])
+    loft('trim return',[row[:-2] for row in edge],LINING,G,closed=False,caps=False,mirror=True,sharp=56)
+    loft('edge binding',[row[-3:] for row in edge],EDGE,G,closed=False,caps=False,mirror=True,sharp=44)
 
 def lining(rear):
     rows=[line(rear,i) for i in range(len(LOW))]
     m=len(rows[0]); n=len(rows)
-    # Leave the back open. The metal and service film are separate.
+    # The two molded returns sit against the jamb, leaving the center
+    # open behind the card for the metal pressing and service film.
     face=mesh('molded trim',np.vstack(rows),[(k,k+1,k+1+m,k+m)
                for i in range(n-1) for k in range(i*m,i*m+m-1)],LINING,G,60,True)
-    for side,k in ((-1,0),(1,-1)):
-        edge=[]
-        for j,row in enumerate(rows):
-            x,y,z=row[k]
-            if rear:
-                end=809 if side<0 else 821-20*ramp(926,989,z)
-                end-=24*ramp(1050,1140,z)
-                if side>0:end+=12*(1-ramp(880,930,z))+5*ramp(750,790,z)*(1-ramp(860,885,z))
-            else:
-                end=800
-                end-=14*ramp(1020,1144,z)
-                if side>0:
-                    end+=13*(1-ramp(802,858,z))+9*(1-ramp(760,800,z))
-            end=max(y+1.7,blend(842,end,ramp(585,627,z)))
-            # Return around the edge on the lead and latch faces.
-            edge.append([(x,y,z),(x+side*1.2,y+.47*(end-y),z),(x+side*1.2,end,z)])
-        loft('trim return',edge,LINING,G,closed=False,caps=False,mirror=True,sharp=53)
+    for side in (-1,1):trim_edge(rear,side,rows)
     # Lower fasteners, release handle, window switches and lamp all
     # need a real opening before the removable device is seated.
     hx=1925 if rear else 1000
     for s,o in zip((1,-1),face):
         passage(o,(hx,s*786,1087),(62,31),36,lateral=True,corners=13)
         passage(o,(1914 if rear else 913,s*769,735),(78,75),38,lateral=True)
+    if rear:
+        for sign,o in zip((1,-1),face):
+            passage(o,(1972,sign*773,989),(40,18),20,vertical=True,corners=5)
     switch_well(face,rear)
     return face,rows
 
@@ -251,12 +310,32 @@ def buttons(rear):
             else:
                 key(980,y,25,16,'lock')
                 key(1044,y,28,17)
-    if rear:
-        with part(nm+' trim board',nm,'estimated',25,'screws and clips','',(0,-1,0)):
-            loft('ash receiver',[boxloop(1972,773,44-d,22-d,6,z)for d,z in [(1,1001.1),(0,1002),(3,1004)]],
-                 SHADE,G,mirror=True)
-            loft('ash lid',[boxloop(1972,773,42-d,20-d,5,z)for d,z in [(0,1003),(1,1005)]],TRIM,G,mirror=True)
-            box('lid tab',(1960,753,1004),(1980,758,1009),TRIM,G,1.5,True)
+    if rear:ash_receptacle()
+
+
+def ash_receptacle():
+    # USA EPC 7456, LH 74140 and RH 74130. Keep the insert with the
+    # door when the door swings, separate from the window switch.
+    with part('Rear door ash receptacle','Rear door','estimated',28,out=(0,0,1)):
+        def rim(w,h,r,z):return boxloop(1972,773,w,h,r,z)
+        loft('drop-in bin',[rim(*d) for d in (
+            (34,12,4,967),(36.7,14,4.5,969),(39.4,17.4,5,999.9),
+            (39.4,17.4,5,1001.2),(43,21,6,1001.23),(44,22,6,1002.35),
+            (43,21.5,6,1003.6),(39,17.8,4.6,1003.8),
+            (38,16,4,1001.6),(35.3,12.5,3.8,970),(33,11,3.55,969.3))],
+            SHADE,G,mirror=True,sharp=39)
+        loft('rolled liner',[rim(*d) for d in (
+            (33,10.8,3,969.6),(35,12,3.5,970.25),(37.5,15.5,3.9,1001),
+            (38.2,16,4,1001.3),(37,15,3.8,1001.65),(34,11,3.4,971.2))],
+            SATIN,G,mirror=True,sharp=38)
+        loft('ash lid',[rim(*d) for d in ((38.35,16.9,5.4,1002),(38.5,17,5.4,1004.1),
+            (37.5,16,4.45,1005.3),(34,13,4,1005.75))],TRIM,G,mirror=True)
+        for x in (1938,1997):
+            tube('hinge',[(x,790.6,1003.9),(x+9,790.6,1003.9)],1.42,SATIN,G,10,True)
+        box('lid tab',(1957,753.4,1004.3),(1987,760,1008.1),TRIM,G,1.63,True)
+        box('tab groove',(1960,754.55,1007.87),(1984,755.48,1008.23),EDGE,G,.16,True)
+        for x in (1934,2010):
+            box('spring',(x-1.05,766,987),(x+1.05,780,999.8),STEEL,G,.85,True)
 
 
 def at(rows):
@@ -365,15 +444,33 @@ def rail(rear):
                (865,747,1178),(873,742,1186),(890,737,1192),
                (935,733,1195),(1134,731,1196),(1388,730,1196),(1608,733,1196),
                (1668,736,1195),(1678,741,1192),(1683,753,1181),(1684,761,1166)]
+    # Follow the rounded corners of the upholstered pull underneath
+    # the rail. Leave a continuous reveal along the top of the pull.
+    m=np.array(guide)
+    marks=[(1925+(x-1000)*.976 if rear else x) for x in
+           [*range(1070,1175,4),1180,1450,1550,*range(1611,1680,4)]]
+    marks=[x for x in marks if min(abs(m[:,0]-x))>1.75 and m[0,0]<x<m[-1,0]]
     rings=[]
-    for x,y,h in guide:
+    for x in sorted(list(m[:,0])+marks):
+        y,h=[float(np.interp(x,m[:,0],col)) for col in m[:,1:].T]
         base=1147 if rear else 1122+25*ramp(852,915,x)
         upper=(h-base)
-        end=782 if rear or x>860 else 789
+        end=786.5 if rear or x>860 else 789
         end=max(y+4,end)
-        rings.append([(x,blend(y,end,a),base+b*upper) for a,b in
-                      ((1,0),(.53,-.02),(.23,0),(.10,.052),(.04,.13),(0,.28),(0,.66),
-                       (.04,.83),(.11,.94),(.26,1),(.49,1.025),(.93,1.025),(1,.94))])
+        def point(a,b):
+            z=base+b*upper
+            p=1000+(x-1925)/.976 if rear else x
+            gap=np.interp(z,[1147,1157,1167,1177,1183,1190],[1086,1094,1105,1124,1145,1155])
+            stop=np.interp(z,[1147,1157,1167,1177,1183,1190],[1671,1668,1666,1663,1655,1646])
+            fade=ramp(gap-9,gap+14,p)*(1-ramp(stop-18,stop+9,p))*(1-ramp(1179,1193,z))
+            face_y=blend(y,749,fade)
+            back_y=end+ramp(1159,1186,z)*(11 if x>864 else 4)
+            return x,blend(face_y,back_y,a),z
+        rings.append([point(a,b)for a,b in
+                     ((1,0),(.53,-.02),(.23,0),(.10,.052),(.04,.13),(0,.28),(0,.47),(0,.6),
+                       (.001,.65),(.006,.69),(.01,.725),(.017,.765),(.027,.80),
+                       (.04,.83),(.053,.858),(.067,.89),(.085,.916),(.11,.94),(.26,1),
+                       (.49,1.025),(.93,1.025),(1,.94),(1,.74),(1,.48),(1,.26),(1,.09))])
     pad=loft('upper door pad',rings,EDGE,G,mirror=True,sharp=53)
     tube('welt',[row[2] for row in rings],1.4,SEAM,G,7,True)
     if not rear:
@@ -399,8 +496,8 @@ def elbow(rear):
     # followed by depth of the thumb face and its back. The leading
     # diagonal is clear underneath. The rear closes into the elbow pad.
     def trans(x):
-        if not rear:return x
-        return 1925+(x-1000)*.976
+        base=1925+(x-1000)*.976 if rear else x
+        return base+(5 if rear else 9)*ramp(1464,1655,x)
     guides=[
        (1182,1185,1198,1137,718,765),(1469,1185,1469,1138,719,765),
        (1616,1185,1550,1137,721,765),(1640,1184,1563,1136,722,767),
@@ -420,10 +517,14 @@ def elbow(rear):
     # Soft rolled edges, fuller at the front, broad on the armrest.
     for j,(u,v,x,z,a,b) in enumerate(guides):
         if rear:
-            a+=13*ramp(1500,1610,u)
-            if j<=7 or j>=23:a+=4
+            a+=22*ramp(1500,1610,u)
+            if j<=7:a-=14*ramp(1480,1620,u)*ramp(1080,1150,v)
+        elif j<=7 or j>=23:a-=4
         def point(k,d):
-            return trans(blend(u,x,k)),blend(a,b,d),blend(v,z,k)
+            X=trans(blend(u,x,k))
+            Z=blend(v,z,k)
+            if rear:X+=9*ramp(2450,2570,X)*ramp(1038,1135,Z)
+            return X,blend(a,b,d),Z
         rings.append([point(k,d) for k,d in
                      ((0,.54),(.01,.33),(.055,.18),(.16,.076),(.30,.017),(.51,0),
                       (.70,.017),(.83,.064),(.94,.18),(.99,.36),(1,.57),(.97,.84),
@@ -548,7 +649,7 @@ def hardware(rear,face,rows,pad):
         tube('cup',[p-[0,0,.6],p-[0,0,.04]],6,SEAM,G,14,True)
     for k,levels in ((0,[841,995] if rear else [812]),(-1,[748,875] if rear else [716,827])):
         # Normal of the rim changes around the rear wheel arch.
-        path=np.array([r[k] for r in rows[8:33]])
+        path=np.array([r[k] for r in rows[8:43]])
         for z in levels:
             sign=1 if k else -1
             i=np.searchsorted(path[:,2],z)
@@ -556,7 +657,7 @@ def hardware(rear,face,rows,pad):
             x=np.interp(z,path[:,2],path[:,0])
             y=np.interp(z,path[:,2],path[:,1])
             n=np.array([dz,0,-dx])*sign/math.hypot(dz,dx)
-            p=np.array([x+1.2*sign,y+8,z])
+            p=np.array([x+3.18*sign,y+(10 if k else 6),z])
             tube('edge clip',[p+n*d for d in (-3,-.2,.05,.56,1.3,1.56)],
                  [2.75,2.75,5.9,5.9,5.3,3.3],TRIM,G,14,True)
             tube('center pin',[p+n*1.57,p+n*1.94],3.1,LINING,G,12,True)

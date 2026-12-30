@@ -1,0 +1,95 @@
+// OM60B63U pp. 31–32, RM000001BG5001X and RM000001BG7001X.
+// Illustrative slide cycle. The glass first drops off the aperture lip,
+// then follows the cassette arc over the shade. The rear water channel
+// follows the shoes, without their vertical cam movement.
+function roofMotion(f) {
+  const smooth=(a,b,x)=>{
+    const u=Math.max(0,Math.min(1,(x-a)/(b-a)));
+    return u*u*(3-2*u);
+  };
+  const travel=Math.max(0,(f-.1)/.9);
+  return {deg:2.47*travel, drop:2.7*smooth(0,.1,f)+3.35*smooth(.05,.73,travel),
+          deflector:38*smooth(.22,.48,travel)};
+}
+
+function roofTurn(g,f) {
+  if(g!=='Moon roof' && g!=='Moon gutter' && g!=='Moon deflector')return null;
+  const {deg,drop,deflector}=roofMotion(f), wind=g==='Moon deflector';
+  const axis=wind?[1403,0,1794.1]:piv['Roof shade'].p;
+  const center=V(...axis).multiplyScalar(.001);
+  const t=new THREE.Matrix4().makeTranslation(center)
+    .multiply(new THREE.Matrix4().makeRotationX(-(wind?deflector:deg)*Math.PI/180));
+  const shift=center.clone().negate();
+  if(g==='Moon roof')shift.y-=drop*.001;
+  return t.multiply(new THREE.Matrix4().makeTranslation(shift));
+}
+
+// Height of the free end in the cross-car guide, in mm. These stations
+// are shared with lc_roofslider.feed. The front turn and pinion stay put.
+function roofFeedHeight(y) {
+  const points=[[-394,1780.94],[-362,1782.55],[-318,1784.4],[-240,1787.09],
+                [-152,1789.27],[-80,1790.8],[-26,1791.51]];
+  for(let i=1;i<points.length;i++) {
+    const [[a,b],[c,d]]=[points[i-1],points[i]];
+    if(y<=c)return b+(d-b)*(y-a)/(c-a);
+  }
+  return points[points.length-1][1];
+}
+
+function roofStep(p,f) {
+  if(!p.roofDrive) {
+    if(!f)return;
+    const meshes=p.m.map(([m,mat])=>{
+      const g=m.geometry, {position,normal}=g.attributes;
+      // Keep the packed initial data for exact reversal. A floating-point
+      // copy lets the carriage travel beyond its original bounding box.
+      const pos=new THREE.BufferAttribute(new Float32Array(3*position.count),3);
+      const norm=new THREE.BufferAttribute(new Float32Array(3*normal.count),3);
+      g.setAttribute('position',pos);
+      g.setAttribute('normal',norm);
+      return {g,position,normal,pos,norm,core:/^Moonroof drive strand(?:\.\d+)?$/.test(mat.name),
+              lift:/^Moonroof lift tab(?:\.\d+)?$/.test(mat.name)};
+    });
+    p.roofDrive={meshes,last:0};
+  }
+  const state=p.roofDrive;
+  if(state.last===f)return;
+  state.last=f;
+  const {deg}=roofMotion(f);
+  const slide=roofTurn('Moon gutter',f),lift=roofTurn('Moon roof',f);
+  const v=new THREE.Vector3(),n=v.clone(),scale=p.o.scale.x;
+  const s=p.d.side==='right'?-1:1, end=s===1?1457.55:1474.95;
+  const center=V(...piv['Roof shade'].p).multiplyScalar(.001),axis=V(0,1,0);
+  for(const m of state.meshes) {
+    const matrix=m.lift?lift:slide;
+    for(let i=0;i<m.position.count;i++) {
+      v.fromBufferAttribute(m.position,i);
+      n.fromBufferAttribute(m.normal,i);
+      if(f) {
+        v.multiplyScalar(scale).add(p.home);
+        if(!m.core) {
+          v.applyMatrix4(matrix);
+          n.transformDirection(matrix);
+        } else {
+          const x=-1000*v.z, y=1000*v.x*s;
+          if(y<-35 && x<1320) {
+            const next=y+deg*137.9*Math.min(1,(-35-y)/359);
+            v.x=s*next*.001;
+            v.y+=(roofFeedHeight(next)-roofFeedHeight(y))*.001;
+          } else if(y>448 && x>1401) {
+            // The strand pays out along the rail to its moving ferrule.
+            const angle=-deg*Math.PI/180*Math.min(1,(x-1401)/(end-1401));
+            v.sub(center).applyAxisAngle(axis,angle).add(center);
+            n.applyAxisAngle(axis,angle);
+          }
+        }
+        v.sub(p.home).multiplyScalar(1/scale);
+      }
+      m.pos.setXYZ(i,v.x,v.y,v.z);
+      m.norm.setXYZ(i,n.x,n.y,n.z);
+    }
+    m.pos.needsUpdate=m.norm.needsUpdate=true;
+    m.g.computeBoundingSphere();
+    m.g.computeBoundingBox();
+  }
+}

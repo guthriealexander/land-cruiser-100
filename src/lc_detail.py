@@ -437,13 +437,29 @@ def tail():
     panel('Tail lamp body inner', REAR, [Il], RED, 'Lights', off=2, spacing=14, hem=22, r=3, crown=3, step=4)
     def band(name, L, z0, z1, mat, inset=9):
         P = resample(ccw(L), 3); a, b = vz(z0), vz(z1); lo, hi = min(a, b), max(a, b); Q = offset(P, inset); Q = Q[dist(Q, P) > inset-.4]; Q = resample(ccw(clip_v(Q, lo, hi)), 1.5); g = np.exp(-np.linspace(-2, 2, 11)**2/2); g /= g.sum(); Q = np.stack([np.convolve(np.r_[Q[-5:, c], Q[:, c], Q[:5, c]], g, 'valid') for c in (0, 1)], 1);      # drops folded points, then rounds the corners
-        return panel(name, REAR, [Q], mat, 'Lights', off=6.5, spacing=12, hem=4, r=1, crown=1, step=3)
-    patch_z = lambda P: P
+        body=panel(name, REAR, [Q], mat, 'Lights', off=6.5, spacing=7, hem=4, r=1, crown=1, step=3)
+        if name.startswith('Reverse lamp'):
+            # The plan view turns away rapidly at the outer corner. Sample
+            # the same panel profile and crown as the lens above, rather
+            # than projecting straight ridges across the underlying body.
+            from lc_hatch import LAMP
+            for v in np.linspace(lo+6.,hi-6.,10):
+                U=np.linspace(Q[:,0].min(),Q[:,0].max(),115)
+                uv=np.c_[U,np.full(len(U),v)]
+                uv=uv[inside(uv,Q)]
+                if len(uv)<3:continue
+                uv=uv[dist(uv,Q)>3.]
+                if len(uv)<3:continue
+                uv=uv[::2]
+                depth=6.5+1.-np.exp(-dist(uv,Q)/18.)
+                p=REAR(uv)+REAR.normal(uv)*(depth+.11)[:,None]
+                tube(name+' fluting',p,.74,LAMP,'Lights',6,True,transport=True)
+        return body
     from lc_mat import mat as newmat
     prism=newmat('Clear prismatic lens',(205,211,214),.54,.23)
     zb = ((1016,1088),(936,1006),(815,926)); band('Turn signal rear', O, *zb[0], RED); band('Reverse lamp outer', O, *zb[1], prism); band('Reverse lamp inner', Il, *zb[1], prism)
     for lname, L, rows in (('outer', O, (840, 868, 896)), ('inner', Il, (840, 868, 896, 1034, 1062))):
-        V, F = [], []; k = 0; hexa = np.linspace(0, TAU, 20, endpoint=False); dome = ((7, 5), (6.8, 6.6), (5.6, 8), (3.4, 8.9))
+        V, F = [], []; k = 0; hexa = np.linspace(0, TAU, 20, endpoint=False); dome = ((7.4, 3.15), (7.15, 4.89), (5.6, 5.31), (3.55, 5.65))
         P = offset(resample(ccw(L), 5), 16)
         for z in rows:
             for u in np.arange(P[:, 0].min(), P[:, 0].max(), 27):
@@ -465,9 +481,7 @@ def tail():
     for z in (850,970):
         for y in (-89,89):
             tube('Rear plate fastener',[(x+7,y,z),(x+11,y,z)],5,STEEL,'Trim',6)
-    st = fillet(np.array([(-274,1764),(274,1764),(282,1786),(268,1800),(-268,1800),(-282,1786)], float), 9); panel('High-mounted stop lamp', REAR, [REAR.inv(resample(ccw(st), 8), (1, 2))], RED, 'Lights', mirror=False, off=9, spacing=14, hem=16, r=4, crown=3)
     w = lambda y, z, o: np.array([X(y, z)+o, y, z]); tube('Rear wiper arm', [w(140,1196,8), w(128,1206,24), w(30,1258,24), w(-40,1290,22)], [13, 12, 8, 6], BLACK, 'Trim', 10); tube('Rear wiper blade', [w(yy, 1276+31*(t_:=(60-yy)/470)*(1.65-t_), 18) for yy in np.linspace(60, -410, 21)], 5+3*np.sin(np.linspace(0, math.pi, 21)), BLACK, 'Trim', 10)
-    # rear step pad
-    y = np.linspace(-590, 590, 31); _rp = cubic([-p[1] for p in RPLAN[7:0:-1]]+[p[1] for p in RPLAN[:8]], [p[0] for p in RPLAN[7:0:-1]]+[p[0] for p in RPLAN[:8]]); xx = lambda v: float(_rp(v))-5; R = [[(xx(v)-66, v, 668), (xx(v)-60, v, 676), (xx(v)-20, v, 675), (xx(v)-12, v, 668)] for v in y]; loft('Rear step pad', R, RUBBER, 'Bumpers')
-    for i in range(4): R = [[(xx(v)-54+i*9, v, 675), (xx(v)-52+i*9, v, 678.5), (xx(v)-50+i*9, v, 675)] for v in y[1:-1]]; loft(f'Step pad rib {i+1}', R, RUBBER, 'Bumpers')
+    import lc_rear_step
+    lc_rear_step.pad()
 SECTIONS = [wheels, front, trim, hardware, tail]

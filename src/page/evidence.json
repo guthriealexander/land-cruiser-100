@@ -20,8 +20,8 @@
   "Toyota"
  ],
  "DENSO-oil": [
-  "DENSO • Compressor installation, contamination and oil balance • pp. 4–6",
-  "https://assets.denso-am.eu/production/attachments/AC-Compressor-Installation-Manual-multilingual.pdf#page=4",
+  "DENSO • Compressor installation, contamination and oil balance • printed pp. 4–6",
+  "https://assets.denso-am.eu/production/attachments/AC-Compressor-Installation-Manual-multilingual.pdf#page=3",
   "DENSO"
  ],
  "DENSO-plugs": [
@@ -174,6 +174,11 @@
   "https://parts.americantoyota.com/v/2006/toyota/land-cruiser/body--fenders",
   "Parts catalog"
  ],
+ "EPC-ash06": [
+  "U.S. UZJ100L • 7456 • Front, door and cargo ash receptacles",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/7456",
+  "Amayama"
+ ],
  "EPC-asp": [
   "Front heater • aspirator 88897-60130",
   "https://www.toyotapartsdeal.com/oem/toyota~aspirator~88897-60130.html",
@@ -208,6 +213,11 @@
   "US plate 861703E • Navigation and front monitor",
   "https://msk1.japancars.ru/index.php?area=US&blk_id=8603&cat=791450&pn=8684150090&route=catalog%2Ftoyota",
   "Parts catalog"
+ ],
+ "EPC-belttrim06": [
+  "U.S. UZJ100L • 7552 • Mouldings",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/7552",
+  "Amayama"
  ],
  "EPC-blower2006": [
   "2006 U.S. Toyota parts catalog • Heater and blower unit",
@@ -259,15 +269,30 @@
   "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/engine_fuel_tool/camshaft_valve.html",
   "Catalog"
  ],
+ "EPC-carpet06": [
+  "U.S. UZJ100L • 5854 • Floor mat and silencer pad",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/5854",
+  "Amayama"
+ ],
  "EPC-charge": [
   "U.S. catalog • Alternator 27060-50360, 12 V 130 A",
   "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/engine_fuel_tool/alternator.html",
   "Parts catalog"
  ],
+ "EPC-console06": [
+  "U.S. UZJ100L • 5855 • Console box and bracket",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/5855",
+  "Amayama"
+ ],
  "EPC-cooler2006": [
   "2006 U.S. Toyota parts catalog • Cooler unit • 87-14",
   "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/heating_air_conditioning_cooler_unit.html",
   "Catalog"
+ ],
+ "EPC-dash06": [
+  "U.S. UZJ100L • 5551 • Instrument panel and glove compartment",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/5551",
+  "Amayama"
  ],
  "EPC-evap2006": [
   "2006 U.S. Toyota parts catalog • Cooler unit 87-14",
@@ -284,10 +309,30 @@
   "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/front_spring_shock_absorber.html",
   "Parts catalog"
  ],
+ "EPC-frontdoor06": [
+  "U.S. UZJ100L • 6751 • Front door trim and panel",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/6751",
+  "Amayama"
+ ],
+ "EPC-glassguide06": [
+  "U.S. UZJ100L • 6757 • Rear door window regulator and hinge",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/6757",
+  "Amayama"
+ ],
  "EPC-glove2006": [
   "2006 U.S. Toyota parts catalog • Instrument panel and glove compartment",
   "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/instrument_panel_glove_compartment.html",
   "Catalog"
+ ],
+ "EPC-grips06": [
+  "U.S. UZJ100L • 7451 • Armrest, assist grips and visors",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/7451",
+  "Amayama"
+ ],
+ "EPC-hatchlock06": [
+  "U.S. UZJ100L • 6762 • Back door lock and hinge",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/6762",
+  "Amayama"
  ],
  "EPC-head2006": [
   "2006 U.S. Toyota parts catalog • Cylinder head and seals",
@@ -299,10 +344,85 @@
   "https://www.toyotapartsdeal.com/oem/toyota~grommet~heater~87128-60030.html",
   "Catalog"
  ],
+ "EPC-lift06": [
+  "U.S. UZJ100L • 6761 • Back door trim and glass",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/6761",
+  "Amayama"
+ ],
  "EPC-lines2006": [
   "2006 U.S. Toyota parts catalog • Heating and A/C cooler piping 87-18",
   "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/heating_air_conditioning_cooler_piping.html",
   "Catalog"
+ ],
+ "EPC-list-ash": [
+  "2006 U.S. parts list • Ash receptacle",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/ash_receptacle.html",
+  "ToyotaPartsDeal"
+ ],
+ "EPC-list-belttrim": [
+  "2006 U.S. parts list • Moulding",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/moulding.html",
+  "ToyotaPartsDeal"
+ ],
+ "EPC-list-carpet": [
+  "2006 U.S. parts list • Floor mat silencer pad",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/floor_mat_silencer_pad.html",
+  "ToyotaPartsDeal"
+ ],
+ "EPC-list-console": [
+  "2006 U.S. parts list • Console box bracket",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/console_box_bracket.html",
+  "ToyotaPartsDeal"
+ ],
+ "EPC-list-fuelneck": [
+  "2006 U.S. parts list • Fuel tank and tube",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/fuel_tank_tube.html",
+  "ToyotaPartsDeal"
+ ],
+ "EPC-list-glassguide": [
+  "2006 U.S. parts list • Rear door window regulator hinge",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/rear_door_window_regulator_hinge.html",
+  "ToyotaPartsDeal"
+ ],
+ "EPC-list-grips": [
+  "2006 U.S. parts list • Armrest visor",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/armrest_visor.html",
+  "ToyotaPartsDeal"
+ ],
+ "EPC-list-hatchlock": [
+  "2006 U.S. parts list • Back door lock hinge",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/back_door_lock_hinge.html",
+  "ToyotaPartsDeal"
+ ],
+ "EPC-list-lift": [
+  "2006 U.S. parts list • Back door panel glass",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/back_door_panel_glass.html",
+  "ToyotaPartsDeal"
+ ],
+ "EPC-list-lockset": [
+  "2006 U.S. parts list • Lock cylinder set",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/lock_cylinder_set.html",
+  "ToyotaPartsDeal"
+ ],
+ "EPC-list-rearstep": [
+  "2006 U.S. parts list • Rear bumper and bumper stay",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/rear_bumper_bumper_stay.html",
+  "ToyotaPartsDeal"
+ ],
+ "EPC-list-roof": [
+  "2006 U.S. parts list • Roof headlining silencer pad",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/roof_headlining_silencer_pad.html",
+  "ToyotaPartsDeal"
+ ],
+ "EPC-list-side": [
+  "2006 U.S. parts list • Inside trim board",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/inside_trim_board.html",
+  "ToyotaPartsDeal"
+ ],
+ "EPC-lockset06": [
+  "U.S. UZJ100L • 6765 • Lock cylinder set",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/6765",
+  "Amayama"
  ],
  "EPC-loom2006": [
   "2006 U.S. Toyota parts catalog • Wiring and clamps",
@@ -334,6 +454,21 @@
   "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/power_train_chassis/rear_spring_shock_absorber.html",
   "Parts catalog"
  ],
+ "EPC-rearaxle06": [
+  "U.S. UZJ100L • 4101 • Rear axle housing and differential",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/chassis/4101",
+  "Amayama"
+ ],
+ "EPC-reardoor06": [
+  "U.S. UZJ100L • 6755 • Rear door trim and panel",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/6755",
+  "Amayama"
+ ],
+ "EPC-roof06": [
+  "U.S. UZJ100L • 6452 • Roof headlining and related trim",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/6452",
+  "Amayama"
+ ],
  "EPC-rx06": [
   "U.S. plate 844894E • Door control receiver, stay and bolt",
   "https://msk1.japancars.ru/index.php?area=US&blk_id=8420&cat=791450&pn=8974160370&route=catalog%2Ftoyota",
@@ -349,10 +484,25 @@
   "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/body/seat_seat_track.html",
   "Parts catalog"
  ],
+ "EPC-side06": [
+  "U.S. UZJ100L • 6451 • Quarter trim, pillar covers and cup holders",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/body/6451",
+  "Amayama"
+ ],
+ "EPC-speaker06": [
+  "U.S. 2006 Land Cruiser • Speaker with box, PNC 86150",
+  "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/speaker.html",
+  "ToyotaPartsDeal"
+ ],
  "EPC-start": [
   "U.S. catalog • Starter 28100-50101, 12 V 2.0 kW",
   "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/engine_fuel_tool/starter.html",
   "Parts catalog"
+ ],
+ "EPC-switch06": [
+  "U.S. UZJ100L • 8401 • Lighter, outlet sockets, covers and switches",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/electric/8401",
+  "Amayama"
  ],
  "EPC-torsion": [
   "U.S. parts plate • Torsion bars, seats and transverse support, 482090A",
@@ -373,6 +523,11 @@
   "U.S. 2006 washer equipment • Tank, supports and pump assemblies",
   "https://www.toyotapartsdeal.com/parts-list/2006-toyota-land_cruiser/electrical/windshield_washer.html",
   "Catalog"
+ ],
+ "EPC-wire06": [
+  "U.S. UZJ100L • 8202 • Instrument panel, door and floor harnesses",
+  "https://www.amayama.com/en/genuine-catalogs/epc/toyota-usa/land_cruiser/UZJ100L/12374/electric/8202",
+  "Amayama"
  ],
  "EW-2UZFEL-P1": [
   "EM0011U • Engine compartment positions (2UZFEL-P1)",
@@ -524,6 +679,26 @@
   "",
   "Toyota"
  ],
+ "EWD-AS06": [
+  "EM0011U • AS-NS • Audio with navigation, speaker outputs and W4",
+  "",
+  "Toyota"
+ ],
+ "EWD-CIL06": [
+  "EM0011U • CIL • Cigarette lighter C10",
+  "",
+  "Toyota"
+ ],
+ "EWD-ILL06": [
+  "EM0011U • ILL • Illumination sheet 3, A29 and C11",
+  "",
+  "Toyota"
+ ],
+ "EWD-POS06": [
+  "EM0011U • POS • Power outlets P4, P5 and P9",
+  "",
+  "Toyota"
+ ],
  "HBB47050": [
   "Photos of U.S. booster 47050-60043",
   "https://forum.ih8mud.com/threads/2002-2007-toyota-land-cruiser-brake-booster-assembly-w-master-cylinder-47050-60043.1359237/",
@@ -549,6 +724,11 @@
   "https://forum.ih8mud.com/threads/a-c-drain-location-photo-request-drip-under-glovebox-at-carwash.678714/",
   "IH8MUD"
  ],
+ "IH8-EWD06": [
+  "2006 US wiring book • EM0011U",
+  "",
+  "Toyota"
+ ],
  "IH8-FilterConversion": [
   "100 Series • Converted filter housing example",
   "https://forum.ih8mud.com/threads/cabin-air-filter-conversion-lc100-to-lx470.501701/",
@@ -559,9 +739,24 @@
   "https://forum.ih8mud.com/threads/glove-box-sagging-and-not-dampened.905021/",
   "IH8MUD"
  ],
+ "IH8-Harness06": [
+  "Wiring harness repair • 2007 edition • General housing profiles",
+  "",
+  "Toyota"
+ ],
+ "IH8-Quarter06": [
+  "Behind the left cargo trim • U.S. owner photographs",
+  "https://forum.ih8mud.com/threads/mystery-squeak-solved-cargo-window-loose.968328/",
+  "IH8MUD"
+ ],
  "IH8-RearAC": [
   "IH8MUD • Rear A/C lines, shield and retaining clips • 2004 owner",
   "https://forum.ih8mud.com/threads/replacing-rear-ac-lines-100-series-suggestions-and-observations.812405/",
+  "IH8MUD"
+ ],
+ "IH8-Woofer06": [
+  "Left quarter JBL enclosure and lower connector • U.S. 2004 with navigation",
+  "https://forum.ih8mud.com/threads/2004-land-cruiser-100-with-factory-nav-and-jbl-subwoofer-replacement.1229911/",
   "IH8MUD"
  ],
  "LC06-CV": [
@@ -958,6 +1153,16 @@
   "82620-60030 • Stock shroud, cap, clips and case",
   "https://www.ebay.com/itm/356303526769",
   "Part photo"
+ ],
+ "PHOTO-Woofer06": [
+  "JBL enclosure • 86150-0W020 • service part photographs",
+  "https://www.toyotapartsdeal.com/oem/toyota~speaker~assy~w~box~no~1~86150-0w020.html",
+  "Parts catalog"
+ ],
+ "PHOTO-board06": [
+  "Back of a related service board • 62603-60061 • compare openings only",
+  "https://exoticsalvage.com/lexus-lx470-trim-quarter-panel-board-62603-60061-gray-db511181",
+  "Exotic Salvage"
  ],
  "PHOTO-flap": [
   "Rear face, hinge tabs and front of reflector lid, earlier color",
@@ -2969,6 +3174,9 @@
  "RM000001AFU000X": [
   "Rear Door Courtesy Switch • ON-Vehicle Inspection"
  ],
+ "RM000001AI3000X": [
+  "Navigation • Speaker circuit"
+ ],
  "RM000001AMA000X": [
   "Rear Propeller Shaft Assembly • Components"
  ],
@@ -3391,6 +3599,9 @@
  ],
  "RM000001CX1000X": [
   "Active Height Control Suspension • Precaution"
+ ],
+ "RM000001D1N000X": [
+  "Navigation • Left front speaker diagnosis"
  ],
  "RM000001D6V000X": [
   "SFI System • VC Output Circuit"

@@ -70,63 +70,63 @@ Applies to a 2005-built U.S. truck. Use the Toyota connector release instruction
 RM0000019Z6000X steps 1–3. RM0000019Z4006X steps 1–3. See also the pre-January parts plates.
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Airbags and pretensioners**  
-Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X
+Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X (General PDF pp. 23–33)
 
 #### Driver (left)
 
-1. Use the U.S. front-seat procedure for production before January 2006. Check the fitted seat and side-airbag equipment, particularly if the seat has been swapped. Collision damage or an SRS fault requires the applicable Toyota inspection before routine work. · RM000001AAA000X May–December 2005 plates · side airbag checks in RM000000VPS008X steps 1–2
-2. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X Steps 2 and 3(a)(2)–(3) · preserve codes and settings
-3. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X Step 2 · SRS isolation, 90-second wait and memory precautions
-4. Protect the sill and trim. Wrap the screwdriver tip with tape. Disengage the claws on the four seat-track covers and remove them. · RM0000019Z6000X Step 2(a) and hint · four track covers
-5. Support the seat and remove all four seat-to-floor bolts. The front pair enter at an angle. Leave the bolts between cushion, seatback and adjuster installed. · RM0000019Z6000X Step 3(a) · four seat bolts
-6. Support the seat without pulling the wires. Identify BM2 and BM3 at the front and the separate side-airbag connector where equipped. Release all locks correctly. Disconnect by the housings. BN1 is an internal lumbar lead, not a floor connection. · EW-SeatL-W Sheet 1 · BM2, BM3 and BN1 · removal step 3(b)
-7. Lift the complete seat clear with a helper. Protect the harness, body and mounting feet. Keep the seat stable, upright and clear of the airbag deployment area. The animation illustrates what stays together. · RM0000019Z6000X Step 3(b) and notice · connectors and seat removal
-8. Position the complete seat on its original mounts and connect every seat-to-floor plug, including SRS where equipped. Confirm secondary locks and routing before fitting the bolts. Do not trap wires under the rails. · RM0000019Z4006X Step 1(a) and notices · seat connectors and routing
-9. Start and seat all four floor bolts. Tighten each to 42 N·m (31 ft·lbf). Do not apply this value to the cushion fasteners. · RM0000019Z4006X Step 1(b) · four floor bolts
-10. Refit all four track covers and check claw engagement. · RM0000019Z4006X Step 2 · track covers
-11. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000019Z4006X Step 3 · reconnect and initialize per RM0000018UQ000X step 1
-12. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
-13. While parked, switch the ignition ON with the driver unbuckled. The driver reminder should flash and the buzzer sound for 4–8 seconds. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Pages 38, 51–53 and 127(b) · driver checks
+1. Use the U.S. front-seat procedure for production before January 2006. Check the fitted seat and side-airbag equipment, particularly if the seat has been swapped. Collision damage or an SRS fault requires the applicable Toyota inspection before routine work. · RM000001AAA000X (Vehicle Interior PDF pp. 403–405) May–December 2005 plates · side airbag checks in RM000000VPS008X steps 1–2
+2. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X (General PDF pp. 23–33) Steps 2 and 3(a)(2)–(3) · preserve codes and settings
+3. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X (General PDF pp. 23–33) Step 2 · SRS isolation, 90-second wait and memory precautions
+4. Protect the sill and trim. Wrap the screwdriver tip with tape. Disengage the claws on the four seat-track covers and remove them. · RM0000019Z6000X (Vehicle Interior PDF p. 429) Step 2(a) and hint · four track covers
+5. Support the seat and remove all four seat-to-floor bolts. The front pair enter at an angle. Leave the bolts between cushion, seatback and adjuster installed. · RM0000019Z6000X (Vehicle Interior PDF p. 429) Step 3(a) · four seat bolts
+6. Support the seat without pulling the wires. Identify BM2 and BM3 at the front and the separate side-airbag connector where equipped. Release all locks correctly. Disconnect by the housings. BN1 is an internal lumbar lead, not a floor connection. · EW-SeatL-W (EM0011U PDF pp. 103–104) Sheet 1 · BM2, BM3 and BN1 · removal step 3(b)
+7. Lift the complete seat clear with a helper. Protect the harness, body and mounting feet. Keep the seat stable, upright and clear of the airbag deployment area. The animation illustrates what stays together. · RM0000019Z6000X (Vehicle Interior PDF p. 429) Step 3(b) and notice · connectors and seat removal
+8. Position the complete seat on its original mounts and connect every seat-to-floor plug, including SRS where equipped. Confirm secondary locks and routing before fitting the bolts. Do not trap wires under the rails. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 1(a) and notices · seat connectors and routing
+9. Start and seat all four floor bolts. Tighten each to 42 N·m (31 ft·lbf). Do not apply this value to the cushion fasteners. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 1(b) · four floor bolts
+10. Refit all four track covers and check claw engagement. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 2 · track covers
+11. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 3 · reconnect and initialize per RM0000018UQ000X step 1
+12. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
+13. While parked, switch the ignition ON with the driver unbuckled. The driver reminder should flash and the buzzer sound for 4–8 seconds. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Pages 38, 51–53 and 127(b) · driver checks
 
 #### Passenger (right)
 
-1. Use the U.S. front-seat procedure for production before January 2006. Check the fitted seat and side-airbag equipment, particularly if the seat has been swapped. Collision damage or an SRS fault requires the applicable Toyota inspection before routine work. · RM000001AAA000X May–December 2005 plates · side airbag checks in RM000000VPS008X steps 1–2
-2. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X Steps 2 and 3(a)(2)–(3) · preserve codes and settings
-3. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X Step 2 · SRS isolation, 90-second wait and memory precautions
-4. Protect the sill and trim. Wrap the screwdriver tip with tape. Disengage the claws on the four seat-track covers and remove them. · RM0000019Z6000X Step 2(a) and hint · four track covers
-5. Support the seat and remove all four seat-to-floor bolts. The front pair enter at an angle. Leave the bolts between cushion, seatback and adjuster installed. · RM0000019Z6000X Step 3(a) · four seat bolts
-6. Support the seat without pulling the wires. Identify BO2 and BO3 at the front and the separate side-airbag connector where equipped. Release all locks correctly. Disconnect by the housings. Ba1 is an internal lumbar lead, not a floor connection. · EW-SeatL-W Sheet 1 · BO2, BO3 and Ba1 · removal step 3(b)
-7. Lift the complete seat clear with a helper. Protect the harness, body and mounting feet. Keep the seat stable, upright and clear of the airbag deployment area. The animation illustrates what stays together. · RM0000019Z6000X Step 3(b) and notice · connectors and seat removal
-8. Position the complete seat on its original mounts and connect every seat-to-floor plug, including SRS where equipped. Confirm secondary locks and routing before fitting the bolts. Do not trap wires under the rails. · RM0000019Z4006X Step 1(a) and notices · seat connectors and routing
-9. Start and seat all four floor bolts. Tighten each to 42 N·m (31 ft·lbf). Do not apply this value to the cushion fasteners. · RM0000019Z4006X Step 1(b) · four floor bolts
-10. Refit all four track covers and check claw engagement. · RM0000019Z4006X Step 2 · track covers
-11. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000019Z4006X Step 3 · reconnect and initialize per RM0000018UQ000X step 1
-12. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
-13. While parked, switch the ignition ON with the front passenger seated and unbuckled. The passenger reminder should flash. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Pages 38, 51–53 and 127(c) · passenger checks
+1. Use the U.S. front-seat procedure for production before January 2006. Check the fitted seat and side-airbag equipment, particularly if the seat has been swapped. Collision damage or an SRS fault requires the applicable Toyota inspection before routine work. · RM000001AAA000X (Vehicle Interior PDF pp. 403–405) May–December 2005 plates · side airbag checks in RM000000VPS008X steps 1–2
+2. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X (General PDF pp. 23–33) Steps 2 and 3(a)(2)–(3) · preserve codes and settings
+3. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X (General PDF pp. 23–33) Step 2 · SRS isolation, 90-second wait and memory precautions
+4. Protect the sill and trim. Wrap the screwdriver tip with tape. Disengage the claws on the four seat-track covers and remove them. · RM0000019Z6000X (Vehicle Interior PDF p. 429) Step 2(a) and hint · four track covers
+5. Support the seat and remove all four seat-to-floor bolts. The front pair enter at an angle. Leave the bolts between cushion, seatback and adjuster installed. · RM0000019Z6000X (Vehicle Interior PDF p. 429) Step 3(a) · four seat bolts
+6. Support the seat without pulling the wires. Identify BO2 and BO3 at the front and the separate side-airbag connector where equipped. Release all locks correctly. Disconnect by the housings. Ba1 is an internal lumbar lead, not a floor connection. · EW-SeatL-W (EM0011U PDF pp. 103–104) Sheet 1 · BO2, BO3 and Ba1 · removal step 3(b)
+7. Lift the complete seat clear with a helper. Protect the harness, body and mounting feet. Keep the seat stable, upright and clear of the airbag deployment area. The animation illustrates what stays together. · RM0000019Z6000X (Vehicle Interior PDF p. 429) Step 3(b) and notice · connectors and seat removal
+8. Position the complete seat on its original mounts and connect every seat-to-floor plug, including SRS where equipped. Confirm secondary locks and routing before fitting the bolts. Do not trap wires under the rails. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 1(a) and notices · seat connectors and routing
+9. Start and seat all four floor bolts. Tighten each to 42 N·m (31 ft·lbf). Do not apply this value to the cushion fasteners. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 1(b) · four floor bolts
+10. Refit all four track covers and check claw engagement. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 2 · track covers
+11. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 3 · reconnect and initialize per RM0000018UQ000X step 1
+12. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
+13. While parked, switch the ignition ON with the front passenger seated and unbuckled. The passenger reminder should flash. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Pages 38, 51–53 and 127(c) · passenger checks
 
 #### Scope and references
 
 Both seats. Four track covers, four floor bolts at 42 N·m. The inner lumbar connection travels with the seat. Check SRS warning operation and initialization after battery reconnection.
 
-- RM000001AAA000X · Front Seat Assembly • Components
-- RM0000019Z6000X · Front Seat Assembly • Removal
-- RM0000019Z4006X · Front Seat Assembly • Installation
-- RM000001FZ6000X · Seat • Torque Specifications
-- RM000000VPS008X · Front Seat Side Airbag Assembly • ON-Vehicle Inspection
-- RM000000VPX008X · Seat Position Sensor • ON-Vehicle Inspection
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM0000018UQ000X · Repair Instruction • Initialization
-- RM000001BCS001X · Airbag System • Precaution
-- RM000000XFD00BX · Airbag System • Diagnosis System
-- EW-SeatL-P1 · EM0011U • Seat components (SeatL-P1)
-- EW-SeatL-W · EM0011U • Seat harness connections (SeatL-W)
-- EW-SRS-BE · EM0011U • SRS, before January 2006 (SRS-BE)
-- RM0000019Z7000X · Front Seat Assembly • Disassembly
-- RM000001A8Y000X · Front Seat Assembly • Reassembly
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM000001AAA000X (Vehicle Interior PDF pp. 403–405) · Front Seat Assembly • Components
+- RM0000019Z6000X (Vehicle Interior PDF p. 429) · Front Seat Assembly • Removal
+- RM0000019Z4006X (Vehicle Interior PDF p. 416) · Front Seat Assembly • Installation
+- RM000001FZ6000X (General PDF p. 247) · Seat • Torque Specifications
+- RM000000VPS008X (Vehicle Interior PDF p. 809) · Front Seat Side Airbag Assembly • ON-Vehicle Inspection
+- RM000000VPX008X (Vehicle Interior PDF p. 889) · Seat Position Sensor • ON-Vehicle Inspection
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- RM000001BCS001X (Vehicle Interior PDF p. 756) · Airbag System • Precaution
+- RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) · Airbag System • Diagnosis System
+- EW-SeatL-P1 (EM0011U PDF pp. 100–102) · EM0011U • Seat components (SeatL-P1)
+- EW-SeatL-W (EM0011U PDF pp. 103–104) · EM0011U • Seat harness connections (SeatL-W)
+- EW-SRS-BE (EM0011U PDF pp. 462–470) · EM0011U • SRS, before January 2006 (SRS-BE)
+- RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) · Front Seat Assembly • Disassembly
+- RM000001A8Y000X (Vehicle Interior PDF pp. 423–428) · Front Seat Assembly • Reassembly
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 
 ### Replace the power and lumbar switches
 
@@ -141,65 +141,65 @@ Applies to a 2005-built U.S. truck. Use the Toyota connector release instruction
 Disassembly steps 1–3. Reassembly steps 15–17. Switch tests have separate LH and RH tables. Owner photos provide mechanical context only.
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Airbags and pretensioners**  
-Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X
+Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X (General PDF pp. 23–33)
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
 #### Driver (left)
 
-1. Use the U.S. front-seat procedure for production before January 2006. Check the fitted seat and side-airbag equipment, particularly if the seat has been swapped. Collision damage or an SRS fault requires the applicable Toyota inspection before routine work. · RM000001AAA000X May–December 2005 plates · side airbag checks in RM000000VPS008X steps 1–2
-2. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X Steps 2 and 3(a)(2)–(3) · preserve codes and settings
-3. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X Step 2 · SRS isolation, 90-second wait and memory precautions
-4. Protect the sill and trim. Wrap the screwdriver tip with tape. Disengage the claws on the four seat-track covers and remove them. · RM0000019Z6000X Step 2(a) and hint · four track covers
-5. Support the seat and remove all four seat-to-floor bolts. The front pair enter at an angle. Leave the bolts between cushion, seatback and adjuster installed. · RM0000019Z6000X Step 3(a) · four seat bolts
-6. Support the seat without pulling the wires. Identify BM2 and BM3 at the front and the separate side-airbag connector where equipped. Release all locks correctly. Disconnect by the housings. BN1 is an internal lumbar lead, not a floor connection. · EW-SeatL-W Sheet 1 · BM2, BM3 and BN1 · removal step 3(b)
-7. Lift the complete seat clear with a helper. Protect the harness, body and mounting feet. Keep the seat stable, upright and clear of the airbag deployment area. The animation illustrates what stays together. · RM0000019Z6000X Step 3(b) and notice · connectors and seat removal
-8. With the seat secured on a clean work surface, wear protective gloves for sharp frame edges. Remove the head restraint. Protect the seatback airbag and lead. This view places the seat at its original position for reference. · RM0000019Z7000X Caution, side hint and step 1 · head restraint
-9. Pull the top of the back board away to release the two upper claws. Then lift the board off the two lower hooks. Refer to the two arrows in disassembly step 2. · RM0000019Z7000X Step 2(a)–(b) · board claws and hooks
-10. Protect the tip of a screwdriver with tape. Ease off both controls for slide and recline. Leave the lumbar rocker in its own opening. · RM0000019Z7000X Step 3(a) and hint · two knobs
-11. Remove four outer cushion shield screws, three below and one at the rear. Support the shield. Disconnect P23 and L3 and release the wiring retainers shown in step 3(c). Draw the assembly away carefully. · RM0000019Z7000X Step 3(b)–(c) and figures · shield and connectors
-12. Remove the three screws on the back of the shield for the main seat switch and lift the switch out. The other two screws secure the separate lumbar switch. · RM0000019Z7000X Step 3(d) · power switch
-13. Remove the two lumbar-switch screws and the switch. Check the mounting tabs, actuator fit and sockets. Confirm side and trim before ordering. · RM0000019Z7000X Step 3(e) · lumbar switch
-14. For a switch fault, test only the isolated switch with an ohmmeter. Use the driver continuity table for P23 in Wiring and the separate L3 lumbar table. Never bridge a motor or SRS terminal. Replace a switch that fails the specified contact tests. · RM000001CDX001X Step 1(a) LH · lumbar switch in RM000001CDX002X step 1(a)
-15. Secure the lumbar switch with two screws, then the main switch with three. Seat each actuator in its matching opening. Do not use a floor-bolt torque on these screws. · RM000001A8Y000X Step 15(a)–(b) · lumbar and power switches
-16. Reconnect the plugs and wire retainers. Seat the shield with no pinched leads and install its four screws. Press the slide and recline knobs onto their respective shafts. · RM000001A8Y000X Step 15(c)–(e) · connectors, shield and knobs
-17. Engage both lower hooks on the back board, slide it into place and seat both upper claws. Refit and lock the head restraint. · RM000001A8Y000X Steps 16(a)–(b) and 17 · board and head restraint
-18. Position the complete seat on its original mounts and connect every seat-to-floor plug, including SRS where equipped. Confirm secondary locks and routing before fitting the bolts. Do not trap wires under the rails. · RM0000019Z4006X Step 1(a) and notices · seat connectors and routing
-19. Start and seat all four floor bolts. Tighten each to 42 N·m (31 ft·lbf). Do not apply this value to the cushion fasteners. · RM0000019Z4006X Step 1(b) · four floor bolts
-20. Refit all four track covers and check claw engagement. · RM0000019Z4006X Step 2 · track covers
-21. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000019Z4006X Step 3 · reconnect and initialize per RM0000018UQ000X step 1
-22. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
-23. While parked, switch the ignition ON with the driver unbuckled. The driver reminder should flash and the buzzer sound for 4–8 seconds. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Pages 38, 51–53 and 127(b) · driver checks
+1. Use the U.S. front-seat procedure for production before January 2006. Check the fitted seat and side-airbag equipment, particularly if the seat has been swapped. Collision damage or an SRS fault requires the applicable Toyota inspection before routine work. · RM000001AAA000X (Vehicle Interior PDF pp. 403–405) May–December 2005 plates · side airbag checks in RM000000VPS008X steps 1–2
+2. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X (General PDF pp. 23–33) Steps 2 and 3(a)(2)–(3) · preserve codes and settings
+3. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X (General PDF pp. 23–33) Step 2 · SRS isolation, 90-second wait and memory precautions
+4. Protect the sill and trim. Wrap the screwdriver tip with tape. Disengage the claws on the four seat-track covers and remove them. · RM0000019Z6000X (Vehicle Interior PDF p. 429) Step 2(a) and hint · four track covers
+5. Support the seat and remove all four seat-to-floor bolts. The front pair enter at an angle. Leave the bolts between cushion, seatback and adjuster installed. · RM0000019Z6000X (Vehicle Interior PDF p. 429) Step 3(a) · four seat bolts
+6. Support the seat without pulling the wires. Identify BM2 and BM3 at the front and the separate side-airbag connector where equipped. Release all locks correctly. Disconnect by the housings. BN1 is an internal lumbar lead, not a floor connection. · EW-SeatL-W (EM0011U PDF pp. 103–104) Sheet 1 · BM2, BM3 and BN1 · removal step 3(b)
+7. Lift the complete seat clear with a helper. Protect the harness, body and mounting feet. Keep the seat stable, upright and clear of the airbag deployment area. The animation illustrates what stays together. · RM0000019Z6000X (Vehicle Interior PDF p. 429) Step 3(b) and notice · connectors and seat removal
+8. With the seat secured on a clean work surface, wear protective gloves for sharp frame edges. Remove the head restraint. Protect the seatback airbag and lead. This view places the seat at its original position for reference. · RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) Caution, side hint and step 1 · head restraint
+9. Pull the top of the back board away to release the two upper claws. Then lift the board off the two lower hooks. Refer to the two arrows in disassembly step 2. · RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) Step 2(a)–(b) · board claws and hooks
+10. Protect the tip of a screwdriver with tape. Ease off both controls for slide and recline. Leave the lumbar rocker in its own opening. · RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) Step 3(a) and hint · two knobs
+11. Remove four outer cushion shield screws, three below and one at the rear. Support the shield. Disconnect P23 and L3 and release the wiring retainers shown in step 3(c). Draw the assembly away carefully. · RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) Step 3(b)–(c) and figures · shield and connectors
+12. Remove the three screws on the back of the shield for the main seat switch and lift the switch out. The other two screws secure the separate lumbar switch. · RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) Step 3(d) · power switch
+13. Remove the two lumbar-switch screws and the switch. Check the mounting tabs, actuator fit and sockets. Confirm side and trim before ordering. · RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) Step 3(e) · lumbar switch
+14. For a switch fault, test only the isolated switch with an ohmmeter. Use the driver continuity table for P23 in Wiring and the separate L3 lumbar table. Never bridge a motor or SRS terminal. Replace a switch that fails the specified contact tests. · RM000001CDX001X (Vehicle Interior PDF pp. 436–438) Step 1(a) LH · lumbar switch in RM000001CDX002X step 1(a)
+15. Secure the lumbar switch with two screws, then the main switch with three. Seat each actuator in its matching opening. Do not use a floor-bolt torque on these screws. · RM000001A8Y000X (Vehicle Interior PDF pp. 423–428) Step 15(a)–(b) · lumbar and power switches
+16. Reconnect the plugs and wire retainers. Seat the shield with no pinched leads and install its four screws. Press the slide and recline knobs onto their respective shafts. · RM000001A8Y000X (Vehicle Interior PDF pp. 423–428) Step 15(c)–(e) · connectors, shield and knobs
+17. Engage both lower hooks on the back board, slide it into place and seat both upper claws. Refit and lock the head restraint. · RM000001A8Y000X (Vehicle Interior PDF pp. 423–428) Steps 16(a)–(b) and 17 · board and head restraint
+18. Position the complete seat on its original mounts and connect every seat-to-floor plug, including SRS where equipped. Confirm secondary locks and routing before fitting the bolts. Do not trap wires under the rails. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 1(a) and notices · seat connectors and routing
+19. Start and seat all four floor bolts. Tighten each to 42 N·m (31 ft·lbf). Do not apply this value to the cushion fasteners. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 1(b) · four floor bolts
+20. Refit all four track covers and check claw engagement. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 2 · track covers
+21. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 3 · reconnect and initialize per RM0000018UQ000X step 1
+22. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
+23. While parked, switch the ignition ON with the driver unbuckled. The driver reminder should flash and the buzzer sound for 4–8 seconds. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Pages 38, 51–53 and 127(b) · driver checks
 
 #### Passenger (right)
 
-1. Use the U.S. front-seat procedure for production before January 2006. Check the fitted seat and side-airbag equipment, particularly if the seat has been swapped. Collision damage or an SRS fault requires the applicable Toyota inspection before routine work. · RM000001AAA000X May–December 2005 plates · side airbag checks in RM000000VPS008X steps 1–2
-2. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X Steps 2 and 3(a)(2)–(3) · preserve codes and settings
-3. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X Step 2 · SRS isolation, 90-second wait and memory precautions
-4. Protect the sill and trim. Wrap the screwdriver tip with tape. Disengage the claws on the four seat-track covers and remove them. · RM0000019Z6000X Step 2(a) and hint · four track covers
-5. Support the seat and remove all four seat-to-floor bolts. The front pair enter at an angle. Leave the bolts between cushion, seatback and adjuster installed. · RM0000019Z6000X Step 3(a) · four seat bolts
-6. Support the seat without pulling the wires. Identify BO2 and BO3 at the front and the separate side-airbag connector where equipped. Release all locks correctly. Disconnect by the housings. Ba1 is an internal lumbar lead, not a floor connection. · EW-SeatL-W Sheet 1 · BO2, BO3 and Ba1 · removal step 3(b)
-7. Lift the complete seat clear with a helper. Protect the harness, body and mounting feet. Keep the seat stable, upright and clear of the airbag deployment area. The animation illustrates what stays together. · RM0000019Z6000X Step 3(b) and notice · connectors and seat removal
-8. With the seat secured on a clean work surface, wear protective gloves for sharp frame edges. Remove the head restraint. Protect the seatback airbag and lead. This view places the seat at its original position for reference. · RM0000019Z7000X Caution, side hint and step 1 · head restraint
-9. Pull the top of the back board away to release the two upper claws. Then lift the board off the two lower hooks. Refer to the two arrows in disassembly step 2. · RM0000019Z7000X Step 2(a)–(b) · board claws and hooks
-10. Protect the tip of a screwdriver with tape. Ease off both controls for slide and recline. Leave the lumbar rocker in its own opening. · RM0000019Z7000X Step 3(a) and hint · two knobs
-11. Remove four outer cushion shield screws, three below and one at the rear. Support the shield. Disconnect P24 and L4 and release the wiring retainers shown in step 3(c). Draw the assembly away carefully. · RM0000019Z7000X Step 3(b)–(c) and figures · shield and connectors
-12. Remove the three screws on the back of the shield for the main seat switch and lift the switch out. The other two screws secure the separate lumbar switch. · RM0000019Z7000X Step 3(d) · power switch
-13. Remove the two lumbar-switch screws and the switch. Check the mounting tabs, actuator fit and sockets. Confirm side and trim before ordering. · RM0000019Z7000X Step 3(e) · lumbar switch
-14. For a switch fault, test only the isolated switch with an ohmmeter. Use the passenger continuity table for P24 in Wiring and the separate L4 lumbar table. Never bridge a motor or SRS terminal. Replace a switch that fails the specified contact tests. · RM000001CDX001X Step 2(a) RH · lumbar switch in RM000001CDX002X step 2(a)
-15. Secure the lumbar switch with two screws, then the main switch with three. Seat each actuator in its matching opening. Do not use a floor-bolt torque on these screws. · RM000001A8Y000X Step 15(a)–(b) · lumbar and power switches
-16. Reconnect the plugs and wire retainers. Seat the shield with no pinched leads and install its four screws. Press the slide and recline knobs onto their respective shafts. · RM000001A8Y000X Step 15(c)–(e) · connectors, shield and knobs
-17. Engage both lower hooks on the back board, slide it into place and seat both upper claws. Refit and lock the head restraint. · RM000001A8Y000X Steps 16(a)–(b) and 17 · board and head restraint
-18. Position the complete seat on its original mounts and connect every seat-to-floor plug, including SRS where equipped. Confirm secondary locks and routing before fitting the bolts. Do not trap wires under the rails. · RM0000019Z4006X Step 1(a) and notices · seat connectors and routing
-19. Start and seat all four floor bolts. Tighten each to 42 N·m (31 ft·lbf). Do not apply this value to the cushion fasteners. · RM0000019Z4006X Step 1(b) · four floor bolts
-20. Refit all four track covers and check claw engagement. · RM0000019Z4006X Step 2 · track covers
-21. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000019Z4006X Step 3 · reconnect and initialize per RM0000018UQ000X step 1
-22. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
-23. While parked, switch the ignition ON with the front passenger seated and unbuckled. The passenger reminder should flash. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Pages 38, 51–53 and 127(c) · passenger checks
+1. Use the U.S. front-seat procedure for production before January 2006. Check the fitted seat and side-airbag equipment, particularly if the seat has been swapped. Collision damage or an SRS fault requires the applicable Toyota inspection before routine work. · RM000001AAA000X (Vehicle Interior PDF pp. 403–405) May–December 2005 plates · side airbag checks in RM000000VPS008X steps 1–2
+2. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X (General PDF pp. 23–33) Steps 2 and 3(a)(2)–(3) · preserve codes and settings
+3. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X (General PDF pp. 23–33) Step 2 · SRS isolation, 90-second wait and memory precautions
+4. Protect the sill and trim. Wrap the screwdriver tip with tape. Disengage the claws on the four seat-track covers and remove them. · RM0000019Z6000X (Vehicle Interior PDF p. 429) Step 2(a) and hint · four track covers
+5. Support the seat and remove all four seat-to-floor bolts. The front pair enter at an angle. Leave the bolts between cushion, seatback and adjuster installed. · RM0000019Z6000X (Vehicle Interior PDF p. 429) Step 3(a) · four seat bolts
+6. Support the seat without pulling the wires. Identify BO2 and BO3 at the front and the separate side-airbag connector where equipped. Release all locks correctly. Disconnect by the housings. Ba1 is an internal lumbar lead, not a floor connection. · EW-SeatL-W (EM0011U PDF pp. 103–104) Sheet 1 · BO2, BO3 and Ba1 · removal step 3(b)
+7. Lift the complete seat clear with a helper. Protect the harness, body and mounting feet. Keep the seat stable, upright and clear of the airbag deployment area. The animation illustrates what stays together. · RM0000019Z6000X (Vehicle Interior PDF p. 429) Step 3(b) and notice · connectors and seat removal
+8. With the seat secured on a clean work surface, wear protective gloves for sharp frame edges. Remove the head restraint. Protect the seatback airbag and lead. This view places the seat at its original position for reference. · RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) Caution, side hint and step 1 · head restraint
+9. Pull the top of the back board away to release the two upper claws. Then lift the board off the two lower hooks. Refer to the two arrows in disassembly step 2. · RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) Step 2(a)–(b) · board claws and hooks
+10. Protect the tip of a screwdriver with tape. Ease off both controls for slide and recline. Leave the lumbar rocker in its own opening. · RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) Step 3(a) and hint · two knobs
+11. Remove four outer cushion shield screws, three below and one at the rear. Support the shield. Disconnect P24 and L4 and release the wiring retainers shown in step 3(c). Draw the assembly away carefully. · RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) Step 3(b)–(c) and figures · shield and connectors
+12. Remove the three screws on the back of the shield for the main seat switch and lift the switch out. The other two screws secure the separate lumbar switch. · RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) Step 3(d) · power switch
+13. Remove the two lumbar-switch screws and the switch. Check the mounting tabs, actuator fit and sockets. Confirm side and trim before ordering. · RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) Step 3(e) · lumbar switch
+14. For a switch fault, test only the isolated switch with an ohmmeter. Use the passenger continuity table for P24 in Wiring and the separate L4 lumbar table. Never bridge a motor or SRS terminal. Replace a switch that fails the specified contact tests. · RM000001CDX001X (Vehicle Interior PDF pp. 436–438) Step 2(a) RH · lumbar switch in RM000001CDX002X step 2(a)
+15. Secure the lumbar switch with two screws, then the main switch with three. Seat each actuator in its matching opening. Do not use a floor-bolt torque on these screws. · RM000001A8Y000X (Vehicle Interior PDF pp. 423–428) Step 15(a)–(b) · lumbar and power switches
+16. Reconnect the plugs and wire retainers. Seat the shield with no pinched leads and install its four screws. Press the slide and recline knobs onto their respective shafts. · RM000001A8Y000X (Vehicle Interior PDF pp. 423–428) Step 15(c)–(e) · connectors, shield and knobs
+17. Engage both lower hooks on the back board, slide it into place and seat both upper claws. Refit and lock the head restraint. · RM000001A8Y000X (Vehicle Interior PDF pp. 423–428) Steps 16(a)–(b) and 17 · board and head restraint
+18. Position the complete seat on its original mounts and connect every seat-to-floor plug, including SRS where equipped. Confirm secondary locks and routing before fitting the bolts. Do not trap wires under the rails. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 1(a) and notices · seat connectors and routing
+19. Start and seat all four floor bolts. Tighten each to 42 N·m (31 ft·lbf). Do not apply this value to the cushion fasteners. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 1(b) · four floor bolts
+20. Refit all four track covers and check claw engagement. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 2 · track covers
+21. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 3 · reconnect and initialize per RM0000018UQ000X step 1
+22. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
+23. While parked, switch the ignition ON with the front passenger seated and unbuckled. The passenger reminder should flash. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Pages 38, 51–53 and 127(c) · passenger checks
 
 #### Related repairs
 
@@ -209,31 +209,31 @@ Follow the specified connector face, meter range, key position and disconnection
 
 Upper board claws release before the lower hooks lift out. Four shield screws, three main switch screws and two for lumbar. Withheld the conflicting direct lumbar motor polarity descriptions.
 
-- RM0000019Z7000X · Front Seat Assembly • Disassembly
-- RM000001A8Y000X · Front Seat Assembly • Reassembly
-- RM000001CDW000X · Front Power Seat Control System • Parts Location
-- RM000001EPM000X · Front Power Seat Control System • Problem Symptoms Table
-- RM000001CDX001X · Power Seat Switch • Inspection
-- RM000001CDX002X · Front Power Seat Lumbar Switch • Inspection
-- RM000001CDX003X · Front Seat Frame With Adjuster • Inspection
-- RM000001CDX004X · Lumbar Support Adjuster Assembly • Inspection
-- RM000001AAA000X · Front Seat Assembly • Components
-- RM0000019Z6000X · Front Seat Assembly • Removal
-- RM0000019Z4006X · Front Seat Assembly • Installation
-- RM000001FZ6000X · Seat • Torque Specifications
-- RM000000VPS008X · Front Seat Side Airbag Assembly • ON-Vehicle Inspection
-- RM000000VPX008X · Seat Position Sensor • ON-Vehicle Inspection
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM0000018UQ000X · Repair Instruction • Initialization
-- RM000001BCS001X · Airbag System • Precaution
-- RM000000XFD00BX · Airbag System • Diagnosis System
-- EW-SeatL-P1 · EM0011U • Seat components (SeatL-P1)
-- EW-SeatL-W · EM0011U • Seat harness connections (SeatL-W)
-- EW-SRS-BE · EM0011U • SRS, before January 2006 (SRS-BE)
-- EW-PST · EM0011U • Power seat (PST)
+- RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) · Front Seat Assembly • Disassembly
+- RM000001A8Y000X (Vehicle Interior PDF pp. 423–428) · Front Seat Assembly • Reassembly
+- RM000001CDW000X (Vehicle Interior PDF p. 396) · Front Power Seat Control System • Parts Location
+- RM000001EPM000X (Vehicle Interior PDF p. 397) · Front Power Seat Control System • Problem Symptoms Table
+- RM000001CDX001X (Vehicle Interior PDF pp. 436–438) · Power Seat Switch • Inspection
+- RM000001CDX002X (Vehicle Interior PDF pp. 398–399) · Front Power Seat Lumbar Switch • Inspection
+- RM000001CDX003X (Vehicle Interior PDF pp. 431–433) · Front Seat Frame With Adjuster • Inspection
+- RM000001CDX004X (Vehicle Interior PDF p. 435) · Lumbar Support Adjuster Assembly • Inspection
+- RM000001AAA000X (Vehicle Interior PDF pp. 403–405) · Front Seat Assembly • Components
+- RM0000019Z6000X (Vehicle Interior PDF p. 429) · Front Seat Assembly • Removal
+- RM0000019Z4006X (Vehicle Interior PDF p. 416) · Front Seat Assembly • Installation
+- RM000001FZ6000X (General PDF p. 247) · Seat • Torque Specifications
+- RM000000VPS008X (Vehicle Interior PDF p. 809) · Front Seat Side Airbag Assembly • ON-Vehicle Inspection
+- RM000000VPX008X (Vehicle Interior PDF p. 889) · Seat Position Sensor • ON-Vehicle Inspection
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- RM000001BCS001X (Vehicle Interior PDF p. 756) · Airbag System • Precaution
+- RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) · Airbag System • Diagnosis System
+- EW-SeatL-P1 (EM0011U PDF pp. 100–102) · EM0011U • Seat components (SeatL-P1)
+- EW-SeatL-W (EM0011U PDF pp. 103–104) · EM0011U • Seat harness connections (SeatL-W)
+- EW-SRS-BE (EM0011U PDF pp. 462–470) · EM0011U • SRS, before January 2006 (SRS-BE)
+- EW-PST (EM0011U PDF pp. 419–422) · EM0011U • Power seat (PST)
 - [MUD-seat](<https://forum.ih8mud.com/threads/seat-tilt-mechanism-replacement.1385425/>) · Tilt drive • owner photographs of related seat hardware
 - [MUD-rail](<https://forum.ih8mud.com/threads/one-seat-rail-works-and-the-other-doesnt.1172605/>) · Slide gears and binding • owner observations
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 
 ### Replace the front seat buckle
 
@@ -248,38 +248,38 @@ Early B5 and B6 buckle connectors. The later inspection sheet RM00000279S000X st
 Use the complete front inner belt procedure, including the harness clamp and post-repair initialization.
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Airbags and pretensioners**  
-Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X
+Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X (General PDF pp. 23–33)
 
 #### Driver (left)
 
-1. Use the U.S. front-seat procedure for production before January 2006. Check the fitted seat and side-airbag equipment, particularly if the seat has been swapped. Collision damage or an SRS fault requires the applicable Toyota inspection before routine work. · RM0000018UO000X Step 2 · check SRS equipment and prior collision damage
-2. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X Steps 2 and 3(a)(2)–(3) · preserve codes and settings
-3. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X Step 2 · SRS isolation, 90-second wait and memory precautions
-4. Use the dedicated front inner belt procedure. Check the exact side and build date. Replace damaged restraint equipment only as Toyota directs. If access requires moving the whole seat out, use that procedure and its separate floor torque. · RM0000018ZV003X Side hint and steps 1–2 · inner belt
-5. Identify the early B5 driver buckle connector. Disconnect it by the housing and detach the buckle wire clamp. Do not substitute the later electrical test or touch the separate airbag leads. · RM0000018ZV003X Step 2(a)–(b) · B5 on SeatL-P1 sheet 1
-6. Remove the single buckle mounting bolt and the inner belt assembly. Retain the original routing and mounting orientation for comparison. Check the mounting area for damage. · RM0000018ZV003X Step 2(c) · bolt and inner belt
-7. Fit the correct new buckle. Check orientation and secure it with its bolt at 42 N·m (31 ft·lbf). Do not twist the stalk or pinch the lead. · RM0000018ZT001X Step 1(a) · buckle anchor torque
-8. Attach the harness clamp and reconnect the buckle plug. Verify the latch and the routing through the seat travel area with power isolated. · RM0000018ZT001X Step 1(b)–(c) · clamp and connector
-9. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000018ZT001X Steps 2 and 3(a) · reconnect and initialize
-10. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
-11. While parked, switch the ignition ON with the driver unbuckled. The driver reminder should flash and the buzzer sound for 4–8 seconds. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Pages 38, 51–53 and 127(b) · driver checks
+1. Use the U.S. front-seat procedure for production before January 2006. Check the fitted seat and side-airbag equipment, particularly if the seat has been swapped. Collision damage or an SRS fault requires the applicable Toyota inspection before routine work. · RM0000018UO000X (General PDF pp. 23–33) Step 2 · check SRS equipment and prior collision damage
+2. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X (General PDF pp. 23–33) Steps 2 and 3(a)(2)–(3) · preserve codes and settings
+3. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X (General PDF pp. 23–33) Step 2 · SRS isolation, 90-second wait and memory precautions
+4. Use the dedicated front inner belt procedure. Check the exact side and build date. Replace damaged restraint equipment only as Toyota directs. If access requires moving the whole seat out, use that procedure and its separate floor torque. · RM0000018ZV003X (Vehicle Interior PDF p. 467) Side hint and steps 1–2 · inner belt
+5. Identify the early B5 driver buckle connector. Disconnect it by the housing and detach the buckle wire clamp. Do not substitute the later electrical test or touch the separate airbag leads. · RM0000018ZV003X (Vehicle Interior PDF p. 467) Step 2(a)–(b) · B5 on SeatL-P1 sheet 1
+6. Remove the single buckle mounting bolt and the inner belt assembly. Retain the original routing and mounting orientation for comparison. Check the mounting area for damage. · RM0000018ZV003X (Vehicle Interior PDF p. 467) Step 2(c) · bolt and inner belt
+7. Fit the correct new buckle. Check orientation and secure it with its bolt at 42 N·m (31 ft·lbf). Do not twist the stalk or pinch the lead. · RM0000018ZT001X (Vehicle Interior PDF p. 466) Step 1(a) · buckle anchor torque
+8. Attach the harness clamp and reconnect the buckle plug. Verify the latch and the routing through the seat travel area with power isolated. · RM0000018ZT001X (Vehicle Interior PDF p. 466) Step 1(b)–(c) · clamp and connector
+9. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000018ZT001X (Vehicle Interior PDF p. 466) Steps 2 and 3(a) · reconnect and initialize
+10. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
+11. While parked, switch the ignition ON with the driver unbuckled. The driver reminder should flash and the buzzer sound for 4–8 seconds. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Pages 38, 51–53 and 127(b) · driver checks
 
 #### Passenger (right)
 
-1. Use the U.S. front-seat procedure for production before January 2006. Check the fitted seat and side-airbag equipment, particularly if the seat has been swapped. Collision damage or an SRS fault requires the applicable Toyota inspection before routine work. · RM0000018UO000X Step 2 · check SRS equipment and prior collision damage
-2. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X Steps 2 and 3(a)(2)–(3) · preserve codes and settings
-3. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X Step 2 · SRS isolation, 90-second wait and memory precautions
-4. Use the dedicated front inner belt procedure. Check the exact side and build date. Replace damaged restraint equipment only as Toyota directs. If access requires moving the whole seat out, use that procedure and its separate floor torque. · RM0000018ZV003X Side hint and steps 1–2 · inner belt
-5. Identify the early B6 passenger buckle connector. Disconnect it by the housing and detach the buckle wire clamp. Do not substitute the later electrical test or touch the separate airbag leads. · RM0000018ZV003X Step 2(a)–(b) · B6 on SeatL-P1 sheet 1
-6. Remove the single buckle mounting bolt and the inner belt assembly. Retain the original routing and mounting orientation for comparison. Check the mounting area for damage. · RM0000018ZV003X Step 2(c) · bolt and inner belt
-7. Fit the correct new buckle. Check orientation and secure it with its bolt at 42 N·m (31 ft·lbf). Do not twist the stalk or pinch the lead. · RM0000018ZT001X Step 1(a) · buckle anchor torque
-8. Attach the harness clamp and reconnect the buckle plug. Verify the latch and the routing through the seat travel area with power isolated. · RM0000018ZT001X Step 1(b)–(c) · clamp and connector
-9. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000018ZT001X Steps 2 and 3(a) · reconnect and initialize
-10. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
-11. While parked, switch the ignition ON with the front passenger seated and unbuckled. The passenger reminder should flash. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Pages 38, 51–53 and 127(c) · passenger checks
+1. Use the U.S. front-seat procedure for production before January 2006. Check the fitted seat and side-airbag equipment, particularly if the seat has been swapped. Collision damage or an SRS fault requires the applicable Toyota inspection before routine work. · RM0000018UO000X (General PDF pp. 23–33) Step 2 · check SRS equipment and prior collision damage
+2. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X (General PDF pp. 23–33) Steps 2 and 3(a)(2)–(3) · preserve codes and settings
+3. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X (General PDF pp. 23–33) Step 2 · SRS isolation, 90-second wait and memory precautions
+4. Use the dedicated front inner belt procedure. Check the exact side and build date. Replace damaged restraint equipment only as Toyota directs. If access requires moving the whole seat out, use that procedure and its separate floor torque. · RM0000018ZV003X (Vehicle Interior PDF p. 467) Side hint and steps 1–2 · inner belt
+5. Identify the early B6 passenger buckle connector. Disconnect it by the housing and detach the buckle wire clamp. Do not substitute the later electrical test or touch the separate airbag leads. · RM0000018ZV003X (Vehicle Interior PDF p. 467) Step 2(a)–(b) · B6 on SeatL-P1 sheet 1
+6. Remove the single buckle mounting bolt and the inner belt assembly. Retain the original routing and mounting orientation for comparison. Check the mounting area for damage. · RM0000018ZV003X (Vehicle Interior PDF p. 467) Step 2(c) · bolt and inner belt
+7. Fit the correct new buckle. Check orientation and secure it with its bolt at 42 N·m (31 ft·lbf). Do not twist the stalk or pinch the lead. · RM0000018ZT001X (Vehicle Interior PDF p. 466) Step 1(a) · buckle anchor torque
+8. Attach the harness clamp and reconnect the buckle plug. Verify the latch and the routing through the seat travel area with power isolated. · RM0000018ZT001X (Vehicle Interior PDF p. 466) Step 1(b)–(c) · clamp and connector
+9. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000018ZT001X (Vehicle Interior PDF p. 466) Steps 2 and 3(a) · reconnect and initialize
+10. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
+11. While parked, switch the ignition ON with the front passenger seated and unbuckled. The passenger reminder should flash. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Pages 38, 51–53 and 127(c) · passenger checks
 
 #### Related repairs
 
@@ -289,22 +289,22 @@ Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the igniti
 
 Both sides use one 42 N·m bolt. The later five-way driver buckle continuity check was excluded.
 
-- RM0000018ZU001X · Front Seat Inner Belt Assembly • Components
-- RM0000018ZV003X · Front Seat Inner Belt Assembly • Removal
-- RM0000018ZT001X · Front Seat Inner Belt Assembly • Installation
-- RM000001A8Y000X · Front Seat Assembly • Reassembly
-- RM000001AAA000X · Front Seat Assembly • Components
-- RM0000019VC001X · Seat Belt Warning System • Parts Location
-- RM0000018I0002X · Seat Belt Warning System • Buckle Switch Circuit
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM0000018UQ000X · Repair Instruction • Initialization
-- RM000001BCS001X · Airbag System • Precaution
-- RM000000XFD00BX · Airbag System • Diagnosis System
-- EW-SBW · EM0011U • Seat belt warning (SBW)
-- EW-SeatL-P1 · EM0011U • Seat components (SeatL-P1)
-- RM0000019Z6000X · Front Seat Assembly • Removal
-- RM0000019Z4006X · Front Seat Assembly • Installation
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM0000018ZU001X (Vehicle Interior PDF p. 464) · Front Seat Inner Belt Assembly • Components
+- RM0000018ZV003X (Vehicle Interior PDF p. 467) · Front Seat Inner Belt Assembly • Removal
+- RM0000018ZT001X (Vehicle Interior PDF p. 466) · Front Seat Inner Belt Assembly • Installation
+- RM000001A8Y000X (Vehicle Interior PDF pp. 423–428) · Front Seat Assembly • Reassembly
+- RM000001AAA000X (Vehicle Interior PDF pp. 403–405) · Front Seat Assembly • Components
+- RM0000019VC001X (Vehicle Interior PDF p. 497) · Seat Belt Warning System • Parts Location
+- RM0000018I0002X (Vehicle Interior PDF pp. 488–489) · Seat Belt Warning System • Buckle Switch Circuit
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- RM000001BCS001X (Vehicle Interior PDF p. 756) · Airbag System • Precaution
+- RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) · Airbag System • Diagnosis System
+- EW-SBW (EM0011U PDF pp. 447–452) · EM0011U • Seat belt warning (SBW)
+- EW-SeatL-P1 (EM0011U PDF pp. 100–102) · EM0011U • Seat components (SeatL-P1)
+- RM0000019Z6000X (Vehicle Interior PDF p. 429) · Front Seat Assembly • Removal
+- RM0000019Z4006X (Vehicle Interior PDF p. 416) · Front Seat Assembly • Installation
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 
 ### Test a front seat heater
 
@@ -319,49 +319,49 @@ These are component tests on disconnected switches and heaters. Follow the separ
 Check the switch, back heater, cushion heater and their connections. Test away from the shared 35 °C boundary.
 
 **Power and settings**  
-Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X · RM0000018UQ000X · RM0000018T2000X · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>)
+Record codes, freeze-frame data and settings first. When a step calls for disconnection, switch off the ignition and lights, isolate the negative cable and wait at least 90 seconds for SRS reserve power. Do not use an external memory saver. Use the initialization instructions after final reconnection, when all required checks and reassembly are complete. Keep the vehicle stationary until it is safe to move. Check the compass if equipped, restore settings and check the moon roof if power was lost with it open. For the factory navigation display, cycle the ignition ON then OFF twice after reconnection. See RM0000018T2000X and owner’s manual p. 32. RM0000018UO000X (General PDF pp. 23–33) · RM0000018UQ000X (General PDF pp. 21–22) · RM0000018T2000X (Vehicle Interior PDF p. 12) · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page)
 
 **Airbags and pretensioners**  
-Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X
+Follow Toyota’s SRS precautions. Read and record DTCs first. Switch the ignition off, isolate the negative battery cable and wait at least 90 seconds. Do not connect a memory saver. Do not probe, apply voltage or measure resistance across an airbag or pretensioner. Check the SRS warning system after service. RM0000018UO000X (General PDF pp. 23–33)
 
 **Electrical tests**  
-Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX
+Follow the specified connector face, meter range, key position and disconnection state. Use appropriate protected leads. Never apply battery power to a signal pin or perform resistance tests on a live circuit. RM000000UZ300CX (General PDF pp. 4–7)
 
 #### Driver (left)
 
-1. Stop using a seat that overheats, has damaged trim or wiring, smells hot or has been soaked. Test only when dry and safe. If both seats are cold, start with the 15 A SEAT HTR fuse and common wiring. Do not bypass the fuse or thermal switches. · RM000001EX5000X Both heaters cold · checks 1–2 and excessive heat rows
-2. When one side is cold, Toyota lists the console switch, back heater, cushion heater and harness in that order. Use the Wiring tab to identify the selected side. Panel backlighting uses another circuit. · RM000001EX5000X Front seat heater LH cold · checks 1–4
-3. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X Steps 2 and 3(a)(2)–(3) · preserve codes and settings
-4. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X Step 2 · SRS isolation, 90-second wait and memory precautions
-5. For component tests follow Toyota trim and seat removal instructions to access the plugs, unplug each device and use the device face. Isolate all power first. Stop if a connector cannot be positively identified. Keep probes away from the seat airbag and position sensor. · EW-SeatL-P1 Sheet 1 · S9 and S15 · before January 2006
-6. S3 heater switch, ohmmeter only. HI closes 3–4 and 5–6. OFF opens those two pairs and 4–5. LO closes 4–5. The separate illumination circuit has continuity between 1 and 2. Replace a faulty switch. · RM000001CFU001X Step 1(a) · HI, OFF, LO and illumination
-7. An indicator check uses a separate power test in RM000001CFU001X. Have it done on the isolated switch with the correct protected leads. A working indicator alone cannot confirm current through either mat. · RM000001CFU001X Step 1(b) · isolated indicator test
-8. S9 backrest heater. With the heater unplugged, 1–2 should have continuity. Use a lamp as specified to warm the thermostat gently, monitor its temperature and prevent scorching. Check 2–3 for continuity at 25–35 °C and open circuit at 35–45 °C. Use interior values such as 30 and 40 °C to avoid the shared boundary. · RM000001CFU002X Step 1(a)(1)–(2) · seatback table
-9. S15 cushion heater. Check for continuity between 1 and 4. Use the same controlled lamp test at its thermostat. Pins 2–3 should conduct at 30 °C and be open at 40 °C. Replace a heater that fails the test. Do not bypass or jumper it. · RM000001CFU003X Step 1(a)(1)–(2) · cushion table
-10. If both mats and the switch pass, inspect the harness and ground using the correct side of the SH diagram. Mat replacement requires trim work, new hog rings and the specified tack pins or sewn attachment. Follow the seat reassembly procedure, including side-airbag cover precautions. · RM000001A8Y000X Steps 4–5 and 8–9 · heater attachment and covers
-11. Reconnect and secure all leads. Reinstall any removed parts using their individual procedures. A removed seat takes 42 N·m at each of its four floor bolts. Keep the harness clear of the rails. · RM0000019Z4006X Step 1(a)–(b) and step 2 · if the seat was removed
-12. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000019Z4006X Step 3 · reconnect and initialize per RM0000018UQ000X step 1
-13. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
-14. While parked, switch the ignition ON with the driver unbuckled. The driver reminder should flash and the buzzer sound for 4–8 seconds. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Pages 38, 51–53 and 127(b) · driver checks
-15. With the seat clear, check HI and LO operation and the indicator briefly. Return the switch to OFF. Stop immediately if there is a hot spot or the heater will not switch off. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Pages 49–50 · seat heater use and cautions
+1. Stop using a seat that overheats, has damaged trim or wiring, smells hot or has been soaked. Test only when dry and safe. If both seats are cold, start with the 15 A SEAT HTR fuse and common wiring. Do not bypass the fuse or thermal switches. · RM000001EX5000X (Vehicle Interior PDF p. 463) Both heaters cold · checks 1–2 and excessive heat rows
+2. When one side is cold, Toyota lists the console switch, back heater, cushion heater and harness in that order. Use the Wiring tab to identify the selected side. Panel backlighting uses another circuit. · RM000001EX5000X (Vehicle Interior PDF p. 463) Front seat heater LH cold · checks 1–4
+3. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X (General PDF pp. 23–33) Steps 2 and 3(a)(2)–(3) · preserve codes and settings
+4. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X (General PDF pp. 23–33) Step 2 · SRS isolation, 90-second wait and memory precautions
+5. For component tests follow Toyota trim and seat removal instructions to access the plugs, unplug each device and use the device face. Isolate all power first. Stop if a connector cannot be positively identified. Keep probes away from the seat airbag and position sensor. · EW-SeatL-P1 (EM0011U PDF pp. 100–102) Sheet 1 · S9 and S15 · before January 2006
+6. S3 heater switch, ohmmeter only. HI closes 3–4 and 5–6. OFF opens those two pairs and 4–5. LO closes 4–5. The separate illumination circuit has continuity between 1 and 2. Replace a faulty switch. · RM000001CFU001X (Vehicle Interior PDF p. 461) Step 1(a) · HI, OFF, LO and illumination
+7. An indicator check uses a separate power test in RM000001CFU001X. Have it done on the isolated switch with the correct protected leads. A working indicator alone cannot confirm current through either mat. · RM000001CFU001X (Vehicle Interior PDF p. 461) Step 1(b) · isolated indicator test
+8. S9 backrest heater. With the heater unplugged, 1–2 should have continuity. Use a lamp as specified to warm the thermostat gently, monitor its temperature and prevent scorching. Check 2–3 for continuity at 25–35 °C and open circuit at 35–45 °C. Use interior values such as 30 and 40 °C to avoid the shared boundary. · RM000001CFU002X (Vehicle Interior PDF p. 434) Step 1(a)(1)–(2) · seatback table
+9. S15 cushion heater. Check for continuity between 1 and 4. Use the same controlled lamp test at its thermostat. Pins 2–3 should conduct at 30 °C and be open at 40 °C. Replace a heater that fails the test. Do not bypass or jumper it. · RM000001CFU003X (Vehicle Interior PDF p. 430) Step 1(a)(1)–(2) · cushion table
+10. If both mats and the switch pass, inspect the harness and ground using the correct side of the SH diagram. Mat replacement requires trim work, new hog rings and the specified tack pins or sewn attachment. Follow the seat reassembly procedure, including side-airbag cover precautions. · RM000001A8Y000X (Vehicle Interior PDF pp. 423–428) Steps 4–5 and 8–9 · heater attachment and covers
+11. Reconnect and secure all leads. Reinstall any removed parts using their individual procedures. A removed seat takes 42 N·m at each of its four floor bolts. Keep the harness clear of the rails. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 1(a)–(b) and step 2 · if the seat was removed
+12. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 3 · reconnect and initialize per RM0000018UQ000X step 1
+13. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
+14. While parked, switch the ignition ON with the driver unbuckled. The driver reminder should flash and the buzzer sound for 4–8 seconds. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Pages 38, 51–53 and 127(b) · driver checks
+15. With the seat clear, check HI and LO operation and the indicator briefly. Return the switch to OFF. Stop immediately if there is a hot spot or the heater will not switch off. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Pages 49–50 · seat heater use and cautions
 
 #### Passenger (right)
 
-1. Stop using a seat that overheats, has damaged trim or wiring, smells hot or has been soaked. Test only when dry and safe. If both seats are cold, start with the 15 A SEAT HTR fuse and common wiring. Do not bypass the fuse or thermal switches. · RM000001EX5000X Both heaters cold · checks 1–2 and excessive heat rows
-2. When one side is cold, Toyota lists the console switch, back heater, cushion heater and harness in that order. Use the Wiring tab to identify the selected side. Panel backlighting uses another circuit. · RM000001EX5000X Front seat heater RH cold · checks 1–4
-3. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X Steps 2 and 3(a)(2)–(3) · preserve codes and settings
-4. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X Step 2 · SRS isolation, 90-second wait and memory precautions
-5. For component tests follow Toyota trim and seat removal instructions to access the plugs, unplug each device and use the device face. Isolate all power first. Stop if a connector cannot be positively identified. Keep probes away from the seat airbag and position sensor. · EW-SeatL-P1 Sheet 1 · S10 and S16 · before January 2006
-6. S4 heater switch, ohmmeter only. HI closes 3–4 and 5–6. OFF opens those two pairs and 4–5. LO closes 4–5. The separate illumination circuit has continuity between 1 and 2. Replace a faulty switch. · RM000001CFU001X Step 1(a) · HI, OFF, LO and illumination
-7. An indicator check uses a separate power test in RM000001CFU001X. Have it done on the isolated switch with the correct protected leads. A working indicator alone cannot confirm current through either mat. · RM000001CFU001X Step 1(b) · isolated indicator test
-8. S10 backrest heater. With the heater unplugged, 1–2 should have continuity. Use a lamp as specified to warm the thermostat gently, monitor its temperature and prevent scorching. Check 2–3 for continuity at 25–35 °C and open circuit at 35–45 °C. Use interior values such as 30 and 40 °C to avoid the shared boundary. · RM000001CFU002X Step 1(a)(1)–(2) · seatback table
-9. S16 cushion heater. Check for continuity between 1 and 4. Use the same controlled lamp test at its thermostat. Pins 2–3 should conduct at 30 °C and be open at 40 °C. Replace a heater that fails the test. Do not bypass or jumper it. · RM000001CFU003X Step 1(a)(1)–(2) · cushion table
-10. If both mats and the switch pass, inspect the harness and ground using the correct side of the SH diagram. Mat replacement requires trim work, new hog rings and the specified tack pins or sewn attachment. Follow the seat reassembly procedure, including side-airbag cover precautions. · RM000001A8Y000X Steps 4–5 and 8–9 · heater attachment and covers
-11. Reconnect and secure all leads. Reinstall any removed parts using their individual procedures. A removed seat takes 42 N·m at each of its four floor bolts. Keep the harness clear of the rails. · RM0000019Z4006X Step 1(a)–(b) and step 2 · if the seat was removed
-12. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000019Z4006X Step 3 · reconnect and initialize per RM0000018UQ000X step 1
-13. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
-14. While parked, switch the ignition ON with the front passenger seated and unbuckled. The passenger reminder should flash. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Pages 38, 51–53 and 127(c) · passenger checks
-15. With the seat clear, check HI and LO operation and the indicator briefly. Return the switch to OFF. Stop immediately if there is a hot spot or the heater will not switch off. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) Pages 49–50 · seat heater use and cautions
+1. Stop using a seat that overheats, has damaged trim or wiring, smells hot or has been soaked. Test only when dry and safe. If both seats are cold, start with the 15 A SEAT HTR fuse and common wiring. Do not bypass the fuse or thermal switches. · RM000001EX5000X (Vehicle Interior PDF p. 463) Both heaters cold · checks 1–2 and excessive heat rows
+2. When one side is cold, Toyota lists the console switch, back heater, cushion heater and harness in that order. Use the Wiring tab to identify the selected side. Panel backlighting uses another circuit. · RM000001EX5000X (Vehicle Interior PDF p. 463) Front seat heater RH cold · checks 1–4
+3. Park securely in P, set the parking brake and keep hands clear of the adjusters. Record diagnostic codes and settings. Switch the ignition and lights OFF. The power seats can still move with the key out. · RM0000018UO000X (General PDF pp. 23–33) Steps 2 and 3(a)(2)–(3) · preserve codes and settings
+4. Isolate the negative battery cable. Wait at least 90 seconds before work. Do not use a memory saver. Never probe, bridge or apply power to any restraint connector. Follow the Toyota connector lock illustrations. · RM0000018UO000X (General PDF pp. 23–33) Step 2 · SRS isolation, 90-second wait and memory precautions
+5. For component tests follow Toyota trim and seat removal instructions to access the plugs, unplug each device and use the device face. Isolate all power first. Stop if a connector cannot be positively identified. Keep probes away from the seat airbag and position sensor. · EW-SeatL-P1 (EM0011U PDF pp. 100–102) Sheet 1 · S10 and S16 · before January 2006
+6. S4 heater switch, ohmmeter only. HI closes 3–4 and 5–6. OFF opens those two pairs and 4–5. LO closes 4–5. The separate illumination circuit has continuity between 1 and 2. Replace a faulty switch. · RM000001CFU001X (Vehicle Interior PDF p. 461) Step 1(a) · HI, OFF, LO and illumination
+7. An indicator check uses a separate power test in RM000001CFU001X. Have it done on the isolated switch with the correct protected leads. A working indicator alone cannot confirm current through either mat. · RM000001CFU001X (Vehicle Interior PDF p. 461) Step 1(b) · isolated indicator test
+8. S10 backrest heater. With the heater unplugged, 1–2 should have continuity. Use a lamp as specified to warm the thermostat gently, monitor its temperature and prevent scorching. Check 2–3 for continuity at 25–35 °C and open circuit at 35–45 °C. Use interior values such as 30 and 40 °C to avoid the shared boundary. · RM000001CFU002X (Vehicle Interior PDF p. 434) Step 1(a)(1)–(2) · seatback table
+9. S16 cushion heater. Check for continuity between 1 and 4. Use the same controlled lamp test at its thermostat. Pins 2–3 should conduct at 30 °C and be open at 40 °C. Replace a heater that fails the test. Do not bypass or jumper it. · RM000001CFU003X (Vehicle Interior PDF p. 430) Step 1(a)(1)–(2) · cushion table
+10. If both mats and the switch pass, inspect the harness and ground using the correct side of the SH diagram. Mat replacement requires trim work, new hog rings and the specified tack pins or sewn attachment. Follow the seat reassembly procedure, including side-airbag cover precautions. · RM000001A8Y000X (Vehicle Interior PDF pp. 423–428) Steps 4–5 and 8–9 · heater attachment and covers
+11. Reconnect and secure all leads. Reinstall any removed parts using their individual procedures. A removed seat takes 42 N·m at each of its four floor bolts. Keep the harness clear of the rails. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 1(a)–(b) and step 2 · if the seat was removed
+12. Check every connector and wire retainer. Keep wiring away from the rails. Leave the ignition OFF. With no one in a deployment path, reconnect battery negative. Restore settings and perform the required initializations, including the combination meter compass where fitted. · RM0000019Z4006X (Vehicle Interior PDF p. 416) Step 3 · reconnect and initialize per RM0000018UQ000X step 1
+13. Check the SRS lamp. Leave the ignition OFF for at least two seconds, then switch ON. The lamp should light for about six seconds and go out. If it fails this check or comes back on, stop and have the fault diagnosed before returning the truck to service. · RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) Steps 3(a)(1), 3(b) and 4(a)–(b) · primary and constant checks
+14. While parked, switch the ignition ON with the front passenger seated and unbuckled. The passenger reminder should flash. Confirm the buckle latches and releases. Keep hands clear and check seat travel. Stop for binding, trapped wiring or a loose seat. Verify secure mounting before driving. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Pages 38, 51–53 and 127(c) · passenger checks
+15. With the seat clear, check HI and LO operation and the indicator briefly. Return the switch to OFF. Stop immediately if there is a hot spot or the heater will not switch off. · [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) Pages 49–50 · seat heater use and cautions
 
 #### Related repairs
 
@@ -371,28 +371,28 @@ Follow the specified connector face, meter range, key position and disconnection
 
 Heater element terminals differ by mat. Thermostats are 2–3 on each. Indicator test is separate from continuity. No thermostat bypass or direct supply to a mat.
 
-- RM000001CFT000X · Seat Heater System • Parts Location
-- RM000001EX5000X · Seat Heater System • Problem Symptoms Table
-- RM000001CFU001X · Seat Heater Switch • Inspection
-- RM000001CFU002X · Front Seatback Heater • Inspection
-- RM000001CFU003X · Front Seat Cushion Heater • Inspection
-- RM0000018UO000X · Repair Instruction • Precaution
-- RM0000018UQ000X · Repair Instruction • Initialization
-- RM000001BCS001X · Airbag System • Precaution
-- RM000000XFD00BX · Airbag System • Diagnosis System
-- RM000001AAA000X · Front Seat Assembly • Components
-- RM0000019Z6000X · Front Seat Assembly • Removal
-- RM0000019Z4006X · Front Seat Assembly • Installation
-- RM000001FZ6000X · Seat • Torque Specifications
-- RM000000VPS008X · Front Seat Side Airbag Assembly • ON-Vehicle Inspection
-- RM000000VPX008X · Seat Position Sensor • ON-Vehicle Inspection
-- RM0000019Z7000X · Front Seat Assembly • Disassembly
-- RM000001A8Y000X · Front Seat Assembly • Reassembly
-- EW-SH · EM0011U • Front seat heaters (SH)
-- EW-ILL · EM0011U • Illumination (ILL)
-- EW-SeatL-P1 · EM0011U • Seat components (SeatL-P1)
-- EW-SeatL-W · EM0011U • Seat harness connections (SeatL-W)
-- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) · 2006 Land Cruiser owner’s manual • OM60B63U
+- RM000001CFT000X (Vehicle Interior PDF p. 462) · Seat Heater System • Parts Location
+- RM000001EX5000X (Vehicle Interior PDF p. 463) · Seat Heater System • Problem Symptoms Table
+- RM000001CFU001X (Vehicle Interior PDF p. 461) · Seat Heater Switch • Inspection
+- RM000001CFU002X (Vehicle Interior PDF p. 434) · Front Seatback Heater • Inspection
+- RM000001CFU003X (Vehicle Interior PDF p. 430) · Front Seat Cushion Heater • Inspection
+- RM0000018UO000X (General PDF pp. 23–33) · Repair Instruction • Precaution
+- RM0000018UQ000X (General PDF pp. 21–22) · Repair Instruction • Initialization
+- RM000001BCS001X (Vehicle Interior PDF p. 756) · Airbag System • Precaution
+- RM000000XFD00BX (Vehicle Interior PDF pp. 731–736) · Airbag System • Diagnosis System
+- RM000001AAA000X (Vehicle Interior PDF pp. 403–405) · Front Seat Assembly • Components
+- RM0000019Z6000X (Vehicle Interior PDF p. 429) · Front Seat Assembly • Removal
+- RM0000019Z4006X (Vehicle Interior PDF p. 416) · Front Seat Assembly • Installation
+- RM000001FZ6000X (General PDF p. 247) · Seat • Torque Specifications
+- RM000000VPS008X (Vehicle Interior PDF p. 809) · Front Seat Side Airbag Assembly • ON-Vehicle Inspection
+- RM000000VPX008X (Vehicle Interior PDF p. 889) · Seat Position Sensor • ON-Vehicle Inspection
+- RM0000019Z7000X (Vehicle Interior PDF pp. 411–415) · Front Seat Assembly • Disassembly
+- RM000001A8Y000X (Vehicle Interior PDF pp. 423–428) · Front Seat Assembly • Reassembly
+- EW-SH (EM0011U PDF pp. 453–456) · EM0011U • Front seat heaters (SH)
+- EW-ILL (EM0011U PDF pp. 301–310) · EM0011U • Illumination (ILL)
+- EW-SeatL-P1 (EM0011U PDF pp. 100–102) · EM0011U • Seat components (SeatL-P1)
+- EW-SeatL-W (EM0011U PDF pp. 103–104) · EM0011U • Seat harness connections (SeatL-W)
+- [OM60B63U](<https://assets.sia.toyota.com/publications/en/om-s/OM60B63U/pdf/OM60B63U.pdf>) (2006 owner’s manual PDF · add 10 to the printed page) · 2006 Land Cruiser owner’s manual • OM60B63U
 
 ## Symptoms
 

@@ -79,6 +79,42 @@ def clip(p,d):
 def opening(poly,low,high):
     cut(loft('opening',[[(x,y,h) for x,y in poly] for h in (low,high)],BLACK,G))
 
+# RM0010U RM000001ATW001X, step 28. Four side retainers and
+# two on the rear extension. Positions, pocket depths and clip sections
+# are estimated from the callouts. The lever slot stays clear on the LH.
+def _retainers():
+    for x,y in ((1160,105),(1350,105),(1458,54)):
+        for sign in (-1,1):
+            deck=861+(x-1120)/15 if x<=1300 else 873+(x-1300)*12/199
+            yield x,y*sign,deck,862+(x-1036)*.055
+
+def _lug(x,y,z,a,b):
+    return [(x+u,y+v,z) if x<1400 else (x-v,y+u,z)
+            for u,v in ((-a,-b),(a,-b),(a,b),(-a,b))]
+
+def retainer_pockets():
+    for x,y,z,_ in _retainers():
+        cut(loft('retainer pocket',[_lug(x,y,z+h,a,b)
+            for h,a,b in ((-5.5,5.8,2.7),(-.95,5.8,2.7),(2,7.5,4.4))],BLACK,G))
+
+def panel_retainers():
+    for x,y,z,h in _retainers():
+        loft('retainer pad',[_lug(x,y,k,a,b) for k,a,b in
+             ((z+.68,7.8,4.3),(h-.52,7.8,4.3),(h+1,9,5))],BLACK,G)
+        loft('panel spring clip',[_lug(x,y,z+k,a,b) for k,a,b in
+             ((-5,3.6,.8),(-3.1,4.8,2.38),(-2.5,4.8,2.38),
+              (-1.85,4.8,1.5),(1,4.8,1.5))],SATIN,G)
+    # Close the reveal with a downturned return. Keep the handbrake
+    # opening free of the lip. Heights follow the break in the box.
+    for side,end in ((-1,1490),(1,1390)):
+        profile=[]
+        for x in (1128,1190,1251,1300,end):
+            z=861+(x-1120)/15 if x<=1300 else 873+(x-1300)*12/199
+            h=862+(x-1036)*.055
+            profile.append([(x,side*y,k)for y,k in
+                         ((110.4,h+.5),(112.9,h+.5),(112.6,z+.75),(110.7,z+.75))])
+        loft('console edge return',profile,BLACK,G)
+
 def console_apertures():
     opening(rail(1195,1325,17,57,5),835,900)
     opening(rail(1159,1255,-77,-24,12),835,900)

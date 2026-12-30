@@ -172,6 +172,8 @@ def draw_pad(n,side,a,b,x,start,h,tilt,back):
     if back: rings.extend(list(finish(rings[-1],True)))
     else: rings[:0]=list(finish(rings[0],False))[::-1]
     loft('sculpted seatback' if back else 'sculpted base',rings,LEATHER,G,sharp=56)
+    if front and back:
+        valance(x,y0,start)
     if center and back:
         # The four small sewn-on symbols follow the foam surface.
         from lc_row2 import markers
@@ -234,6 +236,110 @@ def rest_piping(x,y,z,width,height,tilt):
             zz=(height/2)*(1+.952*b*r)
             pts.append((x+47+51.7*a*r+zz*tilt,y+s*(width-12),z+zz))
         tube('headrest welt',pts,1.16,WELT,G,6)
+
+
+def back_board(x,y,z,t,bead,cord):
+    """Front seatback pocket board. The two upper claws and two lower
+    hooks belong to the rigid panel (RM0000019Z7000X, step 2). The
+    leather valance under it stays with the cover, see steps 11 and 13.
+    Width, roll and pocket proportions are estimated from rear-cabin views.
+    """
+    from lc_lib import fillet
+    def pt(v,h,d):
+        return x+t*h+d,y+v,z+h
+    # A formed panel with its own inner skin. The curved return follows
+    # the rear shoulders of the foam. A raised brow spans the top.
+    path=[]
+    for side,low,high,d,brow in (
+            (27,22,66,123,0), (17,14,50,124,3),
+            (10,7,35,125,11), (5,3,23,121,19),
+            (2,1,13,114,20), (0,0,7,103,18),
+            (0,1,3,94,12), (.7,2,0,87.2,4),
+            (3.4,4,3,87.2,4), (3,4,6,94,12),
+            (3,3,10,103,18), (5,4,16,114,20),
+            (8,6,26,118,19), (13,10,38,122,11),
+            (20,17,51,121,3), (27,22,66,119.8,0)):
+        bottom,top=-6+low,450-high
+        wide,narrow=222-side,204-side
+        edge=fillet([(-wide,bottom),(wide,bottom),(narrow,top),(-narrow,top)],
+                    [max(9,24-side)]*2+[max(12,33-side)]*2,7)
+        ring=[]
+        dense=[]
+        for j,(v,h) in enumerate(edge):
+            dense.append((v,h))
+            u,k=edge[(j+1)%len(edge)]
+            stops=[35,53,85,114,173,262,321]
+            for a in stops if k>h else reversed(stops):
+                if min(h,k)<a<max(h,k):
+                    dense.append((v+(u-v)*(a-h)/(k-h),a))
+        for v,h in dense:
+            # Turn the lower lip over the fabric, leaving space for the
+            # recliner shaft. Only the back of the panel touches the pad.
+            foot=1-smooth(38,106,h)
+            offset=d+brow*smooth(top-33,top,h)+foot*.685*(125-d)
+            ring.append(pt(v,h,offset))
+        path.append(ring)
+    loft('formed seatback board',path,DASH,G,sharp=48)
+    # Top claws seat in shallow pedestals. The lower hooks point down.
+    for v in (-142,142):
+        for side in (-1,1):
+            tube('upper claw',[pt(v+side*6,358,104),pt(v+side*6,358,91),
+                pt(v+side*8,358,82),pt(v+side*2.8,358,75)],2.7,CLIP,G,9)
+        for name,h,w,d in (('retainer shelf',358,13,98),('lower land',78,15,102)):
+            loft(name,[[pt(v+a,h+b,o) for a,b in
+                    ((-w,-6),(-w+2,-8),(w-2,-8),(w,-6),(w,6),(w-2,8),(-w+2,8),(-w,6))]
+                    for o in (d,120.4)],DASH,G,sharp=34)
+        tube('lower hook',[pt(v,78,110),pt(v,78,83),pt(v,73,79),
+                           pt(v,56,81)],4.2,CLIP,G,9,transport=True)
+    # Wide U-shaped pocket. Cut each diagonal at the rim so the ends of
+    # the woven cord really terminate there, even at the lower corners.
+    lo,hi=31,264
+    rim=fillet([(-173,hi),(-183,lo),(183,lo),(173,hi)],[0,21,21,0],8)
+    tube('pocket binding',[pt(v,h,126.5) for v,h in rim],6.8,bead,G,10,transport=True)
+    tube('binding shadow',[pt(v,h,129) for v,h in rim],4.3,WELT,G,9,transport=True)
+    def sag(v):return hi-7.2*(1-(v/173)**2)
+    cord_top=[(v,sag(v)) for v in np.linspace(-173,173,17)]
+    tube('elastic top',[pt(v,h,131) for v,h in cord_top],3.1,cord,G,9)
+    polygon=np.vstack([rim,np.array(cord_top[-2::-1])])
+    for k in (-1,1):
+        for c in np.arange(-436,436,33.5):
+            # Lateral spacing is measured at fixed height.
+            D=polygon[:,0]-k*1.19*(polygon[:,1]-lo)-c
+            hits=[]
+            for j in np.flatnonzero((D[1:]<0)!=(D[:-1]<0)):
+                hits.append(polygon[j]+(polygon[j+1]-polygon[j])*D[j]/(D[j]-D[j+1]))
+            if len(hits)!=2: continue
+            seg=max(2,round(np.linalg.norm(hits[1]-hits[0])/18))
+            ctr=[pt(v,h,130.5+1.1*k+3*math.sin(math.pi*u))
+                 for (v,h),u in zip(np.linspace(*hits,seg+1),np.linspace(0,1,seg+1))]
+            tube('woven cord',ctr,1.42,cord,G,6,transport=True)
+
+def valance(x,y,z):
+    """Draped lower back cover. Its upper end tucks under the pocket
+    board. The hem turns forward below the rear of the cushion pan.
+    Seat motion flexes only the material below the pad in the viewer.
+    """
+    # Height, longitudinal offset, half width, side return, gathered seam.
+    profile=[(-3,100,178,5,0),(-16,100.5,178,6,.05),(-32,100,178,7,.1),
+             (-53,97,178,9,.15),(-72,93,178,10,.3),(-93,89,180,12,.5),
+             (-118,84,183,13,.75),(-139,82,185,11,.86),(-164,79,184,10,1),
+             (-175,77.5,181,9,1),(-181,74,178,7,1),(-186,67,173,6,.8),
+             (-188,59,170,4,.4),(-188,51,167,2,0)]
+    def point(u,h,d,w,r,a):
+        waves=.8*math.sin(9*u)+1.2*math.sin(15*u+1.2)+.55*math.sin(24*u)
+        inboard=-1 if y>0 else 1
+        tuck=9.3*smooth(-58,-23,h)*max(0,inboard*u)**3
+        return (x+d-r*u**8+a*waves,y+w*u+tuck*inboard,z+h+.5*a*waves)
+    strips=[]
+    for row in profile:
+        front=[point(q,*row) for q in np.linspace(-1,1,41)]
+        q=smooth(-175,-188,row[0])*math.pi/2
+        strips.append(front+[(a-2.1*math.cos(q),b,c+2.1*math.sin(q)) for a,b,c in reversed(front)])
+    loft('lower seatback apron',strips,SIDES,G,sharp=48)
+    for q in (-.992,.992):
+        tube('apron binding',[point(q,*r) for r in profile],1.7,SIDES,G,8,transport=True)
+    for j,rad,mt in ((7,.65,THREAD),(9,1.5,WELT)):
+        tube('folded hem',[point(q,*profile[j]) for q in np.linspace(-.99,.99,53)],rad,mt,G,7)
 
 def seat_hardware(s,side,fl):
     """Parts common to the two production periods (no inferred SRS wiring)."""

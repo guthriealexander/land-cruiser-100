@@ -144,5 +144,7 @@ def hood():
     lc_hood.support()
     lc_hood.cushions()
     lc_hood.front_seals()
+    import lc_lamp_edges
+    lc_lamp_edges.hood()
     lc_hood.return_lip(BODYG)
 SECTIONS = [structure, cooling, air, brakes, electrical, hood]

@@ -126,7 +126,7 @@ def spin_on():
         # shown here. The part list also gives the service replacement.
         down=np.array([-.15,0,-1.])
         toward=down-d*np.dot(d,down);toward/=np.linalg.norm(toward)
-        right=np.cross(d,toward)
+        right=np.cross(toward,d)
         for word,t,h,w in [('TOYOTA',52,5.5,39),('OIL FILTER',43,3.6,41),('90915-20004',33,5.5,57)]:
             obj=label(word,(0,0,0),h,w,INK,(1,0,0),(0,1,0),G)
             for v in obj.data.vertices:

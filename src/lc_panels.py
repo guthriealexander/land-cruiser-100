@@ -86,7 +86,11 @@ def build_body():
     panel('Body side', CAB, [loop, qg], PAINT, 'Body', hem=14, spacing=11, mirror='R')
     panel('Quarter window gasket', CAB, [s_poly(CAB, fillet(np.array(QGASK, float), 14), 0, cr), s_poly(CAB, fillet(np.array(QWIN, float), 9), 0, cr)], BLACK, 'Glass', off=.5, spacing=14)
     panel('Quarter glass', CAB, [offset(resample(ccw(s_poly(CAB, fillet(np.array(QWIN, float), 9), 0, cr)), 9), -4)], PRIVACY, 'Glass', off=-3, spacing=40, hem=3, r=.5)
-    panel('Fuel door', CAB, [s_poly(CAB, fillet(np.array(FUEL, float), 6), 0, cr)], PAINT, 'Body', mirror=False)
+    import lc_filler
+    fuel=s_poly(CAB,fillet(np.array(FUEL,float),6),0,cr)
+    with part('Fuel filler door','Body shell','traced',12,out=(0,1,0)):
+        panel('Fuel door',CAB,[fuel],PAINT,'Body',mirror=False)
+        lc_filler.door_return(CAB,fuel)
     panel('Rocker', CAB, [s_poly(CAB, [(459,437),(459,416),(987,416),(990,404),(994,404),(996,437)], 0, cr)], PAINT2, 'Body')
     # --- front fender, lamp opening, filler
     foot = FRW.inv(resample(np.array([(651.5,1240.5),(690.5,1201)], float), 4, False), (0, 2), (FRW.uk[14], FRW.U))                # seam under the A-pillar, from the hood corner to the door corner
@@ -98,6 +102,8 @@ def build_body():
     c1 = FRW.inv([(859.5, 854), (865.5, 800)], (1, 2), (FRW.uk[5], FRW.uk[11])); c2 = s_poly(FRW, [(70,319),(140,319)], 0, (FRW.uk[7], FRW.uk[14]), close=False)
     panel('Front fender', FRW, [np.vstack([top, foot, dl[::-1], ar[::-1], c2[::-1], c1[::-1], lam[::-1][1:]])], PAINT, 'Body', hem=14, spacing=13)
     panel('Lamp filler', FRW, [FRW.inv(resample(np.array([(432,853),(855,853),(861,800),(432,800)], float), 9), (1, 2), (0, FRW.uk[11]))], PAINT, 'Body')
+    import lc_lamp_edges
+    lc_lamp_edges.filler()
     # --- hood, roof, windshield, back door
     import lc_hood
     lc_hood.skin()
@@ -153,5 +159,7 @@ def build_body():
     panel('Front bumper', lc_impact.Recess(FBF), [bumper_loop(FBF, ARCH_F, lambda p: p[0] <= 143, (-700, -200), 1)]+fl, PAINT2, 'Bumpers', mirror=False, hem=34, r=3, step=4)
     rr = [REAR]; ref = fillet(rp([(131,581),(190,581),(190,597),(138,597)]), 9, 10); Rr = (0, RBF.U)
     lr = [RBF.inv(resample(ccw(ref*[s, 1]), 2.5), (1, 2), Rr) for s in (1, -1)]
-    panel('Rear bumper', RBF, [bumper_loop(RBF, ARCH_R, lambda p: p[0] >= 1262, (3190, 3700), -1)]+lr, PAINT2, 'Bumpers', mirror=False, hem=16, r=3, step=4)
+    import lc_rear_step
+    bumper=panel('Rear bumper', RBF, [bumper_loop(RBF, ARCH_R, lambda p: p[0] >= 1262, (3190, 3700), -1)]+lr, PAINT2, 'Bumpers', mirror=False, hem=16, r=3, step=4, spacing=8)
+    lc_rear_step.molding(bumper)
     for s, l in zip('LR', lr): panel('Rear reflector '+s, RBF, [offset(resample(ccw(l), 2.5), 1)], RED, 'Lights', mirror=False, off=-3, spacing=12, hem=5, step=2.5)

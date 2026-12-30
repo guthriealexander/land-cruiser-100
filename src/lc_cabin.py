@@ -9,6 +9,7 @@ from lc_frame import rrect
 import lc_controls as ctl
 import lc_srs as srs
 import lc_grips as grips
+import lc_sill as sill
 import lc_tpws as tpws
 import lc_glove as glove
 import lc_cargo as cargo
@@ -17,6 +18,7 @@ import lc_upholstery as us
 import lc_seat_power as seats06
 import lc_stack as stack
 import lc_junctions as junctions
+import lc_footwell
 import lc_points as M
 TAU = 2*math.pi; G = 'Cabin'; IN = 25.4
 HEADL = newmat('Headliner cloth', (184,166,142), 0, .95); PILL = newmat('Upper trim', (174,154,130), 0, .7); BELT = newmat('Seat belt', (150,132,110), 0, .85); DARKP = newmat('Dark plastic', (40,39,37), 0, .6); SCREEN = newmat('Screen', (12,16,20), 0, .12, .5); MARK = newmat('Dial marks', (235,236,230), 0, .5, 0, 0, 1.5, .5); FOAM = newmat('Bare metal', (118,121,124), .6, .5)
@@ -137,7 +139,7 @@ def floor():
         m=len(Y)
         # Beside the cowl the sheet ends inside the wall of the kick trim.
         def edge(x,y):
-            lim=774-19*float(smooth(742,768,x)*(1-smooth(862,890,x)))
+            lim=774-19*float(smooth(742,768,x)*(1-smooth(862,890,x)))-8*float(smooth(2040,2100,x))
             return float(np.clip(y,-lim,lim))
         V=leading([(x,edge(x,y),zfloor(x,y)-14) for x in X for y in Y*fw(x,774)/774],False)
         import lc_pump
@@ -148,7 +150,7 @@ def floor():
         Y=np.linspace(-768,768,129)
         m=len(Y)
         X=np.r_[612.,620.,np.linspace(612,900,18)[1:],np.linspace(918,2005,60),
-                np.linspace(2014,2355,28),2367.,np.linspace(2400,2470,4)]
+                np.linspace(2014,2355,28),sill.STATIONS[1:],2470.]
         V=leading([(x,y,zfloor(x,y)) for x in X for y in Y*fw(x,768)/768],True)
         from lc_shift import tunnel
         faces=[(i*m+j,i*m+j+1,(i+1)*m+j+1,(i+1)*m+j)
@@ -174,12 +176,13 @@ def floor():
                     q=i*m+j
                     V[q]=(x,y,V[q][2])
         faces=lc_dash_support.carpet_relief(faces,Y,X)
-        V,faces=tunnel(over_wires(V),faces,zfloor,carpet=True)
+        V,faces=tunnel(sill.carpet(over_wires(V),m),faces,zfloor,carpet=True)
         import lc_front_ac
         V,faces=lc_front_ac.foot_opening(V,faces,zfloor,True)
         from lc_rack import toe_opening
         V,faces=toe_opening(V,faces,zfloor,True)
         mesh('fc',V,faces,CARPET,G,40)
+        lc_footwell.carpet(CARPET)
     import lc_row2
     with part('Rear floor panel', 'Floor', 'estimated', 25, 'welded', '', (0, 0, -1)):
         box('rf', (2570,-589,FC-20), (3326,589,FC-14), FOAM, G)
@@ -194,28 +197,10 @@ def floor():
     cargo.floor()
     grips.threshold(FC,DARKP)
     for nm, x0, x1 in (('Front', 770, 1690), ('Rear', 1800, 2330)):
-        with part(nm+' door scuff plate', 'Floor', 'estimated', 25, 'clips', '', (0, 0, 1)): loft('sp', [[(x,770,FL+1),(x,773,FL+6),(x,796,FL+4),(x,802,FL-6),(x,803,540),(x,799,540),(x,797,FL-4)] for x in np.linspace(x0, x1, 12)], PILL, G, mirror=True); [box('rib', (x0+60,y,FL+3), (x1-60,y+3,FL+7), DARKP, G, 0, True) for y in (776,783,790)]
-    with part('Rear step plate','Floor','estimated',36,out=(0,0,1),move='Rear door scuff plate #'):
-        # RM0000018Y5000X. Inner tread, distinct from the sill molding.
-        # The two screws fasten a separate plate on top of the carpet.
-        # Its crown clears the side wiring channel.
-        # Match the carpet grid at the steep edges of the loom relief.
-        # The mirrored plates clear whichever floor bundle sits higher.
-        X=np.r_[1854,np.linspace(918,2005,60)[-9:],np.linspace(2014,2355,28)[:9],2118]
-        Y=[655,660,672,684,696,708,720,732,744,756,768]
-        base=over_wires([(x,s*y,zfloor(x,s*y)) for s in (1,-1) for x in X for y in Y])
-        p,r=np.reshape(base,(2,len(X),len(Y),3))
-        p[:,:,2]=np.maximum(p[:,:,2],r[:,:,2])
-        skirt=lambda row:[tuple(x+[0,0,10]) for x in row]+[tuple(x+[0,0,3]) for x in row[::-1]]
-        loft('tread',[skirt(row) for row in p],PILL,G,mirror=True)
-        for j in range(1,len(Y)-1):
-            for x in np.arange(1871,2090,22):
-                y=Y[j];x=x+6*(j%2)
-                z=np.interp(x,X,p[:,j,2])+10.4
-                box('grip',(x-7,y-2,z-.9),(x+7,y+2,z+1.7),DARKP,G,1.05,True)
-        for x in (1888,2072):
-            z=np.interp(x,X,.5*(p[:,4,2]+p[:,5,2]))+10.2
-            lathe_v('screw',(x,702,z),[(.1,-.4),(6,-.4),(5,2),(.1,2)],STEEL,G,16,True)
+        with part(nm+' door scuff plate', 'Floor', 'estimated', 25, 'clips', '', (0, 0, 1)):
+            sill.scuff(nm,x0,x1,PILL,DARKP)
+    sill.step(PILL)
+
 def trims():
     yb = lambda x, z: yin(x, z, 62)
     junctions.kickpanel(PILL)
@@ -228,24 +213,32 @@ ys = lambda x, z: yin(x, max(z, 700), 74)
 WW0, WW1, WY, WZ = 2470, 3270, 42.25*IN/2, 985       # wheel wells: 42 to 42.5 in apart (owner and vendor tape measurements)
 def yq(x, z): w0 = WW0+float(np.interp(z, [800,930], [0,110])); h = float(smooth(w0-70, w0+40, x)*(1-smooth(WW1-40, WW1+90, x))*(1-smooth(WZ-55, WZ+45, z))); a = min(ys(x, z), np.interp(x,[2580,2690,3080,3340,3440,3530,3610,3700,3780],[716,746,732,669,655,662,662,696,719])); return a-(a-WY)*h
 def rear_trim():
-    with part('Quarter trim panel, upper', 'Trim', 'estimated', 25, 'clips', '', (0, -1, 0)): side_panel('qu', [(1036,184),(1030,46),(1100,40),(1262,42),(1292,54),(1330,150),(1332,184)], PILL, -56, holes=[], r=12, raw=True, spacing=22) if 0 else panel('qu', CAB, [s_poly(CAB, fillet(np.array(SP([(2604,1250),(2592,1384),(2577,1499),(2562,1640),(2560,1690)])+[(1100,40),(1262,43),(1290,56),(1326,150),(1328,184)], float), 6), 0, (0, CAB.uk[17])), s_poly(CAB, fillet(np.array(QWIN, float), 9), 0, (0, CAB.uk[17]))], PILL, G, off=62, flip=-1, spacing=22, hem=8)
+    import lc_quarter_trim as siding
+    siding.upper(PILL)
     import lc_aux_boxes as bins
-    X=np.array(sorted({*np.linspace(2400,3780,62),3503,3655,3530,3665,
+    X=np.array(sorted({*np.linspace(2400,3780,62),3503,3655,3530,3665,2702,3164,
              2967,3198,3469,2961,3204,3475,2953,2957,3212,3484}))
     Z=np.array(sorted({*np.linspace(FC-6,900,9),*np.linspace(920,1050,10),
-             *np.linspace(1075,1232,8),802,1116,819,978,1018,1118,1132,1214,1220,1227}))
+             *np.linspace(1075,1232,8),802,1116,819,978,1017,1218,1018,1118,1132,1214,1220,1227}))
     m=len(Z)
     xf = lambda z: float(np.interp(z, [760,786,828,857,882,934,1045,1161,1232], [2440,2482,2526,2578,2632,2652,2645,2631,2612]))
-    with part('Quarter trim panel', 'Trim', 'estimated', 30, 'clips and 3 bolts', '', (0, -1, 0), 'Rear No.2 seat cushion; Quarter trim panel, upper'):
+    with part('Quarter trim panel', 'Trim', 'estimated', 30, 'clips and retainers', '', (0, -1, 0), 'Rear No.2 seat cushion; Rear door opening trim (seal)'):
         V = []
         for x in X:
             for z in Z:
                 xe=float(np.interp(z,[980,1232],[3780,3670]))
-                u=xf(z)+(x-2400)/(2840-2400)*(2840-xf(z)) if x<=2840 else min(x,3665)+max(x-3665,0)/(3780-3665)*(xe-3665)
+                u=xf(z)+(x-2400)/(2702-2400)*(2702-xf(z)) if x<=2702 else min(x,3665)+max(x-3665,0)/(3780-3665)*(xe-3665)
                 V.append((u,yq(u,z),z))
         q=np.array(V)
         for sign,k in ((1,'L'),(-1,'R')):
-            grid=q if sign==1 else bins.panel(q)
+            grid=q.copy() if sign==1 else bins.panel(q)
+            if sign==1:
+                # Recess for the lower board. Preserve a perimeter lip around
+                # the seven screw bosses even where the wheelhouse curves in.
+                xx,yy,zz=grid.T
+                weight=smooth(2662,2693,xx)*(1-smooth(3173,3211,xx))
+                weight*=smooth(981,1009,zz)*(1-smooth(1224,1233,zz))
+                yy+=weight*(738.-yy)
             F=[]
             for i in range(len(X)-1):
                 for j in range(m-1):
@@ -253,14 +246,20 @@ def rear_trim():
                     x,_,z=(q[n]+q[n+m+1])*.5
                     # Separate access panel and cooler inlet. Keep the lip
                     # covered all round but leave an actual opening.
+                    if sign==1 and 2702<x<3164 and 1017<z<1218:continue
                     if sign==1 and 3503<x<3655 and 802<z<1116:continue
                     if sign<0 and 3530<x<3654 and 819<z<978:continue
                     if sign<0 and any(a<x<b and lo<z<hi for a,b,lo,hi in (bins.UPPER,bins.LOWER)):continue
                     F.append((n,n+m,n+m+1,n+1)[::sign])
-            with part('Quarter trim panel '+k,'Trim','estimated',35,'clips and retainers','',(0,-sign,0),'Rear No.2 seat cushion; Quarter trim panel, upper'):
-                mesh('qt',grid*[1,sign,1],F,PILL,G,45)
+            with part('Quarter trim panel '+k,'Trim','estimated',35,'clips and retainers','',(0,-sign,0),'Rear No.2 seat cushion; Rear door opening trim (seal)'):
+                qt=mesh('qt',grid*[1,sign,1],F,PILL,G,45)
+                sill.arch(grid[:m],sign,PILL)
+                if sign==1:
+                    import lc_gate_shell as shell
+                    shell.passage(qt,(3629,yq(3629,1164),1164),(14.5,14.5),42,lateral=True)
     cargo.quarter(yq,PILL)
     bins.build(PILL)
+    siding.details(yq,PILL)
     rear_gate_trim()
 
 def rear_gate_trim():
@@ -305,7 +304,7 @@ def dash():
     A = 'Instrument panel'
     import lc_dash_support
     lc_dash_support.build()
-    with part('Instrument panel', A, 'traced', 25, '6 bolts and 2 nuts plus 2 bolts to passenger airbag', 'passenger airbag bolts 20', (1, 0, .2), 'Combination meter; Multi-display (navigation); Glove compartment door; Lower No.1 panel; Steering column'):      # shape after photos of a 2006 US truck
+    with part('Instrument panel', A, 'traced', 25, '6 bolts and 2 nuts plus 2 bolts to passenger airbag', 'passenger airbag bolts 20', (1, 0, .2), 'Combination meter; Multi-display (navigation); Glove compartment door; Lower No.1 panel; LH lower instrument panel; Center lower cluster finish panel; Steering column'):      # shape after photos of a 2006 US truck
         side = [(628,1206),(640,1234),(760,1246),(900,1240),(1000,1216),(1058,1172),(1088,1112),(1092,1066),(1082,1046)]; mid = [(628,1206),(640,1238),(760,1252),(900,1250),(1010,1238),(1066,1222),(1084,1208),(1066,1198),(1040,1046)]; low = [(1080,1046),(1070,1034),(1050,1000),(1010,960),(930,900)]
         # Narrow the end caps below the registers for clearance at the
         # door switch shelf. Both caps follow the same edge as the dash.
@@ -404,20 +403,15 @@ def dash():
     with part(stack.KNOBS, 'Air conditioning','traced',28,out=(1,0,0),move=stack.PANEL):
         [face('oval key', rect(y-15.5,y+15.5,921,936), -8.45, .25, center.CAP, 6, 1.4) for y in (63, 20, -23, -67)]
         ctl.lower_controls()
-    with part('Center lower cluster finish panel', A, 'traced', 25, 'clips', '', (1, 0, 0)):
-        face('bay', [(-108,862),(108,862),(132,892),(-132,892)], -40, -4, BLACK, 7, 2); [lathe_x('o', (XF(876)-4,y,876), [(.1,6),(10,6),(13,3),(13,0)], SATIN, G, 22) for y in (-16, -88)]
-        face('ash tray',rect(15,91,864,888),-7,-.6,BLACK,5,1)
-        face('handle',rect(30,76,871,877),-1,3,ctl.PRINT,1,.3)
-        lathe_x('lighter',(XF(876),-16,876),[(.05,7),(7,7),(8,4),(8,0)],BLACK,G,20)
-        lathe_x('12V cover',(XF(876),-88,876),[(.05,4),(10,4),(11,3),(11,1)],BLACK,G,20)
-        ctl.bezel_label('12V',-88,876,4.57,3,14)
+    import lc_small_trim as trim06
+    trim06.panel(face,XF)
     with part('Radio receiver', 'Audio', 'traced', 25, '4 bolts', '', (1, 0, 0), stack.PANEL):
         center.receiver()
         stack.receiver()
     lc_registers.registers()
     overhead.nr.gps()
     glove.assembly(DASH)
-    with part('Lower No.1 panel', A, 'traced', 30, '2 bolts, clips', '', (1, 0, -.3)):
+    with part('Lower No.1 panel', A, 'traced', 30, '1 screw, 5 clips and electrical connectors', '', (1, 0, -.3)):
         skin=loft('l1', [[(1074+d-(1040-z)*.34, y, z) for y, d in ((208,-14),(220,6),(686,6),(701,-23))] for z in (846, 860, 1030, 1039.4)], DASH, G); xl = lambda z: 1080-(1040-z)*.34
         from lc_lib import cut
         # Factory panel has a broad U-return under the column, a key
@@ -425,7 +419,8 @@ def dash():
         cut(prism('column relief',fillet([(302,1091),(302,958),(317,936),(429,936),
             (445,955),(445,1091)],11),923,1121,DASH,G,
             frame=lambda y,z,x:np.stack([x,y,z],-1)))
-        cut(lathe_x('key bore',(1085,258,1012),[(.1,-87),(22,-87),(22,40),(.1,40)],DASH,G,28))
+        cut(lathe_x('key bore',(1085,258,1012),[(.1,-87),(22,-87),(22,-14.9),(23.7,-14.45),(32.6,-10.36),(34.55,0),
+            (34.55,40),(.1,40),(.1,-87)],DASH,G,36))
         cut(box('lever aperture',(964,607,849.35),(1058,683,896),DASH,G))
         # Recess for the cable bending forward from the top of DLC3.
         cut(box('DLC3 exit',(979,281,837),(1011,301,859),DASH,G,2))
@@ -452,7 +447,7 @@ def dash():
             cut(box('sensor slot',(1027,y,944),(1060,y+2,960),DASH,G,.6),[skin])
         import lc_column
         lc_column.releases(xl)
-        lathe_x('key bezel',(1085,258,1012),[(20,-14),(23,-14),(32,-10),(34,0),(32,11),(25,15),(20,14),(20,-14)],DASH,G,36)
+        trim06.knee(xl)
     srs.passenger()
     tpws.cabin()
     from lc_detail import WZ
@@ -473,23 +468,28 @@ def console():
     def handle_opening():
         from lc_lib import cut
         cut(box('brake lever slot',(1399,85,813),(1492,108,912),BLACK,G,8))
-    with part('Front console box', A, 'estimated', 30, '4 screws', '', (0, 0, 1), 'Front console panel'):
+    with part('Front console box', A, 'estimated', 30, '2 bolts and No. 4 bracket', '', (0, 0, 1), 'Front console panel; Rear console box; Front ash receptacle retainer'):
         loft('fc', [
             # Molded inverted U-section. Leave the yaw sensor, loom and
             # selector in the cavity instead of cutting them into a block.
             [(x,y,h) for y,h in ((-b,z0),(-w,z0+19),(-w,z-11),(-w+11,z),
                  (w-11,z),(w,z-11),(w,z0+19),(b,z0),
                  (b-7,z0),(w-7,z0+21),(w-7,856),
-                 (7-w,856),(7-w,z0+21),(7-b,z0))] for x, w, z in ((1105,137,860),(1120,136,861),(1300,132,873),(1499,128,885)) for b,z0 in ((118,zfloor(x,0)+3),)], DASH, G)
+                 (7-w,856),(7-w,z0+21),(7-b,z0))] for x, w, z in ((1105,137,860),(1120,136,861),(1190,134.45,865.67),
+                 (1251,133.09,869.73),(1300,132,873),(1499,128,885))
+                 for b,z0 in ((118,zfloor(x,0)+(9 if 1180<=x<1300 else 3)),)], DASH, G)
         handle_opening()
         lc_shift.console_apertures()
+        lc_shift.retainer_pockets()
         seats06.heater_switch_openings()
-    with part('Front console panel', A, 'traced', 25, 'clips', '', (0, 0, 1), 'Shift lever knob; Transfer shift lever knob'):      # silver plate in a black panel, steel shift gate (photos)
+        lc_footwell.cheeks(DASH)
+    with part('Front console panel', A, 'traced', 25, '6 clips', '', (0, 0, 1), 'Transfer shift lever knob'):      # silver plate in a black panel, steel shift gate (photos)
         zc = lambda x: 862+(x-1036)*.055; top = lambda n, P, d0, d1, m, r=5, e=1.5: (lambda Q: loft(n, [[(a, b, zc(a)+d) for a, b in T] for T, d in ((Q, d0), (Q, d1-e), (min((offset(Q, k*e) for k in (-1, 1)), key=lambda q: abs(area(q))), d1))], m, G, sharp=40))(ccw(fillet(np.array(P, float), r, 5)))
         top('panel', [(1119.6,-114),(1500,-114),(1500,114),(1119.6,114)], 0, 7, BLACK, 8)
         top('brake recess',[(1395,83),(1496,83),(1496,110),(1395,110)],5,9,BLACK,11,1)
         handle_opening()
         top('plate rim', [(1122,-92),(1392,-100),(1392,100),(1122,92)], 4, 9, SATIN, 34); top('plate', [(1129,-85),(1385,-93),(1385,93),(1129,85)], 5, 10.4, SILV, 30)
+        lc_footwell.outlet_relief()
         top('gate frame', [(1184,2),(1334,2),(1334,80),(1184,80)], 8, 13.5, CHROME, 12, 2.5); top('gate plate', [(1192,10),(1326,10),(1326,72),(1192,72)], 11, 14.4, SATIN, 8, .6); W = [(1200,32),(1222,32),(1222,24),(1250,24),(1250,32),(1272,32),(1272,40),(1294,40),(1294,42),(1318,42),(1318,54),(1282,54),(1282,50),(1262,52),(1262,46),(1236,46),(1236,50),(1200,50)]; top('gate slot', W, 13.6, 15, BLACK, 2, .3)
         lc_shift.gate(W)
         for x,word in zip((1208,1233,1251,1270,1290,1309),('P','R','N','4-D','3','2-L')):
@@ -502,6 +502,7 @@ def console():
         seats06.heater_switch_openings()
         for s,L in ((1,'L'),(-1,'R')):
             seats06.heater_switch(s,L,top,zc)
+        lc_shift.panel_retainers()
         top('rear lid', [(1404,-108),(1494,-108),(1494,79),(1404,79)], 5, 9.5, BLACK, 8)
     with part('Shift lever knob', A, 'traced', 25, 'threads on', '', (0, 0, 1)):
         tube('kn', [(1207,41,956),(1204,41,966),(1201,41,985),(1197,41,1010),(1193,41,1030),(1190,41,1040),(1189,41,1045)], [11,14,18,21.5,21.5,16,6], BLEA, G, 22, False, (1, 1.15))
@@ -522,16 +523,6 @@ def console():
         lc_shift.range_lever(zfloor)
     import lc_console_audio as caudio
     caudio.rear(zfloor,cushion,CONS,SILV,SCREEN)
-def net(n, L, a, b, x, bz, back, t):
-    """pocket with a net on the back of a front seat"""
-    y0, y1, z0, z1 = a+92, b-92, bz+104, bz+350; X = lambda z, d=0: x+d+t*(z-bz); fr = fillet(np.array([(y0,z0),(y1,z0),(y1-10,z1),(y0+10,z1)], float), 26); tube('pocket rim', [(X(z, 4), y, z) for y, z in np.vstack([fr, fr[:1]])], 7, PILL, G, 10)
-    for sg in (1, -1):
-        for c in np.arange(-300, 640, 30.):
-            p = []
-            for q in np.linspace(0, 1, 9):
-                z = z0+6+(z1-z0-12)*q; y = y0+c+(z-z0)*sg if sg > 0 else y0+c+(z1-z)
-                if y0+8 < y < y1-8: p.append((X(z, 7), y, z))
-            if len(p) > 2: tube('net', p, 1.5, BELT, G, 5)
 def one_seat(n, asm, s, y0, y1, x, zt, depth, back, tilt=.36, bolster=62, fc='4 bolts', ft='42', heads=1, floor_z=FL, power=False, headh=150, need=''):
     """s: +1 left, -1 right; y0 < y1 are absolute distances from the centre line"""
     L = 'L' if s > 0 else 'R'; a, b = sorted((s*y0, s*y1)); w = b-a; bz = zt-20; xb = x+depth-72
@@ -541,7 +532,12 @@ def one_seat(n, asm, s, y0, y1, x, zt, depth, back, tilt=.36, bolster=62, fc='4 
         # individually when the pad is lifted.
         if n not in (cargo.S,'Front seat'):
             for yy in (a+42,b-42):
-                box('frame',(x+17,yy-15,zt-178),(x+depth-13,yy+15,zt-140),DARKP,G,6)
+                if abs(yy)>500:
+                    # Seat No.1 has a side under-cover. The frame turns
+                    # inboard ahead of the wheel-house carpet return.
+                    box('frame',(x+29,yy-10,zt-176),(x+269,yy+10,zt-140),DARKP,G,6)
+                else:
+                    box('frame',(x+17,yy-15,zt-178),(x+depth-13,yy+15,zt-140),DARKP,G,6)
             for xx in (x+40,x+depth-38):
                 box('cross bar',(xx-9,a+46,zt-175),(xx+9,b-46,zt-141),DARKP,G,3)
     with part(f'{n} back {L}', asm, 'estimated', 30, '4 bolts', '43' if 'Front' in n else '41', (0, 0, 1), f'{n} headrest {L}'):
@@ -550,19 +546,7 @@ def one_seat(n, asm, s, y0, y1, x, zt, depth, back, tilt=.36, bolster=62, fc='4 
     if n=='Front seat':
         with part(f'Front seat back board {L}',asm,'estimated',32,
                   'two upper claws and two lower hooks','',(1,0,.15),'Front seat headrest '+L):
-            cushion('board',xb+96,xb+122,a+12,b-12,bz+10,bz+back-60,DASH,t,n=8,tap=((a+b)/2,bz+60,back-60,.2))
-            net(n,L,a,b,xb+122,bz,back,t)
-            for y in [(a+b)*.5-142,(a+b)*.5+142]:
-                # RM0000019Z7000X step 2. The upper pair pop free
-                # first, then lifting the board releases the lower pair.
-                for side in (-1,1):
-                    tube('upper claw',[(xb+264,y+side*6,bz+425),
-                         (xb+243,y+side*6,bz+425),(xb+234,y+side*8,bz+425),
-                         (xb+225,y+side*2.8,bz+425)],2.7,us.CLIP,G,9)
-                box('retainer shelf',(xb+245,y-13,bz+417),(xb+264,y+13,bz+433),DASH,G,1.5)
-                tube('lower hook',[(xb+136,y,bz+79),(xb+104,y,bz+79),
-                     (xb+98,y,bz+74),(xb+94,y,bz+58)],4.2,us.CLIP,G,9)
-                box('lower land',(xb+120,y-15,bz+70),(xb+140,y+15,bz+88),DASH,G,1.9)
+            us.back_board(xb,(a+b)/2,bz,t,PILL,BELT)
     hs = [((a+b)/2, headh, 128)] if heads == 1 else [(26,headh*.60,111),(389,headh,128)]
     with part(f'{n} headrest {L}', asm, 'estimated', 30, 'press the button and lift', '', (tilt, 0, 1)):
         for yh, headh, hw in hs:
@@ -604,7 +588,7 @@ def seats():
     lc_armrest.build()
     import lc_row2
     lc_row2.make(zfloor)
-    with part('Rear No.1 seat outer belt', 'Seat belt', 'estimated', 40, '3 bolts', '43', (0, -1, 0), 'Quarter trim panel; Quarter trim panel, upper'): x = 2672; yt = yin(x, 1590, 92); yl = yin(x, 1235, 90); strap('bs', [(x,yt-6,1584),(x-8,yl-10,1300),(x-50,yl-16,1110),(x-160,yl-60,H2-60)], 46, (1,0,0), BELT, True); box('anc', (x-24,yt-14,1566), (x+24,yt+10,1630), PILL, G, 6, True); box('tng', (x-52,yl-24,1096), (x-20,yl-12,1140), CHROME, G, 3, True)
+    with part('Rear No.1 seat outer belt', 'Seat belt', 'estimated', 40, '3 bolts', '42', (0, -1, 0), 'Quarter trim panel; Quarter trim panel, upper'): sill.belt(PILL); x = 2672; yt = yin(x, 1590, 92); yl = yin(x, 1235, 90); strap('bs', [(x,yt-6,1584),(x-8,yl-44,1300),(x-50,yl-54,1110),(x-160,yl-60,H2-60),(2508,699,857)], 46, (1,0,0), BELT, True); box('anc', (x-24,yt-14,1566), (x+24,yt+10,1630), PILL, G, 6, True); box('tng', (x-52,yl-62,1096), (x-20,yl-50,1140), CHROME, G, 3, True)
     for side,ys in (('L',(-79,157)),('R',(-143,))):
         with part('Rear No.1 seat inner belt '+side, 'Seat belt', 'estimated', 40, out=(0,0,1)):
             for y in ys: us.buckle((2450,y,H2+8))
@@ -616,7 +600,7 @@ def third():
     for s in (1, -1):
         one_seat(S3, S3, s, 14, 510, 2850, H3, 420, 520, bolster=40, fc='4 lock hooks, 2 bolts', ft='37', floor_z=FC, headh=130)
     cargo.base()
-    with part('Rear No.2 seat outer belt','Seat belt','estimated',40,'3 bolts','43',(0,-1,0),'Quarter trim panel; Quarter trim panel, upper'):
+    with part('Rear No.2 seat outer belt','Seat belt','estimated',40,'3 bolts','42',(0,-1,0),'Quarter trim panel; Quarter trim panel, upper'):
         x=3440
         box('anchor',(x-23,607,1547),(x+23,631,1606),PILL,G,5,True)
         lathe('knob',[(.1,-9),(13,-9),(17,0),(12,12)],PILL,(x,603,1577),G,20,True)

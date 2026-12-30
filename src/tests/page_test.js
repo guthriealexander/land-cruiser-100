@@ -14,6 +14,30 @@ window.RES = {done: false, err: [], n: {}}; (async () => {
           if (w) { $('jc').value = w; $('jc').onchange(); } const N = T.job.length; if (w && !$('pt').textContent.includes(',')) bad(k+' '+n+' no wheel in title');
           for (let i = 0; i < N; i++) {
             c('steps'); if (!cls.contains('play')) { bad(`${k} ${n} ${i} not in play`); break; } if (!$('pc').textContent.startsWith(`Step ${i+1} of ${N}`)) bad(`${k} ${n} ${i} count ${$('pc').textContent}`); if (!$('jt').textContent.trim()) bad(`${k} ${n} ${i} no text`); const s = T.job[i];
+            if(window.LC_BOOKS && s.see){
+              const ref=$('jo').querySelector('.stepdoc + .pdfpage a');
+              const offline=ref?.getAttribute('href')||'';
+              if(!offline){
+                c('web-only primary references');
+                if(/^RM[A-Z0-9]{13}$/.test(s.see)||Object.hasOwn(window.LC_BOOKS,s.see))
+                  bad(k+' '+n+' '+i+' missing local reference '+s.see);
+              }else if(offline.startsWith('../RM0010U-2006-Drivetrain/')){
+                if(offline!=='../RM0010U-2006-Drivetrain/'+s.see+'.html')bad('Wrong article '+s.see);
+                c('local primary articles');
+              }else{
+                if(!/^\.\.\/[^/]+\.pdf#page=[1-9]\d*$/i.test(offline))bad('PDF '+offline);
+                c('local primary PDFs');
+              }
+            }
+            const secondary=new Set((s.section||'').match(/\b(?:RM[A-Z0-9]{13}|OM60B63U)\b/g)||[]);
+            secondary.delete(s.see);
+            const refs=[...$('jo').querySelectorAll('.stepref')];
+            if(refs.length!==secondary.size)bad(k+' '+n+' '+i+' secondary reference count');
+            for(const r of refs){
+              if(!secondary.has(r.dataset.doc)||!r.querySelector('a[href]')&&!r.textContent.includes(r.dataset.doc))bad('Reference '+r.dataset.doc);
+              if(window.LC_BOOKS && !r.querySelector('.pdfpage a'))bad('Local cross-reference '+r.dataset.doc);
+              c('secondary references');
+            }
             for (const q of [...Object.keys(s.m || {}), ...s.s || []]) { const l = T.find(q); if (!l.length) bad(`${k} ${n} ${i} unknown part ${q}`); else if (!l.some(vis)) bad(`${k} ${n} ${i} hidden ${q}`); }
             if (!$('jf').hidden) c('steps with fasteners'); if (i % 4 === 0) { wide(`${k} ${n} ${i}`); await tick(); } if (i < N-1) $('jn').click();
           }

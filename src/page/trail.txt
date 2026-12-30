@@ -42,7 +42,7 @@ function restore({h, eye}, keep) {
   if (h.a) { inspectView(h.a); viaS = h.via; }
   if (h.j) startJob(h.j.n, h.j.w, h.j.i, h.j.trail);
   const p = (h.x || h.p) && find(h.x || h.p)[0];
-  if (p) { p.hid = p.hid0 = false; off.delete(p.sys); boxes(); show(); pick(p); if (h.x) { explode(); walk(Math.min(h.xi, steps.length-1)); } else document.body.classList.toggle('part', h.pd); }
+  if (p) { revealPart(p); boxes(); show(); pick(p); if (h.x) { explode(); walk(Math.min(h.xi, steps.length-1)); } else document.body.classList.toggle('part', h.pd); }
   if (eye) { cam.position.copy(eye.c); ctl.target.copy(eye.t); ctl.update(); $('panes').closest('aside').scrollTop = eye.s; if (innerWidth < 900) scrollTo(0, eye.y); }
   if (steps) clear(); else if (p && !h.v && !h.a) { seek = p; clear(); }
   draw();
@@ -87,7 +87,7 @@ const viewButton = (k, via) => { const b = MK('button', inspectionViews[k][0]); 
 const viewList = (l, via) => { const u = MK('ul', '', 'list'); u.append(...l.map(k => { const e = MK('li'); e.append(viewButton(k, via)); return e; })); return u; };
 const leaveBrowse = () => { if ($('browse').open) $('browse').close(); $('homeslot').append($('br')); };
 function areaPanel() {                                                   // beside a close-up: its neighbors and its system
-  const on = inspection; $('here').hidden = !on; $('homeslot').hidden = !!on; if (!on) return;
+  const on = inspection; viewActions(on); $('here').hidden = !on; $('homeslot').hidden = !!on; if (!on) return;
   const {a, g, sys} = viewAt.get(on), l = viaS ? sysViews(viaS) : g.l.map(v => v.k), i = l.indexOf(on);
   $('hereh').textContent = inspectionViews[on][0]; $('heres').textContent = viaS ? `Close-up ${i+1} of ${l.length} for ${sysName(viaS)}` : ''; $('heres').hidden = !viaS;
   const k = viaS || sys; $('heregs').hidden = !k; if (k) { $('heregs').textContent = 'Open '+sysName(k); $('heregs').onclick = () => { jump = true; sysHome(k); }; }
