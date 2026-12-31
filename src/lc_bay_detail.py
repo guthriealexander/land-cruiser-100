@@ -30,6 +30,7 @@ def screw(p):
 
 # Direct battery feed, EM0011U SS 1 and PS 1. The heavy cable
 # runs to S2. The fusible links take a separate feed at the post.
+import lc_battery_fit as fit
 BPOS=(-296,418,1066)
 FEED=[BPOS,(-286,418,1062),(-274,418,1063),(-274,418,1068),(-266,418,1068)]
 BPLUS=[(-258,418,1066),(-243,418,1064),(-218,418,1058),(-191,419,1051),
@@ -37,6 +38,10 @@ BPLUS=[(-258,418,1066),(-243,418,1064),(-218,418,1058),(-191,419,1051),
               (40,396,944),(120,394,926),(176,374,908),(204,330,888),
               (223,240,886),(241,180,884),(258,118,886),(244,74,879),
               (216,54,871),(207,54,864),(194,54,864),(185,54,864)]
+
+BPOS=fit.link(BPOS)
+FEED=[fit.link(v) for v in FEED]
+BPLUS=[fit.link(v) for v in BPLUS[:5]]+[(-171,430,1081),(-104,412,1042)]+BPLUS[6:]
 
 def post_clamp(x,y,z,positive):
     # The pinch faces forward, opposite the M8 terminal stud. Keep
@@ -124,6 +129,18 @@ def tray(x0,x1,y0,y1,z,yc):
                 ((x0-22,y0-8,z-6),(x1+16,y0-4,z+22)),
                 ((x0-22,y1+1,z-6),(x1+16,y1+4,z+22))):
         box('lip',a,b,BLACK,G,1.24)
+    # Recess in the front lip for the washer neck. The hook passage
+    # and forward wall alongside it stay in the original stamping.
+    from lc_lib import cut
+    cut(box('neck relief',(x0-30,453,z-12),(x0-6,503,z+27),BLACK,G,3))
+    box("return lip",(x0-9,452,z-6),(x0-5,504,z+14),BLACK,G,1)
+    # Estimated pressed channels on the level shelf of the left apron.
+    # Keep the two J-hooks and the inboard refrigerant lines clear.
+    for y in (588,637):
+        section=[(-13,0),(-9,0),(-6,32),(6,32),(9,0),(13,0),
+                 (13,2),(11,2),(8,35),(-8,35),(-11,2),(-13,2)]
+        loft('tray stay',[[(x,y+t,838.06+v*.9983) for t,v in section]
+                           for x in (x0+7,x1-7)],STEEL,G,sharp=25)
 
 def battery(x0,x1,y0,y1,z0,z,yc,po,ne,nuty,nutz):
     with part('Battery','Charging','estimated',40,'terminal clamps and hold-down','',
@@ -143,8 +160,8 @@ def battery(x0,x1,y0,y1,z0,z,yc,po,ne,nuty,nutz):
             lathe_v('battery post',(x,y,z),[(.1,2),(r,2),(r-.9,19),(.1,19)],LEAD,G,20)
             plate('polarity',(x-30,y,z+.5),(2.4,14,1.2),INK,.35)
             if sign>0:plate('polarity',(x-30,y,z+.5),(14,2.4,1.3),INK,.35)
-            q=y+sign*66
-            plate('label',(x-18,q,z+.16),(60,62,.4),DARK,.1)
+            q=y+sign*46
+            plate('label',(x-18,q,z+.16),(60,52,.4),DARK,.1)
             top('12 V',x-5,q,z+.46,7.3,39)
             # Blank data lines. No guessed CCA, make or case size.
             for i in range(3):
@@ -170,7 +187,7 @@ def battery(x0,x1,y0,y1,z0,z,yc,po,ne,nuty,nutz):
     with part('Positive battery cable','Charging','estimated',56,
               'pinch clamp, terminal stud and S2 eyelet','',(0,0,1),
               'Negative battery cable; Positive terminal cover'):
-        post_clamp(*po,z,True)
+        with fit.install():post_clamp(-296,418,1056,True)
         # A bare S2 connection is present under the rubber sleeve.
         from lc_harness_pose import ENGINE,starter_cable
         from lc_lib import wire_x
@@ -183,7 +200,7 @@ def battery(x0,x1,y0,y1,z0,z,yc,po,ne,nuty,nutz):
                     (10,24),(10,27),(9.2,28),(7.8,28),(7.8,23),(9.5,15),(11,13),(11,0)],RUBBER,G,18)
     with part('Positive terminal cover','Charging','estimated',30,
               'lift the cap at the hinge','',(0,0,1)):
-        positive_cover()
+        with fit.install():positive_cover()
     with part('Negative battery cable','Charging','estimated',50,
               'disconnect negative first, reconnect last','',(0,0,1)):
         post_clamp(*ne,z,False)
@@ -197,29 +214,29 @@ def battery(x0,x1,y0,y1,z0,z,yc,po,ne,nuty,nutz):
         tube('ground eye',[p+[0,-1.35,0],p+[0,-4.2,0]],10.6,TIN,G,18)
         bolt(p+[0,-4.2,0],8,'y',-1,G,BOLT)
         tube('eye crimp',[p+[-7,-5.6,3],p+[-13,-8,16]],4.98,TIN,G,14)
-        pipe('battery body lead',[(-261,678.5,1067),(-243,684,1066),(-233,703,1057),
-              (-230,716,1034),p+[-11,-7,12]],4.1,HOSE,G,12,step=8)
-        pipe('earth cable',[(-261,668,1067),(-230,663,1064),(-206,658,1050),
-              (-199,659,1017),(-201,671,988),(-211.75,680.5,977.5)],6.28,HOSE,G,14,step=8)
-        tube('loom tape',[(-201,671,988),(-211.75,680.5,977.5)],7.12,RUBBER,G,12)
+        pipe('battery body lead',[(ne[0]+35,ne[1]+6.5,z+11),(-286,644,1099),(-283,690,1080),
+              (-269,715,1033),(-245,715,1015),p+[-11,-7,12]],4.1,HOSE,G,12,step=8)
+        pipe('earth cable',[(ne[0]+35,ne[1]-4,z+11),(-282,622,1094),(-276,626,1050),
+              (-274,648,1005),(-253,668,988),(-211.75,680.5,977.5)],6.28,HOSE,G,14,step=8)
+        tube('loom tape',[(-231,674.5,982.4),(-211.75,680.5,977.5)],7.12,RUBBER,G,12)
     with part('Fusible link block','Engine electrical','estimated',44,
               'positive terminal and connectors F15 to F19','',(0,0,1),
               'Negative battery cable; Positive terminal cover; Fusible link block cover'):
         import lc_fusible
-        lc_fusible.case(z)
-    lc_fusible.lid()
+        with fit.install():lc_fusible.case(1056)
+    with fit.install():lc_fusible.lid()
 
 def washer():
     # Tether, hinged tab and molded windshield/spray icon.
-    p=np.array([-488.,478.,1049.4])
+    p=np.array([-496.,478.,1049.4])
     def mark(points,r=.88):
         tube('screen',[p+[a,b,0] for a,b in points],r,INK,G,6)
     mark([(-12,-9),(-6,-13),(0,-16),(3,-9),(4,0),(3,9),(0,16),(-6,13),(-12,9),(-10,0),(-12,-9)])
     for s in (-1,1):
         mark([(-9,0),(1,3*s),(9,7*s),(11,11*s)],.76)
         for t in (13,16):mark([(t,10*s),(t+.5,10.8*s)],.83)
-    tube('tether',[(-466,478,1043),(-454,478,1045),(-454,478,1028),(-469,478,1025)],3,BLACK,G,8,False,(1.5,.75))
-    lathe_v('ring',(-488,478,1025),[(17,-2),(21,-2),(21,2),(17,2)],BLACK,G,24)
+    tube('tether',[(-474,478,1043),(-470,478,1045),(-470,478,1028),(-477,478,1025)],3,BLACK,G,8,False,(1.5,.75))
+    lathe_v('ring',(-496,478,1025),[(17,-2),(21,-2),(21,2),(17,2)],BLACK,G,24)
 
 def radiator_support(top):
     # Formed upper tie bar with return, clips, grommets and stamped holes.
@@ -320,16 +337,17 @@ def maf_plug():
 
 SLOT_GREY=mat('Latch gray',(79,80,77),0,.56)
 def intake_band(x):
-    tube('rubber sleeve',[(x,-393,1036),(x,-345,1038)],45,HOSE,G,32)
-    tube('band',[(x,-389,1036),(x,-378,1036.5)],47,TIN,G,30)
+    from lc_frame import turn
+    turn('band',(x,-389,1036),(0,1,0),[(0,44.9),(0,47),(11,47),
+         (11,44.9),(0,44.9)],TIN,32)
+    for y in (-389.1,-377.9):
+        turn('rolled edge',(x,y,1036),(0,1,0),[(-1,46.3),(-.6,47.7),
+             (.6,47.7),(1,46.3),(-1,46.3)],TIN,32)
     plate('clamp block',(x,-383.5,1084),(20,13,9),STEEL,1.2)
     tube('clamp screw',[(x-20,-383.5,1084),(x+13,-383.5,1084)],3.2,TIN,G,10)
     bolt((x-20,-383.5,1084),5,'x',-1,G,BOLT)
     plate('clamp block',(-326,0,1105),(11,23,9),STEEL,1.3)
     bolt((-326,-11,1105),5,'y',-1,G,BOLT)
-    # Backing step and short return lip molded into the resonator.
-    for d in (-1,1):
-        plate('stiffener',(-458,-281+94*d,1056),(6,5,77),PLASTIC,2)
 
 def levels(kind,c):
     x,y,z=c

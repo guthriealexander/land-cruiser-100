@@ -104,27 +104,43 @@ def duct():
         from lc_bay_detail import OUTLET
         from lc_powertrain import ENGINE
         cuff=OUTLET-ENGINE
-        path=curve([(cuff,-346,1038),(cuff,-332,1039),(cuff+5,-309,1045),
-             (-322,-264,1064),(-327,-221,1081),(-374,-137,1088),(-400,-66,1074),
-             (-392,-25,1060),(-367,-3,1054),(-345,0,1054),(-323,0,1054)],6)
-        hollow('duct',path,40.1,44,HOSE,G,32)
-        for p in np.linspace(5,70,8):
-            t=np.linalg.norm(path-path[0],axis=1)
-            i=np.argmin(abs(t-p))
-            a=path[i]
-            d=path[i+1]-a
-            turn('bellows',a,d,[(-3,43.95),(-2.3,48),(-.7,49),(1.6,49),
-                                (3,48),(3,43.95)],HOSE,32)
-        lathe_x('band',(-326,0,Z),[(44,-6),(50,-6),(50,4),(44,4),(44,-6)],TIN,G,38)
+        # The owner's engine-bay scan shows seven close convolutions
+        # followed by a broad molded shoulder and a single sweeping elbow.
+        # Keep both walls continuous through the folds and eased end cuffs.
+        from lc_front_coolers import sleeved_path
+        from lc_lib import resample
+        path=curve([(cuff,-391.55,1036),(cuff,-377,1036),(cuff,-362,1036.5),
+             (cuff,-346,1038),(cuff+2,-330,1041),(cuff+10,-297,1051),
+             (cuff+24,-257,1069),(-313,-217,1084),(-340,-156,1088),
+             (-391,-98,1077),(-399,-54,1065),(-383,-22,1058),
+             (-359,-5.6,1054.8),(-338.4,-.6,1054),(-322.45,0,1054)],1.15)
+        # Retain fine sampling only on the seven folds at 50-120 mm.
+        path=np.vstack((path[:28:4],path[28:112],resample(path[112:],4.4,False)))
+        path=sleeved_path(path,13,((0,1,0),12),((-1,0,0),3))
+        d=np.r_[0,np.linalg.norm(np.diff(path,axis=0),axis=1).cumsum()]-46
+        ribs=(.5-.5*np.cos(14*pi*np.clip((d-4)/70,0,1)))**.75
+        shoulder=np.interp(d,[0,6,75,95,120,177,212,d[-1]-24,d[-1]-13,d[-1]],
+                            [1,0,0,4,5,4,0,0,4.7,4.7])
+        hollow('duct',path,(40.1+4.5*ribs)[:,None,None],
+               (44+6*ribs+shoulder)[:,None,None],HOSE,G,32)
+        lathe_x('band',(-326,0,Z),[(48.5,-6),(50.4,-6),(50.4,3.6),
+                (48.5,3.6),(48.5,-6)],TIN,G,38)
         intake_band(cuff)
-        # Distinct front resonator and long chamber over the RH bank.
-        box('chamber neck',(-414,-272,1050),(-320,-200,1094),BLACK,G,12)
-        loft('resonator', [[(a,b,q) for a,b in rrect_(-466+k,-395-k,
-              -384+k,-176-k,14)] for k,q in [(10,1011),(1,1018),(0,1045),(-3,1047),
-              (-3,1051),(0,1052),(0,1094),(3,1102),(13,1106)]],BLACK,G)
-        # Lip around the front face rather than a full-width planar cut.
-        box('lip',(-468,-382,1015),(-464,-178,1101),PLASTIC,G,1.9)
-        box('face',(-470,-377,1020),(-466,-183,1096),BLACK,G,2)
+        # Distinct tapered front resonator, raised rolled lip and molded seam.
+        # The breather branches on the long chamber stay on their existing pads.
+        loft('chamber neck', [[(x,y,z) for x,y in rrect_(-403+k,-298-k,
+             -275+k,-183-k,18)] for k,z in [(11,1054),(2,1061),(0,1084),
+             (1,1100),(5,1111),(12,1119),(23,1123)]],BLACK,G)
+        def shell(x,k):
+            # Taper the outboard end, with the cap seam around the front.
+            return [(x-.05*(y+225),y,z+.065*(y+225)) for y,z in
+                    rrect_(-362+k,-157-k,1028+k,1118-k,13)]
+        loft('resonator',[shell(x,k) for x,k in [(-449,11),(-447,4),
+             (-443,1),(-437,1),(-436,-3),(-432,-3),(-430,0),(-379,1),
+             (-373,3),(-369,6),(-367,11)]],BLACK,G)
+        loft('cap seam',[shell(x,k) for x,k in [(-430,1),(-429,-1.5),
+             (-425,-1.5),(-424,1)]],PLASTIC,G)
+        box('molded rib',(-429,-245,1114),(-386,-235,1119.8),BLACK,G,1.8)
         plate('neck',(-266,-242,1083),(110,51,28),PLASTIC,10)
         plate('upper resonator',(-53,-244,1076),(354,59,47),BLACK,12)
         plate('resonator seam',(-53,-244,1081),(359,62,5),PLASTIC,2.15)

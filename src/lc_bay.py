@@ -161,11 +161,12 @@ def air():
     lc_inlet.duct()
 def brakes():
     y = 330
-BAT = (-440, -267, 386, 704)      # battery: front, rear, right and left face
+from lc_battery_fit import BAT,BASE as ZB,TOP as ZT,POS as PO,NEG as NE
 def electrical():
-    # US battery: BCI group 27F, 318 x 173 x 227 mm with the posts. The long side runs across the truck, both posts are at the rear edge: positive toward the engine, negative toward the fender.
-    # The clamp runs from front to back (US owner's manual p. 282 and 304, EM0011U routing sheet 1)
-    X0, X1, Y0, Y1 = BAT; ZB, ZT = 848, 1056; PO, NE = (X1-29, Y0+32), (X1-29, Y1-32); YC = Y0+.53*(Y1-Y0)
+    # Owner-fitted case, size estimated from the scan. Both posts at
+    # the rear edge, with the positive terminal toward the engine.
+    X0, X1, Y0, Y1 = BAT
+    YC = Y0+.53*(Y1-Y0)
     detail.battery(X0,X1,Y0,Y1,ZB,ZT,YC,PO,NE,nuty,nutz)
     with part('Battery tray', 'Charging', 'estimated', 50, 'bolts', '', (0, 0, 1), 'Battery'):
         detail.tray(X0,X1,Y0,Y1,ZB,YC)

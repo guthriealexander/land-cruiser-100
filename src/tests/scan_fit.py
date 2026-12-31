@@ -52,6 +52,31 @@ def check():
     tests.append(('Negative battery cable','Rear washer hose, body'))
     for n in ('Front fender apron L','Battery'):
         assert E.gap('Negative battery cable',n)<1.2
+    cap=center('AHC reservoir cap and cover')
+    box='Engine room relay block (R/B)'
+    loom='Engine room main wire'
+    contact=min(E.gap(loom,box),E.gap(box,loom))
+    print('Loom to main relay block',round(contact,2))
+    assert contact<1.2
+    battery=E.geometry('Battery')[0]
+    fuse=E.geometry('Engine room R/B cover')[0]
+    print('AHC cap',cap.round(1),'battery footprint',np.ptp(battery,axis=0)[:2].round(1),
+          'relay lid footprint',np.ptp(fuse,axis=0)[:2].round(1))
+    assert np.linalg.norm(cap-[268,-616,1203])<35,cap
+    assert -500<battery[:,0].min()<-455 and np.ptp(battery[:,1])<275
+    assert -215<center('Engine room R/B cover')[0]<-146 and np.ptp(fuse[:,0])<188
+    # Original casting interfaces stay engaged on either side of the intake.
+    for mate in ('Air cleaner cap','Throttle body'):
+        duct='Intake air connector'
+        gap=min(E.gap(duct,mate),E.gap(mate,duct))
+        print('Duct to',mate,round(gap,3))
+        assert gap<2.,(mate,gap)
+    for n in ('AHC reservoir cap and cover','Battery','Engine room R/B cover','Intake air connector'):
+        tests.extend((n,b) for b in ('Hood inner panel','Hood insulator'))
+    tests.extend(('Radiator hose, upper',b) for b in ('Fan shroud','Engine wire','Alternator wire',
+                  'Intake air connector','V-bank cover','A/C discharge hose'))
+    tests.extend(('AHC fluid reservoir',b) for b in ('Intake air connector','Air cleaner cap','Engine room No.2 wire, right'))
+    tests.extend(('Battery',b) for b in ('Engine room R/B cover','Washer jar cap','Radiator hose, upper'))
     bad=[]
     for a,b in tests:
         hits=E.solid(a).overlap(E.solid(b))

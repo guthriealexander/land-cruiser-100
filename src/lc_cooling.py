@@ -353,9 +353,11 @@ LOWER=[INL+SHIFT,P_(-393+ENGINE,-156,997),
        P_(-445+ENGINE*.85,-304,792),P_(-459+ENGINE*.60,-314,675),
        P_(-471+ENGINE*.45,-298,612),P_(-488+ENGINE*.30,-292,589),
        P_(-511+ENGINE*.15,-290,581),P_(-544,-290,579)]
-UPPER=[OUT+SHIFT,P_(-378+ENGINE,95,997),
-       P_(-408+ENGINE,123,1019),P_(-436+ENGINE,196,1039),
-       P_(-480+ENGINE,249,1041),P_(-507+ENGINE*.65,286,1026),
+# Owner scan: quick rise from the engine, then a longer run toward
+# the radiator. Keep the two clamp seats and clearance to the A/C hose.
+UPPER=[OUT+SHIFT,P_(-379+ENGINE,96,999),P_(-405+ENGINE,128,1025),
+       P_(-417+ENGINE,208,1042),P_(-447+ENGINE,260,1055),
+       P_(-463+ENGINE*.65,281,1054),P_(-495+ENGINE*.35,295,1033),
        P_(-544,300,1020)]
 
 def installed_ends():
@@ -371,12 +373,43 @@ def radiator_path(q):
     axis=IN_AXIS if q is LOWER else (-1,0,0)
     return sleeved_path(curve(q,6),46,(axis,26),((1,0,0),32))
 
+def upper_marker(p):
+    # The paper tag visible on the owner's hose reads 16571-50150.
+    # Keep it on the upper surface and facing the engine, as fitted.
+    from lc_lib import mesh
+    from lc_controls import label,PRINT
+    paper=newmat('Hose identification tag',(220,211,183),0,.71)
+    s=np.r_[0,np.linalg.norm(np.diff(p,axis=0),axis=1).cumsum()]
+    mid=np.interp(190,p[:,1],s)
+    def point(u,v,r):
+        run=mid-u
+        i=np.clip(np.searchsorted(s,run)-1,0,len(p)-2)
+        a=(run-s[i])/(s[i+1]-s[i])
+        center=(1-a)*p[i]+a*p[i+1]
+        direction=N_((1-a)*(p[i-1]-p[i+1])+a*(p[i]-p[i+2]))
+        up=N_(np.cross(direction,[0.,0.,1.]))
+        normal=np.cross(up,direction)
+        return center+r*(normal*np.cos(v/22)+up*np.sin(v/22))
+    rows=15
+    verts=[point(u,v,22.28) for u in np.linspace(-29,29,21)
+                             for v in np.linspace(-12,12,rows)]
+    faces=[(j,j+1,j+rows+1,j+rows) for j in range(len(verts)-rows)
+                                       if (j+1)%rows]
+    mesh('hose tag',verts,faces,paper,G)
+    tag=label('16571-50150',(0,0,0),5.4,49,PRINT,(1,0,0),(0,1,0),G)
+    for v in tag.data.vertices:
+        q=point(v.co.y*1000,v.co.x*1000,22.65)
+        v.co=(q[1]/1000,q[0]/1000,q[2]/1000)
+    tag.data.update()
+
 def radiator():
     from lc_lube import hollow
     for level,q,r,i,d in (('upper',UPPER,22,18.9,1),('lower',LOWER,23,18.5,-1)):
         with part('Radiator hose, '+level,G,'estimated',45,'Two spring clips','',(0,0,d)):
             p=radiator_path(q)
             hollow(level+' hose',p,i,r,HOSE,G,26)
+            if q is UPPER:
+                upper_marker(p)
             lc_heating.clip(p[0],p[1]-p[0],r)
             lc_heating.clip(p[-1],p[-2]-p[-1],r)
     for s, n in ((1, 'L'), (-1, 'R')):

@@ -58,6 +58,9 @@ for(const [sys,list] of Object.entries(WIR))for(const [key,c] of Object.entries(
     // of every run must stay exactly at the original loom locations.
     const single=wireRuns(w,true);
     assert.equal(single.missing,false,id+' selected routing');
+    const seat=new THREE.Vector3(.675,1.014,.120);
+    if(runs.length && path[0]==='RB')assert(runs[0].P[0].distanceTo(seat)<.008,id+' relay block departure');
+    if(runs.length && path.at(-1)==='RB')assert(runs.at(-1).P.at(-1).distanceTo(seat)<.008,id+' relay block arrival');
     assert.equal(single.runs.length,runs.length,id+' run count');
     let shifted=false;
     for(const [n,r] of single.runs.entries()){

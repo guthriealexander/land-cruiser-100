@@ -25,7 +25,10 @@ def block(name, o, d, a, b, mat, bevel=3, mirror=False):
 def at(o, d, p): d, s, u = frame3(d); return tuple(np.array(o, float)+d*p[0]+s*p[1]+u*p[2])
 # ---- places: origin of each actuator (centre of its body) and the direction in which its globe points (rearward, along the rail)
 FA, FD = (972, 656, 492), (1, .2, 0); RA, RD = (1864, 716, 492), (1, 0, 0)
-ACC = (1232, 716, 478); VAL = (1045, 458, 518); ATT = (401, -442, 620); PUMP = (362, -598, 946)
+ACC = (1232, 716, 478); VAL = (1045, 458, 518); ATT = (401, -442, 620); PUMP = (362, -598, 946)  # pump-local drawing coordinates
+# Fit from phone views 1050, 1140 and 2590. The mounting feet remain
+# on the apron shelf and the unseen pump placement is illustrative.
+PUMP_SHIFT = (-60, -14, 0)
 def ports(o, d): return dict(inlet=at(o, d, (18, -22, 34)), outlet=at(o, d, (-14, -22, 34)))
 def rail_out(x):
     from lc_frame import sect, XF, K, hy
@@ -232,6 +235,10 @@ def pump_body(service):
 def supply():
     import lc_underhood as service
     from lc_frame import turn
+    import bpy
+    from lc_lib import to_b
+    from mathutils import Vector
+    before=set(bpy.data.objects)
     x, y, z = PUMP
     with part('AHC pump and motor', A, 'estimated', 60,
               'Two nuts and one bolt with cushions and holders',out=(0,0,1)):
@@ -270,17 +277,28 @@ def supply():
               (0,0,1),'AHC fluid reservoir'):
         service.ahc_reservoir_bracket()
     with part('AHC fluid reservoir', A, 'estimated', 60, '2 side bolts, new grommet', '6.9', (0, 0, 1)):
-        zb = z+48; R = lambda k, q: [(a, b, q) for a, b in rr(x-82+k, x+86-k, y-72+k, y+72-k, 20)]
-        tank=loft('tank', [R(8, zb+13), R(5, zb+19), R(3, zb+60), R(3, zb+72), R(-3, zb+72), R(-3, zb+80), R(3, zb+80), R(5, zb+130), R(22, zb+146)], service.OPAQUE, G)
+        # The tank projects forward over the motor. Flared center seam
+        # and rounded top follow the visible outer shell. Pump outlet,
+        # three lower cushions and side-mount ears retain their datums.
+        def ring(q,k,front=268):
+            return [(a,b,q) for a,b in rr(front+k,448-k,-679+k,-526-k,16)]
+        tank=loft('tank',[ring(1007,8,276),ring(1013,5,276),
+                  ring(1079,3),ring(1085,3),ring(1086,-3),ring(1093,-3),
+                  ring(1094,3),ring(1158,4),ring(1168,7),ring(1173,12),
+                  ring(1176,19)],service.OPAQUE,G)
         from lc_plenum import drill
-        drill(loft('inside',[R(10,1025),R(7,1030),R(6,1108),R(10,1124),
-                   R(22,1136)],service.OPAQUE,G),tank)
-        drill(tube('filler',[(364,-598,1120),(364,-598,1150)],
+        drill(loft('inside',[ring(1025,10,276),ring(1030,7,276),
+                   ring(1085,6),ring(1157,7),ring(1165,10),
+                   ring(1172,20)],service.OPAQUE,G),tank)
+        drill(tube('filler',[(344,-604,1158),(344,-604,1186)],
                    22.1,service.OPAQUE,G,40),tank)
         drill(tube('feed',[(372,-598,999),(372,-598,1036)],
                    7.9,service.OPAQUE,G,22),tank)
         service.ahc_reservoir()
-        for k in range(16): w = 20 if k % 5 == 0 else 12; zz = 1021+k*6.46; box('graduation', (x-30, y+68.2-(1.2 if zz > zb+78 else 0), zz), (x-30+w, y+71.2-(1.2 if zz > zb+78 else 0), zz+1.2), DARK, G)
+        for k in range(16):
+            w=20 if k%5==0 else 12
+            zz=1021+k*6.46
+            box('graduation',(x-30,y+68,zz),(x-30+w,y+71,zz+1.2),DARK,G)
         for zz in (1021,1118):box('mark',(x-2,y+66,zz-1),(x+44,y+70.8,zz+1.6),DARK,G)
     with part('AHC reservoir cap and cover',A,'estimated',55,'Turn cap and cover together',out=(0,0,1)):
         service.ahc_lid()
@@ -288,6 +306,11 @@ def supply():
         service.ahc_strainer()
     with part('AHC reservoir grommet',A,'estimated',55,'Renew after removal',out=(0,0,-1),move='AHC fluid reservoir'):
         service.ahc_grommet()
+    # Include each plug, bracket and Boolean tool in the fitted pump frame.
+    shift=Vector(to_b(PUMP_SHIFT))
+    for obj in bpy.data.objects:
+        if obj.type=='MESH' and obj not in before:obj.location+=shift
+
 def rr(x0, x1, y0, y1, r, n=5): return [(cx+r*math.cos(t0+k*math.pi/2/n), cy+r*math.sin(t0+k*math.pi/2/n)) for cx, cy, t0 in ((x1-r,y1-r,0),(x0+r,y1-r,math.pi/2),(x0+r,y0+r,math.pi),(x1-r,y0+r,1.5*math.pi)) for k in range(n+1)]
 def control():
     import lc_ride
@@ -297,7 +320,7 @@ def control():
         lc_controls.tems(G)
 # Inboard-facing pump outlet and end port on the control block.
 fp, rp = ports(FA, FD), ports(RA, RD); M_ = lambda p: (p[0], -p[1], p[2])
-PP = (374, -550.9, 968); VP = {k: (VAL[0]+a, VAL[1]+(24 if abs(a)<22 else 9), VAL[2]+30) for k, a in (('fl', -44), ('fr', -15), ('rl', 15), ('rr', 44))}
+PP = tuple(np.array((374, -550.9, 968))+PUMP_SHIFT); VP = {k: (VAL[0]+a, VAL[1]+(24 if abs(a)<22 else 9), VAL[2]+30) for k, a in (('fl', -44), ('fr', -15), ('rl', 15), ('rr', 44))}
 VP['supply']=(VAL[0]-62.1,VAL[1]+16,VAL[2]-15)
 ACP = dict(inlet=(ACC[0]+48, ACC[1]-20, ACC[2]+40), outlet=(ACC[0]+58, ACC[1]+14, ACC[2]+40)); SF, SR = (-45.2,474.6,869.3), (2660,473,703)
 ATI,ATO=(405,-412,676),(383,-412,651)

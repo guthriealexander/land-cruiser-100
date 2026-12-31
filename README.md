@@ -19,6 +19,12 @@ On the page, you can take a part apart, remove it step by step, read what each w
 
 This is an independent project. It is not connected with Toyota.
 
+## Changes in version 1.3.1
+
+The engine bay now has a reshaped AHC reservoir, a smaller battery and tray, and a smaller main fuse box with its long edge across the truck. The intake duct has new bellows and clamps. The upper radiator hose follows a higher curve at the engine. The wiring highlights now reach the underside of the fuse box.
+
+The battery position is approximate. Its center sits about 30 mm behind the estimate for the reference truck to leave space for the washer inlet and radiator support. The [fit checks](src/tests/scan_fit.py) cover the model’s clearances and connections.
+
 ## Changes in version 1.3.0
 
 A scan of a 2006 Land Cruiser helped place the brake reservoir, the rear edge of the engine cover and the center dash controls. The revised model follows the brake lines and wiring to the new positions. The visible gap from the cover to the cowl lip is about 73 mm in the model. The firewall sits farther back. [See the fit checks](knowledge/ENGINE-FIT.md) for the measurements and their limits.

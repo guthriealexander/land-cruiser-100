@@ -234,8 +234,8 @@ SEG.append(('Engine room No.2 wire, left',2.2,'V8',[],'SE'))
 # Frame attachments were laid out at datum height. Routes use the
 # installed rail instead, just like lc_parts.lower does for the units.
 from lc_points import drop
-N.update(AS=(1221,716,478),CV=(1045,392,502),PM=(305,-525,927),
-         PS=(374,-495,932),TS=(412,-511,954),
+N.update(AS=(1221,716,478),CV=(1045,392,502),PM=(245,-539,927),
+         PS=(314,-509,932),TS=(352,-525,954),
          P8=(1420,60,770),R2L=(1736,660,545),R2R=(1736,-660,545),
          A2L=(1228,666,526),Bb1=(2364,598,634),Bb2=(2364,553,633),
          Bc1=(2364,-598,634),Bc2=(2364,-553,633),
@@ -256,8 +256,9 @@ N.update(BPOS=bay_detail.BPOS,STB=bay_detail.BPLUS[-1])
 # the battery stud. The only long positive cable here goes to S2.
 SEG.append(('Positive battery cable',7.9,'BPOS',bay_detail.FEED[1:]+bay_detail.BPLUS[:-1],'STB'))
 import lc_fusible as link06
-N.update(link06.N)
-SEG.extend(link06.SEG)
+from lc_battery_fit import link as link_point,install as install_links
+N.update({k:link_point(p) for k,p in link06.N.items()})
+SEG.extend((n,r,a,[link_point(v) for v in mid],b) for n,r,a,mid,b in link06.SEG)
 import lc_seat_power as seats06
 seats06.wiring(N,SEG)
 # EM0011U SRS-BE 1–3 and BodyL-P2. The yellow retainers stay
@@ -399,7 +400,8 @@ def wires():
             if n=='Engine room No.2 wire, left':
                 import lc_booster
                 lc_booster.harness()
-            link06.jackets(n)
+            if n in (link06.ALT,link06.H):
+                with install_links():link06.jackets(n)
             if n=='Engine room main wire':leads.fittings()
             if n=='Engine room No.2 wire, right':leads.check_lead()
             if n in ('Engine room main wire','Engine room No.4 wire'):

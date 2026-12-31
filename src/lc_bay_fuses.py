@@ -33,7 +33,7 @@ BROWN=mat('Starter relay',(127,61,44),0,.45)
 CREAM=mat('Circuit opening relay',(180,157,131),0,.55)
 TAB=mat('Relay shell',(97,102,111),0,.5)
 DECK=1062
-SMALL=997
+from lc_battery_fit import install
 # Projected centers of R/B positions using the EJB plan.
 def pos(u,v):
     return -160+(v-268)/394*280, 725-(u-200)/296*190
@@ -138,6 +138,7 @@ def cover(n,x,y,z,w,d,h):
         if n==M:
             top('RELAY & FUSE',x,y,z+h+.17,6.2,91,DARK)
 
+@install(link_block=False)
 def main():
     with part(BASE,ELEC,'estimated',50,'bolts','',(0,0,1),M):
         rim((-20,630),140,95,985,1062,3,BLACK)
@@ -148,10 +149,16 @@ def main():
         for a in (-96,-27,47,95):
             for side in (536,724):
                 sheet('rib',(a,side,1017),5,6,52,PLASTIC,1.5)
-        for x,y in ((-134,520),(97,519),(-44,729)):
-            s=1 if y<630 else -1
-            sheet('bracket',(x,y+s*11,1022),26,42,6,SLOT,2)
-            bolt((x,y,1025),6,'z',1,G,BOLT)
+        # Outboard mounting ears return below the two washer lines to
+        # the apron. Plate profile and mounting pitch are illustrative.
+        for y in (550,638):
+            sheet('ear',(126,y,1000),22,27,6,SLOT,1.4)
+            profile=[(115,998),(145,998),(146,986),(166,986),
+                     (164.5,968),(165.20,968),(166.69,989),(149,989),
+                     (148,1001),(115,1001)]
+            loft('bracket',[[(x,y+s,z) for x,z in profile] for s in (-10,10)],
+                 STEEL,G,sharp=25)
+            bolt((131,y,1003),6,'z',1,G,BOLT)
         x,y=pos(382,329)
         for off in (-16,-5,6,17):
             rim((x+off,y),4.6,10,1062,1067,1.3,SLOT)

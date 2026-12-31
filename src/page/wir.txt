@@ -1526,6 +1526,16 @@ function wirePair(points,reverse,side) {
   });
   return reverse?shifted.reverse():shifted;
 }
+// RB is the wrapped breakout. Its forward leg passes under the relay
+// block before continuing to FL. Terminate highlights on the block,
+// but leave through routes on the original harness graph.
+const relayLeg=WL.seg.find(([a,b])=>a==='RB' && b==='FL');
+const relaySeat=relayLeg[3].reduce((best,[x,y,z],i)=>{
+  const d=Math.hypot(x+120,y-675,z-1014);
+  return d<best.d?{d,i}:best;
+},{d:Infinity}).i;
+const relayLead=relayLeg[3].slice(0,relaySeat+1);
+const relayPoints=wadj.RB.find(([b])=>b==='FL')[2].slice(0,relayLead.length);
 function wireRuns(w,selected=false) {
   const runs=[],rows=[],shared=new Map();
   let missing=false;
@@ -1549,7 +1559,20 @@ function wireRuns(w,selected=false) {
         from=to;
       }
     }
-    if(!missing && edges.length)rows.push({edges,color});
+    if(!missing && edges.length){
+      for(const start of [true,false]){
+        if(via.at(start?0:-1)!=='RB')continue;
+        const edge=edges.at(start?0:-1);
+        if(edge.key==='FL>RB'){
+          edge.p=start?edge.p.slice(relaySeat):edge.p.slice(0,-relaySeat);
+        }else{
+          const p=start?[...relayPoints].reverse():relayPoints;
+          const lead={key:'RB>seat',reverse:start,p,r:relayLeg[2]};
+          if(start)edges.unshift(lead);else edges.push(lead);
+        }
+      }
+      rows.push({edges,color});
+    }
   }
   for(const {edges,color} of rows){
     const P=[],R=[],width=[];
@@ -1580,7 +1603,8 @@ function wire3d() {
     if(ww>=0 && ww!==i)return;
     const {runs}=wireRuns(w,ww>=0);
     if(ww>=0 && !runs.length){
-      const v=wadj[wireEndPlace(w.a,w.p)]?.[0]?.[2][0];
+      const node=wireEndPlace(w.a,w.p);
+      const v=node==='RB'?relayPoints.at(-1):wadj[node]?.[0]?.[2][0];
       if(v){
         const bead=new THREE.Mesh(new THREE.SphereGeometry(.037,14,9),new THREE.MeshBasicMaterial({color:0xe8842c,depthTest:false,transparent:true,opacity:.58}));
         bead.position.copy(v);bead.renderOrder=4;WG.add(bead);

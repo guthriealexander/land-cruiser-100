@@ -94,10 +94,10 @@ def master_sensor():
 def ahc_reservoir():
     # RM000001DUB000X §§8–9, assembly 48910-60012. The two tank
     # screws run horizontally through molded ears below the vessel.
-    turn('neck',(364,-598,1140),(0,0,1),[(-2,22),(-2,37),(0,37),(1,34),
+    turn('neck',(344,-604,1176),(0,0,1),[(-2,22),(-2,37),(0,37),(1,34),
          (1,27),(3.9,27),(3.9,22)],OPAQUE,40)
     for y in (-645,-552):
-        plate('flange',(277,y,1071),(5,11,9),OPAQUE,1)
+        plate('flange',(267,y,1089),(5,11,9),OPAQUE,1)
     for x,y,z,s in ((336,-646,989,-1),(408,-553,986,1)):
         boss=(x,y,z)
         turn('eye',boss,(-s,0,0),[(0,3.45),(0,8.5),(8,8.5),(8,3.45)],OPAQUE,24)
@@ -123,18 +123,18 @@ def ahc_lid():
     # cover lets the screwdriver engage both pieces (RM0010U §1).
     from lc_plenum import drill
     from lc_bay_detail import levels
-    c=(364,-598,1140)
+    c=(344,-604,1176)
     turn('cap',c,(0,0,1),[(1.25,27.3),(1.25,29.8),(13,29.8),(16,27.8),
          (16,.1),(12.4,.1),(12.4,23),(10,26.8),(8,27.3)],AHCAP,40)
     lid=turn('cover',c,(0,0,1),[(2.3,30.1),(2.3,33),(19,33),(23,29),
              (23,.1),(16.4,.1),(16.4,30.1)],BLACK,40)
-    drill(box('cover slit',(353,-640,1144),(361,-624,1158.7),BLACK,G,.6),lid)
-    plate('cap drive',(358,-626.8,1152),(4,4,11),PHOS,.8)
+    drill(box('cover slit',(333,-646,1180),(341,-630,1194.7),BLACK,G,.6),lid)
+    plate('cap drive',(338,-632.8,1188),(4,4,11),PHOS,.8)
     turn('cap rim',c,(0,0,1),[(21,26),(21,28),(23.5,28),(23.5,26)],DARK,36)
-    levels('ahc',(364,-598,1163))
+    levels('ahc',(344,-604,1199))
 
 def ahc_strainer():
-    c=np.array([364.,-598.,1140.])
+    c=np.array([344.,-604.,1176.])
     turn('seat',c,(0,0,1),[(-7,17),(-7,20.9),(4,20.9),(4,24.7),
          (6,24.7),(6,17)],MOLDED,32)
     turn('lip',c,(0,0,1),[(-61,.1),(-61,15),(-60,17),(-57,17),

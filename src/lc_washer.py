@@ -28,13 +28,13 @@ def washer():
     jar.tank()
     jar.shield()
     with part('Washer jar filter',J,'estimated',36,out=(0,0,1),move='Washer jar cap'):
-        p=(-488,478,1020)
+        p=(-496,478,1020)
         lathe_v('screen cup',p,[(10.5,-18),(12,-18),(12.8,10.8),(14.8,11.4),
             (14.8,13.7),(11.9,13.7),(10.5,-17)],MOLD,G,28)
         for off in np.arange(-9,10,1.8):
             w=math.sqrt(11.3**2-off**2)
-            tube('screen',[(-488-w,478+off,1002),(-488+w,478+off,1002)],.35,SATIN,G,6)
-            tube('screen',[(-488+off,478-w,1002.5),(-488+off,478+w,1002.5)],.35,SATIN,G,6)
+            tube('screen',[(-496-w,478+off,1002),(-496+w,478+off,1002)],.35,SATIN,G,6)
+            tube('screen',[(-496+off,478-w,1002.5),(-496+off,478+w,1002.5)],.35,SATIN,G,6)
     with part('Windshield washer hose, supply',J,'estimated',80,out=(0,0,1)):
         # The supply stops inside the left apron. Only the free bend
         # between this support and the hood moves relative to both ends.
