@@ -102,6 +102,8 @@ def lower():
     print('lowered with the frame:', k)
     import lc_powertrain
     lc_powertrain.install()
+    import lc_dash_scan
+    lc_dash_scan.install()
 FIRST['AHC pressure hose, front']='Front wheelhouse shield, aft'
 FIRST.update({'Steering wheel pad (airbag)': 'Negative battery cable',
     'Steering wheel pad screw': 'Negative battery cable',

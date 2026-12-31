@@ -8,11 +8,13 @@
 
 The previous model put the powertrain too far forward relative to its supports. The revised engine, transmission and transfer case sit **60 mm farther back**. The silver cover also extends farther back and rises over the intake. Both changes affect the gap seen with the hood open.
 
-| Nearest surfaces in the model | Earlier | Revised |
-| --- | ---: | ---: |
-| Cover to dash panel, including the firewall ledge | 335 mm | 203 mm |
-| Cover to cowl top panel | 259 mm | 124 mm |
-| Cover to hood insulation | 33 mm | 20 mm |
+A scan of a 2006 U.S. truck shows about **70 mm** from the rear cover edge to the visible lip in plan view. The fitted model gives about **73 mm** at the center. The deeper firewall is a separate panel. Neither scan can confirm its distance from the engine.
+
+| Nearest surfaces in the model | Original | After powertrain alignment | After scan fit |
+| --- | ---: | ---: | ---: |
+| Cover to dash panel, including the firewall ledge | 335 mm | 203 mm | 183 mm |
+| Cover to cowl top panel | 259 mm | 124 mm | 73 mm |
+| Cover to hood insulation | 33 mm | 20 mm | 20 mm |
 
 These rounded measurements use vertices against the opposite surface in both directions. They describe the model only. None is a Toyota installation specification or a measure of usable hand space. Heater hoses, wiring, pipes and air valves occupy the space behind the engine. The engine block, plastic cover, cowl and firewall are different landmarks.
 
@@ -38,9 +40,10 @@ The intake elbow, exhaust, radiator hoses, rear heater pipes, A/C lines, fuel an
 
 ## Checks on the assembled truck
 
+- The [scan checks](../src/tests/scan_fit.py) verify the cover gap, reservoir and dash control locations, five brake harness ends, battery ground fit and hood stops. They also check for intersections along the revised routes.
 - The [engine checks](../src/tests/engine_fit.py) verify the front mounts, cover brackets, 59 connections and supports, 43 flow overlays and nearby surfaces. They check for omitted parts and open connections after automatic fitting.
 - The [cooling checks](../src/tools/check_cooling.py) cover 20 hose joints and the fan’s swept volume. Fan-tip radial clearance is about 15 mm in the model. The [oil service test](../src/tools/check_oil_access.py) samples 179 filter positions through the small opening with both large shields in place.
-- The [wiring checks](../src/tests/harness_fit.py) cover 74 connection locations, 81 harness ends and 2,706 route samples. The [driveline checks](../src/tests/driveline_fit.py) cover the flange circles, 36 rotation angles and 13 rear heights. The [viewer test](../src/tests/powertrain_test.js) also exercises 17 suspension positions, seven gear selections and the service animations.
+- The [wiring checks](../src/tests/harness_fit.py) cover 74 connection locations, 81 harness ends and 2,704 route samples. The [driveline checks](../src/tests/driveline_fit.py) cover the flange circles, 36 rotation angles and 13 rear heights. The [viewer test](../src/tests/powertrain_test.js) also exercises 17 suspension positions, seven gear selections and the service animations.
 
 These checks verify how the illustrated parts fit together. They cannot establish clearances, hose cut lengths, manufacturing tolerances or safe working space on an actual vehicle. See the [whole-model limits](MODEL.md) and [remaining contact report](../model/clashes.csv).
 

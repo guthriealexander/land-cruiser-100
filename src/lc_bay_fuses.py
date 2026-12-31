@@ -212,19 +212,28 @@ def main():
         (15,621,'Ignition relay No.1','IG1',ELEC),(49,621,'Tail light relay','TAIL',ELEC)):
         relay(n,asm,s,x,y,1028.7,22,23,24,TAB,BASE)
 
+# The small relay block is outboard of the reservoir. Maintain the
+# underside outlet above both A/C lines, with a pair of brackets reaching
+# the inner fender. Plate size and the feet are estimates.
+AUX_CENTER=(214,645,1131)
+AUX_EXIT=(AUX_CENTER[0]-44,AUX_CENTER[1]+12,AUX_CENTER[2]-50)
+
 def auxiliary():
+    x,y,z=AUX_CENTER
     with part(AUX,ELEC,'estimated',55,'clip and bracket','',(0,0,1),A):
-        sheet('body',(257,554,SMALL-25),128,65,50,BLACK,4)
-        rim((257,554),64,32.4,SMALL-15,SMALL+6,2.2,SLOT)
-        for x in (209,304):
-            sheet('mount',(x,590,963),20,29,5,SLOT,1)
-            bolt((x,596,965.5),6,'z',1,G,BOLT)
-            sheet('brace',(x,599,916),16,4,90,STEEL,1)
-        sheet('plug 8A',(213,566,SMALL+8),19,17,16,PLASTIC,2)
-        sheet('lock',(213,557,SMALL+9),8,4,12,DARK,.55)
-        for x,y in ((285,543),(305,554)):
-            rim((x,y),8,9,SMALL,SMALL+9,2,SLOT)
-    cover(A,257,554,SMALL-10,76,139,47)
-    cartridge('Fuse AIR PUMP 50 A',50,236,566,SMALL,A,ELEC,21,17)
-    blade('Fuse A/F HTR 15 A',15,253,566,SMALL,A)
-    relay('A/F sensor heater relay',ELEC,'A/F',273,566,SMALL,24,20,21,TAB,A)
+        sheet('body',(x,y,z-25),128,65,50,BLACK,4)
+        rim((x,y),64,32.4,z-15,z+6,2.2,SLOT)
+        for u in (x-48,x+47):
+            sheet('mount',(u,y+36,z-34),20,29,5,SLOT,1)
+            bolt((u,y+42,z-31.5),6,'z',1,G,BOLT)
+            profile=[(y+39,z-36),(y+39,1058),(739,1058),(740,1040),
+                     (742.7,1040),(743.85,1061),(y+42,1061),(y+42,z-36)]
+            loft('brace',[[(u+t,v,h) for v,h in profile] for t in (-7,7)],STEEL,G,sharp=25)
+        sheet('plug 8A',(x-44,y+12,z+8),19,17,16,PLASTIC,2)
+        sheet('lock',(x-44,y+3,z+9),8,4,12,DARK,.55)
+        for u,v in ((x+28,y-11),(x+48,y)):
+            rim((u,v),8,9,z,z+9,2,SLOT)
+    cover(A,x,y,z-10,76,139,47)
+    cartridge('Fuse AIR PUMP 50 A',50,x-21,y+12,z,A,ELEC,21,17)
+    blade('Fuse A/F HTR 15 A',15,x-4,y+12,z,A)
+    relay('A/F sensor heater relay',ELEC,'A/F',x+16,y+12,z,24,20,21,TAB,A)

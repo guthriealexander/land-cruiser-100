@@ -19,6 +19,10 @@ On the page, you can take a part apart, remove it step by step, read what each w
 
 This is an independent project. It is not connected with Toyota.
 
+## Changes in version 1.3.0
+
+A scan of a 2006 Land Cruiser helped place the brake reservoir, the rear edge of the engine cover and the center dash controls. The revised model follows the brake lines and wiring to the new positions. The visible gap from the cover to the cowl lip is about 73 mm in the model. The firewall sits farther back. [See the fit checks](knowledge/ENGINE-FIT.md) for the measurements and their limits.
+
 ## Open the manual
 
 **[Open the 3D manual in your browser](https://land-cruiser-100.guthriealexander.workers.dev/)**

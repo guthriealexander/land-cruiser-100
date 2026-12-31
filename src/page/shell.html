@@ -209,6 +209,7 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
 #jo .stepref{margin:.24em 0 .5em;font-size:.84em;line-height:1.42;overflow-wrap:anywhere}
 #jo .stepref .pdfpage{font-size:1em;margin:.1em 0}
 #jo .stepdoc{display:block;margin:.42rem 0 .52rem;line-height:1.42;text-underline-offset:.13em}
+
 </style>
 <script>
 {
@@ -571,7 +572,8 @@ function aimLight() {
 }
 let dirty = true; const draw = () => { dirty = true; }; ctl.addEventListener('change', draw);
 const V = (x, y, z) => new THREE.Vector3(y, z, -x);                      // vehicle axes (back, left, up) to scene axes
-const home = () => { const k = Math.max(1, 1.45/cam.aspect); cam.position.set(3.7*k, .85+1.0*k, -1.55+5.3*k); ctl.target.set(0, .85, -1.55); ctl.update(); draw(); };
+let truckScans=null;
+const home = () => { truckScans?.close(false); const k = Math.max(1, 1.45/cam.aspect); cam.position.set(3.7*k, .85+1.0*k, -1.55+5.3*k); ctl.target.set(0, .85, -1.55); ctl.update(); draw(); };
 //@@FILE:third.txt
 //@@FILE:inspect.txt
 //@@FILE:views.txt
@@ -765,6 +767,7 @@ function show() { seatMode(); partAction(); $('only').textContent = only ? 'Show
   draw();
 }
 function pick(p) {
+  truckScans?.card(p);
   selAt = null; if (AP && p !== AP.p && !AP.kit.has(p)) stopApart(); if (p !== seek) unseek();
   if (sel) paint(sel, false); sel = p; $('info').hidden = $('acts').hidden = !p; $('hint').hidden = !!p; $('pname').textContent = p ? label(p) : 'No part selected'; $('what').textContent = p ? what(p.d.part) : ''; if (!p) document.body.classList.remove('part'); $$('#dia .el, #wdia .el').forEach(g => g.classList.toggle('on', !!p && (g.dataset.p === pid(p))));
   if (p) {
@@ -1063,7 +1066,7 @@ R.setAnimationLoop(now => {
   if (advanceDoors(k)) mv=true;
   for (const p of parts) if (p.pull !== p.aim && !(hold && p.aim > p.pull)) { p.pull = ease(p.pull, p.aim, p.aim ? k2 : k); mv = true; }
   if (!(hold && job) && slide(k)) mv = true;
-  if (mv) place(); sight(now); if (!dirty) return; dirty = false; if (FM.children.length) fastMove(); wayDraw(); aimLight(); render3(); labPlace();
+  if (mv) place(); sight(now); if (!dirty) return; dirty = false; if (FM.children.length) fastMove(); wayDraw(); aimLight(); if(!truckScans?.paint()) render3(); labPlace();
   if (CA && (threads.length || draft)) { still = now; todo = [...threads]; pins(); }
   if (tagAt) { const q = tagAt.clone().project(cam); $('tag').style.left = (q.x+1)/2*stage.clientWidth+'px'; $('tag').style.top = (1-q.y)/2*stage.clientHeight+'px'; }
 });
@@ -1152,8 +1155,9 @@ try {
   unpack.stop(); rt.dispose(); for (const m of fresh) m.layers.set(0);
   for (const p of made) if (p) { parts.push(p); byName.has(p.d.part) ? byName.get(p.d.part).push(p) : byName.set(p.d.part, [p]); }
   openingControls();
+//@@FILE:trim.txt
   $('fitLink').hidden=!(window.LC_BOOKS && location.protocol==='file:');
-  rigUp(g.scene.userData.rig || g.parser.json.scenes[0].extras.rig); height(); place(); show(); wake(); inspectInit(); seatUI(); sync();
+  rigUp(g.scene.userData.rig || g.parser.json.scenes[0].extras.rig); height(); place(); show(); wake(); inspectInit(); truckScans?.init(); seatUI(); sync();
   aimLight(); R.render(scene, cam); document.body.classList.remove('filling'); $('load').remove(); $('tsay').textContent = 'The 3D model is ready.'; draw(); setTimeout(useMap, 1500);
 } catch (e) { console.error(e); unpack.stop(); $('msg').textContent = $('poster') ? 'The 3D model did not load' : 'Some 3D parts did not load'; $('mb').textContent = ''; $('amt').textContent = 'The repairs and diagrams still work. Reload the page to try again.'; $('prog').remove(); $('busy').remove(); }
 comments().catch(e => console.warn('Comments are not available', e));

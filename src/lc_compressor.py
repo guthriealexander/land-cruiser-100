@@ -469,16 +469,18 @@ D3 = bent([D2[-1],(-584,-376,1101),(-648,-436,1063),(-659,-452,1035),
            (-663,-384,1035),(-679,-342,1036),(-647,-342,1036)],18)
 S0 = bent([PORTS[1][0],(-277,198,819),(-273,228,819),(-285,284,812),
            (-263,343,817),(-205,394,831)],19)+MOUNT
-S1 = bent([S0[-1],(-162+ENGINE,432,841),(-43+.60*ENGINE,459,923),(93+.25*ENGINE,486,981),
-           (161,506,1049),(228,548,1071)],110)
-S2 = bent([S1[-1],(299,592,1110),(364,592,1110)],42)
+S1 = bent([S0[-1],(-162+ENGINE,432,841),(-43+.60*ENGINE,459,923),(82,478,986),
+           (101,461,1068),(128,420,1126),(170,413,1147)],55)
+# The low-side union lies inboard of the shifted reservoir, above the
+# accumulator. A straight run through both hexes keeps the seats coaxial.
+S2 = bent([S1[-1],(211,419,1150),(286,419,1150)],26)
 # The end of the cooling unit is on the RH side of the truck.
 REAR_TEE = np.array([548.,-340.,1100.])
 S3 = bent([(576,-351,1016),(304,-351,1016),(304,-407,1048),
            (416,-407,1048),(507,-340,1051),(548,-340,1063),REAR_TEE],29)
 S4 = bent([REAR_TEE,(518,-312,1096),(499,-278,1092),(514,-202,1118),(513,158,1156),
-           (530,335,1179),(506,452,1153),(476,564,1110),
-           (448,592,1110),S2[-1]],37)
+           (530,335,1179),(497,420,1158),(428,421,1149),
+           (370,419,1150),S2[-1]],37)
 SECTIONS = {DH:(D0,D1,D2),DT:(D3,),SH:(S0,S1,S2),ST:(S3,S4)}
 LINES = {k:np.vstack([v[0]]+[p[1:] for p in v[1:]]) for k,v in SECTIONS.items()}
 # Animated refrigerant particles travel from the evaporator to the compressor.

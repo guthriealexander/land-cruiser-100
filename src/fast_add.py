@@ -189,12 +189,19 @@ select('Brake booster pump hose and tube',2,2)
 # bolts retain the pump. Three more bolts hold the pump brackets and
 # two fasten the accumulator bracket. Torque remains on hold.
 booster_brackets='Brake booster pump brackets'
+from lc_brake_pose import BRAKE_OFFSET
+def _pump_bracket(z,x=None):
+    # The service drawing is in pump coordinates, the FAST tags are installed.
+    dx,_,dz=BRAKE_OFFSET
+    limits={'z':[v+dz for v in z]}
+    if x is not None:limits['x']=[v+dx for v in x]
+    return src(booster_brackets,1,**limits)
 select('Brake booster pump motor',2,take=[
-       src(booster_brackets,1,x=[419,425],z=[910,922])])
+       _pump_bracket(x=[419,425],z=[910,922])])
 select(booster_brackets,5,take=[
-       src(booster_brackets,1,x=[448,455],z=[918,928]),
-       src(booster_brackets,1,x=[535,568],z=[914,927]),
-       src(booster_brackets,1,z=[1012,1022])])
+       _pump_bracket(x=[448,455],z=[918,928]),
+       _pump_bracket(x=[535,568],z=[914,927]),
+       _pump_bracket(z=[1012,1022])])
 select('Brake booster pump wire',4,3)
 # RM0000019ZE000X steps 2–3. Exclude the separate level-switch clamp bolt.
 select('Brake fluid reservoir',3,3)

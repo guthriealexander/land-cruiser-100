@@ -307,7 +307,10 @@ def plenum(mark,wall):
     from lc_lib import triangulate
     # Keep DI-3 datum D at the vehicle centre line. The RH service
     # opening admits the short motor crank through the return sheet.
-    x0,_,z0=mark
+    datum,_,z0=mark
+    # D is on the visible return, forward of the vertical inner wall.
+    # The wall carries the cowl loom at 552 and the motor sits behind it.
+    x0=datum+104.
     def crest(y):return z0-10*(y/770.)**2
     yy=np.linspace(-770.,770.,57)
     front=np.array([[(552.,y,1186.),(552.,y,1200.-8*(y/770.)**2),
@@ -322,7 +325,18 @@ def plenum(mark,wall):
         return np.c_[x,y,crest(y)+(1192.-crest(y))*((x-x0)/(612.-x0))]
     mesh('return',project(p),faces,wall,G,42)
     tube('rolled opening',project(np.vstack([opening,opening[0]])),1.1,wall,G,8)
-    lathe_v('mark',(x0,0,z0+.5),[(.1,0),(5,0),(5,1),(.1,1)],DARK,G,12)
+    # Pressed return under the wiper bridge. Leave room for the wire
+    # carrier, clips and the moving link above it. Fade back at the ends.
+    def flange(y):
+        u=smooth(128.,345.,abs(y))
+        edge=datum-18.+u*(x0-datum+13.)
+        top=crest(y)
+        return [(x0,y,top),(edge+9,y,top),(edge+3,y,top-1.),
+                (edge,y,top-4.),(edge,y,top-10.),(edge+2,y,top-10.),
+                (edge+2,y,top-4.8),(edge+4,y,top-2.8),(edge+9,y,top-2.),
+                (x0,y,top-2.)]
+    loft('cowl forward flange',[flange(y) for y in np.linspace(-345.,345.,65)],wall,G,sharp=27)
+    lathe_v('mark',(datum,0,z0+.5),[(.1,0),(5,0),(5,1),(.1,1)],DARK,G,12)
     # Spot welded pedestals below the two spindle housings. The drive
     # links pass between them, below the fastening ears.
     for i,y in enumerate(WIP_Y):
@@ -499,10 +513,11 @@ def return_lip(wall):
     loft('Front fender return',[section(x) for x in np.linspace(-512,449,81)],
          wall,'Body',mirror=True,sharp=26)
     with part('Fender to hood bumper','Front body','estimated',36,out=(0,-1,0)):
+        # Register the top of the rubber stop under the closed hood.
         # The wedge wraps over the turned edge. Preserve its two open
         # reliefs and stepped face as seen from the engine compartment.
         def section(x):
-            h=nutz(x)+9.5
+            h=nutz(x)-3.7
             return [(x,y,h+z) for y,z in [
                 (792.3,20),(791.5,29),(790,36.6),(781,38),(777,35),
                 (773,36),(770,35),(768,30),(764,26),(760,25),
@@ -513,10 +528,10 @@ def return_lip(wall):
                 (783,20)]]
         loft('buffer',[section(x) for x in (-167,-136)],RUBBER,G,sharp=33,mirror=True)
         for x in (-162,-156,-150,-144):
-            h=nutz(x)+9.5
+            h=nutz(x)-3.7
             tube('tread',[(x,765,h+27),(x,767,h+29),(x,769,h+33)],
                  .8,RUBBER,G,7,True)
-        turn('lug',(-151,791,nutz(-151)+28),Y,
+        turn('lug',(-151,791,nutz(-151)+14.8),Y,
              [(-4,.1),(-4,5),(0,6),(1.8,5),(2,2.6),(2.6,.1)],RUBBER,15,True)
 
 CUSHION=(-554.,690.,1056.45)

@@ -192,7 +192,7 @@ def battery(x0,x1,y0,y1,z0,z,yc,po,ne,nuty,nutz):
         # continuation inside the binding is not inferred from the photo.
         a=-216
         edge=np.interp(a,[-240,-130],[838,880])
-        zeye=nutz(a)-101
+        zeye=nutz(a)-115  # below the rear washer feed
         p=np.array([a,np.interp(zeye,[edge+16,nutz(a)-62],[734,nuty(a)-38]),zeye])
         tube('ground eye',[p+[0,-1.35,0],p+[0,-4.2,0]],10.6,TIN,G,18)
         bolt(p+[0,-4.2,0],8,'y',-1,G,BOLT)

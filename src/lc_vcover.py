@@ -128,7 +128,9 @@ def hardware(x,y,rear):
 # Silver cap, twin fluted strips and carrier. Keep discrete sections at
 # the front roll, oil port and vertical return so the lip keeps its gauge.
 FR=-352.
-RE=280.
+# Engine bay scan: the central rear roll reaches about station
+# 360. Keep both seats, the front roll, and the oil service opening fixed.
+RE=300.
 
 def rise(x):
     # The back of the silver spine sits higher under the rising hood.

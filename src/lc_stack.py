@@ -116,7 +116,9 @@ def amplifier():
 
 def display():
     # The display plugs form a separate row below the front amplifier.
-    housing('multidisplay lower housing',(1038,0,1094),(25,171,32),AL,2.6)
+    # Keep the rear wall at x=1025.5. The deeper forward wall seats
+    # against the inclined face after the cabin scan adjustment.
+    housing('multidisplay lower housing',(1044,0,1094),(37,171,32),AL,2.6)
     for y in (-77,77):
         housing('rear pad',(1033,y,1093),(14,6,28),BLACK,1)
     plugs.bank((1025,0,1094),(0,-1,0),(0,0,1),

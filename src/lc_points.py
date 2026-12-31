@@ -28,6 +28,10 @@ dist = [('a','b',S,848),('a','b',O,1684),('e','j',S,628),('e','k',S,912),('e','h
         ('n','r',S,771),('o','r',S,1118),('n','s',S,899),('p','q',S,1167),('o','s',S,642),('p','r',S,1124),('n','r',O,1649),('n','s',O,1782),('o','s',O,1734),('p','q',O,1875),('r','s',O,1692)]
 SIDE, r_side, m_side = solve(start, half, dist)
 bh = dict(A=778, B=782.5, C=786, D=0); BAY, r_bay, m_bay = solve(dict(A=(-385,1090), B=(-75,1130), C=(525,1185), D=(560,1235)), bh, [('A','C',S,912),('A','C',O,1811),('D','B',S,1009),('B','C',O,1680),('D','A',S,1227),('B','C',S,601)])
+# Rigid fit of A/B/C/D to the two pairs of fender fasteners in the
+# engine bay scan. Keep the DI-3 distances, including diagonals. The radiator
+# and lower lock support are an independent dimension group.
+BAY={k:(x-104.,y,z) for k,(x,y,z) in BAY.items()}
 # DI-6 C retains the previous lateral station at ±749 mm. Its longitudinal estimate
 # now places the upper M8 striker attachment on the jamb return.
 th = dict(A=350, B=714, C=749, D=576.2); TAIL, r_tail, m_tail = solve(dict(A=(3480,1785), B=(3650,1400), C=(3766,1010), D=(3870,735)), th, [('A','D',S,1123),('A','D',O,1438)])

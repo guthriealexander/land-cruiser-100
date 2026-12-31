@@ -1,0 +1,55 @@
+  function finishPanels(){
+    const targets={
+      'Center register':['Center panel, charcoal'],
+      'Multi-display (navigation)':['Center panel, silver'],
+      'A/C control assembly':['Graphite fascia'],
+      'Front console panel':['Center panel, silver','Black trim'],
+      'No.1 register':['Side register frame']
+    };
+    const S=384,pix=new Uint8Array(S*S*4);
+    const hash=(x,y)=>{let a=Math.imul(x,374761393)+Math.imul(y,668265263);a=Math.imul(a^(a>>>13),1274126177);return ((a^(a>>>16))>>>0)/4294967296};
+    const smooth=x=>x*x*(3-2*x),mix=(a,b,f)=>a+f*(b-a);
+    function noise(x,y){
+      const u=Math.floor(x),v=Math.floor(y),s=smooth(x-u),t=smooth(y-v);
+      return mix(mix(hash(u,v),hash(u+1,v),s),mix(hash(u,v+1),hash(u+1,v+1),s),t);
+    }
+    for(let j=0;j<S;j++)for(let i=0;i<S;i++){
+      const x=i/S,y=j/S,a=noise(7*x,6*y),b=noise(19*x,14*y),w=y+.079*a+.022*b,
+        t=.46*a+.18*b+.17*noise(8*x,w*58)+.12*noise(37*x,w*125)+.07*hash(i,j),
+        g=Math.min(1,Math.max(0,1.58*t-.29)),q=(j*S+i)*4;
+      pix.set([49+87*g,21+46*g,16+29*g,255],q);
+    }
+    const texture=new THREE.DataTexture(pix,S,S);
+    texture.wrapS=texture.wrapT=THREE.RepeatWrapping;texture.magFilter=THREE.LinearFilter;
+    texture.generateMipmaps=true;texture.minFilter=THREE.LinearMipmapLinearFilter;
+    texture.colorSpace=THREE.SRGBColorSpace;texture.needsUpdate=true;
+    for(const p of parts){
+      const name=p.d.part,look=targets[name];
+      if(!look)continue;
+      p.o.updateWorldMatrix(true,true);
+      for(const pair of p.m){
+        const [m,old]=pair;
+        if(!look.includes(old.name))continue;
+        const pos=m.geometry.attributes.position,uv=new Float32Array(2*pos.count),shade=new Float32Array(pos.count*3);
+        const point=new THREE.Vector3(),flat=name==='Front console panel';
+        for(let j=0;j<pos.count;j++){
+          point.fromBufferAttribute(pos,j).applyMatrix4(m.matrixWorld);
+          const x=-point.z*1000,y=point.x*1000,z=point.y*1000;
+          const trim=name==='Multi-display (navigation)'?z<1132.23:
+            flat&&old.name==='Black trim'?z<872+(x-1036)*.055:true;
+          uv[j*2]=trim ? .5+y/510:0;uv[j*2+1]=trim?(flat?(x-1100)/460:(z-873)/385):0;
+          shade.fill(trim?1:0,j*3,j*3+3);
+        }
+        const mat=old.clone();mat.name='Wood trim · '+old.name;
+        mat.map=texture;mat.roughness=.31;mat.metalness=.045;mat.vertexColors=true;
+        m.geometry.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+        m.geometry.setAttribute('color',new THREE.BufferAttribute(shade,3));
+        mat.onBeforeCompile=s=>{
+          s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','diffuseColor.rgb=mix(diffuseColor.rgb,texture2D(map,vMapUv).rgb,vColor.r);').replace('#include <color_fragment>','');
+        };
+        mat.customProgramCacheKey=()=>'lc100_trim_2006';
+        pair[1]=m.material=mat;
+      }
+    }
+  }
+  finishPanels();

@@ -434,21 +434,21 @@ const inspectionViews = {
   firewall: ['Behind the engine', [44,274,1780], [399,42,1040], 41,
     p=>!/^(Hood|Windshield glass|Front windshield|V-bank cover$)/.test(p.d.part) && p.d.grp!=='Hood',
     'V-bank cover hidden. Look below the cowl for the heater tees, wiring and air valves. The clearance shown is an estimate.'],
-  hyd: ['Booster & reservoir', [-13,286,1416], [448,335,1030], 43, p => p.d.grp !== 'Hood' && !/^Hood (?:panel|insulator|inner panel)/.test(p.d.part),
+  hyd: ['Booster & reservoir', [-195,480,1431], [266,529,1045], 43, p => p.d.grp !== 'Hood' && !/^Hood (?:panel|insulator|inner panel)/.test(p.d.part),
     'Left rear of engine bay. The accumulator can remain pressurized with the key off.'],
-  hbbcap: ['Brake reservoir & cap', [260,565,1350], [478,327,1117], 43,
+  hbbcap: ['Brake reservoir & cap', [60,768,1365], [278,530,1132], 43,
     p=>/^Brake fluid reservoir(?: cap)?$/.test(p.d.part),
     'Keep the cap on during pedal strokes. Follow the booster pressure release procedure and stop pedaling before the final level check.'],
-  brakeplug: ['Booster connectors', [487,735,1042], [475,433,992], 43,
+  brakeplug: ['Booster connectors', [305,929,1057], [293,627,1007], 43,
     p => /^(Brake master cylinder|Brake fluid reservoir|Master cylinder pressure sensor|Brake booster|Brake tube)/.test(p.d.part),
     'A37, A38 and A39 at the actuator. Harness hidden. A40 sits on the reservoir and M4 on the master cylinder.'],
-  hbbloom: ['Booster harness attached', [203,737,1189],[437,402,1004],42,
+  hbbloom: ['Booster harness attached', [21,931,1204],[255,596,1019],42,
     p=>/^(Brake master cylinder|Brake fluid reservoir|Master cylinder pressure sensor|Brake booster|Engine room No.2 wire, left)/.test(p.d.part),
     'A37 below A38, A39 alongside. The forward pair go to the level switch and master cylinder pressure sensor.'],
-  hbbfront: ['Pressure sensor and fluid switch', [49,393,1080],[395,331,1014],33,
+  hbbfront: ['Pressure sensor and fluid switch', [-133,587,1095],[213,525,1029],33,
     p=>/^(Brake master cylinder|Brake fluid reservoir|Master cylinder pressure sensor|Brake booster)/.test(p.d.part),
     'A40, gray plug above the separate pressure sensor M4. The master cylinder end cap below them stays with the casting.'],
-  hbbpump: ['Booster pump wire', [389,612,743],[467,328,886],46,
+  hbbpump: ['Booster pump wire', [207,806,758],[285,522,901],46,
     p=>/^(Brake master cylinder|Brake booster)/.test(p.d.part),
     'Short wire beneath the booster. Toyota calls for a new wire if it is removed.'],
   pkplug: ['Parking brake switch', [1210,-130,871],[1448,69,766],32,
@@ -1327,6 +1327,7 @@ const inspectionOpen={
   roofshade:['Roof shade']
 };
 function stopInspect() {
+  truckScans?.close(false);
   if (!inspection) return;
   if (inspection==='baymarks') {
     if (ms) $('meas').click();

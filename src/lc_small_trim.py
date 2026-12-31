@@ -115,6 +115,13 @@ def panel(face,xf):
         cut(box('tray throat',(1094,4,873.4),(1120,110,899),BLACK,G,3.1),[fascia])
         for y,r in ((PL,13.2),(PO,13.45)):
             cut(tube('barrel hole',[(1092,y,ZC),(1120,y,ZC)],r,BLACK,G,32),[fascia])
+        # Return to the scan-fitted center stack above the fixed socket
+        # bank. Keep the tray opening and all five clip seats untouched.
+        loft('upper fascia return', [[(x,s*w,h) for x,h,w in
+              ((1103,902.15,128.7),(1106,902.15,128.7),(1107.5,903.6,128.7),
+               (1107.6,924,128.7),(1107.6,928.5,123.8),(1106.4,929.97,122.3),
+               (1103.1,929.97,122.3),(1103,924,128.7))] for s in (-1,1)],
+             SURFACE,G,sharp=48)
         # The back is open. Folded returns locate the part in the dash.
         for s in (-1,1):
             loft('side cheek',[[(xf(z)+d,s*(y+b),z) for b,d in

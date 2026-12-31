@@ -287,12 +287,16 @@ def damage(a, b, C, tol=.004):
                 bad += s
     return bad
 def loose(me):
-    bm = bmesh.new(); bm.from_mesh(me); t = bm.faces.layers.int.new('pc'); bm.faces.index_update(); n = 0
+    bm = bmesh.new(); bm.from_mesh(me)
+    # Do not replicate leftover Boolean edges and vertices into every
+    # disconnected sheet. Only the referenced geometry defines a piece.
+    strip_unreferenced(bm)
+    t = bm.faces.layers.int.new('pc'); bm.faces.index_update(); n = 0
     for n, g in enumerate(pieces(bm), 1):
         for f in g: f[t] = n
     r = []
     for i in range(1, n+1):
-        c = bm.copy(); k = c.faces.layers.int['pc']; bmesh.ops.delete(c, geom=[f for f in c.faces if f[k] != i], context='FACES'); c.faces.layers.int.remove(c.faces.layers.int['pc']); m = bpy.data.meshes.new('pc'); c.to_mesh(m); c.free(); [m.materials.append(x) for x in me.materials]; r.append(m)
+        c = bm.copy(); k = c.faces.layers.int['pc']; bmesh.ops.delete(c, geom=[f for f in c.faces if f[k] != i], context='FACES'); c.faces.layers.int.remove(c.faces.layers.int['pc']); strip_unreferenced(c); m = bpy.data.meshes.new('pc'); c.to_mesh(m); c.free(); [m.materials.append(x) for x in me.materials]; r.append(m)
     bm.free(); return r
 def each(me, C, solver, sheet):
     """cut every loose piece on its own; a piece that a cut would spoil stays whole"""
@@ -308,6 +312,12 @@ def each(me, C, solver, sheet):
             else: n = q; left += 1
         ix = [next((i for i, k in enumerate(mt) if k == m), 0) for m in n.materials]; k = len(bm.faces); bm.from_mesh(n); bm.faces.ensure_lookup_table()
         for f in bm.faces[k:]: f.material_index = ix[f.material_index] if f.material_index < len(ix) else 0
+        # Vertices and material indices are now copied. Large sheet fits
+        # can try hundreds of disconnected pieces in one worker.
+        if n != q: bpy.data.meshes.remove(n)
+        bpy.data.meshes.remove(q)
+        if D:
+            for surf in E: bpy.data.meshes.remove(surf)
     out = bpy.data.meshes.new('each'); bm.to_mesh(out); bm.free(); [out.materials.append(m) for m in mt]; return out, left
 def shapes(C): dg = bpy.context.evaluated_depsgraph_get(); dg.update(); return [bpy.data.meshes.new_from_object(c.evaluated_get(dg)) for c in C]
 def boolean(me, C, solver, sheet):
@@ -501,7 +511,12 @@ if __name__ == '__main__':
         raw = {b: ob(b).data for a in mine for b, _, _ in J[a]}; done = {}
         for a in mine:                                       # every cut uses the shapes as built, so the order does not matter
             print("FIT start", a, len(J[a]), flush=True)
+            original_meshes = set(bpy.data.meshes)
             t = time.time(); out += cut(a, J[a]); done[a] = ob(a).data
+            # Discard only unreferenced trial meshes from this one cut.
+            # The raw tool set and finished parts may still be reused.
+            for tmp in set(bpy.data.meshes) - original_meshes:
+                if not tmp.users and tmp != done[a]: bpy.data.meshes.remove(tmp)
             if a in raw: ob(a).data = raw[a]
             if time.time()-t > 5: print('SLOW', a, round(time.time()-t, 1), len(J[a]))
         S = set()

@@ -59,7 +59,7 @@ def reservoir():
     for y in (283,339):
         plate('ridge',(389,y,1120),(4,2.5,52),MOLDED,1)
     for row in range(4):
-        plate('cast legend',(408.8+row*4.4,318,1146.11),(.82,44-3*row,.59),MOLDED,.15)
+        plate('cast legend',(398.8+row*4.4,318,1146.11),(.82,44-3*row,.59),MOLDED,.15)
     for t,z in (('MAX',1138),('MIN',1098)):
         label(t,(451,384.58,z),5.8,22,PHOS,(1,0,0),(0,0,1),G)
         box('level mark',(470,382.1,z),(531,384.37,z+1.25),PHOS,G,.4)
@@ -226,9 +226,13 @@ def ahc_motor():
 def aprons(nuty,nutz,wall):
     # Upper returns, spot weld impressions, mounting pads and threaded
     # inserts. The outline follows the existing Toyota fender nut points.
-    for a in (-382,-290,-36,138,291,407,508):
+    from lc_points import BAY
+    for a in (-290,-36,138,291,508):
         y=nuty(a);z=nutz(a)
         lathe_v('seat',(a,y-4,z),[(4,-2),(10,-2),(9,0),(4,0)],wall,G,16,True)
+    for k in 'ABC':
+        a,y,z=BAY[k]
+        lathe_v('seat',(a,y,z),[(4,-3.2),(11,-3.2),(9,0),(4,0)],wall,G,20,True)
     for x in (-250,-75,145,335,482):
         z=nutz(x)-63
         y=nuty(x)-39
@@ -244,7 +248,7 @@ def aprons(nuty,nutz,wall):
         tube('rolled hem',[(x,nuty(x)-22,nutz(x)-4) for x in lo],2.7,wall,G,9,True)
     for x in (-449,-382,-326,-270,-158,-88,60,126,191,280,416,483):
         lathe_v('spot weld',(x,nuty(x)+6,nutz(x)-2.3),[(.1,0),(3.3,0),(3,.68),(.1,.68)],TIN,G,12,True)
-    for x in (-293,135,430):
+    for x in (-293,135,461):
         lathe_v('threaded pad',(x,nuty(x)-5,nutz(x)),[(.1,-3),(9,-3),(9,.4),(.1,.4)],PHOS,G,14,True)
         bolt((x,nuty(x)-5,nutz(x)),7,'z',1,G,BOLT,'bolt',True)
 LINER=mat('Dash panel engine side insulator',(77,72,65),.02,.94)

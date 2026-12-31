@@ -75,6 +75,7 @@ const api=Function('THREE','piv',[
   'const sel=null, AP=null,draw=ignore, COVER=/^$/, label=pid;',
   read('src/page/access.txt'),
   'const B=openingControls();',
+  "let truckScans=null;", // No owner scan pack in this isolated test.
   section(shots,"let inspection =","function inspectInit("),
   'return {B,turn,V,open,goal,advanceDoors,setOpen,inspectView,stopInspect,inspectionViews};'
 ].join('\n'))(THREE,piv);

@@ -140,7 +140,8 @@ for s_,stem,main,side_ in ((1,'BM','STM','Floor No.1 wire'),(-1,'BO','STO','Floo
 # The EM0011U connector names distinguish EE2 at the battery from
 # EG1 by the LH suspension tower. ED1 is the old graph key for ED2.
 from lc_cowl_loom import CENTER as ERB_CENTER
-N.update(ERB=ERB_CENTER,FH=(-680,20,1012),RB8=(213,566,947),EG1=(147,547,950),EF1=(41,681,943),
+from lc_bay_fuses import AUX_EXIT
+N.update(ERB=ERB_CENTER,FH=(-680,20,1012),RB8=AUX_EXIT,EG1=(147,547,950),EF1=(41,681,943),
          A15=(-493,719.5,940),A16=(-493,-719.5,940),
          EA1=(182,-678,1003),EA2=(182,-643,1003),EB=(315,-716,1000),
          EC1=(280,62,923),EC2=(280,102,923),ECin=(319,86,955),
@@ -189,9 +190,14 @@ SEG.extend([
 # EWD H9 and H10 sit at the support, W1 feeds two pump motors via
 # the short washer sublead. The booster terminals are separate plugs.
 N.update(W1=(-669,673,725),F5=(520,-545,1132),Horns=(-684,-125,1005),
-         H9=(-689,-159,939),H10=(-681,-360,939),BA=(449,490,968),
-         BF=(418,462,974),MP=(341,360,1006),
-         A38=(446,462,1010),A39=(491,482,1006),A40=(377,373,1058))
+         H9=(-689,-159,939),H10=(-681,-360,939),BA=(304,686,986))
+# A37 (BF), A38 and A39 leave the outboard wall of the hydraulic
+# unit. The switch and pressure sender branch forward of the casting.
+from lc_brake_pose import BRAKE_OFFSET
+from lc_abs_plugs import LOCATION as ACTUATOR
+from lc_m4 import C as SENDER
+for code,point in dict(ACTUATOR,MP=(SENDER[0]-57,*SENDER[1:])).items():
+    N['BF' if code=='A37' else code]=tuple(a+b for a,b in zip(point,BRAKE_OFFSET))
 SEG.extend([
     ('Engine room main wire',9,'Horns',[],'FR'),
     ('Engine room main wire',3.6,'Horns',[],'H9'),

@@ -20,10 +20,20 @@ Z=(0,0,1)
 
 def harness():
     """Vehicle-side plugs stay attached to the engine room harness."""
+    import bpy
+    from mathutils import Vector
+    from lc_brake_pose import BRAKE_OFFSET
+    from lc_lib import to_b
     import lc_m4
+    # The plug inserts and their boolean tools share the booster datum.
+    # Only these parts of the body harness follow the hydraulic unit.
+    before=set(bpy.data.objects)
     lc_m4.harness()
     for code in ports.LOCATION:
         ports.plug(code)
+    shift=Vector(to_b(BRAKE_OFFSET))
+    for ob in bpy.data.objects:
+        if ob not in before:ob.location+=shift
 
 def master():
     # The lid has a shallow horizontal rib field below the three plugs.

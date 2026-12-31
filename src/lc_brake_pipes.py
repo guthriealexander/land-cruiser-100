@@ -21,7 +21,7 @@ STEEL_LINE = mat('Brake tube coating',(121,127,117),.54,.46)
 ZINC = mat('Brake fitting zinc',(154,155,134),.55,.42)
 PHOS = mat('Brake line support',(77,83,83),.48,.49)
 
-# The line face, not the back of the drilled gallery. +Y points to LH.
+# Line face in booster-local coordinates before installation. See lc_brakes.PORT.
 PORT = {'FL':(392.8,362,962), 'RL':(392.8,362,940),
         'FR':(451,286,997), 'RR':(413,286,978)}
 FRONT = (215,484,602)

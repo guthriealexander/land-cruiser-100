@@ -495,7 +495,19 @@ BY, BZ = 330., 985.
 from lc_mat import mat as newmat
 ACCU = newmat('Accumulator gold', (150,120,62), .6, .45)
 import lc_brake_pipes as hydraulic
-PORT = hydraulic.PORT
+from lc_brake_pose import BRAKE_OFFSET
+PORT = {name:tuple(np.array(pos)+BRAKE_OFFSET) for name,pos in hydraulic.PORT.items()}
+
+def _install_casting(snapshot):
+    """Move the new engine-bay components and their Boolean tools together."""
+    import bpy
+    from lc_lib import to_b
+    from mathutils import Vector
+    delta = Vector(to_b(BRAKE_OFFSET))
+    for obj in bpy.data.objects:
+        if obj.type=='MESH' and obj not in snapshot:
+            obj.location += delta
+
 def booster():
     # RM0000019ZC000X plate 2, RM0000019ZE000X and RM0000019ZF000X.
     # Service layout follows 47050-60043 views and installed US 2006 images.
@@ -536,6 +548,8 @@ def booster():
         turn('cylinder',(606,BY,BZ),(-1,0,0),[(0,15),(0,40),(8,40),
             (8,33),(60,33),(64,29),(150,29),(150,34),(176,34),(180,26),
             (196,26),(196,.1),(90,.1),(90,15),(0,15)],ALLOY,36)
+        import bpy
+        start=set(bpy.data.objects)
         face=box('front block',(398,292,930),(462,374,1022),ALLOY,G,7)
         # The pressure sender threads into a recessed bore in this face.
         drill_x(396,408,360,1006,8.43,face)
@@ -576,8 +590,19 @@ def booster():
         rear=box('rear stay',(532,276,927),(567,340,945),clean,G,3)
         drill_z(451,336,928,945,3.32,bridge,face)
         for x,y in ((544,284),(558,323)):drill_z(x,y,925,939,3.32,rear)
-        drill_x(513,578,BY,BZ,15.2,block)
         hydraulic.master_outlets()
+        _install_casting(start)
+        # The scan constrains the assembled fluid module, but does not
+        # show the lower casting. Keep the coaxial cylinder, its piston,
+        # four fixed studs and the pedal mechanism at the bulkhead.
+        # The offset cast galleries and support webs are schematic.
+        box('rear gallery',(383,498,963),(427,563,1029),ALLOY,G,5)
+        box('pressure block',(398,323,956),(448,521,1009),ALLOY,G,7)
+        box('web',(406,349,953),(421,506,965),clean,G,2)
+        for y in (365,423,481):
+            box('rib',(396,y-2,963),(449,y+2,1006),clean,G,1.8)
+        for z in (969,995):
+            turn('port plug',(448,422,z),X,[(0,.1),(0,7),(3,7),(3,.1)],clean,6)
         # Cowl gasket and four studs. The threads and piston section
         # illustrate engagement only. The lock nut sets pedal height.
         mounting=box('mount plate',(599.4,284,940),(603.4,376,1030),STEEL,G,2)
@@ -628,6 +653,7 @@ def booster():
         turn('clevis pin head',(680,BY-20,BZ),Yv(),[(0,.1),(0,7.3),(3,7.3),(3,.1)],STEEL,18)
         tube('clevis retaining clip',[(673,345,991),(673,345,981),(675,345,978),
              (678,345,977),(680,345,978),(680,345,991),(682,345,993)],.92,CLIP,G,8)
+    start=set(bpy.data.objects)
     with part('Brake fluid reservoir',A,'estimated',40,'3 screws','1.7',(0,0,1)):
         # Differently shaped lower and upper molds, joined at a rolled lip.
         shell=service.MOLDED
@@ -638,14 +664,14 @@ def booster():
         walls=[ring(402,547,294,371,1032.4),ring(394,552,285,379,1038),
             ring(392,556,284,382,1056),roof(388,0,1066),roof(388,0,1086),
             roof(388,-3.7,1086.5),roof(388,-3.7,1091.6),roof(388,0,1092.2),
-            roof(388,.45,1139),roof(388,5.3,1146),roof(436,5.3,1146),
-            roof(437,5.3,1155),roof(437,11.5,1161.5)]
+            roof(388,.45,1139),roof(388,5.3,1146),roof(411,5.3,1146),
+            roof(412,5.3,1155),roof(412,11.5,1161.5)]
         inner=[ring(405,544,297,368,1035.3),ring(397,549,288,376,1039.4),
             ring(395,553,287,379,1057),roof(388,3.4,1068),roof(388,3.4,1138),
-            roof(388,7.1,1143),roof(437,7.1,1143),roof(437,7.1,1154),roof(437,13,1159.4)]
+            roof(388,7.1,1143),roof(412,7.1,1143),roof(412,7.1,1154),roof(412,13,1159.4)]
         body=loft('molded tank',walls,shell,G)
         drill(loft('void',inner,shell,G),body)
-        drill_z(480,327,1158,1165,20.55,body)
+        drill_z(448,339,1158,1165,20.55,body)
         for x,y in cups:
             drill_z(x,y,1029,1041,5.05,body)
             lathe_v('socket',(x,y,1020),[(6.05,0),(8.55,0),(9.15,1.25),
@@ -676,7 +702,7 @@ def booster():
                         tube('screen thread',[(x+t*u+v*off,y+t*v+u*off,1038.23+.12*v)
                               for t in (a,b)],.19,filter_mat,G,5)
         # The cap lifts off the raised filler neck.
-        c=(480,327,1161.5)
+        c=(448,339,1161.5)
         lathe_v('neck',c,[(20.6,-2),(24,-2),(25,0),(25,2),(23.6,2),
                (23.6,10),(25.5,10),(25.5,12),(20.6,12),(20.6,-2)],shell,G,32)
         for xx in (410,434,458,482,506,530):
@@ -711,8 +737,8 @@ def booster():
         lathe_v('hose tail',(434,277,0),[(5,1000),(6.2,1000),(7.15,1002),
              (7.15,1004),(6.3,1005),(6.3,1017),(7.65,1018),(7.65,1025),
              (5,1025),(5,1000)],shell,G,24)
-        for y,word in ((307,'CLOSE'),(347,'OPEN')):
-            service.label(word,(451,y,1161.65),3.25,17,shell,(0,1,0),(1,0,0),G)
+        for y,word in ((301,'CLOSE'),(369,'OPEN')):
+            service.label(word,(450,y,1161.65),3.25,17,shell,(0,1,0),(1,0,0),G)
         service.reservoir()
     with part('Brake fluid reservoir cap',A,'estimated',30,
               'Remove by hand with pedal released','',(0,0,1)):
@@ -726,7 +752,7 @@ def booster():
             loft('grip',[[np.array(c)+frame*r+v*a+[0,0,h]
                 for r,h in ((28,1.6),(30,2.7),(30,13.2),(28,14.3))]
                 for a in (-2.15,2.15)],BLACK,G)
-        service.top('BRAKE',480,327,1178.72,5.5,37)
+        service.top('BRAKE',448,339,1178.72,5.5,37)
     with part('Brake booster pump motor',A,'estimated',60,
               'Two pump bolts and separate brackets','',(-.4,0,-1),
               'Brake booster pump brackets; Brake booster pump wire; Brake booster pump hose and tube'):
@@ -894,6 +920,8 @@ def booster():
                   (11.3,5.56),(11.3,3.12)],dark,18)
     with part('Master cylinder pressure sensor', A, 'estimated', 40, 'thread', '81', (-1, 0, 0)):
         service.master_sensor()
+    _install_casting(start)
+
 def pedal_support():
     # RM0000018DH000X. Keep the four booster nuts on the cabin side.
     # Give the pedal support its own pushrod and stud holes so its
@@ -1169,6 +1197,12 @@ def parking_run(name,p):
 def lines():
     with open(os.path.join(HERE,'lc_brakes_lines.json')) as stream:
         routes = json.load(stream)
+    for name,points in routes.items():
+        if name.startswith('Brake tube,'):
+            end,side=name.split(', ')[1].split()
+            code=(end[0]+side[0]).upper()
+            if not np.allclose(points[0],PORT[code],atol=.01):
+                raise ValueError(name+' is detached from its booster port')
     hydraulic.build(routes,CF,CR)
     parking_equalizer()
     for name,points in routes.items():
