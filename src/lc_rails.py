@@ -57,10 +57,12 @@ def crossover():
         # Spot-welded tab with a single support screw.
         p=P(-190,5,1136)
         turn('clip',p,(0,1,0),[(-6,4.76),(-6,6.1),(6,6.1),(6,4.76)],FUEL,20)
+        # The foot rests on the crown of the front intake runner.
+        seat=1126.38
         loft('clip foot',[[(x,y,z) for x,z in ((-190,1130),(-186,1130),
-             (-174,1122),(-154,1122),(-154,1125),(-174,1125),
+             (-174,seat),(-154,seat),(-154,seat+3),(-174,seat+3),
              (-185,1133),(-190,1133))] for y in (-2,12)],FUEL,G)
-        bolt((-161,5,1125),6,'z',1,G,BOLT)
+        bolt((-161,5,seat+3),6,'z',1,G,BOLT)
 def injector(s,x):
     c=P(x+OFF[s],168*s,CZ+352)
     a=P(0,-.46*s,-.888)

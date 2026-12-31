@@ -13,6 +13,7 @@ from lc_mat import STEEL,BLACK,BRASS,RUBBER,DASH,RESERV,SATIN,mat
 from lc_controls import label
 from lc_bay_fuses import COLOR,MARK,SLOT,TAB
 import lc_connectors as plugs
+from lc_lib import wire_x
 
 FUSES=json.loads((Path(__file__).parent/'page'/'fuses.json').read_text(encoding='utf8'))
 BODY=mat('Junction block nylon',(188,183,165),0,.55)
@@ -260,7 +261,9 @@ def dashboard():
                 blk('ear',(x-28,yy,z),15,11,16,plugs.LOCK,1)
             plugs.bank((x,y,z+11*s),(0,1,0),(-s,0,0),
                   [(key+'B',25),(key+'C',32),(key+'A',21)],18,(x,y,z+46*s))
-            plugs.bank((x,y,z-11*s),(0,-1,0),(-s,0,0),[(key+'D',59)],19,(x,y,z-44*s),main)
+            # J/B 6D belongs to the engine harness on the cabin side.
+            with wire_x(0):
+                plugs.bank((x,y,z-11*s),(0,-1,0),(-s,0,0),[(key+'D',59)],19,(x,y,z-44*s),main)
     with part('Junction block No.4',ASSEMBLY,'estimated',70,'behind center dash','',(0,0,1)):
         x,y,z=862,0,1175
         blk('carrier',(x,y,z),28,177,28,TAB,2)

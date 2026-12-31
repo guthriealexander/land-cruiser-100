@@ -10,7 +10,8 @@ from lc_lib import part, tube, box, bolt, loft
 from lc_lube import hollow
 from lc_frame import turn
 from lc_mat import mat, STEEL, DARK, RUBBER
-from lc_engine import HOSE, BOLT
+from lc_engine import HOSE, BOLT, EX
+from lc_powertrain import ENGINE
 
 G='Cooling'
 AIR='Air conditioning'
@@ -36,12 +37,16 @@ def unit(d):
 
 # Two separate parallel galleries on the bulkhead, on the driver side
 # of the intake plenum. The two small branches point down at the floor.
-T0=np.array([462.,163.,1059.])
-T1=np.array([407.,81.,1060.])
+# Model the rear water bridge and bypass pipe in installed coordinates.
+# Both tees sit on flexible branches, with the core and floor stubs fixed.
+HOT=np.array([ENGINE+EX(848),40.,1009.])
+COLD=np.array([ENGINE+325.,-52.,980.])
+T0=np.array([462.+ENGINE*.19,163.,1059.])
+T1=np.array([407.+ENGINE*.60,81.,1060.])
 X0=unit([1,.18,.02])
 X1=unit([1,.05,.01])
 D0=unit([.02,0,-1])
-D1=unit([.05,.04,-1])
+D1=unit([.11,.07,-1])
 CORE=[(587,184,1060),(587,135,1077)]
 def heater_rim(radius):
     """Two pipe centers shared with the packing and the firewall punch."""
@@ -54,7 +59,7 @@ def heater_rim(radius):
     return np.vstack((a+cap,b-cap))
 
 P0=np.array([510.,199.,910.])
-P1=np.array([456.,121.,912.])
+P1=np.array([456.+ENGINE*.44,121.,912.])
 P2=np.array([1442.,494.,562.])
 P3=np.array([1442.,520.,562.])
 END0=(1613,476,568)
@@ -64,25 +69,28 @@ OUTLETS=[[(1636,424,644),(1636,441,644),(1660,456,635),(1660,456,568),
          [(1636,424,678),(1662,447,678),(1690,456,659),(1690,456,568),
           (1675,493,568),(1642,508,568),END1]]
 GUIDES={
-    FEED:[(230,40,1009),(230,40,1059),(267,40,1059),(328,83,1063),
-        (386,138,1062),T0-X0*52,T0-X0*15],
-    FRONT:[T0+X0*15,T0+X0*51,(554,184,1060),CORE[0]],
-    BACK:[CORE[1],(552,135,1074),(526,119,1068),(517,100,1062),
-        (489,86,1060),T1+X1*15],
-    RETURN:[T1-X1*15,(375,79,1060),(354,57,1057),(337,0,1051),
-        (325,-46,1035),(325,-52,980)],
-    DOWN:[T0+D0*14,(463,163,1004),(478,171,985),(499,195,974),(510,199,956),P0],
-    UP:[P1,(429,95,983),(409,81,1012),T1+D1*14],
-    PI:[P0,(512,199,865),(541,218,832),(559,257,789),(566,276,691),
+    FEED:[HOT,HOT+[0,0,58],HOT+[29,15,62],
+          (328+ENGINE*.65,105,1072),T0-X0*56,T0-X0*15],
+    FRONT:[T0+X0*15,T0+X0*51,(549,184,1060),CORE[0]],
+    BACK:[CORE[1],(549,135,1077),(518+ENGINE*.24,104,1065),
+          T1+X1*56,T1+X1*15],
+    RETURN:[T1-X1*15,T1-X1*51,(354+ENGINE*.50,49,1057),
+            (337+ENGINE*.71,2,1051),COLD+[0,6,55],COLD],
+    DOWN:[T0+D0*14.25,T0+D0*55,(478+ENGINE*.15,171,985),
+          (499,195,974),(510,199,956),P0],
+    UP:[P1,P1+[-10,-15,40],T1+D1*53,T1+D1*14.25],
+    PI:[P0,(510,199,865),(541,218,832),(559,257,789),(566,276,691),
         (569,297,621),(613,309,584),(767,312,561),(868,310,559),
         (1072,315,552),(1162,328,546),(1205,420,537),(1232,476,543),
-        (1274,494,552),(1340,494,561),P2],
-    PO:[P3,(1327,520,561),(1255,520,560),(1213,497,556),(1178,422,541),
+        (1274,494,552),(1340,494,562),P2],
+    # Leave the fixed firewall bend inboard of the inlet pipe. Only
+    # the upper leg approaches the repositioned tee.
+    PO:[P3,(1327,520,562),(1255,520,560),(1213,497,556),(1178,422,541),
         (1137,361,543),(1085,347,556),(836,340,561),(738,337,570),
         (611,340,588),(571,334,613),(555,317,715),(537,263,803),
-        (492,178,858),(449,139,888),P1],
-    REAR:[P2,(1514,491,564),(1547,484,566),(1580,476,568),END0],
-    RETOUR:[END1,(1576,508,568),(1528,518,566),(1514,520,564),P3]}
+        (492,178,858),P1+[8,12,-32],P1],
+    REAR:[P2,(1514,494,562),(1547,484,566),(1578,476,568),END0],
+    RETOUR:[END1,(1576,508,568),(1528,518,566),(1514,520,562),P3]}
 # The pipes change direction twice behind the firewall. Share the
 # seating coordinates with the angled core, independent of the matrix
 # option. Both ports are on the upper header in the Toyota drawing.
@@ -107,7 +115,15 @@ def bend(p,r=26):
     q.append(p[-1])
     return np.array(q)
 
-PATHS={n:bend(p) for n,p in GUIDES.items()}
+def seated(name,guide):
+    p=bend(guide)
+    if name not in (PI,PO):
+        # The rubber butts up against the stop. A fine seam keeps its
+        # annular end face distinct from the metal at both ends.
+        for a in (p,p[::-1]):a[0]+=.30*unit(a[1]-a[0])
+    return p
+
+PATHS={n:seated(n,p) for n,p in GUIDES.items()}
 
 def direction(axis):
     n=unit(axis)
@@ -166,6 +182,21 @@ def paired_clip(x):
     box('foot',(x-6,y-7,h-2),(x+16,y+7,h),STEEL,G,1)
     bolt((x+9,y,h-2),6,'z',-1,G,BOLT)
 
+def rubber(p,r):
+    # A spring band seats behind each raised bead. Keep a straight bore
+    # under the band, then open up the inside of the rubber locally over
+    # the bead. Use the same path as the coolant animation.
+    along=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))]
+    length=along[-1]
+    ends=np.array([4,9,11,14,17,20,22,25])
+    s=np.unique(np.r_[along,ends,length-ends])
+    v=np.column_stack([np.interp(s,along,u) for u in p.T])
+    t=np.minimum(s,length-s)
+    width=np.interp(t,[0,9,11,20,22,25],
+                    [7.96,7.96,8.76,8.76,7.96,r-3.35] if r>11 else
+                    [7.5,7.5,8.24,8.24,7.5,r-3.35])
+    hollow('formed hose',v,width[:,None,None],r,HOSE,G,24)
+
 def heating():
     tee(I,T0,X0,D0,'; '.join([FEED,FRONT,DOWN]))
     tee(O,T1,X1,D1,'; '.join([BACK,RETURN,UP]))
@@ -176,12 +207,13 @@ def heating():
         move='; '.join((CL,DOWN,REAR)) if n==PI else '; '.join((CL,UP,RETOUR)) if n==PO else ''
         with part(n,group,'estimated',48,'supports' if pipe else 'two clips',
                   out=(0,0,-1 if pipe or n in (REAR,RETOUR) else 1),move=move):
-            hollow('formed line',p,r-(1.2 if pipe else 3.35),r,STEEL if pipe else HOSE,G,18)
+            if pipe:hollow('formed line',p,r-1.2,r,STEEL,G,18)
+            else:rubber(p,r)
             for end in (p,p[::-1]):
                 a,b=end[:2]
                 d=unit(b-a)
                 if pipe:stub(a,-d,7.1)
-                elif not any(np.linalg.norm(a-c)<.1 for c in CORE):
+                elif not any(np.linalg.norm(a-c)<.5 for c in CORE):
                     clip(a,d,r,-1 if n in (REAR,RETOUR) else 1)
     # Support stations and bracket forms are illustrative, see EPC
     # 875687F and 872871C. Both pipes share an accessible mounting.
@@ -191,7 +223,7 @@ def heating():
     with part('Heater hoses at the firewall',AIR,'estimated',48,out=(-1,0,0),
               move='; '.join((FRONT,BACK))):
         for p in CORE:
-            clip(np.array(p),(-1,0,0),11.1)
+            clip(np.array(p),(-1,0,0),11.45)
     # A single two-hole packing is a separate service part on the
     # heater radiator. It remains on the unit when the hoses come off.
     # The core itself has two rigid extension pipes and packing. Both

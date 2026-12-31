@@ -12,6 +12,7 @@ from lc_frame import turn
 from lc_a750 import hexhead,cylinder,RIB,CAST,PLATE,IRON,INS,TRUNK
 from lc_mat import mat,STEEL,DARK,RUBBER,BLACK,SATIN,BRASS,ALLOY
 from lc_engine import BOLT,HOSE
+from lc_powertrain import TRANSFER, FRONT_OUT, REAR_OUT
 X=P_(1,0,0)
 Z=P_(0,0,1)
 # V2. The angle is estimated from the shaft datums. Two crossed
@@ -24,6 +25,9 @@ V2_UP=LE*math.sin(V2_ANGLE)+Z*math.cos(V2_ANGLE)
 V2_SEAT=P_(1222,-128,556)+V2_D*3.2
 V2_GEAR=TO.p(1222,36,V2_ANGLE)
 V2_DEPTH=float(np.linalg.norm(V2_SEAT-V2_GEAR))
+# Common boss and switch locations. Keep the L gland clear of the sloping
+# tunnel return and the two switch bodies separate on the rear casting.
+RANGE_SEATS=(P_(1147,-166,652),P_(1147,-133,640))
 CAST2=mat('Transfer rear casting',(129,135,132),.72,.43)
 DUST=mat('Output deflector',(85,87,84),.69,.52)
 FIPG=mat('Transfer joint',(81,68,61),.12,.56)
@@ -126,25 +130,37 @@ def shell():
     with part('Transfer breather hose',A,'estimated',60,out=(0,0,1)):
         p=P_(1035,-44,716)
         cylinder('union',p-Z*10,Z,8,23,IRON,14)
-        pipe('vent',[p+Z*10,p+Z*29,(1012,-44,751),(967,-39,762),(947,-44,766),(927,-45,768),(910,-44,769),
-                (850,-40,777),(792,-39,786),(738,-32,799),(604,-35,820),(534,-68,851)],4.2,HOSE,G,10,False,20)
-        cylinder('cap',P_(534,-68,850),Z,8.5,13,STEEL)
+        # Keep the vent high point at the firewall while the lower union
+        # follows the transfer. Turn outboard around the rear adapter rib.
+        cap=P_(534-TRANSFER,-34,850)
+        pipe('vent',[p+Z*10,p+Z*27,(1012,-44,749),(967,-55,755),
+                (947,-58,760),(927,-56,762),(910,-54,763),(850,-52,768),
+                (792,-51,777),(738,-42,787),(685,-38,797),(604,-38,811),
+                (550,-39,824),cap+Z],4.2,HOSE,G,10,False,20)
+        cylinder('cap',cap,Z,8.5,13,STEEL)
 def extensions():
+    # The front and rear seals travel with their flanges. Extend the
+    # casting necks only, retaining the fork, pump, bearing and V2 seats.
+    f=FRONT_OUT-TRANSFER
+    r=REAR_OUT-TRANSFER
     with part('Transfer front extension housing',A,'estimated',32,out=(-1,0,0),
            move='Center differential lock motor; Transfer front output shaft'):
-        TO.ring([(936,28),(936,46),(945,48),(973,61),(1010,66),(1019,82),
-                 (1019,68),(1010,56),(973,54),(943,40),(943,28)],CAST2,48)
-        band(TO,937,46,8,4)
-        band(TO,1010,75,9,8)
+        # Allow a narrow joint at the mating face of the two castings.
+        # The actuator feet end on the same plane as the extension rim.
+        face=1018.78
+        TO.ring([(936+f,28),(936+f,46),(945+f,48),(973,61),(1010,66),(face,82),
+                 (face,68),(1010,56),(973,54),(943+f,40),(943+f,28)],CAST2,48)
+        band(TO,937+f,46,8,4)
+        band(TO,1010,75,face-1010,8)
         for w in np.linspace(.55,5.73,9):
-            rib(TO,[(943,47,4),(976,60,8),(997,63,8),(1012,69,8)],w,3.4)
-        perimeter(TO,1008,78,[.83,1.91,2.86,3.85,4.89,5.52],-X,12,11)
-        TO.tube(935,943,26.7,39,RUBBER,40)
+            rib(TO,[(943+f,47,4),(976,60,8),(997,63,8),(1012,69,8)],w,3.4)
+        perimeter(TO,1008,78,[.83,1.91,2.86,3.85,4.89,5.52],-X,12,face-1008)
+        TO.tube(935+f,943+f,26.7,39,RUBBER,40)
         # Reinforced mounting pad. Leave room for the locking fork.
         cut(box('actuator seat',(955,-234,609.9),(1026,-144,662),CAST,G))
-        box('actuator pad',(971,-225,604),(1025,-155,610),CAST,G,2.4)
-        for x,y in ACT_BOLTS:
-            cylinder('pad lug',P_(x,y,588),Z,9,22,CAST)
+        box('actuator pad',(971,-225,604),(face,-155,610),CAST,G,2.4)
+        pads=[cylinder('pad lug',P_(x,y,588),Z,9,22,CAST) for x,y in ACT_BOLTS]
+        cut(box('extension register',(face,-235,580),(1030,-145,611),CAST,G),pads)
         c=P_(950,-218,581)
         turn('switch seat',c,Z,[(0,6.85),(0,10),(16,12),(18.88,10),(18.88,6.85)],CAST,18)
         cut(loft('indicator bore',[[c+Z*d+6.68*(X*math.cos(w)+LE*math.sin(w))
@@ -152,20 +168,26 @@ def extensions():
         cut(cylinder('rail bore',P_(965,TY,TQ+54.5),X,7.4,61,CAST,16))
     with part('Transfer rear extension housing',A,'estimated',32,out=(1,0,0),
            move='Transfer ground cable; Transfer rear output flange; No.1 vehicle speed sensor'):
-        TO.ring([(1138,82),(1138,93),(1149,94),(1156,85),(1187,78),
-           (1200,72),(1212,61),(1243,53),(1259,49),(1261,45),(1261,31),
-           (1251,28),(1251,44),(1213,52),(1194,65),(1184,72),
+        TO.ring([(1138,82),(1138,93),(1149,94),(1156,85),(1187,76),
+           (1193,69.5),(1199,61),(1212,60),(1243,53),(1259+r,45),(1261+r,43),(1261+r,31),
+           (1251+r,28),(1251+r,40.5),(1213,52),(1199,55),(1193,65.5),(1184,72),
            (1150,76)],CAST2,56)
         band(TO,1138,94,10,7)
-        band(TO,1210,62,6,5)
-        band(TO,1250,51,7,4)
-        TO.tube(1251,1259,26.6,40,RUBBER,42)
+        band(TO,1210,60,6,3)
+        band(TO,1250+r,46,7,4)
+        TO.tube(1251+r,1259+r,26.6,40,RUBBER,42)
         for i,w in enumerate(np.linspace(.08,.08+TAU,12,endpoint=False)):
-            rib(TO,[(1147,90,5),(1157,84,9),(1187,78,11),(1214,61,8),
-                    (1244,52,6),(1251,50,4)],w,4.2)
+            # Interrupt the top web at the bearing shoulder to clear the
+            # inboard rail. Keep the continuous oil gallery below the rib.
+            a=[(1147,90,5),(1157,84,9),(1187,76,8)]
+            b=[(1214,60,4),(1244,52,4),(1251+r,46,3)]
+            if i==0:
+                rib(TO,a+[(1193,69,2)],w,4.2)
+                rib(TO,b,w,4.2)
+            else:
+                rib(TO,a+[(1199,61,3)]+b,w,4.2)
         perimeter(TO,1150,93,[.02,.8,1.53,2.31,3.07,3.8,4.41,5.12,5.73],X,12,12)
-        for y,z in [(-174,652),(-133,640)]:
-            c=P_(1147,y,z)
+        for c in RANGE_SEATS:
             turn('cast switch boss',c,Z,[(-33,6.9),(-33,13),(-1,13),(-1,6.9)],CAST,18)
             turn('switch socket',c-Z*4,Z,[(0,7),(0,15),(3.4,14),(3.88,7)],RIB,18)
             cut(loft('switch bore',[[c+Z*d+6.7*(X*math.cos(w)+LE*math.sin(w))
@@ -179,31 +201,32 @@ def extensions():
         pump_boss()
         # RM0000018CV000X, rear extension. The body ground has
         # its own tap, separate from the perimeter fasteners.
-        lead=P_(1236,-196,611)
+        # Keep the ground lug on the large-diameter shoulder, ahead of
+        # the inboard seat rail. The tunnel end stays with the body.
+        lead=P_(1170,-204,635)
         turn('ground boss',lead,X,[(-18,4),(-18,13),(-10,12),
              (-1,11),(-.06,10.6),(-.06,4)],CAST2,24)
-        for y in (-202,-190):
-            loft('ground boss web',[[(x,y-j,z) for x,z in
-                 ((1216,597),(1235.8,596.5),(1235.8,607),(1216,617))]
+        for y in (-6,6):
+            loft('ground boss web',[[lead+P_(x,y-j,z) for x,z in
+                 ((-20,-14),(-.2,-14.5),(-.2,-4),(-20,6))]
                  for j in (-2.,2.)],RIB,G,sharp=32)
     with part('Transfer ground cable',A,'estimated',43,'bolt at the transfer',
               '',(1,0,0),'Transfer case protector'):
         turn('eye',lead,X,[(0,4.25),(0,10),(2.1,10),(2.1,4.25)],SATIN,24)
-        box('tongue',(1236,-200,619),(1238.1,-192,628),SATIN,G,.56)
-        cylinder('lug barrel',P_(1239,-196,626),Z,3.8,8.3,STEEL)
-        for z in (627.4,631.6):
-            cylinder('crimp',P_(1239,-196,z),Z,4.06,1.05,SATIN)
+        box('tongue',lead+P_(0,-4,8),lead+P_(2.1,4,17),SATIN,G,.56)
+        cylinder('lug barrel',lead+P_(3,0,15),Z,3.8,8.3,STEEL)
+        for z in (16.4,20.6):
+            cylinder('crimp',lead+P_(3,0,z),Z,4.06,1.05,SATIN)
         bolt(lead+X*2.1,8,'x',1,G,BOLT)
         # RM0000018ZD000X step 15 shows the transfer end. Show the
         # run back to the tunnel schematically. The concealed body
         # attachment, its hardware and its torque are not inferred.
-        p=[(1239,-196,633),(1239,-196,639),(1237,-193,646),
-           (1232,-188,651),(1224,-185,655),(1215,-187,659),
-           (1207,-196,662),(1200,-213,666),(1198,-219,673),
-           (1200,-221,681)]
+        body=P_(1200-TRANSFER,-221,681)
+        p=[lead+P_(3,0,22),lead+P_(3,0,27),lead+P_(0,-2,30),
+           lead+P_(-7,-6,32),body+P_(6,5,-10),body+P_(-2,2,-8),body]
         pipe('ground',p,3.15,HOSE,G,12,False,4)
         tube('sleeve',p[-2:],4.4,TRUNK,G,14)
-        turn('covered return',P_(1200,-221,683.56),unit(P_(-.455,0,-1)),
+        turn('covered return',body+2.56*Z,unit(P_(-.455,0,-1)),
              [(0,.2),(0,7.1),(2.6,7.1),(4,5),(4,.2)],TRUNK,20)
     with part('Transfer oil strainer',A,'estimated',32,out=(1,0,0),
               move='Transfer rear extension housing'):
@@ -363,8 +386,8 @@ def actuator():
             tube('seal',[(1104,y,645),(1107,y,645)],2,BLACK,G,9)
 def controls():
     for n,p in (('Center differential lock indicator switch',P_(950,-218,600)),
-                ('Transfer L position switch',P_(1147,-174,652)),
-                ('Transfer neutral position switch',P_(1147,-133,640))):
+                ('Transfer L position switch',RANGE_SEATS[0]),
+                ('Transfer neutral position switch',RANGE_SEATS[1])):
         with part(n,'Engine electrical','estimated',38,out=(0,0,1)):
             cylinder('sensor',p-Z*10,Z,6.3,11,IRON,14)
             cylinder('gasket',p,Z,11,1.6,STEEL)

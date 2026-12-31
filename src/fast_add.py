@@ -17,8 +17,10 @@ self      mark a threaded part itself if no more specific point is available
 note      service note where the torque table needs context or has no entry
 """
 import json
-import math
+import math,sys
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from lc_powertrain import ENGINE, TRANS, TRANSFER
 
 F = {}
 X, Y, Z = (1,0,0), (0,1,0), (0,0,1)
@@ -583,7 +585,35 @@ text('Circuit opening relay (C/OPN)','Socket-mounted relay. Verify the connector
 text('Drive belt','The tensioner keeps the belt under spring load. Follow the routing diagram and the specified release procedure.')
 text('Timing belt','Set and verify timing before releasing belt tension. Follow the engine procedure for crank and cam positions to prevent valve damage.')
 
+# Preserve the cabin rules that previously lived only in the viewer JSON.
+select('Front console box',2,1,note='Remove the ash receptacle retainer before the two box bolts. See RM0010U removal step 35.')
+select('Console rear end panel',4,note='Two screws and two clips. Support the panel while disconnecting the controller.')
+select('Rear console box',8,none=1,note='The four floor marks show the modeled supports. Check the disc changer option for the actual mounting pattern in RM0010U removal step 31 or 32.')
+
+# The dimensions above share the native mechanical drawings' origin.
+# Only explicit marker points and longitudinal selector windows move.
+# Tagged bolts already come from the installed meshes in fasteners.py.
+def register(name,dx):
+    rule=F[name]
+    for item in [rule,*rule.get('take',[])]:
+        if 'x' in item:item['x']=[x+dx for x in item['x']]
+        for side in ('p','r'):
+            for point in item.get(side,[]):point[1]=round(point[1]+dx,4)
+for item in ('Spark plugs','ACIS vacuum valve (VSV)','ACIS VSV wire',
+             'Air switching valve','Starter motor','Starter drive housing',
+             'Fluid coupling','Fan pulley','Exhaust manifold','Camshaft timing pulley bolts',
+             'Camshaft drive gear screws','Rear timing belt plate','Rear No.2 timing belt plate',
+             'Camshaft timing tube screw plug','Camshaft timing tube bolt'):
+    register(item,ENGINE)
+register('Automatic transmission (A750F)',TRANS)
+register('Transfer case (HF2A)',TRANSFER)
+register('Transfer rear extension housing',TRANSFER)
+
 if __name__ == '__main__':
     out = Path(__file__).resolve().parent/'page'/'fast_add.json'
-    out.write_text(json.dumps(F,separators=(',',':')),encoding='utf-8')
+    if '--check' in sys.argv:
+        if json.loads(out.read_text('utf-8'))!=F:
+            raise ValueError('Rebuild markers with python src/fast_add.py')
+    else:
+        out.write_text(json.dumps(F,separators=(',',':')),encoding='utf-8')
     print('FAST ADD',len(F))

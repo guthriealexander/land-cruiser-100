@@ -73,12 +73,13 @@ def feet(skin):
 def strap(no,s,x,u,v):
     """Pressed Z bracket. A lower locating tongue bears on the molded foot."""
     z=BASE+.12
-    k=PAD-2.2
+    pad=PAD+rise(u)
+    k=pad-2.2
     # Stations in the local bending plane, parameterized around both radii.
     t=99 if no in (2,4) else 104
     prof=[(74,z),(t,z),(t+2,z+.4),(t+4,z+2),(121,k-3.4),
-          (123,k-.95),(126,k),(v+12,k),(v+12,PAD),(126,PAD),
-          (122,PAD-1),(119,k-2.1),(t+2,z+3.8),(t+1,z+2.5),
+          (123,k-.95),(126,k),(v+12,k),(v+12,pad),(126,pad),
+          (122,pad-1),(119,k-2.1),(t+2,z+3.8),(t+1,z+2.5),
           (t,z+2.2),(74,z+2.2)]
     def edge(a):
         return [(x+(u-x)*np.clip((y-t)/(126-t),0,1)+a,s*y,p) for y,p in prof]
@@ -91,7 +92,7 @@ def strap(no,s,x,u,v):
     loft('thread',[circle(x,y,r,w,14) for w,r in
          [(z-9.7,2.4),(z-9.2,2.95),(z+2.31,2.95)]],STEEL,G)
     if no<3:
-        loft('captive stud',[circle(u,s*v,r,PAD+w,16) for w,r in
+        loft('captive stud',[circle(u,s*v,r,pad+w,16) for w,r in
              [(-4.1,4.3),(-3.55,5.25),(-2.25,5.25),(-2.25,2.94),
               (9.,2.94),(9.64,2.3)]],STEEL,G)
     else:
@@ -127,7 +128,31 @@ def hardware(x,y,rear):
 # Silver cap, twin fluted strips and carrier. Keep discrete sections at
 # the front roll, oil port and vertical return so the lip keeps its gauge.
 FR=-352.
-RE=210.
+RE=280.
+
+def rise(x):
+    # The back of the silver spine sits higher under the rising hood.
+    # Only the upper leg of each Z bracket follows the raised saddle.
+    return 30.+.024*x
+
+def crown(points,name):
+    # The cover is one detachable molding, with the original four
+    # through-holes, filler reveal, return and cap hardware intact.
+    # Keep the outer skirt at the level of the cylinder head covers.
+    y,x,z=points.T
+    if name!='V-bank cover':
+        # The top flange follows the small angle of the cover. Preserve
+        # the two bolt seats on each lower manifold foot.
+        u=POSTS[int(name[-1])-1][3]
+        z+=(rise(x*1000.)-rise(u))*.001*np.clip((z*1000.-1130.)/8.,0.,1.)
+        return
+    y=abs(y)*1000.
+    z+=rise(x*1000.)*.001*np.clip((319.-y)/130.,0.,1.)
+
+def sweep(y):
+    # The leading lip runs diagonally over the intake elbow.
+    return 73.*np.clip((101.-y)/202.,0.,1.)
+
 def central():
     from lc_detail import emblem,text as badge
     import bmesh
@@ -140,45 +165,53 @@ def central():
         bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
         bm.to_mesh(ob.data)
         bm.free()
+        return ob
     def end(y):
         def c(x,d,a=1,inset=0):
             r=abs(y); corner=np.clip((r-82)/19,0,1)
             z=1183.-2.75*(r/100)**2-1.9*corner**2
             z-=inset*np.clip((83.-r)/4.,0.,1.)
-            return (x,y*a,z+d)
+            return (x+(sweep(y) if x<=-304 else 0.),y*a,z+d)
         front=[c(FR,-36),c(FR+3,-7),c(FR+4,-4),c(FR+6,-2),
                c(FR+9,-.5),c(FR+13,0)]
         top=[c(x,0,1,d) for x,d in [(-318,0),(-313,1.35),(-305,1.7),
-             (-223,1.7),(-83,1.7),(0,1.7),(171,1.7),(177,1.35),(182,0)]]
+             (-223,1.7),(-83,1.7),(0,1.7),(RE-39,1.7),(RE-33,1.35),(RE-28,0)]]
         back=[c(RE-12,0),c(RE-6,-1),c(RE-3,-2.7),
               c(RE-1,-6),c(RE,-23)]
         inner=[c(RE-3.4,-22.9),c(RE-4.4,-7),c(RE-8,-4.5),c(RE-13,-3.75),
-               c(170,-5),c(-304,-5),c(FR+14,-3.75),
+               c(RE-40,-5),c(-304,-5),c(FR+14,-3.75),
                c(FR+9,-4),c(FR+6.4,-8),c(FR+3.5,-36)]
         return front+top+back+inner
     loft('silver roll',[end(y) for y in
          (-101,-96,-88,-84,-81,-78,-68,-50,-28,0,28,50,68,78,81,84,88,96,101)],
          VCOVER,G,sharp=27)
     # A molded black apron follows the intake elbow on the right.
-    p=[(-176,-283,1125,1091),(-154,-300,1128,1087),
-       (-125,-319,1132,1097),(-104,-333,1142,1102),
-       (-100,FR-1,1143,1114),(-66,FR-1,1146,1117),
-       (-34,FR-1,1147,1118),(-11,FR-1,1147,1117),
-       (22,FR-1,1147,1117),(46,FR-1,1147,1113),
-       (52,FR-1,1147,1107),(61,FR-1,1147,1102),
-       (100,FR-1,1143,1098),(144,FR,1133,1093),(181,FR+1,1128,1092)]
+    p=[(y,(nose(-1,-y) if y < -101 else FR+sweep(y))-1,z,b)
+        for y,z,b in [(-176,1125,1091),(-154,1128,1087),
+        (-125,1132,1097),(-104,1142,1102),(-100,1143,1114),
+        (-66,1146,1117),(-34,1147,1118),(-11,1147,1117),
+        (22,1147,1117),(46,1147,1113),(52,1147,1107),(61,1147,1102),
+        (100,1143,1098),(144,1133,1093),(181,1128,1092)]]
     def edge(y,x,z,b):
         return [(x+2,y,b),(x+.4,y,b+1.5),(x,y,z-1.5),(x+1.25,y,z),
                 (x+4.6,y,z),(x+5.25,y,b+1),(x+4.25,y,b)]
     loft('carrier nose',[edge(*q) for q in p],COVER,G,sharp=27)
     from lc_lib import box
-    box('ID plaque',(FR-2.8,21,1122.1),(FR+.45,93.5,1140.1),TINT,G,1.3)
-    text('engine family','2UZ-FE',(FR-3.16,57.25,1131.2),14.2,
+    plaque=box('ID plaque',(FR-2.8,21,1122.1),(FR+.45,93.5,1140.1),TINT,G,1.3)
+    family=text('engine family','2UZ-FE',(FR-3.16,57.25,1131.2),14.2,
          ALU,G,'front',1.35,1.0,.02)
-    text('V8','V8',(-26.,0,1182.6),59.,TINT,G,'top',4.7,1.16,.07)
+    from mathutils import Matrix
+    # Give the plate and the raised characters the same plane, including
+    # the lettering's rotation from local type coordinates to the bay.
+    cut=Matrix.Identity(4)
+    cut[1][0]=-73./202.
+    cut[1][3]=.0365
+    for ob in (plaque,family):
+        ob.data.transform(ob.matrix_world.inverted()@cut@ob.matrix_world)
+    text('V8','V8',(7.,0,1182.6),63.,TINT,G,'top',4.7,1.33,.07)
     from lc_controls import label
     # Small closed digits avoid self-crossing the triangular counter of 4.
-    digits=label('4700',(-75,0,1184.),22.,88.,BADGE,(0,1,0),(1,.08,0),G)
+    digits=label('4700',(-43,0,1184.),23.,94.,BADGE,(0,1,0),(1,.08,0),G)
     bm=bmesh.new()
     bm.from_mesh(digits.data)
     ext=bmesh.ops.extrude_face_region(bm,geom=list(bm.faces))
@@ -187,12 +220,12 @@ def central():
     bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
     bm.to_mesh(digits.data)
     bm.free()
-    emblem('oval',(-211.,0,1182.1),70.,CHROME,G,(0,1,0),(1,0,0),.046)
+    emblem('oval',(-164.,0,1182.1),74.,CHROME,G,(0,1,0),(1,0,0),.046)
 
 def nose(s,y):
     if s==1:return FR+1.
     return float(np.interp(y,[101,108,129,149,176,181,211,256,360],
-                              [FR,-341,-318,-299,-280,-276,-262,-251,-237]))
+                              [FR+sweep(-101),-278,-274,-269,-264,-263,-260,-250,-237]))
 
 def band(s):
     # Fluted shield. Both strips have their own real cut-outs.
@@ -264,7 +297,7 @@ WING=[(181.2,1156.),(183.,1159.4),(187.,1160.1),(192.,1159.2),
 def top(y):
     return np.interp(y,*zip(*WING))
 def endx(y):
-    return float(np.interp(y,[181,194,209,245,347,361.4],[RE,RE,184,182,180,177]))
+    return float(np.interp(y,[181,194,209,245,347,361.4],[RE,RE-10,RE-26,RE-50,RE-96,177]))
 
 def ledge():
     # Below the rolled U aperture a narrow landing follows the cap.
@@ -364,5 +397,5 @@ def wing(s):
     # The pressed lips lie under both fluted bands.
     def lip(y,b,t,x,r):
         return [[(a,s*(y+u),p)for u,p in ((0,b),(0,t),(2,t),(2,b))] for a in (x,r)]
-    loft('center to band',lip(99.6,1166.3,1176.15,FR+12,RE-8),COVER,G)
+    loft('center to band',lip(99.6,1166.3,1176.15,FR+12+sweep(100*s),RE-8),COVER,G)
     loft('band to wing',lip(180.2,1155.,1159.,nose(s,181)+11,RE-7),COVER,G)

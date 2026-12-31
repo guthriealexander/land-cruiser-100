@@ -79,8 +79,12 @@ def casing(ci,co):
                      for s,r in [(t-3,137),(t+3,137)]],CAST,G)
     for t in (204,286,344,421,494,584):
         arc(t,radius(t),-2.16,2.16,3.5,7)
-    for t,r in ((591,131),(601,132),(684,132),(694,131)):
+    for t,r in ((591,131),(601,132)):
         T0.ring([(t-4,119),(t-4,r-2),(t-2,r),(t+4,r),(t+4,119)],CAST,56)
+    # The two rear ribs follow the adapter face, clear of the six HF2A lugs.
+    from lc_drive import TI,XO
+    for t,r in ((XO-16,132),(XO-6,131)):
+        TI.ring([(t-4,119),(t-4,r-2),(t-2,r),(t+4,r),(t+4,119)],CAST,56)
     for i in range(8):
         phi=i*math.tau/8+.16
         p=T0.p(585,128,phi)
@@ -127,7 +131,8 @@ def casing(ci,co):
         # crosses the top of the case. Two steel straps locate the run.
         clips=[(229,-23,radius(217)+2),(330,-23,radius(323)+2)]
         a,b=[h+7.4 for s,y,h in clips]
-        coords=[(535,-12,125),(535,-12,144),(486,-18,144),
+        # Turn under the sloping tunnel before climbing toward the clips.
+        coords=[(535,-12,125),(535,-12,137.8),(510,-14,138.5),(486,-18,144),
                 (390,-23,146),(343,-23,b),(327,-23,b),
                 (311,-31,143.8),(299,-38,142.9),(289,-44,143.8),
                 (283,-44,144.6),(273,-39,145.5),
@@ -355,6 +360,12 @@ E1_ROUTE=[(364,134,-48),(364,125,-48),(364,119,-50),(364,114,-57),
     (364,107,-69),(364,98,-81),(364,96,-91),(364,108,-102),
     (364,125,-118),(364,129,-132),(364,127,-154),(364,122,-177),
     (355,117,-201),(352,114,-218)]
+def e1_passage(bore=False):
+    # Share the tighter bend samples through the casing and skirt.
+    # Coarser chords can cut across the lead beside brake B3.
+    name,r,m,sides=('harness passage',4.45,ALLOY,16) if bore else ('wire',3.8,HOSE,12)
+    return pipe(name,[at_(*q) for q in E1_ROUTE],r,m,G,sides,False,3.5)
+
 def harness():
     # RM0000013BZ003X and RM0000013CK003X show the same routing and
     # different bolt-length legends. Bolt lengths cannot be inferred here.
@@ -371,7 +382,7 @@ def harness():
               move='Transmission oil pan; Transmission oil strainer'):
         def cable(points,r,m=HOSE):
             pipe('wire',[at_(*q) for q in points],r,m,G,9,False,8)
-        cable(E1_ROUTE,3.8)
+        e1_passage()
         cable([(351,114,-218),(286,113,-218),(236,107,-211),
                (235,90,-202),(251,80,-201)],3.2)
         cable([(349,114,-218),(414,113,-217),(461,112,-216),(508,111,-216)],3.4)
@@ -544,10 +555,12 @@ def hardline(i,raw,anchor):
     k=np.clip((np.abs(xyz[:,0]-CLX)-12.)/14.,0.,1.)
     k=(k*k*(3.-2.*k))[:,None]
     xyz[:,1:]=c[1:]+(xyz[:,1:]-c[1:])*k
+    from lc_powertrain import guide,TRANS
+    xyz=guide('Transmission oil cooler pipe, '+('from' if i else 'to')+' the cooler',G,xyz)
     tube('hard line',xyz,6.,STEEL,G,12,transport=True)
     turn('flare',p,AXIS,[(0,5.),(0,6.92),(.75,7.07),(1.5,6.54),(2.,5.)],STEEL,16)
     turn('thread',p,AXIS,[(1.7,6.),(1.7,7.17),(7.,7.17),(7.,6.)],BOLT,18)
     turn('flare nut',p,AXIS,[(6.92,6.),(6.92,10.66),(15.29,10.66),
            (15.8,9.35),(15.8,6.)],BOLT,6)
-    nipple(raw[-1],(-1,0,0))
+    nipple(np.subtract(raw[-1],[TRANS,0,0]),(-1,0,0))
 

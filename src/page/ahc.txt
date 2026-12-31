@@ -544,7 +544,7 @@ function step(n) {
 // parts. A wider selection or narrow screen still pulls the camera back.
 function frameOn(l, more = [], eye, close) {
   if (!l.length) return; const b = new THREE.Box3(), was = parts.filter(p => p.mc); was.forEach(p => p.o.position.sub(p.mc)); scene.updateMatrixWorld(true);
-  [...new Set([...l, ...more])].forEach(p => { const q = new THREE.Box3().setFromObject(p.o); b.union(p.mv ? q.translate(p.mv) : q); }); was.forEach(p => p.o.position.add(p.mc));
+  [...new Set([...l, ...more])].forEach(p => { const q = new THREE.Box3().setFromObject(p.o); if(p.mv&&p.route)b.union(q); b.union(p.mv ? q.translate(p.mv) : q); }); was.forEach(p => p.o.position.add(p.mc));
   const detail = Number.isFinite(close) && close > 0, c = b.getCenter(new THREE.Vector3());
   const r = Math.max(detail ? 0 : .25, b.getSize(new THREE.Vector3()).length());
   const d = eye ? V(...eye).normalize() : new THREE.Vector3(Math.abs(c.x) < .2 ? .8 : Math.sign(c.x), c.y > .8 ? .7 : .45, .35).normalize();
@@ -554,7 +554,29 @@ function frameOn(l, more = [], eye, close) {
   ctl.update(); draw();
 }
 const O0 = new THREE.Vector3();
-function slide(k) { let m = false; for (const p of parts) { if (!p.mv && !p.mc) continue; const t = p.mv || O0; p.mc ??= new THREE.Vector3(); if (p.mc.distanceTo(t) > 5e-4) { p.mc.lerp(t, k); m = true; } else { p.mc.copy(t); if (!p.mv) p.mc = null; m = true; if (p.mv && p.done === t) { m = false; } p.done = t; } } return m; }
+function slide(k) {
+  let moving=false;
+  for (const p of parts) {
+    if (!p.mv && !p.mc) continue;
+    const target=p.mv || O0;
+    p.mc ??= new THREE.Vector3();
+    if (p.mc.distanceTo(target) > .0005) {
+      if(p.route) {
+        const end=p.mv ? p.route.len : 0;
+        p.progress=(p.progress||0)+(end-(p.progress||0))*k;
+        p.mc.copy(p.route.at(p.progress));
+      } else p.mc.lerp(target,k);
+      moving=true;
+    } else {
+      if(p.route)p.progress=p.mv ? p.route.len : 0;
+      p.mc.copy(target);
+      if(!p.mv)p.mc=null;
+      if(!p.mv || p.done!==target)moving=true;
+      p.done=target;
+    }
+  }
+  return moving;
+}
 const SYMA = {
   'The truck does not rise': ['Check load and added equipment. The U.S. owner’s manual allows height changes with up to four 75 kg occupants plus about 280 kg at N or 150 kg at Hi. Observe the vehicle load label as well.', 'Check reservoir level, fault codes and input signals. Compare both neutral pressures. Inspect the height links and measure actual height before changing preload. Equipment changes over 15 kg call for a front torsion bar check.', 'If height control never operates, check ECU power, inhibition conditions and lights first. Use the operation and input tests. RM000001CTJ000X · RM000001DW8002X · RM000001CU3000X'],
   'The height switch does nothing': ['Secure the truck on level ground with everyone clear. To change height the engine must run, doors and tailgate must be closed and the height control OFF lamp must be out. Lo requires the truck to be stopped.', 'Adjustment can pause for a brake application longer than about 5 seconds at rest, fluid below −30 °C, rough terrain or an abrupt steering input over ¾ turn with the center differential locked. The truck may move when the condition clears.', 'OFF is remembered at shutdown. Toyota checks automatic reactivation above 80 km/h at N and above 30 km/h at Lo or Hi. Never rely on OFF to support the truck. For a failed command, read codes and check inputs. RM000001DW8002X · RM000001CU3000X'],

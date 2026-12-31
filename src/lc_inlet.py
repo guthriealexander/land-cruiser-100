@@ -99,8 +99,13 @@ def plug():
 def duct():
     from lc_bay import rrect_
     with part(D,G,'estimated',45,out=(0,0,1),move='V-bank cover'):
-        path=curve([(-300,-345,1038),(-302,-307,1048),(-308,-277,1064),
-             (-333,-215,1086),(-374,-137,1088),(-400,-66,1074),
+        # Body-end centre is fixed on the air cleaner cap. Trace the
+        # transition in engine space, keeping both clamp faces circular.
+        from lc_bay_detail import OUTLET
+        from lc_powertrain import ENGINE
+        cuff=OUTLET-ENGINE
+        path=curve([(cuff,-346,1038),(cuff,-332,1039),(cuff+5,-309,1045),
+             (-322,-264,1064),(-327,-221,1081),(-374,-137,1088),(-400,-66,1074),
              (-392,-25,1060),(-367,-3,1054),(-345,0,1054),(-323,0,1054)],6)
         hollow('duct',path,40.1,44,HOSE,G,32)
         for p in np.linspace(5,70,8):
@@ -111,7 +116,7 @@ def duct():
             turn('bellows',a,d,[(-3,43.95),(-2.3,48),(-.7,49),(1.6,49),
                                 (3,48),(3,43.95)],HOSE,32)
         lathe_x('band',(-326,0,Z),[(44,-6),(50,-6),(50,4),(44,4),(44,-6)],TIN,G,38)
-        intake_band()
+        intake_band(cuff)
         # Distinct front resonator and long chamber over the RH bank.
         box('chamber neck',(-414,-272,1050),(-320,-200,1094),BLACK,G,12)
         loft('resonator', [[(a,b,q) for a,b in rrect_(-466+k,-395-k,

@@ -20,10 +20,9 @@ OX=mat('Cooler frame coating',(60,58,57),.55,.48)
 PL=mat('Cooler plate alloy',(125,124,120),.73,.51)
 SL=mat('Spring band',(136,141,134),.74,.4)
 x0=-681
-def sleeved_hose(p,r,i,w,first=None,last=None,name='oil hose',g=A):
+def sleeved_path(p,w,first=None,last=None):
     # Hold the cylindrical ends straight through the actual rolled
     # barbs. Only blend toward the flexible run beyond the clamp.
-    from lc_lube import hollow
     p=np.array(p,float)
     for path,params in ((p,first),(p[::-1],last)):
         if not params:continue
@@ -34,6 +33,11 @@ def sleeved_hose(p,r,i,w,first=None,last=None,name='oil hose',g=A):
         k=(k*k*(3-2*k))[:,None]
         line=path[0]+u*travel[:,None]
         path[:]=line+(path-line)*k
+    return p
+
+def sleeved_hose(p,r,i,w,first=None,last=None,name='oil hose',g=A):
+    from lc_lube import hollow
+    p=sleeved_path(p,w,first,last)
     if g==G:
         # The flexible hose expands locally around each rolled bead.
         # Relieve only the inner wall. Keep all endpoints and OD.
@@ -43,13 +47,17 @@ def sleeved_hose(p,r,i,w,first=None,last=None,name='oil hose',g=A):
     hollow(name,p,i,r,HOSE,g,26)
     return p
 
+def steering_sleeve(q,large):
+    """Common centerline for the model bore and the flow display."""
+    from lc_lib import curve
+    return sleeved_path(curve(q,4.5),22,
+                        (np.subtract(q[1],q[0]),34 if large else 29),
+                        (np.subtract(q[-2],q[-1]),22 if large else 34))
+
 def hose(q,g=G,r=8.6):
     if g==A:
-        from lc_lib import curve
-        large=r>10
-        sleeved_hose(curve(q,4.5),r,9.7 if large else 8.54,22,
-               (np.subtract(q[1],q[0]),34 if large else 29),
-               (np.subtract(q[-2],q[-1]),22 if large else 34))
+        from lc_lube import hollow
+        hollow('oil hose',steering_sleeve(q,r>10),9.7 if r>10 else 8.54,r,HOSE,g,26)
     else:
         from lc_lib import curve
         # The lower tank, hard lines and forward cooler all have
@@ -171,7 +179,8 @@ def hoses():
               (-505,-260,624),(-505,-301,619),(-499,-350,616),(-482,-405,636),(-473,-423,689),
               (-447,-422,738),(-442,-422,760),(-452,-422,776),(-475,-422,776)])
     with part(E+' hose, return',G,'estimated',50,out=(0,0,-1)):
-        hose([(-481,-212,555),(-512,-212,555),(-523.2,-243,548),(-523.2,-329,552),
+        hose([(-481,-212,555),(-512,-212,555),(-523.2,-243,548),
+              (-523.2,-291,544),(-523.2,-329,552),
               (-475,-355,582),(-463,-366,626),(-459,-383,679),(-458,-387,725),
               (-440,-386,765),(-431,-393,790),(-445,-420,802),(-475,-422,802)])
 # Follow each hose and its own port when tracing rack return flow in the viewer.

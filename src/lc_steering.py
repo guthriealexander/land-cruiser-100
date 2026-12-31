@@ -422,13 +422,18 @@ def hoses():
               'return':'Cooler clamp, gear flare nut'}[n.split()[2]]
         spec={'suction':'','pressure':'Pump 50, gear 42','return':'Check RM return-union figures before tightening'}[n.split()[2]]
         with part(n,A,'estimated',60,what,spec,(0,0,1)):
+            from lc_powertrain import guide
             q=np.array(route(n),float)
             if 'suction' in n:
+                q=guide(n,A,q)
                 lc_front_coolers.hose(q,A,r)
                 continue
             c=curve(q,10)
             k=int(np.argmin(np.linalg.norm(c-((-266,-151,490) if 'pressure' in n else (-303,-161,480)),axis=1)))
             start=14 if 'pressure' in n else 0
+            if 'pressure' in n:
+                c=guide(n,A,c)
+                q=guide(n,A,q)
             if 'return' in n:
                 lc_front_coolers.sleeved_hose(c[:k],r,7.2,17,((1,0,0),32),name='hose')
             else:

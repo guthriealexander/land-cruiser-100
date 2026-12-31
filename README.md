@@ -61,7 +61,7 @@ On Windows, use `python` instead of `python3`. The command packs the finished pa
 
 The main body and frame points come from published dimensions. Other shapes come from drawings and photos, so they are estimates. Each part in the page shows its source and its tolerance. Do not make parts from this model without your own measurements.
 
-Not every value has a source for 2006. [Open points](knowledge/OPEN-POINTS.md) lists the values that are not settled. The [model guide](knowledge/MODEL.md) and the [interior guide](knowledge/INTERIOR.md) say what was compared with photos and drawings, and what is still an estimate.
+Not every value has a source for 2006. [Open points](knowledge/OPEN-POINTS.md) lists the values that are not settled. The [model guide](knowledge/MODEL.md), the [interior guide](knowledge/INTERIOR.md) and the [engine position guide](knowledge/ENGINE-FIT.md) say what was compared with photos and drawings, and what is still an estimate.
 
 The repair steps name the Toyota article that they come from, for example RM0000018DJ000X. This repository contains no manual pages and no links to copied manuals. You can read the articles in the [Toyota Technical Information System](https://techinfo.toyota.com/).
 

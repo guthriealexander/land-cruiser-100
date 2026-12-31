@@ -26,7 +26,7 @@ function seenPart() { const r = $('part').getBoundingClientRect(), top = innerWi
 const TOOL = {tOpen: 'oOpen', tShow: 'oShow', tMeas: 'oMeas', tLight: 'oLight'};
 function toolsOpen(id) { $('oOpen').classList.remove('seats'); for (const [b, o] of Object.entries(TOOL)) { $(o).hidden = b !== id; $(b).setAttribute('aria-expanded', b === id); } }
 function toolUI() {
-  const bar = $('bar'), off3 = () => { if (ms) $('meas').click(); if (ptG.visible) $('mpts').click(); };
+  const bar = $('bar'), off3 = () => { if (ms) $('meas').click(); if (ptG.visible) showPoints(''); };
   for (const [b, o] of Object.entries(TOOL)) {
     $(b).onclick = () => { const on = $(o).hidden; toolsOpen(on ? b : ''); if (b === 'tMeas') on ? ms || ptG.visible || $('meas').click() : off3(); };
     $(o).onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); $(b).click(); $(b).focus(); } };

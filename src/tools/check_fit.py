@@ -10,6 +10,8 @@ import bpy
 import numpy as np
 
 project=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(project/'src'))
+from lc_engine import BY,BZ
 out=project/'out'
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 target=Path(args[0]) if args else out/'tmp'/'fit_audit.csv'
@@ -18,6 +20,15 @@ def service_clearance(scene):
     """Inspect openings and the complete swept disk, before and after fit."""
     from mathutils.bvhtree import BVHTree
     fan=None
+    # Derive the search bounds from the installed fan. The blade
+    # radius sweeps the same disk regardless of its axial station.
+    blade=next(o for o in bpy.data.objects if o.get('pid')=='Fan')
+    m=np.asarray(blade.matrix_world)
+    q=(np.array(blade.bound_box)@m[:3,:3].T+m[:3,3])*1e3
+    ctr=np.array([BY(2252),0.,BZ(378)])
+    r=np.linalg.norm(q[:,[0,2]]-ctr[[0,2]],axis=1).max()+1
+    lo,hi=ctr-r,ctr+r
+    lo[1],hi[1]=q[:,1].min()-1,q[:,1].max()+1
     checks=0
     objects={}
     for o in bpy.data.objects:
@@ -27,7 +38,7 @@ def service_clearance(scene):
             # Use world bounds to prune candidates before reading geometry.
             m=np.asarray(o.matrix_world)
             q=(np.array(o.bound_box)@m[:3,:3].T+m[:3,3])*1e3
-            if (q.max(0)<[-207,-520,522]).any() or (q.min(0)>[335,-450,1061]).any(): continue
+            if (q.max(0)<lo).any() or (q.min(0)>hi).any(): continue
             if n=='Fluid coupling':continue
         mesh=o.data
         q=np.empty((len(mesh.vertices),3))
@@ -58,7 +69,6 @@ def service_clearance(scene):
     # one degree including the span halfway to the next modeled position.
     # The shroud, hoses, wiring, brackets and radiator must stay clear.
     v,faces=fan
-    ctr=np.array([1.15*(2252-2197),0,660+1.15*(492-378)])
     hits={}
     for theta in np.radians(np.arange(0,53,1)):
         c,s=np.cos(theta),np.sin(theta)

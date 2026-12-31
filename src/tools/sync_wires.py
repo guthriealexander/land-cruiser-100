@@ -205,6 +205,8 @@ guide('BI','RT',[(3388,536,665),(3350,548,668),(3062,557,701),
 guide('DL','AE',[(1000,294,847),(976,282,858),(924,255,851),(898,244,847)])
 # EB1, EB2 and EB3 are over the transmission. Keep the sensor branches
 # outside the transmission case jacket. H6/H12 run on the exhaust sides.
+guide('EG','HR0',[(564,-330,1124),(530,-311,1129),(493,-265,1134),
+                  (465,-230,1128),(386,-160,1108),(296,-100,1080)],20)
 guide('HR0','EBin',[(288,-112,994),(319,-79,948),(353,-57,912),(386,-53,886)],28)
 for code in ('EB1','EB2','EB3'):
     x,y,z=W.N[code]
@@ -217,7 +219,7 @@ guide('HL0','o11',[(280,170,1021),(280,186,973),(285,201,930),
 guide('HR0','o21',[(277,-137,1032),(284,-193,966),(315,-224,927),
         (324,-224,891)],18)
 # H6 runs through EB3. H12 is on the engine side of that junction.
-guide('EBout','o12',[(565,51,795),(577,112,776),(600,138,770),
+guide('EBout','o12',[(551,51,795),(562,112,776),(588,138,770),
                     (654,151,768),(685,151,759)],13)
 guide('EBin','o22',[(462,-128,822),(515,-166,793),(557,-149,763),
                    (595,-137,741),(628,-160,729),(666,-201,727),
@@ -234,13 +236,16 @@ guide('ETV','ETD',[(855,-82,762),(897,-85,755),(931,-93,757)],17)
 guide('ETD','LKI',[(974,-133,705),(972,-155,672),(968,-167,658),
                    (962,-188,655),(952,-207,654),(950,-217,653)],6)
 guide('TH3','LKM',[(1108,-220,688),(1115,-246,674),(1154,-247,663),(1151,-240,645)],11)
-guide('TH3','SWL',[(1123,-187,708),(1146,-174,709)],10)
+guide('TH3','SWL',[(1123,-184,708),(1146,-166,709)],10)
 guide('TH3','SWN',[(1115,-149,707),(1131,-134,709),(1147,-133,702)],11)
 guide('TH3','VSS',[(1125,-172,721),(1164,-147,717),(1187,-117,661),
                  (1204,-87,608),(1216,-77,568),(1218,-76,558)],18)
-guide('ETP','NSW',[(559,-94,788),(635,-114,766),(656,-146,721),(674,-153,661),(660,-154,652)],18)
+# P1 upper gland on the range switch follows the inclined A750F axis.
+guide('ETP','NSW',[(559,-94,788),(635,-114,766),(656,-146,721),(674,-153,661),(658,-157,653.45)],18)
 guide('EBout','NTP',[(536,34,797),(523,95,775),(485,129,744),(479,151,699),(477,161,634),(505,160,616)],15)
-guide('EBout','E1P',[(561,31,798),(590,99,769),(616,145,717),(625,157,686),(609,161,662)])
+# Dress the E1 tail forward of H6 and inboard of the shift-link clip.
+guide('EBout','E1P',[(561,31,801),(583,99,774),(591,145,717),
+                     (599,149,686),(606,161,661)],18)
 guide('EBout','TH1',[(582,-51,799),(720,-61,787),(792,-65,774)],14)
 guide('ETV','SPP',[(834,-96,756),(862,-108,736),(885,-128,707),(918,-150,678),(924,-159,652),(926,-159,644)],6)
 for _,__,a,points,b in W.kick.BUNDLE:guide(a,b,points,10)
@@ -365,13 +370,9 @@ guide('FR','EA2',[(-510,-703,994),(-466,-722,1033),(-407,-731,1062),
                  (-82,-714,1003),(-37,-710,990),(108,-709,981),
                  (115,-682,976),(123,-643,1002),(151,-643,1003)],17)
 # One continuous No.2 harness, common to both apron branches.
-guide('GL','ERB',[(592,640,1021),(592,640,1124),(584,584,1156),
-     (584,416,1156),(580,276,1144),(576,236,1144),(556,216,1144),
-     (548,164,1160)],16)
-guide('ERB','GR',[(548,-172,1156),(564,-208,1154),
-     (580,-232,1168),(578,-316,1167),(542,-343,1154),(519,-367,1158),
-     (504,-390,1159),(502,-422,1169),(504,-467,1177),
-     (517,-516,1166),(592,-596,1136),(600,-604,1000),(590,-602,974)],16)
+import lc_cowl_loom as cowl
+guide('GL','ERB',cowl.LEFT,16)
+guide('ERB','GR',cowl.RIGHT,16)
 # Keep the two horns and EH1 on the front side of the condenser.
 guide('FL','FH',[(-535,611,995),(-545,501,997),(-556,466,1000),(-588,463,1001),
      (-642,462,1003),(-663,397,1005),(-676,304,1016),
@@ -520,20 +521,32 @@ for i,(n,r,a,mid,b) in enumerate(W.SEG):
     if (a,b)==('ALF','ALT'):
         anchors=[[-456.1,-295.5,938.9],[-421,-347,891],[-378,-373,866],
                  [-332,-390,841],[-289,-380,817],[-254,-365,792],
-                 [-221,-350,753],[-209,-340,720],[-236,-307,658],[-277,-302,643],[-276,-291,651],W.N[b]]
-        fixed=fixed[:-1]+bend(anchors,17)
+                 [-221,-350,753],[-209,-340,720],[-236,-307,658]]
+        # Round the return into the alternator cord clip. Preserve the
+        # incoming tangent and enter vertically without folding the jacket.
+        p0=np.array(anchors[-1],float)
+        p1=p0+.28*(p0-anchors[-2])
+        p3=np.array(W.N[b],float)
+        p2=p3-[0,0,30]
+        t=np.linspace(0,1,19)[1:,None]
+        arc=p0*(1-t)**3+3*p1*t*(1-t)**2+3*p2*t*t*(1-t)+p3*t**3
+        fixed=fixed[:-1]+bend(anchors,17)+list(arc)
     points=fixed or prev.get(k) or [W.N[a],*mid,W.N[b]]
     points=[[round(float(x),1) for x in pt] for pt in points]
     points[0]=[round(v,1) for v in places[a]]
     points[-1]=[round(v,1) for v in places[b]]
     if not np.isfinite(points).all() or np.min(np.linalg.norm(np.diff(points,axis=0),axis=1))<.001:raise ValueError(k)
     if k in W.LINES:paths[k]=points
+    # Save the original design guides for repeatable sync. Render the
+    # overlays in the same installed space as the physical bundles.
+    points=W.installed.path(a,b,points)
     q=[points[0]]
     for v in points[1:-1]:
         if sum((a-b)**2 for a,b in zip(v,q[-1]))>36:q.append(v)
     segments.append([a,b,r,[[round(x) for x in p] for p in q+[points[-1]]]])
 if set(guides)-used: raise ValueError('Unused guides '+str(set(guides)-used))
 if set(W.LINES)!=set(paths):raise ValueError('Harness mismatch')
+places=W.installed.places(W.N)
 W.locks68.overlay(places,segments)
 update(linesfile,paths,lambda d:json.dumps(d,indent=0,allow_nan=False))
 update(D/'page'/'places.json',places)
@@ -545,19 +558,27 @@ update(D/'page'/'exh_lines.json',gas_paths())
 import lc_steering as steering
 import lc_front_coolers as cooler
 import lc_lib
-steer={name:lc_lib.curve(steering.route(name),10) for name in steering.LINES}
-steer['Power steering return hose']=steer['Power steering return hose'][::-1]
-steer[cooler.P]=lc_lib.curve(cooler.PS_LOOP,6)[::-1]
-steer[cooler.P+' return hose']=lc_lib.curve(cooler.PS_RETURN,6)
-steer={key:path.round(2).tolist() for key,path in steer.items()}
+from lc_powertrain import line as installed_line
+steer={}
+for name in steering.LINES:
+    q=steering.route(name)
+    if 'suction' in name:
+        path=cooler.steering_sleeve(installed_line(name,'Steering',q),True)
+    else:
+        path=installed_line(name,'Steering',lc_lib.curve(q,10))
+        if 'return' in name:
+            k=int(np.argmin(np.linalg.norm(path-(-303,-161,480),axis=1)))
+            path[:k]=cooler.sleeved_path(path[:k],17,((1,0,0),32))
+            path=path[::-1]
+    steer[name]=path.round(2).tolist()
+steer[cooler.P]=lc_lib.curve(cooler.PS_LOOP,6)[::-1].round(2).tolist()
+steer[cooler.P+' return hose']=cooler.steering_sleeve(cooler.PS_RETURN,False).round(2).tolist()
 update(D/'page'/'str_lines.json',steer)
 # The loop constrains the pump center, which also moves the coolant
 # overlay and the two ends of the bypass pipe.
-import lc_belt
 import lc_cooling as cooling
 ends=D/'page'/'coo_ends.json'
-info=json.loads(ends.read_text())
-info.update(PZ=lc_belt.PUMP_Z,OUT=cooling.OUT.tolist(),INL=cooling.INL.tolist())
+info=cooling.installed_ends()
 update(ends,info,lambda d:json.dumps(d))
 cool=D/'page'/'coo_lines.json'
 flows=json.loads(cool.read_text())
@@ -589,7 +610,7 @@ for k,path in routes.items():
     flows[k]=np.asarray(path).round().astype(int).tolist()
 flows['Oil cooler hose, block side'].reverse()
 flows['Throttle body water hose, pipe'].append(cooling.OCTEE.tolist())
-flows['Radiator hose, upper']=np.rint(lc_lib.curve(cooling.UPPER,8)).astype(int).tolist()
+flows['Radiator hose, upper']=cooling.radiator_path(cooling.UPPER).round(2).tolist()
 # Small circuit from the front crossover into the housing. The
 # bypass never traverses the closed radiator inlet. Continue the
 # heater overlays along the two hidden extensions below the floor.
@@ -599,9 +620,15 @@ flows['Bypass']=[[-264,91,931],[-241,39,932],[-252,39,941],
 for k,path in [('Front core inlet',heating.FRONT_TUBES[0]),('Front core return',heating.FRONT_TUBES[1][::-1]),
                ('Rear core inlet',heating.OUTLETS[0][::-1]),('Rear core return',heating.OUTLETS[1])]:
     flows[k]=np.round(heating.bend(path,19 if k.startswith('Rear') else 16),2).tolist()
-flows['Radiator hose, lower']=np.rint(lc_lib.curve(cooling.LOWER,8)[::-1]).astype(int).tolist()
+flows['Radiator hose, lower']=cooling.radiator_path(cooling.LOWER)[::-1].round(2).tolist()
 flows[cooling.PIPENAME]=np.rint(lc_lib.curve(cooling.OCPIPE,6)).astype(int).tolist()
-update(D/'page'/'coo_part.json',routes)
+# lc_cooling_lines.json defines the engine-local guide curves consumed
+# during assembly. Convert only the page copies. The heater, reservoir
+# and radiator hose paths were already built at their installed positions.
+for k in ('Water bypass pipe','Bypass',cooling.PIPENAME,*cooling.COOLERLINES):
+    flows[k]=installed_line(k,'Cooling',flows[k]).round(2).tolist()
+installed={k:installed_line(k,'Cooling',p).round(2).tolist() for k,p in routes.items()}
+update(D/'page'/'coo_part.json',installed)
 update(cool,flows)
 # Both branches of dual A/C follow the same pipe sections drawn in the model.
 import lc_refrigerant as ref
@@ -633,6 +660,8 @@ ff[fuel.ret.HOSE]=np.rint(hose).astype(int).tolist()
 ff[fuel.ret.LINE]=np.rint(hard).astype(int).tolist()
 ff[rails.FRONT]=np.rint(lc_lib.curve(rails.ARCH,8)).astype(int).tolist()
 ff[rails.RETURN]=np.rint(lc_lib.curve(rails.TUBE,8)).astype(int).tolist()
+ff={name:np.rint(installed_line(name,'Fuel',route)).astype(int).tolist()
+    for name,route in ff.items()}
 update(D/'page'/'fue_lines.json',ff)
 # The flow display and the meshes share the same anchors, fillets
 # and normal-height datum, including the pump end in the engine bay.

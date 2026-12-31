@@ -8,7 +8,8 @@ tools/sync_wires.py in Blender to reconcile routes and viewer overlays.
 """
 import json, os
 from lc_panels import *
-from lc_lib import part, lathe_v, lathe_x, bolt, pipe
+from lc_lib import part, lathe_v, lathe_x, bolt, pipe, wire_x
+import lc_harness_pose as installed
 from lc_mat import BRASS, RESERV as WHITE
 from lc_engine import HOSE
 import lc_connectors as plugs
@@ -47,11 +48,11 @@ N = {'AE': (866,236,858), 'SE': (800,500,826), 'TE': (866,644,868), 'KLtop': (86
  'SRX': (2968,524,664), 'SRY': (2968,-524,664), 'SRL': pickups.NODES['SRL'], 'SRR': pickups.NODES['SRR']}
 # engine wire, alternator wire
 N |= {'EU': (880,-395,1010), 'EGI': (640,-330,1124), 'EG': (590,-330,1124), 'HR0': (262,-90,1072), 'HL0': (262,150,1066), 'RR': (214,-222,CZ+366), 'LR': (214,222,CZ+366), 'RF': (-222,-196,CZ+368), 'LF': (-222,196,CZ+368), 'VC': (236,20,900),
- 'ALT': (-276,-290,674), 'ALF': (-228,420,1032), 'ECT': tuple(P_(CO.JF+13,-63,CO.JZ+65)), 'STA': (190.7,73,856), 'AFM': bay_detail.MAF, 'THR': lc_inlet.T16, 'PED': (783,227,960), 'RES': (351,682,930), 'FPC': (2198,338,592), 'BC1': (2200,690,704), 'NSW': (637,-155,652), 'EB3': (480,-44,816), 'ED1': (-60,440,978), 'EE2': (-200,610,992)} | {k: tuple(v) for k, v in [*EL.CON.items(), *VT.CON.items()]}
+ 'ALT': (-276,-290,674), 'ALF': (-228,420,1032), 'ECT': tuple(P_(CO.JF+13,-63,CO.JZ+65)), 'STA': (190.7,73,856), 'AFM': bay_detail.MAF, 'THR': lc_inlet.T16, 'PED': (783,227,960), 'RES': (351,682,930), 'FPC': (2198,338,592), 'BC1': (2200,690,704), 'NSW': (639.2,-157,654.1), 'EB3': (480,-44,816), 'ED1': (-60,440,978), 'EE2': (-200,610,992)} | {k: tuple(v) for k, v in [*EL.CON.items(), *VT.CON.items()]}
 N |= {'EO': tuple(EL.EO+[-20,0,60]), 'EN': tuple(EL.EN+[0,-10,50]), 'EA': (-460,-722,926)}      # ground points on the engine and on the right fender apron
 N['ARR'], N['AFR'] = mir(N['ARL']), mir(N['AFL'])
 # transmission, transfer case, shift lever
-N |= {'E1P': (607,161,644), 'NTP': (508,159,638), 'SPP': (923,-159,642), 'VSS': (1218,-90,558), 'LKM': (1140,-240,645), 'LKI': (950,-218,647), 'SWL': (1147,-174,697), 'SWN': (1147,-133,685), 'TH1': (810,-66,767), 'TH2': (1018,-111,729), 'TH3': (1102,-189,698), 'DLR': (880,-640,1070), 'SLE': (1330,86,786), 'PSS': (1201,89,856), 'ACP': stack.C, 'DISP': stack.D, 'RADIO': stack.R}
+N |= {'E1P': (607,161,644), 'NTP': (508,159,638), 'SPP': (923,-159,642), 'VSS': (1218,-90,558), 'LKM': (1140,-240,645), 'LKI': (950,-218,647), 'SWL': (1147,-166,697), 'SWN': (1147,-133,685), 'TH1': (810,-66,767), 'TH2': (1018,-111,729), 'TH3': (1102,-189,698), 'DLR': (880,-640,1070), 'SLE': (1330,86,786), 'PSS': (1201,89,856), 'ACP': stack.C, 'DISP': stack.D, 'RADIO': stack.R}
 # air conditioning: front units, engine bay, roof, right rear quarter, rear heater
 N |= {'BLW': (884,-404,867), 'INS': (744,-634,1056), 'EVS': (932,-238,942), 'SOL': demist.lead_end(1), 'A31':demist.lead_end(-1), 'CMC': (-319,225,810), 'PSW': (-560,486,832), 'AMB': (-700,-330,626),
  'RSI': (1202,-738,608.0), 'RSO': (2098,-738,615.6), 'RQ': (3343,-722,797), 'RAM': (3564,-836,1038), 'RPT': (3548,-804,1010), 'RRL': (3596,-802,1014), 'RVL': (3462,-845,1034), 'RES2': (3490,-800,1078), 'RHU': (1560,470,664), 'RMX': (1626,352,716), 'RIN': (1470,268,703), 'RHB': (1420,330,622), 'RHT': (1565,442,662), 'RCS': (2325,425,1792), 'RRS': (2680,0,1796), 'PIL': (1200,649,1678)}
@@ -138,7 +139,8 @@ for s_,stem,main,side_ in ((1,'BM','STM','Floor No.1 wire'),(-1,'BO','STO','Floo
 # EM0011U F20, 68. R/B 8 sits behind the larger engine room block.
 # The EM0011U connector names distinguish EE2 at the battery from
 # EG1 by the LH suspension tower. ED1 is the old graph key for ED2.
-N.update(ERB=(548,0,1156),FH=(-680,20,1012),RB8=(213,566,947),EG1=(147,547,950),EF1=(41,681,943),
+from lc_cowl_loom import CENTER as ERB_CENTER
+N.update(ERB=ERB_CENTER,FH=(-680,20,1012),RB8=(213,566,947),EG1=(147,547,950),EF1=(41,681,943),
          A15=(-493,719.5,940),A16=(-493,-719.5,940),
          EA1=(182,-678,1003),EA2=(182,-643,1003),EB=(315,-716,1000),
          EC1=(280,62,923),EC2=(280,102,923),ECin=(319,86,955),
@@ -287,7 +289,8 @@ key = lambda i: f'{SEG[i][0]}#{SEG[i][2]}>{SEG[i][4]}'
 LINES = {key(i): (r, [N[a], *p, N[b]]) for i, (n, r, a, p, b) in enumerate(SEG) if (a, b) not in (('GLI','GL'), ('GRI','GR'), ('EGI','EG'))}      # these three pass straight through the firewall
 def paths():
     with open(HERE+'/lc_wiring_lines.json') as f: L = json.load(f)
-    return [L[key(i)] if key(i) in LINES else [list(N[s[2]]), list(N[s[4]])] for i, s in enumerate(SEG)]
+    return [installed.path(a,b,L[key(i)]) if key(i) in LINES else [list(N[a]),list(N[b])]
+            for i,(_,_,a,_,b) in enumerate(SEG)]
 FROM = {'Instrument panel No.3 wire':'from IM2 to A31 at the right side of the dash', 'Engine room No.4 wire':'from the hood lock brace to both front fog lights', 'Engine room R/B assembly wire':'from EG1 to the small No.8 box near the left suspension tower', 'Dash wire': 'in the dash, from the left side panel to the right side panel', 'Column wire': 'on the steering column', 'Instrument panel integration wire': 'center of the dash and console', 'Engine room No.2 wire, left': 'left side of the engine bay and the crossover at the firewall', 'Engine room No.2 wire, right': 'right side of the engine bay',
         'Engine room main wire': 'around the front of the engine bay', 'Floor No.1 wire': 'under the left door sills', 'Frame wire': 'at the rear axle', 'Engine No.2 wire': 'from ED2 to S1 and into the valley, including branches to both knock sensors and air injection', 'Fuel pump wire': 'on the floor, under the left rear seat', 'Transmission wire': 'over the transmission', 'Transfer wire': 'over the transfer case', 'Floor No.2 wire': 'under the right door sills', 'A/C sub wire': 'from the right rear quarter connector BW1 to the rear cooler. R8 and R34 branch separately from the rear amplifier', 'Rear heater wire': 'under the left front seat, shown as the local heater branch of the floor wire', 'Roof No.1 wire': 'from the left kick panel up the left front pillar to the header',
         'Roof No.3 wire':'from BR1 to center and cargo lamps around the sliding roof',
@@ -327,7 +330,9 @@ def wires():
             asm,pts=lc_hatch.BOOT[n]
             with part(n,asm,'estimated',32,out=(-1,0,0),strut=pts):lc_hatch.bellows(n)
             continue
-        with part(n, A, 'estimated', 100, 'clamps and clips', '', (0, 0, 1)):
+        # paths() already contains the installed sweeps. Dashboard plugs,
+        # grommets, and fusible links also stay in vehicle coordinates.
+        with part(n, A, 'estimated', 100, 'clamps and clips', '', (0, 0, 1)), wire_x(0):
             for i, s in enumerate(SEG):
                 if s[0] == n:
                     # The clip-to-G1/G2 branch meshes come from
@@ -372,6 +377,9 @@ def wires():
                     if s[4] in ('A27','C25','C26','C27'):shell=glove.srs.LOCK
                     tube('w%d' % i,p,s[1],shell,G,12 if s[1]>5 else 9,transport=True)
                     plugs.binding(p,s[1],n.startswith(('Frame','Engine','Transmission','Transfer','Alternator','Fuel')))
+                    if s[2] in ('GL','ERB','EG') and s[4] in ('ERB','GR','HR0'):
+                        import lc_cowl_loom
+                        lc_cowl_loom.protect(s[2],p,s[1])
             import lc_ride
             lc_ride.harness(n,N)
             seats06.terminations(n,N)
@@ -395,13 +403,14 @@ def wires():
                 lc_pump.fuel_wire()
             if n in ('Transmission wire','Engine wire'):EL.probes.harness(n)
             if n == 'Engine wire':
-                ignition.plugs()
-                lc_inlet.plug()
-                leads.coolant(CO.JF,CO.JZ,N['ECT'])
-                leads.compressor(N['CMC'])
-                from lc_frame import turn
-                turn('O2 boot',EL.OPS,EL.OPD,[(44,5.9),(44,8),(56,8),(63,6),(63,4),
-                        (58,4),(58,5.9),(44,5.9)],RUBBER,17)
+                with wire_x(installed.ENGINE):
+                    ignition.plugs()
+                    lc_inlet.plug()
+                    leads.coolant(CO.JF,CO.JZ,N['ECT'])
+                    leads.compressor(N['CMC'])
+                    from lc_frame import turn
+                    turn('O2 boot',EL.OPS,EL.OPD,[(44,5.9),(44,8),(56,8),(63,6),(63,4),
+                            (58,4),(58,5.9),(44,5.9)],RUBBER,17)
 
             if n == 'Engine room No.2 wire, right': bay_detail.maf_plug()
             from lc_underhood import loom_grommet

@@ -91,7 +91,8 @@ def switch_socket():
     box('S1 blade',(175.7,71.1,855.6),(181.5,74.9,856.4),BRASS,G,.18)
 
 def signal(points,r):
-    f=plugs.frame((176,73,856),Y,Z)
+    # The installed STA node marks the back of the 14.7 mm plug.
+    f=plugs.frame(np.asarray(points[0])-14.7*X,Y,Z)
     plugs.collar(f,'S1 seal',.14,2,11.2,10.4,1.5,plugs.SEAL)
     plugs.collar(f,'S1 plug',2,12.2,11.4,10.5,1.6,plugs.LOCK)
     plugs.collar(f,'S1 retainer',11.8,14.7,9.6,9.2,1.3,plugs.INS)

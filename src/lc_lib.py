@@ -1,8 +1,9 @@
 """Geometry library: spline patches, trimmed panels with hemmed edges, mesh helpers.
 Vehicle coordinates in mm: x rearward from the front axle, y to the vehicle's left, z up from the ground."""
 import re
+from contextlib import contextmanager
 import bpy, bmesh, math, numpy as np
-from mathutils import Vector
+from mathutils import Vector, Matrix
 from mathutils.geometry import delaunay_2d_cdt
 
 # ---------- drawing calibration (Toyota NCF147E p.10, solved from published length, wheelbase, overhang, height)
@@ -152,6 +153,14 @@ def triangulate(loops, spacing):
 # ---------- Blender objects
 COL = {}
 CUR, REG = [], {}
+_WIRE_X=[]
+@contextmanager
+def wire_x(dx):
+    """Override the mounting station for a subset of a mixed harness."""
+    _WIRE_X.append(dx)
+    try:yield
+    finally:_WIRE_X.pop()
+
 def coll(name):
     if name not in COL: COL[name] = bpy.data.collections.new(name); bpy.context.scene.collection.children.link(COL[name])
     return COL[name]
@@ -171,6 +180,7 @@ def mesh(name, V, F, mat, group='Body', sharp=35, mirror=False, recalc=False):
         me.shade_smooth()
         if sharp: me.set_sharp_from_angle(angle=math.radians(sharp))
         if CUR: ob['pid'] = CUR[-1]+((' L' if sgn > 0 else ' R') if mirror else '')
+        if _WIRE_X: ob['wire_x']=_WIRE_X[-1]
         k = next((i for i, w in enumerate(FKIND) if i and re.search(w, name, re.I)), 0) if CUR and not re.search(r'ear$|boss|hole|cutter|plate|seat', name) else 0      # tag fasteners, so that their places can be read from the finished part
         if k: FNUM[0] += 1; me.attributes.new('fst', 'INT', 'FACE').data.foreach_set('value', [FNUM[0]*10+k]*len(me.polygons))
         objs.append(ob)
@@ -311,6 +321,7 @@ def strip_unreferenced(bm):
 
 def fuse():
     """join the meshes of each part into one object, modifiers applied, materials kept"""
+    from lc_harness_pose import MIXED
     dg = bpy.context.evaluated_depsgraph_get(); G = {}
     for o in bpy.data.objects:
         if o.type == 'MESH' and 'pid' in o: G.setdefault(o['pid'], []).append(o)
@@ -323,7 +334,13 @@ def fuse():
             e = o.evaluated_get(dg); me = e.to_mesh()
             if pid=='Intake manifold' and o.name.split('.')[0]=='runner' and len(me.vertices)<len(o.data.vertices)*.95:
                 raise ValueError('Lost a long intake passage when cutting the ACIS or injector port')
-            me.transform(o.matrix_world); n = len(bm.faces); bm.from_mesh(me); m = o.data.materials[0]
+            me.transform(o.matrix_world)
+            # Keep the cutters and molded terminal in one space until
+            # evaluation, then mount each end before joining the harness.
+            if pid in MIXED:
+                dx=o.get('wire_x',MIXED[pid])
+                if dx:me.transform(Matrix.Translation(to_b((dx,0,0))))
+            n = len(bm.faces); bm.from_mesh(me); m = o.data.materials[0]
             if m not in mats: mats.append(m)
             k = mats.index(m); bm.faces.ensure_lookup_table()
             for i in range(n, len(bm.faces)): bm.faces[i].material_index = k

@@ -247,9 +247,11 @@ def aprons(nuty,nutz,wall):
     for x in (-293,135,430):
         lathe_v('threaded pad',(x,nuty(x)-5,nutz(x)),[(.1,-3),(9,-3),(9,.4),(.1,.4)],PHOS,G,14,True)
         bolt((x,nuty(x)-5,nutz(x)),7,'z',1,G,BOLT,'bolt',True)
+LINER=mat('Dash panel engine side insulator',(77,72,65),.02,.94)
+
 def firewall(wall):
     # Return lip, insulation clips and brake line retainers behind the V8.
-    for y in (-693,-540,-402,-234,-138,125,252,319,481,688):
+    for y in (-693,-540,-373,-234,-138,125,252,319,481,688):
         x=598+14*min(abs(y)/500,1)
         z=1156
         lathe_x('insert',(x,y,z),[(.1,-8),(10,-8),(9,1),(.1,1)],DARK,G,15)
@@ -260,6 +262,20 @@ def firewall(wall):
     for y in (-685,-533,485,691):
         pipe('bead',[(608,y,1022),(608,y,1083),(608,y+12,1108),(608,y+12,1152)],4,wall,G,10)
     pipe('seal',[(552,y,1185) for y in (-739,-432,-8,435,742)],4.2,DARK,G,10)
+def wiper_ledge(wall):
+    # Leave a through-opening for the motor output under the link.
+    from lc_lib import cut
+    ledge=box('ledge',(552,-770,1180),(611,770,1186),wall,G,2)
+    cut(loft('drive opening',[[(576+11*math.cos(a),-418+11*math.sin(a),z)
+             for a in np.linspace(0,math.tau,28,endpoint=False)] for z in (1173,1193)],
+             wall,G),[ledge])
+    lathe_v('shaft seal',(576,-418,1180),[(8.6,-1),(13,-1),(13,-.2),(10.7,-.2),
+           (10.7,6.2),(13,6.2),(13,7.5),(10,9),(8.6,9),(8.6,-1)],RUBBER,G,28)
+    for y in (-497,-400):
+        for z in (1096,1166):
+            lathe_x('wiper mounting boss',(600,y,z),[(4,.2),(11,.2),(11,2),
+                    (13,wall_x(y)-600),(4,wall_x(y)-600),(4,.2)],wall,G,24)
+
 def apron_relief(rows):
     # The inboard flange stops short of the headlamp at the front.
     for row in rows:
@@ -309,6 +325,8 @@ def dash_panel(wall):
         return 640+205*(1-smooth(95,230,abs(y)))
     def point(y,t):
         return wall_x(y),y,base(y)+(1190-base(y))*t
+    def panel(vertices,faces):
+        mesh('fw',vertices,faces,wall,G)
     def outer(y0,y1,port,spacing,others=(),flip=False):
         border=np.array([(y,640) for y in range(y0,y1+1,35)]+
                [(y1,z) for z in np.linspace(640,1190,9)[1:-1]]+
@@ -319,7 +337,7 @@ def dash_panel(wall):
         through=np.c_[y+24.5*np.cos(a),z+24.5*np.sin(a)]
         p,f=triangulate([border,*others,through],spacing)
         if flip:f=[t[::-1] for t in f]
-        mesh('fw',[point(float(y),(z-640)/550) for y,z in p],f,wall,G)
+        panel([point(float(y),(z-640)/550) for y,z in p],f)
     def center(start,stop,holes):
         # Holes use their installed (y,z), preserving their shape near
         # the curved shoulder of the transmission tunnel.
@@ -328,7 +346,7 @@ def dash_panel(wall):
         top=[(y,1190) for y,_ in reversed(bottom)]
         left=[(start,z) for z in np.linspace(base(start),1190,9)[-2:0:-1]]
         p,f=triangulate([bottom+right+top+left,*holes],29)
-        mesh('fw',[(wall_x(float(y)),y,z) for y,z in p],f,wall,G)
+        panel([(wall_x(float(y)),y,z) for y,z in p],f)
     from lc_heating import heater_rim
     heater_port=heater_rim(17)
     from lc_rack import dash_apertures
@@ -338,6 +356,29 @@ def dash_panel(wall):
     a=np.arange(24)*math.tau/24
     hood_cable=np.c_[717+10.2*np.cos(a),1055+10.2*np.sin(a)]
     outer(560,770,'GL',42,[hood_cable],flip=True)
+    # The engine-side blanket has its own cutouts and folds. Leave
+    # the wiring glands and both heater and steering seals on the metal.
+    from lc_lib import fillet
+    edge=fillet([(-560,714),(-539,699),(-247,702),(-136,846),(-108,858),
+         (108,858),(145,848),(242,717),(442,751),(504,790),(520,1068),
+         (469,1106),(217,1106),(199,1114),(-246,1101),(-257,1158),
+         (-284,1158),(-289,1087),(-368,1087),(-384,1156),(-559,1149)],12,5)
+    holes=[rrect(-394,-307,938,1059,19,6),rrect(100,217,1029,1103,18,6),
+           rrect(267,469,909,1047,33,6),rrect(293,424,751,885,38,8)]
+    p,t=triangulate([edge,*holes],24)
+    def felt(y,z):
+        # Small variations in depth leave a soft, molded face.
+        return (wall_x(float(y))-4.0-.65*math.cos(y*.027)*math.sin(z*.038),y,z)
+    mesh('insulator',[felt(*v) for v in p],t,LINER,G)
+    for path in (edge,*holes):
+        # Narrow bound edge around the blanket and its apertures.
+        q=np.vstack([path,path[0]])
+        tube('bound edge',[felt(*v) for v in q],1.7,LINER,G,8,transport=True)
+    for y,z in ((-532,777),(-450,1050),(-212,930),(-92,1083),(112,972),
+                (254,1062),(316,755),(491,869)):
+        x=wall_x(y)
+        lathe_x('felt button',(x,y,z),[(.1,-9),(5.3,-9),(9.1,-7),(10,-5),
+                 (3.2,-4.1),(3.2,-.1),(.1,-.1)],RUBBER,G,16)
 
 def latch(wall):
     # RM0000018IK001X, 8IM001X. Two upper bolts and one lower nut.

@@ -7,12 +7,13 @@ python -I lc_rig.py prints the check values."""
 import math, os, sys, json, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from types import SimpleNamespace
 import lc_points as M
+from lc_powertrain import REAR_OUT
 D = M.drop; low = lambda k: np.array([M.FRAME[k][0], M.FRAME[k][1], M.FRAME[k][2]-D(M.FRAME[k][0])])
 HUB = 382.0; V = lambda *a: np.array(a, float)
 HP = dict(hub=V(0,810,HUB), a=low('B'), b=low('D'), bl=V(-6,722,270), bu=V(19,620,738), u1=V(-180,421,766), u2=V(70,421,710), st=low('C'), sb=V(-88,547,342),
           ri=V(-222,330,401.4), te=V(-154,748,379), sbl=V(92,546,365), sbu=V(92,546,442), sbx=V(300,0,385), cvi=V(0,342.5,384), cvo=V(0,698,HUB),
           rax=V(2850,0,HUB), g=low('G'), ga=V(2830,560,302), i=low('I'), ia=V(2820,290,505), j=low('J')*[1,-1,1], ja=V(3036,560,422), rst=V(2672,492,632), rsb=V(2775,655,308),
-          rb=V(2600,607,338), rbu=V(2600,607,490), rbx=V(2995,0,335), pt=V(1323,-190,542), pd=V(2561,-100,HUB))
+          rb=V(2600,607,338), rbu=V(2600,607,490), rbx=V(2995,0,335), pt=V(1323+REAR_OUT,-190,542), pd=V(2561,-100,HUB))
 # Mechanical progressive rack, no VGRS. NCF229E p.215 gives 3.3 turns
 # lock to lock. The 178 mm stroke is an estimate from NCF147E p.216.
 # Progression and intermediate shaft angles are illustrative. Preserve
@@ -67,6 +68,31 @@ def front(h, H=HP):
     r = least_squares(f, [0,0,0], x_scale=[.1,.1,.02], xtol=1e-14, ftol=1e-14, gtol=1e-14); TL, TU, K, l, u = sol(r.x); s = ap(TL, H['sbl']); L0 = L_(H['sbu']-H['sbl'])
     g = least_squares(lambda t: [L_(ap(about(H['sbx'], Y, t[0]), H['sbu'])-s)-L0], [0]); S = about(H['sbx'], Y, g.x[0]); e = ap(TL, H['sb'])
     return dict(L=TL, U=TU, K=K, C=cv_motion(K,H=H), S=S, T=aim(H['ri'], H['te'], H['ri'], ap(K, H['te'])), P=aim(H['sb'], H['st'], e, H['st']), Q=aim(H['st'], H['sb'], H['st'], e)), float(np.abs(r.fun).max()), r.x, H['ri']
+def prop_motion(A, H=HP):
+    """Rigid rear propeller tube and slip yoke between moving Cardan joints.
+
+    The shaft changes length at the front splines. Pivot the slip yoke
+    about the fixed cross, and the tube about the axle cross. In the
+    parked suspension view the flange yokes do not rotate on the pinions.
+    Split the resulting small roll mismatch between both cup clearances.
+    """
+    unit=lambda v:v/L_(v)
+    p,q=H['pt'],H['pd']
+    q1=ap(A,q)
+    u0,u=unit(q-p),unit(q1-p)
+    y0=unit(Y-u0*(Y@u0))
+    z0=unit(np.cross(V(1,0,0),y0))
+    z1=A[0]@z0
+    y=unit(np.cross(z0+z1,u))
+    def frame(x,y):return np.column_stack((x,y,np.cross(x,y)))
+    R=frame(u,y)@frame(u0,y0).T
+    def spider(c,c1,z):
+        # The cross stays square to the flange even as pinion tilt varies.
+        J=frame(unit(y-z*(y@z)),z)@frame(y0,z0).T
+        return J,c1-J@c
+    return {'propSlip':(R,p-R@p),'propTube':(R,q1-R@q),
+            'propFront':spider(p,p,z0),'propRear':spider(q,q1,z1)}
+
 def rear(h, H=HP):
     P = [(H['g'], H['ga']), (H['i'], H['ia'])]; P += [(p*[1,-1,1], q*[1,-1,1]) for p, q in P]+[(H['j'], H['ja'])]; c = H['rax']
     def T(q): R = rot(V(1,0,0), q[3])@rot(Y, q[4])@rot(V(0,0,1), q[5]); return R, c+q[:3]-R@c
@@ -132,7 +158,7 @@ def spec():
     w['Front speed sensor'] = ('U', 'K', V(26,587,684), V(-26,614,615), 0, 1,
                                dict(fixed=[85,162]))
     w['AHC height sensor, front'] = ('', 'U', V(200,0,0), V(124,0,0), 0, 1)
-    for n in ('Rear axle housing', 'Rear differential carrier', 'Rear axle hub', 'Rear brake disc', 'Rear brake caliper', 'Rear brake bleeder cap', 'Rear brake bleeder plug', 'Rear brake backing plate', 'Parking brake shoes', 'Parking brake shoe strut and adjuster', 'Parking brake shoe springs', 'Parking brake shoe lever', 'Parking brake bellcrank', 'Rear caliper torque plate', 'Rear brake piston', 'Rear caliper sliding pins', 'Rear brake pads', 'Rear pad shims and support plates', 'Rear caliper hose', 'Rear axle brake tube', 'Rear hub nuts', 'Rear wheel and tire', 'Rear tire pressure valve and transmitter', 'Rear wheel center cap', 'Rear stabilizer bar bracket', 'Rear axle shaft', 'Rear differential ring gear and case', 'Rear differential drive pinion', 'Rear differential side gear, left', 'Rear differential side gear, right', 'Rear differential pinion 1', 'Rear differential pinion 2', 'Rear differential pinion 3', 'Rear differential pinion 4', 'Rear differential spider', 'Rear differential filler plug', 'Rear differential drain plug', 'Rear propeller shaft flange yoke, rear', 'Rear propeller shaft spider, rear'): w[n] = ('A',)
+    for n in ('Rear axle housing', 'Rear differential carrier', 'Rear axle hub', 'Rear brake disc', 'Rear brake caliper', 'Rear brake bleeder cap', 'Rear brake bleeder plug', 'Rear brake backing plate', 'Parking brake shoes', 'Parking brake shoe strut and adjuster', 'Parking brake shoe springs', 'Parking brake shoe lever', 'Parking brake bellcrank', 'Rear caliper torque plate', 'Rear brake piston', 'Rear caliper sliding pins', 'Rear brake pads', 'Rear pad shims and support plates', 'Rear caliper hose', 'Rear axle brake tube', 'Rear hub nuts', 'Rear wheel and tire', 'Rear tire pressure valve and transmitter', 'Rear wheel center cap', 'Rear stabilizer bar bracket', 'Rear axle shaft', 'Rear differential ring gear and case', 'Rear differential drive pinion', 'Rear differential side gear, left', 'Rear differential side gear, right', 'Rear differential pinion 1', 'Rear differential pinion 2', 'Rear differential pinion 3', 'Rear differential pinion 4', 'Rear differential spider', 'Rear differential filler plug', 'Rear differential drain plug', 'Rear propeller shaft flange yoke, rear'): w[n] = ('A',)
     w['Rear stabilizer bar'] = ('B',); w['Rear stabilizer link'] = ('B', '', H['rb'], H['rbu'], .26, .8); w['Rear lower control arm'] = ('', 'A', H['g'], H['ga'], .05, .95); w['Rear upper control arm'] = ('', 'A', H['i'], H['ia'], .1, .9)
     # The rubber mounting seat rocks about the shock pivot. Apply
     # full tilt at the hose flange, fading it out along the approach.
@@ -144,7 +170,14 @@ def spec():
     w['AHC pressure hose, front']=('','Q',V(140,0,0),V(-12,0,0),0,1)
     w['AHC pressure hose, rear']=('','Z',V(2520,0,0),V(2630,0,0),0,1)
     w['Rear lateral control rod'] = ('', 'A', H['j'], H['ja'], .03, .97); w['Rear coil spring'] = ('A', '', V(2811,460,446), V(2811,460,634), 0, 1); w['Rear shock absorber'] = ('X', 'Z', H['rsb'], H['rst'], .30, .62, dict(r=27.5))
-    w['Rear propeller shaft'] = ('', 'A', H['pt'], H['pd'], .03, .97)
+    # Use the same radial selector as the shock tubes. Measure from
+    # the rear cross toward the front so the 18.3 mm spline tips travel
+    # with the tube inside the 18.6 mm bore of the forward slip yoke.
+    length=L_(H['pd']-H['pt'])
+    w['Rear propeller shaft'] = ('propTube','propSlip',H['pd'],H['pt'],
+                                 1.-172./length,1.-60./length,dict(r=18.45))
+    w['Rear propeller shaft spider, front'] = ('propFront',)
+    w['Rear propeller shaft spider, rear'] = ('propRear',)
     # The rear height sensor case is secured to the crossmember. The
     # link stud follows the same fraction of travel as the upper arm.
     w['AHC height sensor, rear'] = ('', 'A', V(2664,0,0), V(2700,0,0), 0, 1,
@@ -185,6 +218,7 @@ def mir(T): m = np.diag([1,-1,1]); return m@T[0]@m, m@T[1]
 def poses(h):
     """moves of every body at height h, in vehicle axes"""
     F, R = front(h)[0], rear(h)[0]; out = {'S': F['S'], 'A': R['A'], 'B': R['B']}
+    out.update(prop_motion(R['A']))
     for k in FS: out[k+'L'] = F[k]; out[k+'R'] = mir(F[k])
     for k in RS: out[k+'L'] = R[k+'L']; out[k+'R'] = R[k+'R']
     for k in 'GW12345': out[k] = I0

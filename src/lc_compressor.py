@@ -456,16 +456,20 @@ DH = 'A/C discharge hose'
 DT = 'A/C discharge tube'
 SH = 'A/C suction hose'
 ST = 'A/C suction tube'
-D0 = bent([PORTS[0][0],(-291,231,826),(-302,297,830),(-324,324,853)],24)
-D1 = bent([D0[-1],(-362,370,893),(-419,354,999),(-475,318,1068),
+# Compressor end fittings follow the manifold. Hold the body pipe
+# tangents at the service ports and re-form only the rubber spans.
+from lc_powertrain import ENGINE
+MOUNT=np.array([ENGINE,0.,0.])
+D0 = bent([PORTS[0][0],(-291,231,826),(-302,297,830),(-324,324,853)],24)+MOUNT
+D1 = bent([D0[-1],(-362+ENGINE,370,893),(-419+.55*ENGINE,354,999),(-475,318,1068),
            (-515,275,1104),(-515,211,1104)],82)
 D2 = bent([D1[-1],(-515,186,1104),(-515,-264,1104),(-521,-325,1101),
            (-553,-351,1101)],35)
 D3 = bent([D2[-1],(-584,-376,1101),(-648,-436,1063),(-659,-452,1035),
            (-663,-384,1035),(-679,-342,1036),(-647,-342,1036)],18)
 S0 = bent([PORTS[1][0],(-277,198,819),(-273,228,819),(-285,284,812),
-           (-263,343,817),(-205,394,831)],19)
-S1 = bent([S0[-1],(-162,432,841),(-43,459,923),(93,486,981),
+           (-263,343,817),(-205,394,831)],19)+MOUNT
+S1 = bent([S0[-1],(-162+ENGINE,432,841),(-43+.60*ENGINE,459,923),(93+.25*ENGINE,486,981),
            (161,506,1049),(228,548,1071)],110)
 S2 = bent([S1[-1],(299,592,1110),(364,592,1110)],42)
 # The end of the cooling unit is on the RH side of the truck.
@@ -483,6 +487,7 @@ LINES[SH] = LINES[SH][::-1]
 
 def hose_pad(i):
     p,q,r = PORTS[i]
+    p,q=p+MOUNT,q+MOUNT
     pad('hose block',p+.05*Z,q+.05*Z,10.95,r+2.5,ALU)
     cut(tube('cutter',[q-2*Z,q+14*Z],4.24,ALU,G,18))
     sleeve('pilot',p,Z,-6.8,.2,r-1.9,r-.61,SATIN)

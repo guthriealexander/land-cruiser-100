@@ -2,6 +2,8 @@
 
 Use the **2006 U.S. UZJ100 with a 2005 production date** for this model. Check the certification label and installed options before selecting a connector. The model assumes a left-hand-drive 2UZ-FE VVT-i, A750F, AHC, navigation, front and rear A/C, rear heat, powered heated seats and tire pressure monitoring. Use the pre-January 2006 seat and restraint drawings. Check the month, VIN and options of your truck.
 
+The [installed powertrain](ENGINE-FIT.md) sets the engine, transmission and transfer connector positions. The frame clips, body connectors and firewall pass-throughs stay on the body side. Use [Behind the engine](https://land-cruiser-100.guthriealexander.workers.dev/?view=firewall) for the upper harness and heater lines. Check the electrical book for circuit and terminal identities. The bends, clip spacing and slack are estimates.
+
 Page references below use individual system sheet numbers. Numbered repair links identify 2006 U.S. Toyota RM0010U articles. Check the truck and [current Toyota service information](https://techinfo.toyota.com/) when a variant, change or discrepancy matters.
 
 The complete PDF of the 2006 US wiring book **EM0011U** has 611 pages. The numbers in the **Wiring** tabs count these pages.

@@ -92,7 +92,7 @@ def gearbox():
         for s in (-1,1):
             d = unit(P_(0,-s*.4,1))
             for x in (877,914):
-                turn('mount pad',P_(x,s*60,500),d,[(0,5.2),(0,13),(25,15),
+                turn('mount pad',P_(x,s*60,500),d,[(.07,5.2),(.07,13),(25,15),
                      (29,14),(29,5.2)],CAST,20)
         lc_bell.bolts()
         for q, d, r in ((SP2, -LE, 13), (NT, LE, 13)): turn('sensor boss',q-d*30,d,[(0,8.85),(0,r),(30,r),(30,8.85)],ALLOY,22)
@@ -100,7 +100,7 @@ def gearbox():
         # The E1 harness enters through its side socket and follows a
         # passage outside brake B3 to the inner wire and sensor branch.
         cut(turn('feedthrough bore',E1-LE*20,LE,[(0,.1),(0,14.15),(26,14.15),(26,.1)],ALLOY,28))
-        cut(pipe('harness passage',[at_(*v) for v in lc_a750.E1_ROUTE],4.45,ALLOY,G,12,False,8))
+        cut(lc_a750.e1_passage(bore=True))
         for q,d in ((NT,LE),(SP2,-LE)):
             cut(turn('speed pickup bore',q-d*48,d,[(0,.1),(0,8.75),(53,8.75),(53,.1)],ALLOY,22))
             cut(turn('pickup seat',q,d,[(0,.1),(0,11.4),(20,11.4),(20,.1)],ALLOY,22))
@@ -239,6 +239,7 @@ def clutch(ax_,a,n,r,b,outer):
 
 def transfer():
     import lc_transfer
+    from lc_powertrain import FRONT_OUT, REAR_OUT, TRANSFER
     # Viewer spread vector. In the service steps the transmission and
     # transfer are supported together before bench separation (8ZD).
     with part('Transfer case (HF2A)', A, 'estimated', 36, '6 bolts', '69', (.33, .4, -1), 'Front propeller shaft; Rear propeller shaft'):
@@ -299,7 +300,8 @@ def transfer():
         TO.tube(1127.05,1127.3,26,38,STEEL,32)
     with part('Center differential side gear, rear',A,'estimated',40,'drives the rear axle and speedometer','',(1,0,0),'Center differential case'):
         bevel(C,e,z,16,10,4.3,14,back=.4)
-        TO.rod(CX+20,1262,22,FORGE,34)
+        # Extend only the plain shaft outboard of the V2 drive gear.
+        TO.rod(CX+20,1262+REAR_OUT-TRANSFER,22,FORGE,34)
         TO.tube(1179.4,1179.9,23,38,STEEL,32)
         TO.gear(1214.5,1229.5,12,25.8,.48,21.9,lc_transfer.V2_ANGLE,FORGE,
                 helix=lc_transfer.V2_HELIX)
@@ -313,7 +315,14 @@ def transfer():
         lathe_v('shaft',(CX,TY,TQ),[(.1,-57),(7.6,-57),(7.6,57),(.1,57)],STEEL,G,20)
     with part('Center differential lock sleeve',A,'estimated',40,'moved by shift fork No.2','',(0,0,-1),'Transfer case (HF2A)'):
         clutch(TO,990,28,35.6,42,47)
-    with part('Transfer front output shaft', A, 'estimated', 40, 'nut at the flange', '', (-1, 0, 0), 'Front propeller shaft'): TO.rod(925, 1024, 18.6, FORGE, 30); TO.gear(988,1023,30,19,.56,18.4,0,FORGE); TO.ring([(899,.1),(899,48),(908,48),(911,30),(930,26),(944,26),(944,18)], FORGE, 36, False); [TO.off(36,k*TAU/4+.78).rod(908,914,8.3,BOLT,6) for k in range(4)]
+    with part('Transfer front output shaft', A, 'estimated', 40, 'nut at the flange', '', (-1, 0, 0), 'Front propeller shaft'):
+        f = FRONT_OUT - TRANSFER
+        TO.rod(925+f,1024,18.6,FORGE,30)
+        TO.gear(988,1023,30,19,.56,18.4,0,FORGE)
+        TO.ring([(899+f,.1),(899+f,48),(908+f,48),(911+f,30),
+                 (930+f,26),(944+f,26),(944+f,18)],FORGE,36,False)
+        for k in range(4):
+            TO.off(36,k*TAU/4+.78).rod(908+f,914+f,8.3,BOLT,6)
     with part('Transfer rear output flange', A, 'estimated', 40, 'nut on the shaft', '', (1, 0, 0), 'Rear propeller shaft'): TO.ring([(1236,22.4),(1236,26),(1261,26),(1264,34),(1268,52),(1277,52),(1277,22.4)], FORGE, 40); [TO.off(40,k*TAU/4+.78).rod(1262,1268,9,BOLT,6) for k in range(4)]
     with part('Transfer shift fork No.1',A,'estimated',50,'slotted spring pin','',(0,0,1),'Transfer case (HF2A)'):
         # One rail moves both range sleeves. Travel along X is 7.4 mm
@@ -390,8 +399,8 @@ def prop(side,a,b,R,tq,da=P_(1,0,0)):
         X.ring([(153,12),(153,18),(186,18),(189,22),(192,R),(199,R),
                 (199,R-3),(194,R-3),(188,15),(184,12)],FORGE,28)
         X.ring([(112,24.4),(112,27.2),(118,28),(158,28),(164,25),(166,22),
-                (166,18),(163,18),(161,22),(157,24.4)],STEEL,36)
-        X.tube(162,167,18,22,RUBBER,32)
+                (166,18.6),(163,18.6),(161,22),(157,24.4)],STEEL,36)
+        X.tube(162,167,18.6,22,RUBBER,32)
         # No.2 points left in the view from the rear. No.1 lies 45
         # degrees below it and No.3 45 degrees above on the opposite end.
         fitting(X.p(72,23.7,TAU/4),y)
@@ -421,14 +430,19 @@ def prop(side,a,b,R,tq,da=P_(1,0,0)):
                 turn('washer',e,d*s,[(9.3,5),(9.3,10),(11.3,10),(11.3,5)],STEEL,16)
                 turn('nut',e,d*s,[(11.3,4.4),(11.3,8.6),(19.5,8.6),
                      (20,8),(20,4.4)],BOLT,6)
-                turn('bolt',e,d*s,[(0,.1),(0,4.6),(21,4.6),(22,4),(22,.1)],STEEL,12)
+                # Seat the bolt inside the yoke. A coplanar end cap can
+                # trigger a clearance cut across the entire mating face.
+                turn('bolt',e,d*s,[(.25,.1),(.25,4.6),(21,4.6),(22,4),(22,.1)],STEEL,12)
 
 FD = P_(0,TY,384.)
 NA,NB = FD+[40,0,42], FD+[250,0,96]
 FD_AXIS = unit(NB-NA)
 def shafts():
-    prop('Rear',P_(rx,TY,TQ),P_(ax-243,RY,hub),36,'106')
-    prop('Front',NB+FD_AXIS*37,P_(899,TY,TQ),28,'80',FD_AXIS)
+    from lc_powertrain import FRONT_OUT, REAR_OUT
+    # Recompute cross axes and tube lengths from flange faces. Do not
+    # stretch either slip joint or scale the U-joints and fastener circles.
+    prop('Rear',P_(rx+REAR_OUT,TY,TQ),P_(ax-243,RY,hub),36,'106')
+    prop('Front',NB+FD_AXIS*37,P_(899+FRONT_OUT,TY,TQ),28,'80',FD_AXIS)
 def final(who,C,Rg,side,pin,A_,first,bore):
     """41:10 spiral crown and pinion. The front axle has a high pinion.
     The tooth flanks approximate adjacent pitch cones for the cutaway.

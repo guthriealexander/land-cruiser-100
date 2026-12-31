@@ -23,7 +23,7 @@ const AREAS = [
     ['Rear doors', 'body', 'rearcard rearinsert doorrear'],
     ['Hatch and tail gate', 'body', 'tail gateopen tailboard gateseal liftgate hatchtrim hatchlock lowergate gateportL gateportR pull taillamp']]],
   ['bay', 'Engine bay', 'under hood front', [
-    ['Engine bay overview', '', 'bay hoodlatch horns'],
+    ['Engine bay overview', '', 'bay engineprofile firewall baymarks hoodlatch horns'],
     ['Brake booster', 'brk', 'hyd hbbcap brakeplug hbbloom hbbfront hbbpump pkplug'],
     ['Washer and wipers', '', 'wash washerfix washerplug washerclip washroute wipers'],
     ['Battery', 'sta', 'battery battposts linkplate linkwire linklug'],
@@ -31,7 +31,7 @@ const AREAS = [
     ['Oil and fluid coolers', 'trn', 'auxcoolers lowerTank oilroute returnloop:str'],
     ['Headlamps', '', 'lampseal lamps sockets']]],
   ['engine', 'Engine', 'motor 2uz v8', [
-    ['Whole engine', 'eng', 'engine'],
+    ['Whole engine', 'eng', 'engine mounts mountdetail'],
     ['Intake and throttle', 'ign', 'intake throttle pcv breathers idleup:str plenum:vvt ports:vvt acisvalves:vvt acisrod:vvt acisvsv:vvt v9:vvt'],
     ['Ignition and injection', 'ign', 'coils plugs plug1 tip suppressors injrail:fue'],
     ['Engine sensors', 'ign', 'camplug frontleads knock sensorbed ect:coo'],
@@ -76,8 +76,8 @@ const AREAS = [
     ['Height control wiring', 'ahc', 'ridejoin rideharness']]],
   ['under', 'Under the truck', 'underbody underside below bottom chassis', [
     ['Underbody overview', '', 'under shields spare sparelid steprear'],
-    ['Transmission', 'trn', 'trans atcover atdrive rearcrank:eng atpump atlines atf atpan atlevel atfilter atsols atplug atswitch'],
-    ['Transfer case and differentials', 'drv', 'hf2 hfcontrols transferguard frontdiff rearcarrier diffbench diffstuds diffcase reardiff diffback shaftend'],
+    ['Transmission', 'trn', 'powertrain:drv trans rearmount atcover atdrive rearcrank:eng atpump atlines atf atpan atlevel atfilter atsols atplug atswitch'],
+    ['Transfer case and differentials', 'drv', 'hf2 hfcontrols transferguard frontshaft rearshaft frontdiff rearcarrier diffbench diffstuds diffcase reardiff diffback shaftend'],
     ['Frame and body mounts', '', 'framepads bodystop pad1 pad2 pad3 padtab'],
     ['Trailer hitch', '', 'hitch hitchfeet']]]
 ].map(([id, name, kw, groups]) => ({id, name, kw, groups: groups.map(([n, sys, l]) => ({n, l: l.split(' ').map(q => { const [k, s] = q.split(':'); return {k, sys: s || sys}; })}))}));

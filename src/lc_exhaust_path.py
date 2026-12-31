@@ -29,7 +29,8 @@ def delta(x):
     return drop(x)*f*f*(3-2*f)
 def installed(p):
     x,y,z=p
-    return [float(x),float(y),float(z-delta(x))]
+    from lc_powertrain import exhaust
+    return [float(x+exhaust(x)),float(y),float(z-delta(x))]
 def points():
     def low(points):
         return [[round(v) for v in installed(p)] for p in points]

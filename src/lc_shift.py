@@ -254,7 +254,8 @@ def transmission_arm():
 
 def transmission_rod():
     from lc_drive import at_
-    q=at_(339,166,52)
+    from lc_powertrain import TRANS
+    q=at_(339,166,52)+X*TRANS
     pin(q-Y*5,Y,5.25,31)
     sleeve('head',q,Y,-7,-4,5.1,8.6,STEEL)
     sleeve('thrust washer',q,Y,3.8,5,5.6,9.5,STEEL)
@@ -265,7 +266,10 @@ def transmission_rod():
     # The floor end swivels through a slotted eye. Only this nut takes
     # the separate floor-lever torque.
     end=at(1195,41,728)
-    route=[q+Y*11+X*9-Z*4,q+Y*9+X*32-Z*14,q+Y*9+X*59-Z*13,at_(485,178,50),at_(640,155,39),
+    # The lever follows the A750F. Drop below the heel guard and bend
+    # inboard as the tunnel narrows. The console swivel stays put.
+    route=[q+Y*11+X*9-Z*4,q+Y*9+X*32-Z*14,q+Y*9+X*59-Z*13,
+           (760,174,669),(825,164,670),(903,149,672),
            (987,132,686),(1076,111,709),(1141,69,722),(1174,45,728)]
     pipe('rod',route,5.6,STEEL,UNDER,12,False,14)
     flat=rail(1170,1213,31.2,50.8,7)
@@ -275,12 +279,13 @@ def transmission_rod():
     sleeve('swivel nut',end,-Z,5,12.5,5.1,8.6,STEEL,6)
 
 def range_rod():
+    from lc_powertrain import TRANSFER
     # The transfer outer lever uses the ball-stud nut. Its unverified
     # value is on hold. The transfer lever end has a pin and spring clip.
-    p=at(1097,-164.25,636.4)
+    p=at(1097+TRANSFER,-164.25,636.4)
     pin(p,Z,6.7,30)
     sleeve('socket',p,Z,8,27,6.5,10.5,STEEL)
-    q=at(1117,-139,689)
+    q=at(1117+TRANSFER,-139,689)
     c=q-Z*12
     tube('bridge',[p+Z*19,c],8.5,STEEL,UNDER,14,squash=(1,.52),up=Z)
     sleeve('ball seat',c,Z,-3.5,3.5,4.4,9.5,STEEL)
@@ -289,8 +294,11 @@ def range_rod():
     sleeve('nut',c,-Z,4.7,12.3,4.9,8.5,STEEL,6)
     turn('ball joint',q,Z,[(-7,.1),(-7,7.4),(-4,9.2),(4,9.2),(7,6.2),(7,.1)],DARK,22)
     b=at(1225,-59,716)
-    pipe('range rod',[q+at(5,3,0),at(1145,-111,695),at(1184,-93,699),
-         at(1203,-77,712),b+at(-7,-15,0)],5.2,STEEL,UNDER,12,False,13)
+    # The first ball and stud follow the case. The clevis and clip stay
+    # on the console pin. Maintain the bends between the two pivots.
+    pipe('range rod',[q+at(3,4,0),at(1145+.72*TRANSFER,-111,695),
+         at(1184+.21*TRANSFER,-93,704),at(1204,-77,715),
+         b+at(-7,-15,0)],5.2,STEEL,UNDER,12,False,8)
     sleeve('wave washer',b,-Y,5.2,6.7,5.2,9.2,STEEL)
     sleeve('bush',b,-Y,6.8,20.8,5.2,7.1,RUBBER)
     sleeve('end',b,-Y,7.3,20.5,7.1,10.2,STEEL)

@@ -2,6 +2,19 @@
 import bpy, os, sys, json, struct, csv, collections, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.abspath(os.path.join(H, '..')); what = sys.argv[-1]; os.makedirs(OUT+'/model', exist_ok=True); os.makedirs(OUT+'/viewer', exist_ok=True); NAME = OUT+'/model/land_cruiser_100_2006_us'
 KEYS = ('part','side','asm','src','tol','fix','tq','page','out','grp','first','strut','on','spring'); parts = sorted((o for o in bpy.data.objects if o.type == 'MESH'), key=lambda o: o.name); pts = [o for o in bpy.data.objects if o.type == 'EMPTY' and 'pt' in o]
+# Match the printed DI-3 symbols in all exports. On that sheet the
+# left fender and radiator positions use lower case, right upper case.
+for mark in pts:
+    title=mark['pt']
+    prefix='Engine bay: DI-3 '
+    if not title.startswith(prefix):continue
+    code,label=title[len(prefix):].split(' ',1)
+    if mark.location.x>0:code=code.lower()
+    if code=='g':mark['hole']='11 × 9 mm slot'
+    if code in ('F','f'):mark['hole']='Ø12 mm'
+    if code=='G':mark['hole']='Ø9 mm'
+    mark['pt']=prefix+code+' '+label
+    mark.name='PT '+mark['pt']
 for o in parts:
     for k in list(o.keys()):
         if k not in KEYS and k != 'pid': del o[k]

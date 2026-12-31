@@ -1,184 +1,95 @@
 ﻿Point,x back from front axle mm,y left mm,z up from ground mm,Hole or thread,Source,Tolerance +- mm
-Body openings: DI-4 a Roof and windshield pillar joint L L,1181,664,1732,,Toyota,25
-Body openings: DI-4 a Roof and windshield pillar joint L R,1181,-664,1732,,Toyota,25
-Body openings: DI-4 a Roof and windshield pillar joint R L,1181,-664,1732,,Toyota,25
-Body openings: DI-4 a Roof and windshield pillar joint R R,1181,664,1732,,Toyota,25
-"Body openings: DI-4 b Hood hinge nut, rear L L",564,796,1165,M8,Toyota,25
-"Body openings: DI-4 b Hood hinge nut, rear L R",564,-796,1165,M8,Toyota,25
-"Body openings: DI-4 b Hood hinge nut, rear R L",564,-796,1165,M8,Toyota,25
-"Body openings: DI-4 b Hood hinge nut, rear R R",564,796,1165,M8,Toyota,25
-"Body openings: DI-4 c Front door hinge nut, upper L L",689,851,1000,M8,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 c Front door hinge nut, upper L R",689,-851,1000,M8,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 c Front door hinge nut, upper R L",689,-851,1000,M8,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 c Front door hinge nut, upper R R",689,851,1000,M8,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 d Front door hinge nut, lower L L",734,838,650,M8,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 d Front door hinge nut, lower L R",734,-838,650,M8,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 d Front door hinge nut, lower R L",734,-838,650,M8,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 d Front door hinge nut, lower R R",734,838,650,M8,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 e Front pillar mark, upper L L",1096,719,1559,,Toyota,25
-"Body openings: DI-4 e Front pillar mark, upper L R",1096,-719,1559,,Toyota,25
-"Body openings: DI-4 e Front pillar mark, upper R L",1096,-719,1559,,Toyota,25
-"Body openings: DI-4 e Front pillar mark, upper R R",1096,719,1559,,Toyota,25
-"Body openings: DI-4 f Front pillar mark, lower L L",705,799,766,,Toyota,25
-"Body openings: DI-4 f Front pillar mark, lower L R",705,-799,766,,Toyota,25
-"Body openings: DI-4 f Front pillar mark, lower R L",705,-799,766,,Toyota,25
-"Body openings: DI-4 f Front pillar mark, lower R R",705,799,766,,Toyota,25
-"Body openings: DI-4 g Rocker mark, front L L",958,804,556,,Toyota,25
-"Body openings: DI-4 g Rocker mark, front L R",958,-804,556,,Toyota,25
-"Body openings: DI-4 g Rocker mark, front R L",958,-804,556,,Toyota,25
-"Body openings: DI-4 g Rocker mark, front R R",958,804,556,,Toyota,25
-"Body openings: DI-4 h Rocker mark, front door L L",1263,807,568,,Toyota,25
-"Body openings: DI-4 h Rocker mark, front door L R",1263,-807,568,,Toyota,25
-"Body openings: DI-4 h Rocker mark, front door R L",1263,-807,568,,Toyota,25
-"Body openings: DI-4 h Rocker mark, front door R R",1263,807,568,,Toyota,25
-"Body openings: DI-4 i Roof side rail mark, front door L L",1507,670,1721,,Toyota,25
-"Body openings: DI-4 i Roof side rail mark, front door L R",1507,-670,1721,,Toyota,25
-"Body openings: DI-4 i Roof side rail mark, front door R L",1507,-670,1721,,Toyota,25
-"Body openings: DI-4 i Roof side rail mark, front door R R",1507,670,1721,,Toyota,25
-"Body openings: DI-4 j Center pillar mark, upper front L L",1721,736,1497,,Toyota,25
-"Body openings: DI-4 j Center pillar mark, upper front L R",1721,-736,1497,,Toyota,25
-"Body openings: DI-4 j Center pillar mark, upper front R L",1721,-736,1497,,Toyota,25
-"Body openings: DI-4 j Center pillar mark, upper front R R",1721,736,1497,,Toyota,25
-"Body openings: DI-4 k Center pillar mark, lower front L L",1565,805,781,,Toyota,25
-"Body openings: DI-4 k Center pillar mark, lower front L R",1565,-805,781,,Toyota,25
-"Body openings: DI-4 k Center pillar mark, lower front R L",1565,-805,781,,Toyota,25
-"Body openings: DI-4 k Center pillar mark, lower front R R",1565,805,781,,Toyota,25
-"Body openings: DI-4 l Rear door hinge hole, upper L L",1776,870,1000,13,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 l Rear door hinge hole, upper L R",1776,-870,1000,13,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 l Rear door hinge hole, upper R L",1776,-870,1000,13,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 l Rear door hinge hole, upper R R",1776,870,1000,13,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 m Rear door hinge nut, lower L L",1769,852,650,M8,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 m Rear door hinge nut, lower L R",1769,-852,650,M8,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 m Rear door hinge nut, lower R L",1769,-852,650,M8,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-4 m Rear door hinge nut, lower R R",1769,852,650,M8,"Toyota DI-4 length, estimated width",45
-"Body openings: DI-5 n Center pillar mark, upper rear L L",1777,736,1531,,Toyota,25
-"Body openings: DI-5 n Center pillar mark, upper rear L R",1777,-736,1531,,Toyota,25
-"Body openings: DI-5 n Center pillar mark, upper rear R L",1777,-736,1531,,Toyota,25
-"Body openings: DI-5 n Center pillar mark, upper rear R R",1777,736,1531,,Toyota,25
-"Body openings: DI-5 o Center pillar mark, lower rear L L",1752,807,811,,Toyota,25
-"Body openings: DI-5 o Center pillar mark, lower rear L R",1752,-807,811,,Toyota,25
-"Body openings: DI-5 o Center pillar mark, lower rear R L",1752,-807,811,,Toyota,25
-"Body openings: DI-5 o Center pillar mark, lower rear R R",1752,807,811,,Toyota,25
-"Body openings: DI-5 p Rocker mark, rear door L L",2104,809,565,,Toyota,25
-"Body openings: DI-5 p Rocker mark, rear door L R",2104,-809,565,,Toyota,25
-"Body openings: DI-5 p Rocker mark, rear door R L",2104,-809,565,,Toyota,25
-"Body openings: DI-5 p Rocker mark, rear door R R",2104,809,565,,Toyota,25
-"Body openings: DI-5 q Roof side rail mark, rear door L L",2095,665,1723,,Toyota,25
-"Body openings: DI-5 q Roof side rail mark, rear door L R",2095,-665,1723,,Toyota,25
-"Body openings: DI-5 q Roof side rail mark, rear door R L",2095,-665,1723,,Toyota,25
-"Body openings: DI-5 q Roof side rail mark, rear door R R",2095,665,1723,,Toyota,25
-"Body openings: DI-5 r Quarter panel mark, upper L L",2545,721,1595,,Toyota,25
-"Body openings: DI-5 r Quarter panel mark, upper L R",2545,-721,1595,,Toyota,25
-"Body openings: DI-5 r Quarter panel mark, upper R L",2545,-721,1595,,Toyota,25
-"Body openings: DI-5 r Quarter panel mark, upper R R",2545,721,1595,,Toyota,25
-"Body openings: DI-5 s Quarter panel mark, lower L L",2391,803,877,,Toyota,25
-"Body openings: DI-5 s Quarter panel mark, lower L R",2391,-803,877,,Toyota,25
-"Body openings: DI-5 s Quarter panel mark, lower R L",2391,-803,877,,Toyota,25
-"Body openings: DI-5 s Quarter panel mark, lower R R",2391,803,877,,Toyota,25
-"Engine bay: DI-3 A Front fender nut, front L L",-382,778,1088,M6,Toyota,25
-"Engine bay: DI-3 A Front fender nut, front L R",-382,-778,1088,M6,Toyota,25
-"Engine bay: DI-3 A Front fender nut, front R L",-382,-778,1088,M6,Toyota,25
-"Engine bay: DI-3 A Front fender nut, front R R",-382,778,1088,M6,Toyota,25
-"Engine bay: DI-3 B Front fender nut, middle L L",-74,783,1135,M6,Toyota,25
-"Engine bay: DI-3 B Front fender nut, middle L R",-74,-783,1135,M6,Toyota,25
-"Engine bay: DI-3 B Front fender nut, middle R L",-74,-783,1135,M6,Toyota,25
-"Engine bay: DI-3 B Front fender nut, middle R R",-74,783,1135,M6,Toyota,25
-"Engine bay: DI-3 C Front fender nut, rear L L",525,786,1184,M6,Toyota,25
-"Engine bay: DI-3 C Front fender nut, rear L R",525,-786,1184,M6,Toyota,25
-"Engine bay: DI-3 C Front fender nut, rear R L",525,-786,1184,M6,Toyota,25
-"Engine bay: DI-3 C Front fender nut, rear R R",525,786,1184,M6,Toyota,25
+Body openings: DI-4 a Roof and windshield pillar joint L,1181,664,1732,,Toyota,25
+Body openings: DI-4 a Roof and windshield pillar joint R,1181,-664,1732,,Toyota,25
+"Body openings: DI-4 b Hood hinge nut, rear L",564,796,1165,M8,Toyota,25
+"Body openings: DI-4 b Hood hinge nut, rear R",564,-796,1165,M8,Toyota,25
+"Body openings: DI-4 c Front door hinge nut, upper L",689,851,1000,M8,"Toyota DI-4 length, estimated width",45
+"Body openings: DI-4 c Front door hinge nut, upper R",689,-851,1000,M8,"Toyota DI-4 length, estimated width",45
+"Body openings: DI-4 d Front door hinge nut, lower L",734,838,650,M8,"Toyota DI-4 length, estimated width",45
+"Body openings: DI-4 d Front door hinge nut, lower R",734,-838,650,M8,"Toyota DI-4 length, estimated width",45
+"Body openings: DI-4 e Front pillar mark, upper L",1096,719,1559,,Toyota,25
+"Body openings: DI-4 e Front pillar mark, upper R",1096,-719,1559,,Toyota,25
+"Body openings: DI-4 f Front pillar mark, lower L",705,799,766,,Toyota,25
+"Body openings: DI-4 f Front pillar mark, lower R",705,-799,766,,Toyota,25
+"Body openings: DI-4 g Rocker mark, front L",958,804,556,,Toyota,25
+"Body openings: DI-4 g Rocker mark, front R",958,-804,556,,Toyota,25
+"Body openings: DI-4 h Rocker mark, front door L",1263,807,568,,Toyota,25
+"Body openings: DI-4 h Rocker mark, front door R",1263,-807,568,,Toyota,25
+"Body openings: DI-4 i Roof side rail mark, front door L",1507,670,1721,,Toyota,25
+"Body openings: DI-4 i Roof side rail mark, front door R",1507,-670,1721,,Toyota,25
+"Body openings: DI-4 j Center pillar mark, upper front L",1721,736,1497,,Toyota,25
+"Body openings: DI-4 j Center pillar mark, upper front R",1721,-736,1497,,Toyota,25
+"Body openings: DI-4 k Center pillar mark, lower front L",1565,805,781,,Toyota,25
+"Body openings: DI-4 k Center pillar mark, lower front R",1565,-805,781,,Toyota,25
+"Body openings: DI-4 l Rear door hinge hole, upper L",1776,870,1000,13,"Toyota DI-4 length, estimated width",45
+"Body openings: DI-4 l Rear door hinge hole, upper R",1776,-870,1000,13,"Toyota DI-4 length, estimated width",45
+"Body openings: DI-4 m Rear door hinge nut, lower L",1769,852,650,M8,"Toyota DI-4 length, estimated width",45
+"Body openings: DI-4 m Rear door hinge nut, lower R",1769,-852,650,M8,"Toyota DI-4 length, estimated width",45
+"Body openings: DI-5 n Center pillar mark, upper rear L",1777,736,1531,,Toyota,25
+"Body openings: DI-5 n Center pillar mark, upper rear R",1777,-736,1531,,Toyota,25
+"Body openings: DI-5 o Center pillar mark, lower rear L",1752,807,811,,Toyota,25
+"Body openings: DI-5 o Center pillar mark, lower rear R",1752,-807,811,,Toyota,25
+"Body openings: DI-5 p Rocker mark, rear door L",2104,809,565,,Toyota,25
+"Body openings: DI-5 p Rocker mark, rear door R",2104,-809,565,,Toyota,25
+"Body openings: DI-5 q Roof side rail mark, rear door L",2095,665,1723,,Toyota,25
+"Body openings: DI-5 q Roof side rail mark, rear door R",2095,-665,1723,,Toyota,25
+"Body openings: DI-5 r Quarter panel mark, upper L",2545,721,1595,,Toyota,25
+"Body openings: DI-5 r Quarter panel mark, upper R",2545,-721,1595,,Toyota,25
+"Body openings: DI-5 s Quarter panel mark, lower L",2391,803,877,,Toyota,25
+"Body openings: DI-5 s Quarter panel mark, lower R",2391,-803,877,,Toyota,25
+"Engine bay: DI-3 a Front fender nut, front L",-382,778,1088,M6,Toyota,25
+"Engine bay: DI-3 A Front fender nut, front R",-382,-778,1088,M6,Toyota,25
+"Engine bay: DI-3 b Front fender nut, middle L",-74,783,1135,M6,Toyota,25
+"Engine bay: DI-3 B Front fender nut, middle R",-74,-783,1135,M6,Toyota,25
+"Engine bay: DI-3 c Front fender nut, rear L",525,786,1184,M6,Toyota,25
+"Engine bay: DI-3 C Front fender nut, rear R",525,-786,1184,M6,Toyota,25
 Engine bay: DI-3 D Cowl top center mark,555,0,1234,,Toyota,25
-"Engine bay: DI-3 F Radiator hole, upper L L",-585,410,985,12,Toyota,30
-"Engine bay: DI-3 F Radiator hole, upper L R",-585,-410,985,12,Toyota,30
-"Engine bay: DI-3 F Radiator hole, upper R L",-585,-410,985,12,Toyota,30
-"Engine bay: DI-3 F Radiator hole, upper R R",-585,410,985,12,Toyota,30
-"Engine bay: DI-3 G Radiator hole, lower L L",-585,410,724,9,Toyota,30
-"Engine bay: DI-3 G Radiator hole, lower L R",-585,-410,724,9,Toyota,30
-"Engine bay: DI-3 G Radiator hole, lower R L",-585,-410,724,9,Toyota,30
-"Engine bay: DI-3 G Radiator hole, lower R R",-585,410,724,9,Toyota,30
+"Engine bay: DI-3 f Radiator hole, upper L",-585,410,985,Ø12 mm,Toyota,30
+"Engine bay: DI-3 F Radiator hole, upper R",-585,-410,985,Ø12 mm,Toyota,30
+"Engine bay: DI-3 g Radiator hole, lower L",-585,410,724,11 × 9 mm slot,Toyota,30
+"Engine bay: DI-3 G Radiator hole, lower R",-585,-410,724,Ø9 mm,Toyota,30
 Engine bay: DI-3 H Hood lock support nut,-662,0,668,M6,"Toyota DI-3 length, estimated fore-aft position",30
-Frame: DI-14 A Winch installation nut L L,-727,412,600,M12,Toyota,10
-Frame: DI-14 A Winch installation nut L R,-727,-412,600,M12,Toyota,10
-Frame: DI-14 A Winch installation nut R L,-727,-412,600,M12,Toyota,10
-Frame: DI-14 A Winch installation nut R R,-727,412,600,M12,Toyota,10
-Frame: DI-14 B Accumulator installation nut L L,401,442,548,M8,Toyota,10
-Frame: DI-14 B Accumulator installation nut L R,401,-442,548,M8,Toyota,10
-Frame: DI-14 B Accumulator installation nut R L,401,-442,548,M8,Toyota,10
-Frame: DI-14 B Accumulator installation nut R R,401,442,548,M8,Toyota,10
-"Frame: DI-14 C Frame standard hole, upper L L",1928,610,526,16 x 16,Toyota,10
-"Frame: DI-14 C Frame standard hole, upper L R",1928,-610,526,16 x 16,Toyota,10
-"Frame: DI-14 C Frame standard hole, upper R L",1928,-610,526,16 x 16,Toyota,10
-"Frame: DI-14 C Frame standard hole, upper R R",1928,610,526,16 x 16,Toyota,10
-Frame: DI-14 D Side rail working hole L L,2908,598,678,,Toyota,10
-Frame: DI-14 D Side rail working hole L R,2908,-598,678,,Toyota,10
-Frame: DI-14 D Side rail working hole R L,2908,-598,678,,Toyota,10
-Frame: DI-14 D Side rail working hole R R,2908,598,678,,Toyota,10
-Frame: DI-14 E Wire harness hole L L,3522,590,621,,Toyota,10
-Frame: DI-14 E Wire harness hole L R,3522,-590,621,,Toyota,10
-Frame: DI-14 E Wire harness hole R L,3522,-590,621,,Toyota,10
-Frame: DI-14 E Wire harness hole R R,3522,590,621,,Toyota,10
-"Frame: DI-16 A Tow hook installation nut, front L L",-653,418,493,M14,Toyota,10
-"Frame: DI-16 A Tow hook installation nut, front L R",-653,-418,493,M14,Toyota,10
-"Frame: DI-16 A Tow hook installation nut, front R L",-653,-418,493,M14,Toyota,10
-"Frame: DI-16 A Tow hook installation nut, front R R",-653,418,493,M14,Toyota,10
-Frame: DI-16 B Engine under cover nut L L,815,532,343,M8,Toyota,10
-Frame: DI-16 B Engine under cover nut L R,815,-532,343,M8,Toyota,10
-Frame: DI-16 B Engine under cover nut R L,815,-532,343,M8,Toyota,10
-Frame: DI-16 B Engine under cover nut R R,815,532,343,M8,Toyota,10
-"Frame: DI-16 C Frame standard hole, lower L L",1817,611,357,,Toyota,10
-"Frame: DI-16 C Frame standard hole, lower L R",1817,-611,357,,Toyota,10
-"Frame: DI-16 C Frame standard hole, lower R L",1817,-611,357,,Toyota,10
-"Frame: DI-16 C Frame standard hole, lower R R",1817,611,357,,Toyota,10
-Frame: DI-16 D Bump stopper nut L L,2860,589,553,M8,Toyota,10
-Frame: DI-16 D Bump stopper nut L R,2860,-589,553,M8,Toyota,10
-Frame: DI-16 D Bump stopper nut R L,2860,-589,553,M8,Toyota,10
-Frame: DI-16 D Bump stopper nut R R,2860,589,553,M8,Toyota,10
-"Frame: DI-16 E Tow hook installation nut, rear L L",3817,586,510,M14,Toyota,10
-"Frame: DI-16 E Tow hook installation nut, rear L R",3817,-586,510,M14,Toyota,10
-"Frame: DI-16 E Tow hook installation nut, rear R L",3817,-586,510,M14,Toyota,10
-"Frame: DI-16 E Tow hook installation nut, rear R R",3817,586,510,M14,Toyota,10
-Frame: DI-9 A Body mount 1 L L,-626,486,597,,Toyota,10
-Frame: DI-9 A Body mount 1 L R,-626,-486,597,,Toyota,10
-Frame: DI-9 A Body mount 1 R L,-626,-486,597,,Toyota,10
-Frame: DI-9 A Body mount 1 R R,-626,486,597,,Toyota,10
-"Frame: DI-9 B Lower arm pivot, front L L",-201,292,299,,Toyota,10
-"Frame: DI-9 B Lower arm pivot, front L R",-201,-292,299,,Toyota,10
-"Frame: DI-9 B Lower arm pivot, front R L",-201,-292,299,,Toyota,10
-"Frame: DI-9 B Lower arm pivot, front R R",-201,292,299,,Toyota,10
-Frame: DI-9 C Front shock absorber upper mount L L,-49,481,756,,Toyota,10
-Frame: DI-9 C Front shock absorber upper mount L R,-49,-481,756,,Toyota,10
-Frame: DI-9 C Front shock absorber upper mount R L,-49,-481,756,,Toyota,10
-Frame: DI-9 C Front shock absorber upper mount R R,-49,481,756,,Toyota,10
-"Frame: DI-9 D Lower arm pivot, rear L L",196,343,327,,Toyota,10
-"Frame: DI-9 D Lower arm pivot, rear L R",196,-343,327,,Toyota,10
-"Frame: DI-9 D Lower arm pivot, rear R L",196,-343,327,,Toyota,10
-"Frame: DI-9 D Lower arm pivot, rear R R",196,343,327,,Toyota,10
-Frame: DI-9 E Body mount 2 L L,612,609,491,,Toyota,10
-Frame: DI-9 E Body mount 2 L R,612,-609,491,,Toyota,10
-Frame: DI-9 E Body mount 2 R L,612,-609,491,,Toyota,10
-Frame: DI-9 E Body mount 2 R R,612,609,491,,Toyota,10
-Frame: DI-9 F Body mount 3 L L,1650,673,513,,Toyota,10
-Frame: DI-9 F Body mount 3 L R,1650,-673,513,,Toyota,10
-Frame: DI-9 F Body mount 3 R L,1650,-673,513,,Toyota,10
-Frame: DI-9 F Body mount 3 R R,1650,673,513,,Toyota,10
-Frame: DI-9 G Rear lower link pivot L L,2055,533,311,,Toyota,10
-Frame: DI-9 G Rear lower link pivot L R,2055,-533,311,,Toyota,10
-Frame: DI-9 G Rear lower link pivot R L,2055,-533,311,,Toyota,10
-Frame: DI-9 G Rear lower link pivot R R,2055,533,311,,Toyota,10
-Frame: DI-9 H Body mount 4 L L,2244,669,553,,Toyota,10
-Frame: DI-9 H Body mount 4 L R,2244,-669,553,,Toyota,10
-Frame: DI-9 H Body mount 4 R L,2244,-669,553,,Toyota,10
-Frame: DI-9 H Body mount 4 R R,2244,669,553,,Toyota,10
-Frame: DI-9 I Rear upper link pivot L L,2481,312,466,,Toyota,10
-Frame: DI-9 I Rear upper link pivot L R,2481,-312,466,,Toyota,10
-Frame: DI-9 I Rear upper link pivot R L,2481,-312,466,,Toyota,10
-Frame: DI-9 I Rear upper link pivot R R,2481,312,466,,Toyota,10
-Frame: DI-9 J Rear lateral rod pivot R L,3002,-586,440,,Toyota,10
-Frame: DI-9 J Rear lateral rod pivot R R,3002,586,440,,Toyota,10
-Frame: DI-9 K Body mount 5 L L,3699,677,623,,Toyota,10
-Frame: DI-9 K Body mount 5 L R,3699,-677,623,,Toyota,10
-Frame: DI-9 K Body mount 5 R L,3699,-677,623,,Toyota,10
-Frame: DI-9 K Body mount 5 R R,3699,677,623,,Toyota,10
+Frame: DI-14 A Winch installation nut L,-727,412,600,M12,Toyota,10
+Frame: DI-14 A Winch installation nut R,-727,-412,600,M12,Toyota,10
+Frame: DI-14 B Accumulator installation nut L,401,442,548,M8,Toyota,10
+Frame: DI-14 B Accumulator installation nut R,401,-442,548,M8,Toyota,10
+"Frame: DI-14 C Frame standard hole, upper L",1928,610,526,16 x 16,Toyota,10
+"Frame: DI-14 C Frame standard hole, upper R",1928,-610,526,16 x 16,Toyota,10
+Frame: DI-14 D Side rail working hole L,2908,598,678,,Toyota,10
+Frame: DI-14 D Side rail working hole R,2908,-598,678,,Toyota,10
+Frame: DI-14 E Wire harness hole L,3522,590,621,,Toyota,10
+Frame: DI-14 E Wire harness hole R,3522,-590,621,,Toyota,10
+"Frame: DI-16 A Tow hook installation nut, front L",-653,418,493,M14,Toyota,10
+"Frame: DI-16 A Tow hook installation nut, front R",-653,-418,493,M14,Toyota,10
+Frame: DI-16 B Engine under cover nut L,815,532,343,M8,Toyota,10
+Frame: DI-16 B Engine under cover nut R,815,-532,343,M8,Toyota,10
+"Frame: DI-16 C Frame standard hole, lower L",1817,611,357,,Toyota,10
+"Frame: DI-16 C Frame standard hole, lower R",1817,-611,357,,Toyota,10
+Frame: DI-16 D Bump stopper nut L,2860,589,553,M8,Toyota,10
+Frame: DI-16 D Bump stopper nut R,2860,-589,553,M8,Toyota,10
+"Frame: DI-16 E Tow hook installation nut, rear L",3817,586,510,M14,Toyota,10
+"Frame: DI-16 E Tow hook installation nut, rear R",3817,-586,510,M14,Toyota,10
+Frame: DI-9 A Body mount 1 L,-626,486,597,,Toyota,10
+Frame: DI-9 A Body mount 1 R,-626,-486,597,,Toyota,10
+"Frame: DI-9 B Lower arm pivot, front L",-201,292,299,,Toyota,10
+"Frame: DI-9 B Lower arm pivot, front R",-201,-292,299,,Toyota,10
+Frame: DI-9 C Front shock absorber upper mount L,-49,481,756,,Toyota,10
+Frame: DI-9 C Front shock absorber upper mount R,-49,-481,756,,Toyota,10
+"Frame: DI-9 D Lower arm pivot, rear L",196,343,327,,Toyota,10
+"Frame: DI-9 D Lower arm pivot, rear R",196,-343,327,,Toyota,10
+Frame: DI-9 E Body mount 2 L,612,609,491,,Toyota,10
+Frame: DI-9 E Body mount 2 R,612,-609,491,,Toyota,10
+Frame: DI-9 F Body mount 3 L,1650,673,513,,Toyota,10
+Frame: DI-9 F Body mount 3 R,1650,-673,513,,Toyota,10
+Frame: DI-9 G Rear lower link pivot L,2055,533,311,,Toyota,10
+Frame: DI-9 G Rear lower link pivot R,2055,-533,311,,Toyota,10
+Frame: DI-9 H Body mount 4 L,2244,669,553,,Toyota,10
+Frame: DI-9 H Body mount 4 R,2244,-669,553,,Toyota,10
+Frame: DI-9 I Rear upper link pivot L,2481,312,466,,Toyota,10
+Frame: DI-9 I Rear upper link pivot R,2481,-312,466,,Toyota,10
+Frame: DI-9 J Rear lateral rod pivot R,3002,-586,440,,Toyota,10
+Frame: DI-9 K Body mount 5 L,3699,677,623,,Toyota,10
+Frame: DI-9 K Body mount 5 R,3699,-677,623,,Toyota,10
 "Roof rack mount 1, front M8 bolt L",1605,627,1798,M8,"IH8MUD field spacing, estimated position",40
 "Roof rack mount 1, front M8 bolt R",1605,-627,1798,M8,"IH8MUD field spacing, estimated position",40
 "Roof rack mount 1, rear M8 bolt L",1676,625,1801,M8,"IH8MUD field spacing, estimated position",40
@@ -195,19 +106,11 @@ Frame: DI-9 K Body mount 5 R R,3699,677,623,,Toyota,10
 "Roof rack mount 4, front M8 bolt R",3221,-596,1789,M8,"IH8MUD field spacing, estimated position",40
 "Roof rack mount 4, rear M8 bolt L",3303,594,1785,M8,"IH8MUD field spacing, estimated position",40
 "Roof rack mount 4, rear M8 bolt R",3303,-594,1785,M8,"IH8MUD field spacing, estimated position",40
-"Tail gate opening: DI-6 A Back door hinge hole, outer L L",3484,350,1776,8.2,Toyota,30
-"Tail gate opening: DI-6 A Back door hinge hole, outer L R",3484,-350,1776,8.2,Toyota,30
-"Tail gate opening: DI-6 A Back door hinge hole, outer R L",3484,-350,1776,8.2,Toyota,30
-"Tail gate opening: DI-6 A Back door hinge hole, outer R R",3484,350,1776,8.2,Toyota,30
-Tail gate opening: DI-6 B Back door damper stay nut L L,3650,714,1400,M8,Toyota,30
-Tail gate opening: DI-6 B Back door damper stay nut L R,3650,-714,1400,M8,Toyota,30
-Tail gate opening: DI-6 B Back door damper stay nut R L,3650,-714,1400,M8,Toyota,30
-Tail gate opening: DI-6 B Back door damper stay nut R R,3650,714,1400,M8,Toyota,30
-Tail gate opening: DI-6 C Tail gate striker nut L L,3766,749,1010,M8,Toyota,30
-Tail gate opening: DI-6 C Tail gate striker nut L R,3766,-749,1010,M8,Toyota,30
-Tail gate opening: DI-6 C Tail gate striker nut R L,3766,-749,1010,M8,Toyota,30
-Tail gate opening: DI-6 C Tail gate striker nut R R,3766,749,1010,M8,Toyota,30
-"Tail gate opening: DI-6 D Tail gate hinge nut, outer L L",3866,576,744,M8,Toyota,30
-"Tail gate opening: DI-6 D Tail gate hinge nut, outer L R",3866,-576,744,M8,Toyota,30
-"Tail gate opening: DI-6 D Tail gate hinge nut, outer R L",3866,-576,744,M8,Toyota,30
-"Tail gate opening: DI-6 D Tail gate hinge nut, outer R R",3866,576,744,M8,Toyota,30
+"Tail gate opening: DI-6 A Back door hinge hole, outer L",3484,350,1776,8.2,Toyota,30
+"Tail gate opening: DI-6 A Back door hinge hole, outer R",3484,-350,1776,8.2,Toyota,30
+Tail gate opening: DI-6 B Back door damper stay nut L,3650,714,1400,M8,Toyota,30
+Tail gate opening: DI-6 B Back door damper stay nut R,3650,-714,1400,M8,Toyota,30
+Tail gate opening: DI-6 C Tail gate striker nut L,3766,749,1010,M8,Toyota,30
+Tail gate opening: DI-6 C Tail gate striker nut R,3766,-749,1010,M8,Toyota,30
+"Tail gate opening: DI-6 D Tail gate hinge nut, outer L",3866,576,744,M8,Toyota,30
+"Tail gate opening: DI-6 D Tail gate hinge nut, outer R",3866,-576,744,M8,Toyota,30

@@ -344,6 +344,7 @@ def seats():
     lc_mounts.seats()
     with part('Transmission mount','Driveline','estimated',45,
               '4 bolts to extension, 2 nuts at crossmember','59 and 74',out=(0,0,-1)):
+        from lc_powertrain import TRANS
         # 2006 RM0010U 8ZB, 8ZD, and 12371-50180. Rear-facing mark,
         # two lower studs and four angled upper bolts. Dimensions estimated.
         z = hz(1440)-M.drop(955)
@@ -353,31 +354,40 @@ def seats():
         for s in (1,-1):
             p = (955,s*49,z)
             turn('stud',p,(0,0,-1),[(-.5,.1),(-.5,5.8),(20,5.8),(22,4.8),(22,.1)],STEEL,14)
-        turns = [(955,32,37,z+6.6),(953,33,40,z+11),(942,35,42,z+24),
-                 (930,32,39,z+42),(911,30,33,437),(903,28,30,448)]
+        # The lower foot and studs stay on the traced crossmember while the
+        # saddle takes its centre from the two rows of A750F mounting pads.
+        cx = (877+914)/2+TRANS
+        def middle(h):
+            return 955+(cx-955)*(h-z-6.6)/(448-z-6.6)
+        turns = [(955,32,37,z+6.6),(middle(z+11),33,40,z+11),
+                 (middle(z+24),35,42,z+24),(middle(z+42),32,39,z+42),
+                 (middle(437),30,33,437),(cx,28,30,448)]
         loft('cushion',[[(u,v,h) for u,v in rrect(x-a,x+a,-b,b,8)]
                         for x,a,b,h in turns],RUBBER,G,sharp=38)
-        cut(turn('relief',(929,-60,412),(0,1,0),
+        cut(turn('relief',(middle(412),-60,412),(0,1,0),
             [(0,.1),(0,12),(120,12),(120,.1)],BLACK,24))
         turn('center stop',(955,0,z),(0,0,1),
              [(5,.1),(5,24),(16,24),(26,18),(26,.1)],BLACK,24)
         top = [(-77,506.8),(-46,494.4),(-40,489),(-32,457),(-29,454),
                (29,454),(32,457),(40,489),(46,494.4),(77,506.8)]
         prof = top+[(y,h-6) for y,h in top[::-1]]
-        loft('formed saddle',[[(x,y,h) for y,h in prof] for x in (863,928)],BLACK,G)
+        loft('formed saddle',[[(x+TRANS,y,h) for y,h in prof] for x in (863,928)],BLACK,G)
         for s in (-1,1):
             d = np.array((0,-s*.4,1.0))
             d /= np.linalg.norm(d)
             for x in (877,914):
-                p = np.array((x,s*60,500))
+                p = np.array((x+TRANS,s*60,500))
+                cut(turn('passage',p,d,[(-7,.1),(-7,5.5),(2,5.5),(2,.1)],BLACK,16))
+                turn('shank',p,d,[(-7.2,.1),(-7.2,4.85),(12,4.85),(13,4.4),(13,.1)],STEEL,16)
                 turn('washer',p,-d,[(5.6,5.4),(5.6,11.8),(7.2,11.8),(7.2,5.4)],STEEL,20)
                 turn('bolt',p,-d,[(7.2,.1),(7.2,9.8),(14.8,9.8),(15.4,9),(15.4,.1)],STEEL,6)
-        turn('stop nut',(895,0,454),(0,0,1),[(0,.1),(0,13),(11,13),(11,.1)],STEEL,6)
+        turn('stop nut',(cx,0,454),(0,0,1),[(0,.1),(0,13),(11,13),(11,.1)],STEEL,6)
         # Embossed M on the rear web identifies the installed orientation.
-        box('tab',(924,-40,463),(928,-36,485),BLACK,G,1)
-        box('mark land',(924,-44,466),(928,-29,483),BLACK,G,1.4)
-        tube('stamp',[(928,-42,469),(928,-42,480),(928,-36.5,473),
-                        (928,-31,480),(928,-31,469)],.85,STEEL,G,7)
+        rear=928+TRANS
+        box('tab',(rear-4,-40,463),(rear,-36,485),BLACK,G,1)
+        box('mark land',(rear-4,-44,466),(rear,-29,483),BLACK,G,1.4)
+        tube('stamp',[(rear,-42,469),(rear,-42,480),(rear,-36.5,473),
+                        (rear,-31,480),(rear,-31,469)],.85,STEEL,G,7)
 def driveline():
     G = 'Driveline'; from lc_engine import CZ, ENDX; z0 = CZ
     import lc_hubs

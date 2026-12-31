@@ -32,14 +32,17 @@ def rim(name,x0,x1,a,m):
     return disk(name,x0,x1,circle(0,0,206.5,n=76),holes,m,a)
 
 def gearbox(axis,case,color):
-    from lc_drive import Axis, O
+    from lc_drive import Axis, O, TI, XO
     level=Axis(O)
     # A square joint at the engine datum with a radiused transition
     # from the front flange into the tapered transmission casting.
     rings=[(level,21.85,183.6),(level,35.,183.6)]
-    rings.extend((axis,t,r)for t,r in case[2:])
-    rings.extend((axis,t,r)for t,r in ((700,64),(694,64),(690,112),
-                 (600,116),(430,123),(196,128),(186,118.4),
+    rings.extend((axis,t,r)for t,r in case[2:-1])
+    # Square the rear adapter to the mating HF2A annulus, just as the
+    # front bell is square to the block. Retain the internal shaft tilt.
+    rings.extend([(TI,XO-.08,case[-1][1]),(TI,XO-.08,64),
+                  (TI,XO-6,64),(TI,XO-10,112)])
+    rings.extend((axis,t,r)for t,r in ((600,116),(430,123),(196,128),(186,118.4),
                  (146,118.4),(146,150),(112,158)))
     rings.extend([(level,35.,175.5),(level,21.85,175.5),rings[0]])
     loft('case',[[ax.p(t,r,w)for w in np.arange(64)*TAU/64]

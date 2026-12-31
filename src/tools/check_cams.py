@@ -15,6 +15,7 @@ import lc_inner as I
 import lc_camprofile as cp
 import lc_camdrive as cd
 import lc_vvti as vv
+from lc_powertrain import ENGINE
 
 
 def rotate(v,c,a):
@@ -90,7 +91,7 @@ def sweep():
                 va,fa=geo(word+' valves, cylinder '+str(n))
                 vs,fs=geo('Valve springs, '+word.lower()+' '+str(n))
                 vc,fc=geo('Camshaft, '+word.lower()+L)
-                x=I.cylinder(n)[2]
+                x=I.cylinder(n)[2]+ENGINE
                 u,v=I.valve(s,x,ex)
                 d=(u-v)/np.linalg.norm(u-v)
                 low=v+cp.SPRING_SEAT*d

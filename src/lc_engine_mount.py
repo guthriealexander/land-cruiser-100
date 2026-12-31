@@ -11,6 +11,7 @@ from lc_mat import mat,STEEL
 from lc_frame import turn,rrect
 from lc_plenum import drill
 from lc_points import drop
+from lc_powertrain import ENGINE
 
 G='Engine'
 COAT=mat('Stamped mount steel',(47,52,55),.53,.39)
@@ -29,8 +30,11 @@ def frame(s,raw=False):
     # Outward is local +v on both sides. z is normal to the inclined
     # base. Only the crossmember is lowered by the chassis builder.
     def at(x,v,z):
-        return np.array([X0+x,s*(Y0+v*COS-z*SIN),
-               Z0+v*SIN+z*COS+(drop(X0+x)if raw else 0)])
+        # Crossmember metal is built in place. The rubber, stops,
+        # bracket and block move together during installation.
+        ax=X0+x+(ENGINE if raw else 0.)
+        return np.array([ax,s*(Y0+v*COS-z*SIN),
+               Z0+v*SIN+z*COS+(drop(ax)if raw else 0)])
     return at, np.array([0.,-s*SIN,COS])
 
 def blank(at,name,poly,a,b,col):
@@ -71,9 +75,9 @@ def saddles():
         # Open bracket wings free the rack and the lower steering
         # joint. Tie each saddle into the inboard face of the rail.
         from lc_frame import XF,K,sect,hy
-        def point(x,y,z):return np.array([x,s*y,z+drop(x)])
+        def point(x,y,z):return np.array([x+ENGINE,s*y,z+drop(x+ENGINE)])
         def inner(x):
-            return hy(sect((x-XF)/K+1260)[1])-.26
+            return hy(sect((x+ENGINE-XF)/K+1260)[1])-.26
         def web(x,thick):
             rows=[]
             for t in (x-thick*.5,x+thick*.5):

@@ -222,7 +222,15 @@ def center_member():
               (441,1459,1484,401,526),(480,1459,1484,386,509),
               (519,1459,1484,376,504),(550,1459,1484,365,504),
               (568,1431,1484,360,506)]
-    stations=[(-y,x,t,z,h)for y,x,t,z,h in stations[:0:-1]]+stations
+    # The rear shaft is offset to the right. Keep the DI-9 plan outline,
+    # rail attachments and fitted bores, but form a separate bend over
+    # the slip yoke on this side. Heights of the return are estimated.
+    right=[(-y,x,t,z,h) for y,x,t,z,h in stations[:0:-1] if y>=235]
+    right.extend([(y,1421,1484,z,h) for y,z,h in (
+          (-226,552,579),(-219,565,582),(-212,572,587),(-204,577,591),
+          (-195,579,598),(-183,580,604),(-166,576,610),(-127,564,617),
+          (-74,552,622))])
+    stations=right+stations
     def shape(y,x,t,z,h,d=0):
         if abs(y)>567:y=np.sign(y)*(hy(sect(1260+(x-XF)/K)[1])-.72)
         return [(i,y,j+drop(i))for i,j in rrect(x+d,t-d,z+d,h-d,6-d*.58,3)]

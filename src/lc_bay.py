@@ -26,7 +26,7 @@ def structure():
     with part('Dash panel (firewall)', 'Front body', 'estimated', 30, 'welded', '', (0, 0, 1)):
         service.dash_panel(BODYG)
         service.firewall(BODYG)
-        box('ledge', (552,-770,1180), (611,770,1186), BODYG, G, 2)
+        service.wiper_ledge(BODYG)
     with part('Cowl top panel', 'Front body', 'Toyota', 25, 'welded', '', (0, 0, 1)):
         lc_hood.plenum(Dp,BODYG)
     Rh = M.RAD['H']
@@ -77,26 +77,69 @@ def cooling():
     radiator.supports()
     y, z = BY(2252), BZ(378)
     with part('Fan shroud', 'Cooling', 'estimated', 40, '3 bolts', '5', (0, 0, 1), 'Radiator hose, upper'):
-        n = 72; R1, R2 = [], []; sq = []
-        for t in np.linspace(0, TAU, n, endpoint=False): c, s = math.cos(t), math.sin(t); q = min((352-(y if c > 0 else -y))/max(abs(c), 1e-6), ((1000-z) if s > 0 else (z-604))/max(abs(s), 1e-6)); sq.append((y+q*c, z+q*s))
-        circ = lambda r: [(y+r*math.cos(t), z+r*math.sin(t)) for t in np.linspace(0, TAU, n, endpoint=False)]; clampz = lambda P: [(a, min(max(b, 512), 1120)) for a, b in P]
-        # Clearance for the upper radiator neck. Carry the local
-        # relief through the folded outer edge, away from the fan.
-        sq=[(a,b-32*smooth(940,993,b)*smooth(246,279,a)*(1-smooth(318,346,a))) for a,b in sq]
+        from lc_powertrain import ENGINE
+        # Radiator and three fixing ears stay on the body. The fan and
+        # clutch stay on the engine. End the moulded throat near mid-blade,
+        # with the full swept diameter clear through the rear lip.
+        lip=ENGINE-492.
+        theta=np.linspace(0,TAU,96,endpoint=False)
+        c,s=np.cos(theta),np.sin(theta)
+        dirs=np.column_stack((c,s))
+        ray=np.minimum((352-np.sign(c)*y)/np.maximum(abs(c),1e-6),
+                np.where(s>0,1000-z,z-604)/np.maximum(abs(s),1e-6))
+        sq=[y,z]+ray[:,None]*dirs
+        # Carry the upper neck relief through the folded front edge.
+        for k,(a,b) in enumerate(sq):
+            sq[k,1]-=32*smooth(940,993,b)*smooth(246,279,a)*(1-smooth(318,346,a))
+            # The lower LH saddle lips over the locating tongue.
+            sq[k,1]+=5*(1-smooth(610,645,b))*smooth(213,240,a)*(1-smooth(272,297,a))
+        def throat(x,r):
+            return np.column_stack((np.full(len(theta),x),[y,z]+r*dirs))
+        def skirt(x,inset):
+            # Relief for each of the two upper mounting pads.
+            station=np.full(len(theta),x,float)
+            for a in (-269,250):
+                mount=(abs(sq[:,0]-a)<33)&(sq[:,1]>970)
+                station[mount]=np.maximum(station[mount],-544.15)
+            return np.column_stack((station,sq-inset*dirs))
+        # Fold the passenger-side corner forward under the recovery
+        # bottle. Both walls follow the clearance behind its inner lug.
+        pocket=np.array([smooth(814,875,b)*(1-smooth(-269,-224,a))
+                         for a,b in sq])
+        def cone(inset):
+            base=skirt(-541,inset)
+            ring=throat(-505,281-inset)
+            row=base+.68*(ring-base)
+            row[:,0]+=(-535.-inset*.53-row[:,0])*pocket
+            return row
         detail.tiepoints()
         radiator.bottle_support()
         lc_front_coolers.shroud()
-        loft('sh', [[(x,a,b) for a, b in P] for x, P in ((-546,sq),(-538,sq),(-527,clampz(circ(290))),(-513,clampz(circ(276))),(-452,clampz(circ(276))),(-450,clampz(circ(281))),(-511,clampz(circ(281))),(-524,clampz(circ(296))),(-535,sq))], BLACK, G, caps=False, sharp=30)
+        # Close the front return too, to leave solid edges at both
+        # neck reliefs. A slightly raised bead stiffens the aft lip.
+        loft('sh',[skirt(-545.75,6),skirt(-541,6),cone(5),throat(-505,276),
+             throat(lip-2,276),throat(lip,278),throat(lip,283),
+             throat(lip-4,283),throat(lip-7,281),throat(-505,281),
+             cone(0),skirt(-541,0),skirt(-545.75,0),skirt(-545.75,6)],
+             BLACK,G,caps=False,sharp=30)
         # Relief for the lower hose and its retainer. The bottom
         # edge of the shroud slides into saddles on the lower tank.
         cut(tube('neck relief',[(-562,-290,579),(-435,-290,579)],34.4,BLACK,G,36))
+        cut(tube('drain relief',[(-555,-93,573),(-510,-93,573)],20,BLACK,G,28))
         for y0 in (-240,255):
             box('keeper',(-545,y0-11,589),(-540,y0+11,614),BLACK,G,1.5)
-        for t in (-327,-218,222,322):
-            q=8 if t>0 else -8
-            a0=620 if abs(t)>300 else 633
-            a1=702 if t>0 else 765
-            tube('reinforcement',[(-534,t,a0),(-529,t-q,657),(-524,t-q*4,a1)],2.75,BLACK,G,8)
+        # Moulded gussets run out onto the circular barrel, rooted
+        # directly in the tapered skirt at their actual ray angles.
+        for j in (53,54,87,90):
+            radial=np.r_[0,dirs[j]]
+            side=np.array([0,-s[j],c[j]])
+            rows=[]
+            for a,height in ((skirt(-541,0)[j],4),(cone(0)[j],18),
+                             (throat(-505,281)[j],22)):
+                rows.append([a+side*w+[-2,0,0] if d==0 else
+                             a+side*w+[height,0,0]+radial*1.6
+                             for w,d in ((-1.7,0),(1.7,0),(1.7,1),(-1.7,1))])
+            loft('reinforcement',rows,BLACK,G)
     radiator.bottle()
 AB = (-465., -115., -722., -462.)      # air cleaner box: front, rear, right and left side. Rectangular on the 2006 US truck (photos, US owner's manual p. 282)
 def air():

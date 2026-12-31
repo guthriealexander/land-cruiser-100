@@ -1,7 +1,7 @@
 // ---- air conditioning and heater, front and rear
 const CG = {on: false, a: 0, c: 0};
 function compTo(dt) {
-  const s = VW.air.S[$('st').querySelector('[aria-pressed=true]')?.value] || {}, d = dt*.12; CG.a += d; if (s.clutch) CG.c += d; const o = [0, 213.9, 702.55], f = Math.tan(17*Math.PI/180)*38; turnAx('A/C compressor pulley (rotor)', CG.a, o, DIRX); for (const n of ['A/C clutch pressure plate', 'A/C clutch armature', 'A/C clutch shims', 'A/C compressor shaft and swash plate']) turnAx(n, CG.c, o, DIRX);
+  const s = VW.air.S[$('st').querySelector('[aria-pressed=true]')?.value] || {}, d = dt*.12; CG.a += d; if (s.clutch) CG.c += d; const o = [installMM.engine, 213.9, 702.55], f = Math.tan(17*Math.PI/180)*38; turnAx('A/C compressor pulley (rotor)', CG.a, o, DIRX); for (const n of ['A/C clutch pressure plate', 'A/C clutch armature', 'A/C clutch shims', 'A/C compressor shaft and swash plate']) turnAx(n, CG.c, o, DIRX);
   // Move only the working face. Shaft, center bolt and shims stay seated.
   if (s.clutch) find('A/C clutch armature').forEach(p => p.sp.add(VT(.5,0,0)));
   for (let k = 0; k < 5; k++) { const w = k*72*Math.PI/180, n = 'A/C compressor piston '+(k+1); turnAx(n, 0, o, DIRX); find(n).forEach(p => p.sp.add(VT(f*(Math.cos(w-CG.c*Math.PI/180)-Math.cos(w)), 0, 0))); } place();

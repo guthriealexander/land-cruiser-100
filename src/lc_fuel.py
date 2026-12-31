@@ -68,6 +68,7 @@ def vapor():
     evap.clips()
     filler.build()
 def lines():
+    from lc_powertrain import guide,HOSES
     for n, (r, _) in LINES.items():
         h='hose' in n
         q=np.asarray(route(n),float)
@@ -75,11 +76,12 @@ def lines():
             import lc_pump
             # The same split is used for the in-viewer flow traces.
             hose,hard=ret.split_return(q)
-            ret.hose(hose)
+            ret.hose(guide(ret.HOSE,G,hose))
             with part(n,G,'estimated',80,'line connections','',(0,0,1)):
                 ret.hard_line(hard,r)
                 lc_pump.tube_end(hard[-1])
             continue
+        if n in HOSES:q=guide(n,G,q)
         with part(n,G,'estimated',80,'clips' if h else 'line connections','',(0,0,1)):
             if n=='Fuel return hose':
                 ret.short_hose(q)

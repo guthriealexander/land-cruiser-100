@@ -34,7 +34,11 @@ def sump(EX,EZ,plated):
     # The rear bowl is much deeper than the narrow forward tongue.
     z=EZ(806)
     seat=EZ(706)
-    px=EX(724)
+    # The floor boss, punched hole, seal and plug share one estimated
+    # local station. With the engine installed this leaves a straight
+    # approach ahead of the fixed beam through the No.3 service door
+    # (RM000000PXT002X, A115998), clear of the internal strainer.
+    px=64.
     rail,edge,inner=rim_pattern()
     with part('No.2 oil pan',G,'traced',40,out=DOWN,move='Oil pan drain plug'):
         # Stamped rail and fastener clearance holes. The upper face seals

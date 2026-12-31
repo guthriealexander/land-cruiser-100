@@ -100,6 +100,8 @@ def lower():
         if f is None: continue
         c = np.empty(len(o.data.vertices)*3); o.data.vertices.foreach_get('co', c); c = c.reshape(-1, 3); x, z = c[:, 1]*1000, c[:, 2]*1000; c[:, 2] -= M.drop(x)*f(x, z)/1000; o.data.vertices.foreach_set('co', c.ravel()); o.data.update(); o['low'] = 1; k += 1
     print('lowered with the frame:', k)
+    import lc_powertrain
+    lc_powertrain.install()
 FIRST['AHC pressure hose, front']='Front wheelhouse shield, aft'
 FIRST.update({'Steering wheel pad (airbag)': 'Negative battery cable',
     'Steering wheel pad screw': 'Negative battery cable',
@@ -214,12 +216,25 @@ def stamp():
             if pid=='Glove compartment damper cord':o['on']='Glove box'
     return miss, sorted(unres), sorted(set(T)-used)
 def points():
-    c = lc_lib.coll('Measured points'); n = 0
+    c = lc_lib.coll('Measured points')
+    sites=set()
     def add(name, p, src, tol, hole):
-        for s, suf in ((1, ' L'), (-1, ' R')) if abs(p[1]) > 1 else ((1, ''),):
-            e = bpy.data.objects.new('PT '+name+suf, None); e.empty_display_size = .02; e.location = (s*p[1]/1000, p[0]/1000, p[2]/1000); c.objects.link(e); e['pt'] = name+suf; e['src'] = src; e['tol'] = tol; e['hole'] = str(hole)
-    for q in M.PTS: add(f"{q['group']}: {q['key']} {q['name']}", (q['x'], q['y'], q['z']), q['src'], q['tol'], q['hole']); n += 1
-    from lc_panels import ROOFF
+        x,y,z=p
+        site=tuple(round(float(k),1) for k in p)
+        if site in sites:raise ValueError('Duplicate reference location '+name)
+        if y and not name.endswith(' L' if y>0 else ' R'):
+            raise ValueError('Wrong reference side '+name)
+        sites.add(site)
+        e=bpy.data.objects.new('PT '+name,None)
+        e.empty_display_size=.02
+        e.location=(y/1000,x/1000,z/1000)
+        c.objects.link(e)
+        e['pt'],e['src'],e['tol'],e['hole']=name,src,tol,str(hole)
+    # lc_points already returns handed names and signed coordinates.
+    # Mirroring them again doubles every pair and invents a left DI-9 J.
+    for q in M.PTS:
+        add(f"{q['group']}: {q['key']} {q['name']}",(q['x'],q['y'],q['z']),
+            q['src'],q['tol'],q['hole'])
     import lc_roofrack
     for i,k,x,y in lc_roofrack.mounts():
         z=float(lc_roofrack.level(x,y))
@@ -227,7 +242,8 @@ def points():
         location='M8 bolt'
         if i==2:location='covered position'
         if i==3 and k<0:location='locating pin and seal'
-        add(f'Roof rack mount {i}, {label} {location}',(x,y,z),
-            'IH8MUD field spacing, estimated position',60 if i==2 else 40,'M8')
-        n+=1
-    return n
+        # The roof-rack template supplies just one side.
+        for s,side in ((1,'L'),(-1,'R')):
+            add(f'Roof rack mount {i}, {label} {location} {side}',(x,s*abs(y),z),
+                'IH8MUD field spacing, estimated position',60 if i==2 else 40,'M8')
+    return len(sites)

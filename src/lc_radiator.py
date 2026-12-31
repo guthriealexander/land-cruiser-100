@@ -184,7 +184,7 @@ def supports():
 
 def bottle_support():
     for yy,z in ((-382,975),(-284,963)):
-        box('boss',(-553,yy-10,z-10),(-534,yy+10,z+10),BLACK,G,3)
+        box('boss',(-549,yy-10,z-10),(-534,yy+10,z+10),BLACK,G,3)
         box('upper stay',(-546,min(-340,yy),z-6),(-538,max(-340,yy),z+6),BLACK,G,2)
     turn('base socket',(-508,-349,867),Z,[(0,10.4),(0,15),(9,15),(9,10.4)],BLACK,24)
     box('seat',(-541,-356,867),(-520,-342,875),BLACK,G,2)

@@ -12,6 +12,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from check_glove import mesh,tree
 from check_cams import rotate
 import lc_acis as a
+from lc_powertrain import ENGINE
 
 
 def check():
@@ -50,7 +51,7 @@ def check():
     # the short path from plenum to upper duct. Check actual bore geometry.
     for x in a.AXES:
         for y in (-10.,10.):
-            p=np.array([x,y,1062.])
+            p=np.array([x+ENGINE,y,1062.])
             for t in (solid[a.DECK],solid[a.MAN],discs):
                 pt,_,_,_=t.ray_cast(p,a.Z,31.)
                 assert pt is None,(x,y,list(pt))

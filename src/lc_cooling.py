@@ -8,12 +8,14 @@ from lc_mat import RESERV, BRASS
 from lc_engine import ALU, CAST, HOSE, BOLT, EX, CZ, BY, BZ, BK, cyl_x
 from lc_frame import turn
 import lc_heating
+from lc_powertrain import ENGINE
 from lc_mat import mat as newmat
 TAU = 2*math.pi; G = 'Cooling'; HERE = os.path.dirname(os.path.abspath(__file__)); P_ = lambda *a: np.array(a, float); N_ = lambda v: np.array(v, float)/np.linalg.norm(v)
 RESIN = newmat('Pump rotor resin', (58,52,46), 0, .6); COPR = newmat('Copper', (170,100,62), .9, .35); FIN = newmat('Radiator core', (70,72,74), .7, .55)
 from lc_belt import PUMP_Z as PZ                                       # water pump centre, on the timing belt
 HA, HB = P_(-325,-86,980), P_(-308,40,956)       # water inlet housing: thermostat end (right side), bypass end
 HD = N_(HB-HA); INL = P_(-354,-133,1006)          # neck of the water inlet, where the lower radiator hose ends
+IN_AXIS = N_([-32,-16,-2])
 JF, JR = EX(334), EX(848)                         # front and rear water bypass joints, between the cylinder heads
 JZ = CZ+268; OUT = P_(-318,96,981)               # water outlet neck
 OC, OD = P_(-281,168,CZ-54), N_((-.2,.95,-.07))    # oil filter seat and its axis (lc_engine)
@@ -241,7 +243,7 @@ def inlet():
              (-14,24),(-20,18),(-24,17)],ALU,32)
         hollow('inlet neck',lc_heating.bend([HA-HD*23,HA-HD*30,
                INL+[14,14,-4],INL],8),16.8,21,ALU,G,30)
-        turn('hose barb',INL,N_(INL-LOWER[1]),[(-19,16),(-19,18),(-16,19),(-13,18),(1,18),(1,16),(-19,16)],ALU,24)
+        turn('hose barb',INL,-IN_AXIS,[(-19,16),(-19,18),(-16,19),(-13,18),(1,18),(1,16),(-19,16)],ALU,24)
 # Centerline shared by the steel water pipe and its coolant overlay.
 # The seal groove is inside the 13.1 mm radius inlet of the pump
 # flange. Keep the adjacent engine wire clip on the original datum.
@@ -342,21 +344,41 @@ def joints():
         box('latch',tuple(p+[-10,-3,21]),tuple(p+[-8,3,28]),DARK,G,.6)
     with part('Coolant temperature sensor gasket',G,'estimated',38,out=(0,0,1),move='Engine coolant temperature sensor'):
         turn('packing',p,(0,0,1),[(-1.55,6.15),(-1.55,9.8),(0,9.8),(0,6.15),(-1.55,6.15)],COPR,24)
-LOWER=[INL+[6,6,0],INL+[-32,-16,-2],P_(-421,-193,970),P_(-429,-236,920),
-       P_(-442,-312,793),P_(-459,-319,675),P_(-463,-295,608),P_(-477,-290,584),
-       P_(-498,-290,579),P_(-546,-290,579)]
-UPPER=[OUT+[10,0,0],OUT+[-24,1,6],P_(-395,95,1003),P_(-414,133,1011),
-       P_(-413,226,1027),P_(-421,273,1024),P_(-450,300,1020),P_(-510,300,1020),P_(-546,300,1020)]
-def radiator():
-    from lc_front_coolers import sleeved_hose
+# The tank ports stay on the radiator support. The other ends are
+# mounted on the moving inlet and crossover. Lead each hose past the
+# swept fan on its own side of the shroud before turning to the tank.
+SHIFT=P_(ENGINE,0,0)
+LOWER=[INL+SHIFT,P_(-393+ENGINE,-156,997),
+       P_(-424+ENGINE,-186,977),P_(-432+ENGINE,-235,918),
+       P_(-445+ENGINE*.85,-304,792),P_(-459+ENGINE*.60,-314,675),
+       P_(-471+ENGINE*.45,-298,612),P_(-488+ENGINE*.30,-292,589),
+       P_(-511+ENGINE*.15,-290,581),P_(-544,-290,579)]
+UPPER=[OUT+SHIFT,P_(-378+ENGINE,95,997),
+       P_(-408+ENGINE,123,1019),P_(-436+ENGINE,196,1039),
+       P_(-480+ENGINE,249,1041),P_(-507+ENGINE*.65,286,1026),
+       P_(-544,300,1020)]
+
+def installed_ends():
+    return dict(PZ=PZ,OUT=UPPER[0].tolist(),INL=LOWER[0].tolist(),
+                JF=JF+ENGINE,JR=JR+ENGINE,JZ=JZ,
+                EX=[EX(k)+ENGINE for k in (330,345)])
+
+def radiator_path(q):
+    # The overlay and the rubber wall must follow the same eased curve,
+    # including the two cylindrical portions under the spring clamps.
+    from lc_front_coolers import sleeved_path
     from lc_lib import curve
+    axis=IN_AXIS if q is LOWER else (-1,0,0)
+    return sleeved_path(curve(q,6),46,(axis,26),((1,0,0),32))
+
+def radiator():
+    from lc_lube import hollow
     for level,q,r,i,d in (('upper',UPPER,22,18.9,1),('lower',LOWER,23,18.5,-1)):
         with part('Radiator hose, '+level,G,'estimated',45,'Two spring clips','',(0,0,d)):
-            a=np.subtract(q[1],q[0])
-            b=(1,0,0)
-            sleeved_hose(curve(q,6),r,i,21,(a,26),(b,32),level+' hose',G)
-            lc_heating.clip(q[0],a,r)
-            lc_heating.clip(q[-1],b,r)
+            p=radiator_path(q)
+            hollow(level+' hose',p,i,r,HOSE,G,26)
+            lc_heating.clip(p[0],p[1]-p[0],r)
+            lc_heating.clip(p[-1],p[-2]-p[-1],r)
     for s, n in ((1, 'L'), (-1, 'R')):
         # EPC 11415A is the removable plug inside 11415. The
         # coolant-replacement torque applies only to that plug.

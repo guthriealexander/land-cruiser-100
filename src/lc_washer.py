@@ -114,13 +114,32 @@ def horns():
 def wipers():
     # Short motor crank into the plenum, tie rod between pivots.
     with part('Windshield wiper motor',W,'estimated',36,out=(-1,0,0)):
-        p=(559,-470,1130)
-        lathe_x('motor',p,[(.1,-93),(20,-93),(28,-88),(32,-79),(32,-21),
-              (34,-21),(34,-12),(37,-12),(37,-5),(31,3),(.1,3)],DARK,G,32)
-        for t in (-76,-26):lathe_x('band',p,[(31,t),(34,t),(34,t+4),(31,t+4),(31,t)],STEEL,G,24)
-        plate('gear cover',(576,-452,1130),(42,104,82),ALLOY,8)
-        lathe_x('cover',(573,-422,1128),[(.1,-20),(34,-20),(37,-17),(37,22),(.1,22)],SATIN,G,28)
-        lathe_x('cap',(555,-422,1128),[(.1,-7),(26,-7),(31,-3),(31,2),(.1,2)],ARM,G,22)
+        # On the LHD truck the black can lies across the cowl, with
+        # its connector pointing outboard. The short output spindle
+        # remains on the crank axis under the plenum opening.
+        plate('mount',(581,-453,1130),(29,102,75),ALLOY,10)
+        plate('gear cover',(550,-454,1128),(37,87,66),ALLOY,8)
+        plate('motor socket',(528,-495,1131),(18,36,27),BLACK,6)
+        lathe_x('cover',(534,-458,1130),[(.1,-10),(29,-10),
+                 (35,-8),(37,-6),(37,12),(.1,12)],SATIN,G,30)
+        lathe_x('cap',(523,-458,1130),[(.1,-8),(28,-8),(33,-5),
+                 (33,-2),(34,0),(33,2),(.1,2)],ARM,G,32)
+        for a in np.linspace(0,math.tau,5,endpoint=False):
+            p=(515.4,-458+28*math.cos(a),1130+28*math.sin(a))
+            lathe_x('staking',p,[(.1,-1.8),(2.65,-1.8),(3.1,.1),(.1,.1)],SATIN,G,12)
+        p=np.array([496.,-425.,1132.])
+        d=np.array([-.088,.997,-.132])
+        d/=np.linalg.norm(d)
+        tube('motor saddle',[(532,-446,1132),(512,-436,1132),p],
+             (19,19,18),ALLOY,G,20,transport=True)
+        turn('motor',p,d,[(-12,.1),(-12,27.3),(-6,29),(-1,29.5),(2,28.1),
+             (7,27.5),(11,27.9),(69,27.9),(73,27.4),(82,22),(84,17),
+             (85,10),(90,8.4),(91,6.5),(91,.1)],BLACK,32)
+        for t in (-3,8,67):
+            turn('band',p,d,[(t,27.3),(t,28.6),(t+2.,28.7),(t+2.1,27.3)],
+                 STEEL if t<0 else ARM,26)
+        tube('driven hub',[(562,-439,1130),(575,-418,1139),(576,-418,1160)],
+             (18,15,14),ALLOY,G,20,transport=True)
         for y in (-497,-400):
             for z in (1096,1166):
                 lathe_x('bush',(565,y,z),[(4,-15),(12,-15),(12,35),(4,35),(4,-15)],RUBBER,G,14)

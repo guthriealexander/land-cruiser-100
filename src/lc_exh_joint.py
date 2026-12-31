@@ -50,7 +50,9 @@ def pickup(s):
     d/=np.linalg.norm(d)
     return np.array([219,280*s,687])+d*14,d
 def flange(s,high,mt):
+    from lc_powertrain import EXHAUST_FRONT
     p=nose(s)
+    if not high:p[0]+=EXHAUST_FRONT
     loc=[(p[0]+42*cos(a),p[1]+42*sin(a)) for a in [0,2*pi/3,4*pi/3]]
     # A lightly bowed edge between each pair of pierced lugs.
     edge=[]
@@ -79,6 +81,16 @@ def barrel(name,path,r,mt,inner=21.7):
     # Swept wall with open ends. Parallel transport avoids flipping
     # the frame halfway through the bend.
     p=np.array(path,float)
+    if name=='front pipe':
+        # Sweep in installed space. Both the catalyst and hanger ends
+        # stay fixed, the inlet moves with the exhaust manifold.
+        from lc_powertrain import exhaust
+        from lc_exhaust_path import delta
+        p[:,2]-=delta(p[:,0])
+        p[:,0]+=exhaust(p[:,0])
+        # Land square on the catalyst inlet, whose bore is parallel to X.
+        from lc_powertrain import ramp
+        p[:,2]+=(p[-1,2]-p[:,2])*ramp((p[:,0]-563.)/24.)
     t=np.gradient(p,axis=0)
     t/=np.linalg.norm(t,axis=1)[:,None]
     a=np.zeros_like(t)
@@ -95,6 +107,7 @@ def barrel(name,path,r,mt,inner=21.7):
     outer=p[:,None]+np.broadcast_to(r,len(p))[:,None,None]*unit
     inside=p[:,None]+inner*unit
     rings=np.vstack((outer,inside[::-1]))
+    if name=='front pipe':rings[:,:,2]+=delta(rings[:,:,0])
     f=[]
     for k in range(len(rings)):
         j=(k+1)%len(rings)

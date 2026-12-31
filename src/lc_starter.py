@@ -94,11 +94,18 @@ def internals():
         import lc_power_leads
         lc_power_leads.switch_socket()
     with part('Starter end cover',G,'estimated',30,out=(-1,0,0),move='Starter motor'):
-        lathe_x('end',(0,CY,CZ),[(4.4,43),(18,43),(28,45),
+        from lc_lib import cut
+        shell=lathe_x('end',(0,CY,CZ),[(4.4,43),(18,43),(28,45),
                 (34,52),(34,69),(30.4,71.8),(28,71.8),(31,68),(31,54),(20,49),(4.4,48)],CAST,G,32)
-        drum('boss',40,45,10,CAST)
+        # Blind bearing seat and two through-screw passages, already
+        # present before assembly. Keep the armature and screw axes clear.
+        drum('end cap',40,42.72,10,CAST)
+        ring('bearing boss',42.7,45,4.5,10,CAST)
         for s in (-1,1):
-            drum('ear',50,69,5,CAST,CY+s*31,CZ,14)
+            y=CY+s*32
+            ring('ear',50.15,69,2.73,5,CAST,y,CZ,20)
+            for x0,x1,r in ((48,74,2.73),(37,50.1,6.1)):
+                cut(tube('screw passage',[(x0,y,CZ),(x1,y,CZ)],r,CAST,G,24),[shell])
             bolt((45,CY,CZ+19*s),4,'x',-1,G,BOLT)
             ring('seal',44,45,2,4,RUBBER,CY,CZ+19*s,14)
     with part('Starter brush holder',G,'estimated',30,out=(-1,0,0),move='Starter end cover'):

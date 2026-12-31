@@ -20,6 +20,13 @@ function blender_step {
         exit 1
     fi
 }
+function installation {
+    local state=$1
+    blender_step "powertrain-$state" "../out/$state.blend" \
+        -P ../src/tests/engine_fit.py -P ../src/tests/driveline_fit.py \
+        -P ../src/tests/harness_fit.py -P "$T/check_cooling.py" -P "$T/check_oil_access.py" -- routes
+    grep -E 'connections and retaining clips|Driveline OK|sweep samples verified|Checked [0-9]+ hose joints|Oil filter passed' "$D/powertrain-$state.log"
+}
 if [ "$mode" = build ]; then
     python -I -X utf8 "$T/make_connectors.py" --check
     blender_step wires --factory-startup -P "$T/sync_wires.py" -- check
@@ -29,12 +36,14 @@ if [ "$mode" = build ]; then
     grep -q '^no part name: none | no data: none' "$D/build.log"
 fi
 if [ "$mode" = build ] || [ "$mode" = fit ]; then
+    installation raw
     echo "$(date +%T) Fitting"
     # Bound the commit of each Windows Boolean worker. The option
     # applies only to this invocation of the batch fit.
     LC_FIT_LIMIT_MB="${LC_FIT_LIMIT_MB:-5120}" nice -n 15 bash make.sh fit 2>&1 | tee "$D/fit.log"
     grep -q 'FIT FAILED' "$D/fit.log" && exit 1
     test "$(grep -c 'CLASH' "$D/fit.log")" -eq 3
+    python -B -I -X utf8 fast_add.py
     blender_step fasteners ../out/work.blend -P fasteners.py
     tail -5 "$D/fasteners.log"
 elif [ "$mode" != test ] && [ "$mode" != export ]; then
@@ -42,6 +51,8 @@ elif [ "$mode" != test ] && [ "$mode" != export ]; then
     exit 2
 fi
 if [ "$mode" != export ]; then
+    python -B -I -X utf8 fast_add.py --check
+    installation work
     python -I -X utf8 "$T/overlap_compare.py" > "$D/overlaps.txt"
     blender_step view ../out/work.blend -P finish.py -- view
     grep '^viewer glb' "$D/view.log"

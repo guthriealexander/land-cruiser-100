@@ -12,10 +12,19 @@ const code = [
   page('wir.txt').replace('@@WIR@@',page('wir_lines.json')),
   page('pins.txt').replace('@@PINS@@',page('connectors.json')).replace('@@HOUSINGS@@',page('housing_refs.json')),
   page('fuse.txt').split('function fuseLinks')[0].replace('@@FUSES@@',page('fuses.json')),
-  "return {WIR,WC,PIN,WPL,fuseIds,pinLinks,wireChanges,wireKey,wireCode,wireRefs,wireSections,wireRuns,wplaces,wway,wireGates,make(s,c,i){SY=s;wc=c;ww=i;wire3d();return WG},wireOff};"
+  "return {WIR,WC,PIN,WPL,fuseIds,pinLinks,wireChanges,wireKey,wireCode,wireRefs,wireSections,wireRuns,wplaces,wway,wadj,wireGates,make(s,c,i){SY=s;wc=c;ww=i;wire3d();return WG},wireOff};"
 ];
 const {WIR,WC,PIN,WPL,fuseIds,pinLinks,wireChanges,wireKey,wireCode,wireRefs,wireSections,
-       wireRuns,wplaces,wway,wireGates,make,wireOff}=Function('THREE',code.join('\n'))(THREE);
+       wireRuns,wplaces,wway,wadj,wireGates,make,wireOff}=Function('THREE',code.join('\n'))(THREE);
+// Check the installed locations on both ends of all edges, including
+// branches which are not currently highlighted by a diagnostic circuit.
+// The viewer rounds to 1 mm and converts (+aft,+left,+up) to scene axes.
+const places=JSON.parse(page('places.json'));
+for(const [a,edges] of Object.entries(wadj)){
+  const [x,y,z]=places[a],end=new THREE.Vector3(y,z,-x).multiplyScalar(.001);
+  for(const [b,,p] of edges)
+    assert(p[0].distanceTo(end)<.0009,a+' misplaced at start of '+a+' to '+b);
+}
 const jobs=new Set(),rows=new Map(),matches=new Set(),terminalColors=new Map();
 let wires=0,transitions=0,meshes=0,separated=0;
 function validate(g,id){
@@ -178,7 +187,13 @@ through('G1:IF>DL:D7-4','IN1','JL','DL');
 through('G2:II>CK:D1-3','INR','JR','CK');
 through('EN:E6-34>TO:V3-1','EBin','ETP','ETV','SPP');
 through('CD:D4-2>SK:A43-3','ETD','ETV','ETP','EBin','EU','JR','ERB','SE');
-through('JL:EFI2>O2:H6-2','EU','EBin','EB3','EBout');
+through('EN:E6-10>TX:E1-15','EG','HR0','EBin','EB2','EBout','E1P');
+through('G6:ED>VS:V2-2','ED','EBin','EB1','EBout','TH1','TH2','TH3','VSS');
+through('E:S21-12>TR:D5-1','EB1','EBout','TH1','TH2','TH3','SWL');
+through('EN:E6-2>O1:A50-1','EGI','EG','HR0','HL0','o11');
+through('EN:E6-1>O3:A51-1','EGI','EG','HR0','o21');
+through('JL:EFI2>O2:H6-2','EU','EBin','EB3','EBout','o12');
+through('JL:EFI2>O4:H12-2','EU','EBin','o22');
 for(const w of WIR.air.rctl.l){
   assert.equal(route(w).includes('BW1'),false,'R8/R34 should not cross BW1');
   assert.equal(w.k.some(k=>k.startsWith('BW1-')),false,'extra BW1 reference');

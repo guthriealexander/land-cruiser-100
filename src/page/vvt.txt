@@ -84,12 +84,12 @@ function acisPose(angle){
   };
   const [y,z]=pin(angle), [y0,z0]=pin(0);
   const tilt=Math.atan2(y-gy,z-gz)-Math.atan2(d,h);
-  turnAx('Intake air control valves (ACIS)',angle,[218,0,1077],DIRX);
+  turnAx('Intake air control valves (ACIS)',angle,[218+installMM.engine,0,1077],DIRX);
   const q=QA(DIRX,tilt/rad);
   for(const p of find('ACIS actuator rod')){
     p.q0 ||= p.o.quaternion.clone();
-    p.sp=p.home.clone().sub(VT(218,y0,z0+1077)).applyQuaternion(q)
-        .add(VT(218,y,z+1077)).sub(p.home);
+    p.sp=p.home.clone().sub(VT(218+installMM.engine,y0,z0+1077)).applyQuaternion(q)
+        .add(VT(218+installMM.engine,y,z+1077)).sub(p.home);
     p.o.quaternion.copy(q).multiply(p.q0);
   }
   place();
@@ -145,8 +145,8 @@ VW.vvt = plain({
   n: 'VVT-i valve timing and ACIS', h: 'How VVT-i works', i: 'Oil pressure moves four vanes inside each timing tube. The intake shaft turns relative to its pulley. Exhaust timing stays fixed because the housing drives the exhaust gear. Choose a bank, then open the cutaway to see the moving parts.',
   key: [['--hi', 'Oil that turns the camshaft forward (advance)'], ['--lo', 'Oil that turns the camshaft back (retard)'], ['--md', 'Oil under pressure from the pump']], fc: 'One side of the engine, seen from the front and not to scale. The vanes turn with the intake camshaft. The housing turns with the belt. Click a part to find it on the truck.',
   own: p => /^(Camshaft|VVT|Oil control valve filter|Intake valves|Exhaust valves|Valve springs|Rear (No\.2 )?timing belt plate|Timing belt$|Crankshaft (timing pulley|position)|ACIS|Intake air control|Oil pump$|Engine ECU)/.test(p.d.part), keep: /^Cylinder (block|head [LR]$|head$)|^Intake manifold$|^Crankshaft$/, veil: p => !/^(Oil strainer|Piston \d)/.test(p.d.part),
-  tg: [0, .92, .1], cm: [.62, .62, 1.0], mat: {hi: 0xc22b47, lo: 0x2f86c9, md: 0xe08a2c, gr: 0x8a969c, ro: 0xd9a441, st: 0xb9b6ae, co: 0x5b83b0, pl: 0x6f7b80}, H: 352, al: 'Oil control of one intake camshaft',
-  lines: {supL: [[-206,0,752],[-216,140,850],[-243,134,928],[-243,173,939]], supR: [[-206,0,752],[-216,-140,850],[-243,-134,928],[-243,-173,939]], camL: [[-243,173,939],[-262,214,934],[-290,225,929]], camR: [[-243,-173,939],[-262,-214,934],[-290,-225,929]], bakL: [[-298,232,950],[-262,232,944],[-243,186,926],[-236,196,880],[-230,210,840]], bakR: [[-298,-232,950],[-262,-232,944],[-243,-186,926],[-236,-196,880],[-230,-210,840]]},
+  tg: [0, .92, .1-installMM.engine*.001], cm: [.62, .62, 1.0-installMM.engine*.001], mat: {hi: 0xc22b47, lo: 0x2f86c9, md: 0xe08a2c, gr: 0x8a969c, ro: 0xd9a441, st: 0xb9b6ae, co: 0x5b83b0, pl: 0x6f7b80}, H: 352, al: 'Oil control of one intake camshaft',
+  lines: engineFlow({supL: [[-206,0,752],[-216,140,850],[-243,134,928],[-243,173,939]], supR: [[-206,0,752],[-216,-140,850],[-243,-134,928],[-243,-173,939]], camL: [[-243,173,939],[-262,214,934],[-290,225,929]], camR: [[-243,-173,939],[-262,-214,934],[-290,-225,929]], bakL: [[-298,232,950],[-262,232,944],[-243,186,926],[-236,196,880],[-230,210,840]], bakR: [[-298,-232,950],[-262,-232,944],[-243,-186,926],[-236,-196,880],[-230,-210,840]]}),
   map: {supL: 'p', supR: 'p', camL: 'w', camR: 'w', bakL: 'x', bakR: 'x'},
   P: {p: 'M40 330V290H312V244', a: 'M266 196H226V128H188', r: 'M358 196H400V40H120V60', x: 'M288 244V276H376V330', w: 'M-60 -60h1'}, am: {p: .5, a: .3, r: .5, x: .75}, c0: {p: 'md', a: 'hi', r: 'lo', x: 'no', w: 'no'},
   S: {

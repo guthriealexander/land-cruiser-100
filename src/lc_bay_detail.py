@@ -172,12 +172,15 @@ def battery(x0,x1,y0,y1,z0,z,yc,po,ne,nuty,nutz):
               'Negative battery cable; Positive terminal cover'):
         post_clamp(*po,z,True)
         # A bare S2 connection is present under the rubber sleeve.
-        pipe('starter B+',BPLUS[:-1],7.9,HOSE,G,12,step=16)
-        lathe_x('B lug',(177.25,54,864),[(4.3,0),(10.7,0),(10.7,2.6),
-                (4.3,2.6),(4.3,0)],TIN,G,16)
-        lathe_x('nut',(180,54,864),[(4.3,0),(7.65,0),(7.65,6),(4.3,6)],BOLT,G,6)
-        lathe_x('terminal sleeve',(177,54,864),[(11,0),(13,0),(13,16),(11,23),
-                (10,24),(10,27),(9.2,28),(7.8,28),(7.8,23),(9.5,15),(11,13),(11,0)],RUBBER,G,18)
+        from lc_harness_pose import ENGINE,starter_cable
+        from lc_lib import wire_x
+        tube('starter B+',starter_cable(),7.9,HOSE,G,12,transport=True)
+        with wire_x(ENGINE):
+            lathe_x('B lug',(177.25,54,864),[(4.3,0),(10.7,0),(10.7,2.6),
+                    (4.3,2.6),(4.3,0)],TIN,G,16)
+            lathe_x('nut',(180,54,864),[(4.3,0),(7.65,0),(7.65,6),(4.3,6)],BOLT,G,6)
+            lathe_x('terminal sleeve',(177,54,864),[(11,0),(13,0),(13,16),(11,23),
+                    (10,24),(10,27),(9.2,28),(7.8,28),(7.8,23),(9.5,15),(11,13),(11,0)],RUBBER,G,18)
     with part('Positive terminal cover','Charging','estimated',30,
               'lift the cap at the hinge','',(0,0,1)):
         positive_cover()
@@ -274,14 +277,15 @@ def clips(bounds):
               for a in (y-1.5,y+1.5)],PLASTIC,G)
 
 MAF=(-204,-438,1072)
+OUTLET=-284.   # Keep the MAF pad and intake bead apart on the air box.
 def meter_mount():
     # Toyota RM0000018K7000X. The meter penetrates the inboard wall of
     # the air cleaner cap, not the rubber duct.
     plate('MAF pad',(-204,-465,1027),(66,17,45),PLASTIC,4)
     for x,z in ((-228,1039),(-180,1015)):
         tube('boss',[(x,-465,z),(x,-455,z)],8.2,PLASTIC,G,12)
-    tube('outlet',[(-300,-477,1036),(-300,-392,1036)],43.6,BLACK,G,32)
-    tube('bead',[(-300,-401,1036),(-300,-398,1036)],45.3,COVER,G,32)
+    tube('outlet',[(OUTLET,-477,1036),(OUTLET,-392,1036)],43.6,BLACK,G,32)
+    tube('bead',[(OUTLET,-401,1036),(OUTLET,-398,1036)],45.3,COVER,G,32)
 
 def meter():
     with part('Air flow meter','Intake','traced',40,'2 screws','',(0,1,0)):
@@ -315,12 +319,12 @@ def maf_plug():
              (-204+i*1.4,-438,1072)],colors[2-i],(0,1,0),1.03)
 
 SLOT_GREY=mat('Latch gray',(79,80,77),0,.56)
-def intake_band():
-    tube('rubber sleeve',[(-300,-393,1036),(-300,-345,1038)],45,HOSE,G,26)
-    tube('band',[(-300,-389,1036),(-300,-378,1036.5)],47,TIN,G,30)
-    plate('clamp block',(-300,-383.5,1084),(20,13,9),STEEL,1.2)
-    tube('clamp screw',[(-320,-383.5,1084),(-287,-383.5,1084)],3.2,TIN,G,10)
-    bolt((-320,-383.5,1084),5,'x',-1,G,BOLT)
+def intake_band(x):
+    tube('rubber sleeve',[(x,-393,1036),(x,-345,1038)],45,HOSE,G,32)
+    tube('band',[(x,-389,1036),(x,-378,1036.5)],47,TIN,G,30)
+    plate('clamp block',(x,-383.5,1084),(20,13,9),STEEL,1.2)
+    tube('clamp screw',[(x-20,-383.5,1084),(x+13,-383.5,1084)],3.2,TIN,G,10)
+    bolt((x-20,-383.5,1084),5,'x',-1,G,BOLT)
     plate('clamp block',(-326,0,1105),(11,23,9),STEEL,1.3)
     bolt((-326,-11,1105),5,'y',-1,G,BOLT)
     # Backing step and short return lip molded into the resonator.

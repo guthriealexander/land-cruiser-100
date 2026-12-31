@@ -92,7 +92,7 @@ def main():
         for p in (ROOT/'src/page').iterdir():
             if p.is_file():
                 copy(p.relative_to(ROOT))
-        for name in ('src/lc_belt.py','src/lc_camprofile.py',
+        for name in ('src/lc_belt.py','src/lc_camprofile.py','src/lc_powertrain.py',
                      'src/vendor/meshoptimizer/meshopt_decoder_reference.mjs',
                      'src/vendor/meshoptimizer/LICENSE.md','src/knowledge/dump_page.mjs',
                      'src/knowledge/build_index.py','src/knowledge/torque_checks.json','model/parts.csv',

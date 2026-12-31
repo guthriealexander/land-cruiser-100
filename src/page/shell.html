@@ -330,7 +330,7 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
       <div id="sys"><h3>Parts to show</h3></div></div>
   </div>
   <div class="tool" id="oMeas" role="group" aria-label="Measure" hidden>
-    <div class="row"><button id="meas" type="button" aria-pressed="false">Between two places</button><button id="mpts" type="button" aria-pressed="false">Show measured points</button><button id="mdone" type="button">Stop measuring</button></div>
+    <div class="row"><button id="meas" type="button" aria-pressed="false">Between two places</button><button id="mpts" type="button" aria-pressed="false">All reference points</button><button id="baypts" type="button" aria-pressed="false">Engine bay points</button><button id="mdone" type="button">Stop measuring</button></div>
   </div>
   <div class="tool" id="oLight" role="group" aria-label="Work light" hidden>
     <div class="row"><button type="button" value="auto" aria-pressed="true">Automatic, under the truck</button><button type="button" value="on" aria-pressed="false">On</button><button type="button" value="off" aria-pressed="false">Off</button></div>
@@ -526,7 +526,8 @@ body:is(.sys,.sus,.play) #shotHint,#stage:has(#note:not([hidden])) #shotHint{dis
       <li>Torque links identify steps, drawings and tables in the 2006 U.S. repair manual. Follow the complete procedure for tools, sequence, angles, seals and new hardware. An entry on hold needs current Toyota confirmation before work begins.</li>
       <li>The exploded view hides nearby parts to reveal your selection. Use the Repair tab for service instructions and sources.</li>
       <li>Panel seams and opening angles are approximate. The cover previews skip the removal of fasteners and the release of clips. Use Close all to refit covers.</li>
-      <li id="fitLink" hidden><a href="knowledge/fit-review.html" target="_blank" rel="noopener">Compare panel and axle changes</a> in ten matching views.</li>
+      <li>The engine position is estimated from the body drawings, mount locations and engine bay photos. Use the side view under Engine bay to see the fan, firewall and transmission together.</li>
+      <li id="fitLink" hidden><a href="knowledge/fit-review.html" target="_blank" rel="noopener">Compare the engine, panels and rear axle</a> in 14 before-and-after views.</li>
     </ul></details>
   </section>
 </aside>
@@ -834,7 +835,7 @@ function clear() {                                                       // fade
   list.forEach(p => { if (p.dim) paint(p, false); }); draw();
 }
 ctl.addEventListener('end', clear);
-function look(p, fromOut) { scene.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(p.o), c = b.getCenter(new THREE.Vector3()).add(trav(p, p.aim).sub(trav(p, p.pull)).multiplyScalar(.5)), r = Math.max(.35, b.getSize(new THREE.Vector3()).length(), p.aim > p.pull ? p.aim*.9 : 0), d = cam.position.clone().sub(ctl.target).normalize(); if (fromOut) { const e = p.leg ? p.leg[1] : p.out, m = c.x < 0 ? -1 : 1; d.multiplyScalar(e.x*m < -.5 ? .1 : .35).add(e).add(new THREE.Vector3(e.x*m < -.5 ? 0 : .35*m, .45, 0)); if (d.y < 0 && e.y > -.5) d.y = .3; d.normalize(); if (d.y > .7) { d.y = 0; if (d.length() < .25) d.set(m*.8, 0, c.z > -1.2 ? 1 : -1); d.normalize().multiplyScalar(.74).setY(.67); } d.normalize(); } ctl.target.copy(c); cam.position.copy(c).addScaledVector(d, Math.max(.9, r*2.2)); ctl.update(); draw(); }
+function look(p, fromOut) { scene.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(p.o), c = b.getCenter(new THREE.Vector3()).add(trav(p, p.aim).sub(trav(p, p.pull)).multiplyScalar(.5)), r = Math.max(.35, b.getSize(new THREE.Vector3()).length(), p.aim > p.pull ? p.aim*.9 : 0), d = cam.position.clone().sub(ctl.target).normalize(); if (fromOut) { const e = p.route ? V(-.3,0,-1).normalize() : p.leg ? p.leg[1] : p.out, m = c.x < 0 ? -1 : 1; d.multiplyScalar(e.x*m < -.5 ? .1 : .35).add(e).add(new THREE.Vector3(e.x*m < -.5 ? 0 : .35*m, .45, 0)); if (d.y < 0 && e.y > -.5) d.y = .3; d.normalize(); if (d.y > .7) { d.y = 0; if (d.length() < .25) d.set(m*.8, 0, c.z > -1.2 ? 1 : -1); d.normalize().multiplyScalar(.74).setY(.67); } d.normalize(); } ctl.target.copy(c); cam.position.copy(c).addScaledVector(d, Math.max(.9, r*2.2)); ctl.update(); draw(); }
 function end() { if (AP) stopApart(); if (!steps) return; steps = null; wayOf = null; fastClear(); parts.forEach(p => { p.aim = 0; p.hid = p.hid0; if (p.dim) { p.dim = false; paint(p, p === sel); } }); show(); playing(); }
 const boxes = () => document.querySelectorAll('#sys input').forEach(i => { i.checked = !off.has(i.value); });
 $('only').onclick = () => { end(); refitPart(sel); only = only === sel ? null : sel; show(); if (only) { look(sel); standBack(); } };
@@ -844,7 +845,22 @@ $('all').onclick = () => { stopInspect(); end(); refitCovers(); unseek(); only =
 $('rem').onclick = explode;
 $('home').onclick = () => inspection ? inspectView(inspection) : job ? step(ji) : steps ? walk(si) : lookAt(SU ? 'all' : 'car'); $('spread').oninput = e => { spread = e.target.value/100; place(); };
 function goPart(p) { end(); nav(''); rowIn(p); only = null; revealPart(p); boxes(); show(); pick(p); look(p); seek = p; clear(); }
-$('mpts').onclick = e => { ptG.visible = !ptG.visible; e.currentTarget.setAttribute('aria-pressed', ptG.visible); tag(null); chat(ptG.visible ? 'Click a point to see its size data.' : ''); draw(); };
+function inPointSet(d) {
+  return ptG.userData.scope!=='bay' || d.pt.startsWith('Engine bay: DI-3 ');
+}
+function showPoints(scope) {
+  ptG.userData.scope=scope;
+  ptG.visible=!!scope;
+  for (const m of ptG.children) m.visible=inPointSet(m.userData);
+  $('mpts').setAttribute('aria-pressed',scope==='all');
+  $('baypts').setAttribute('aria-pressed',scope==='bay');
+  tag(null);
+  chat(ms ? (a0 ? 'Choose the second position.' : 'Click two places on the model.') :
+       scope ? 'Click a reference point to see its location.' : '');
+  draw();
+}
+$('mpts').onclick=()=>showPoints(ptG.userData.scope==='all' ? '' : 'all');
+$('baypts').onclick=()=>showPoints(ptG.userData.scope==='bay' ? '' : 'bay');
 // measuring: two clicks give the straight distance and the distance along each axis
 const mk = new THREE.Group(); scene.add(mk); let ms = false, a0 = null, tagAt = null;
 $('meas').onclick = e => { if (pinning) CA.exitMode(); ms = !ms; a0 = null; mk.clear(); tag(null); e.currentTarget.setAttribute('aria-pressed', ms); pick(null); chat(ms ? 'Click two places on the model.' : ''); };
@@ -876,7 +892,18 @@ R.domElement.addEventListener('pointerup', e => {
   if (!start || e.button || e.pointerId!==start[2] || clickTravel(e,start)>start[3]) return;
   aim(e.clientX, e.clientY);
   if (pinning) { const h = hit(); if (h) comment(h.object.userData.p, h.point); else $('note').textContent = 'There is no part at that place. Click on the model.'; return; }
-  if (ptG.visible) { const h = ray.intersectObjects(ptG.children, false)[0]; if (h) { const d = h.object.userData, at = h.object.getWorldPosition(new THREE.Vector3()), c = mm(at); if (!ms) { tag(d.pt, at); pick(null); chat(`${d.pt}. ${c[0]} back from the front axle, ${Math.abs(c[1])} ${c[1] < 0 ? 'right' : 'left'} of center, ${c[2]} above the ground. ${d.hole ? d.hole + '. ' : ''}Tolerance \u00b1${d.tol} mm.`); return; } return measure(at); } }
+  if (ptG.visible) {
+    const h=ray.intersectObjects(ptG.children.filter(m=>m.visible),false)[0];
+    if (h) {
+      const d=h.object.userData, at=h.object.getWorldPosition(new THREE.Vector3()), c=mm(at);
+      if (ms) return measure(at);
+      const x=c[0]===0 ? 'at the front axle' : Math.abs(c[0])+' mm '+(c[0]<0?'ahead of':'behind')+' the front axle';
+      const y=c[1]===0 ? 'on the centerline' : Math.abs(c[1])+' mm '+(c[1]<0?'right':'left')+' of center';
+      tag(d.pt,at);pick(null);
+      chat(d.pt+'. '+x+', '+y+', '+c[2]+' mm above the ground. '+(d.hole ? d.hole+'. ' : '')+'Estimated position ±'+d.tol+' mm.');
+      return;
+    }
+  }
   const h = hit(); if (ms) { if (h) measure(h.point); return; }
   if (!ptG.visible && !job && !steps && loomClick(h)) return;
   if (job || steps) { h ? tag(label(h.object.userData.p), h.point.clone()) : tag(null); return; }                     // in repair mode a click only names the part
@@ -1091,7 +1118,7 @@ try {
   // Makes one part. The page knows the parts only when all of them are here, in the order of the model.
   const make = o => {
     const d = o.userData, at = d.i; delete d.i;
-    if (d.pt) { const m = new THREE.Mesh(new THREE.SphereGeometry(.013, 12, 8), new THREE.MeshBasicMaterial({color: d.src === 'Toyota' ? 0x1f7a4d : 0xc26a12, depthTest: false})); m.renderOrder = 8; m.position.copy(o.position); m.userData = d; ptG.add(m); return; }
+    if (d.pt) { const m = new THREE.Mesh(new THREE.SphereGeometry(.013, 12, 8), new THREE.MeshBasicMaterial({color: d.src === 'Toyota' ? 0x1f7a4d : 0xc26a12, depthTest: false})); m.renderOrder = 8; m.position.copy(o.position); m.userData = d; m.visible = inPointSet(d); ptG.add(m); return; }
     if (!d.part) return;
     const s = SYS.find(q => q[1].includes(d.asm)), p = {o, d, m: [], sys: s ? s[0] : SYS[0][0], home: o.position.clone(), out: new THREE.Vector3(0, 1, 0), pull: 0, aim: 0, hid: false, hid0: false};
     if (d.out) { const v = JSON.parse(d.out); if (Math.hypot(...v) > 0) p.out = V(...v).normalize(); } motionOf(p);

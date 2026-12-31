@@ -20,7 +20,7 @@ function driveProp(front,q) {
   const vec=(...t)=>new THREE.Vector3(...t), sc=v=>vec(v.y,v.z,-v.x), cross=(a,b)=>vec().crossVectors(a,b),
     rad=Math.PI/180, signed=(d,v,w)=>Math.atan2(d.dot(cross(v,w)),v.dot(w))/rad,
     da=front?vec(210,0,54).normalize():vec(1,0,0), db=vec(1,0,0),
-    ca=front?vec(250,-190,480).addScaledVector(da,83):vec(1323,-190,542), cb=front?vec(853,-190,542):vec(2561,-100,382),
+    ca=front?vec(250,-190,480).addScaledVector(da,83):vec(1323+installMM.rear,-190,542), cb=front?vec(853+installMM.front,-190,542):vec(2561,-100,382),
     u=cb.clone().sub(ca).normalize(), y=cross(cross(u,vec(0,1,0)),u).normalize(),
     drv=front?db:da, zin=cross(drv,y).normalize().applyAxisAngle(drv,-q*rad), yt=cross(zin,u).normalize(),
     b=signed(u,y,yt), axle=front?'Front':'Rear', n=axle+' propeller shaft';
@@ -42,7 +42,7 @@ function driveTo(dt,s=DG.mode||DS.h) {
   if (DG.mode!==s) { DG.a=null; DG.mode=s; }
   const A_=DG.a||={i:0,o:0,f:0,r:0,w:[]}, d=dt*.12, F=(s.w[0]+s.w[1])/2, R=(s.w[2]+s.w[3])/2, out=(F+R)/2;
   A_.i+=d*(s.r?s.r*out:1); A_.o+=d*out; A_.f+=d*F; A_.r+=d*R;
-  const X=(n,a,o)=>turnAx(n,a,o,DIRX), TO=[1153,-190,542], CI=[0,-95,588],
+  const X=(n,a,o)=>turnAx(n,a,o,DIRX), TO=[1153+installMM.transfer,-190,542], CI=[0,-95,588],
     shift=(n,mm)=>find(n).forEach(p=>p.sp.add(VT(mm,0,0))), range=s.r===1?0:s.r?14.8:7.4, lock=s.on.includes('LK')?11:0;
   X('Transfer input shaft and gear',A_.i,[0,0,634]);
   X('Transfer idler gear',-A_.i*33/39,CI);
@@ -60,7 +60,7 @@ function driveTo(dt,s=DG.mode||DS.h) {
   for (const n of ['Center differential lock sleeve','Transfer shift fork No.2']) shift(n,lock);
   for (const n of ['Center differential side gear, rear','Transfer rear output flange']) X(n,A_.r,TO);
   const th=Math.asin(36/Math.hypot(62,14))-Math.atan2(14,62), sn=Math.sin(th), cs=Math.cos(th);
-  turnAx('Transfer speedometer driven gear',A_.r*12/32,[1222,-190+36*sn,542+36*cs],VT(0,cs,-sn).normalize());
+  turnAx('Transfer speedometer driven gear',A_.r*12/32,[1222+installMM.transfer,-190+36*sn,542+36*cs],VT(0,cs,-sn).normalize());
 
   const Y=(n,a,o)=>turnAx(n,-a,o,DXL);
   for (const [name,base,axis,q,mean] of [['Front',0,[0,-190,384],A_.f,F],['Rear',2,[2850,-100,382],A_.r,R]]) {

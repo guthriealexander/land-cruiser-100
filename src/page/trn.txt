@@ -1,5 +1,5 @@
 // ---- turning parts about any line. a: degrees clockwise seen from the front, o: a point of the line in vehicle mm, d: direction of the line toward the front in the scene
-const VT = (x, y, z) => V(x, y, z).multiplyScalar(.001), DIRX = new THREE.Vector3(0, 0, 1), DIRT = new THREE.Vector3(0, .03498, .99939), QA = (d, a) => new THREE.Quaternion().setFromAxisAngle(d, -a*Math.PI/180);
+const VT = (x, y, z) => V(x, y, z).multiplyScalar(.001), DIRX = new THREE.Vector3(0, 0, 1), DIRT = new THREE.Vector3(0, .03498, .99939).normalize(), QA = (d, a) => new THREE.Quaternion().setFromAxisAngle(d, -a*Math.PI/180);
 function turnAx(name, a, o, d, orb, own) { for (const p of find(name)) { p.q0 ||= p.o.quaternion.clone(); const q = own ? QA(d, a).multiply(QA(own.d, own.a)) : QA(d, a), c = VT(...o); p.sp = p.home.clone().sub(c).applyQuaternion(q).add(c).sub(p.home); if (orb) { const r = c.clone().sub(VT(...orb.o)); p.sp.add(r.clone().applyQuaternion(QA(orb.d, orb.a)).sub(r)); } p.o.quaternion.copy(q).multiply(p.q0); } }
 const unspin = () => parts.forEach(p => { if(p.spring)p.springTravel=0; if (p.sp) { p.sp = null; p.o.quaternion.copy(p.q0); } });
 const lampB = (id, part, name, x, y, w, l) => el(part, name, `<rect class="bx" data-on="${id}" x="${x}" y="${y}" width="${w}" height="24" rx="5"/>`+tx(x+w/2, y+16, l || id, 'b'));
@@ -36,7 +36,8 @@ function trainControls(pages){
   };
 }
 // ---- automatic transmission A750F. Speeds: turns of each member for one turn of the input shaft. fs, fc, fr: front sun, carrier, ring. cc: center carrier with rear ring. is: center and rear suns. o: output
-const TG = {O: [243, 0, 660], PL: @@PLANETS@@, on: false, lock: false};
+const TG = {O: [243+installMM.trans, 0, 660], PL: @@PLANETS@@, on: false, lock: false};
+for(const group of Object.values(TG.PL))for(const [, , center] of group)center[0]+=installMM.trans;
 const gearOf = q => { const r = q.fr, s = q.is; return {fs: q.fs, fc: q.fc, fr: r, cc: q.cc, is: s, o: (25*s+63*q.cc)/88}; };
 const TS = (() => { const f = 40/91, G = (n, ratio, q, on, sol, t) => ({n, ratio, q: gearOf(q), on: [...on, ...sol], cl: on, sol, t}); return {
   P: {n: 'P', ratio: '', q: {fs: 0, fc: 0, fr: 0, cc: 0, is: 0, o: 0}, on: ['PAWL', 'S1', 'SL2'], cl: [], sol: ['S1', 'SL2'], t: 'A pawl holds the transmission output. If the transfer is in N the wheels can still turn. Keep the transfer fully engaged in H or L and set the parking brake before letting the truck rest in P.'},
@@ -62,11 +63,11 @@ function gearTo(dt, s = tstate()) {
   for(const n of ['Drive plate front spacer','Drive plate and ring gear','Drive plate rear spacer',
       'Drive plate mounting bolts','Torque converter setting bolts','Torque converter',
       'Transmission pump drive gear']) turnAx(n,A_.e,TG.O,DIRX);
-  turnAx('Transmission pump driven gear',A_.e*.9,[243,0,657.43],DIRX);
+  turnAx('Transmission pump driven gear',A_.e*.9,[243+installMM.trans,0,657.43],DIRX);
   for(const n of ['Torque converter turbine','Lock-up clutch piston','Transmission input shaft'])
     turnAx(n,A_.i,TG.O,DIRX);
   T('Input shaft and clutch drum', A_.i); T('Front sun gear', A_.fs); T('Front planetary carrier', A_.fc); T('Front and center ring gears', A_.fr); T('Center carrier with rear ring gear', A_.cc); T('Intermediate shaft with center and rear sun gears', A_.is); T('Rear carrier and output shaft', A_.o);
-  turnAx('Parking lock pawl', s === TS.P ? 0 : 12, [877.022, -66, 563.764], DIRT);
+  turnAx('Parking lock pawl', s === TS.P ? 0 : 12, [877.022+installMM.trans, -66, 563.764], DIRT);
   TG.p ||= {}; for (const [k, l] of Object.entries(TG.PL)) for (const [n, z, c] of l) { const own = trnPlanetSpeed(k, n, z, q); TG.p[n] = (TG.p[n] || 0)+d*own; turnAx(n, TG.p[n], c, DIRT, {o: TG.O, d: DIRT, a: k === 'front' ? A_.fc : k === 'center' ? A_.cc : A_.o}); }
   place();
 }
@@ -76,7 +77,7 @@ VW.trn = plain({
   n: 'Automatic transmission', h: 'How the transmission works', i: 'The A750F is a 5-speed automatic. The torque converter passes the engine power through fluid. Three planetary gear sets make the speeds. Clutches connect gears to the input shaft, and brakes hold gears still. The engine ECU chooses them with electric oil valves (solenoids).',
   key: [['--hi', 'Turns with the input shaft'], ['--md', 'Turns at another speed'], ['--lo', 'Stands still'], ['#8a5fb8', 'Turns backward'], ['#c2913a', 'Carries load or receives a command']], fc: 'Each value gives turns per input revolution under drive. Negative means reverse. Select a part to find it on the truck. Colors show rotational speed, including each planet’s own spin.',
   own: p => p.sysT ??= /^(Drive plate|Flywheel housing under cover|Torque converter|Lock-up|Input shaft|Clutch C|Brake B|One-way|Intermediate shaft|Center carrier|Front sun|Front planet|Front and center|Rear carrier|Rear planet|Center planet|Parking lock|Solenoid lock plate|Transmission (solenoid|inner|valve|oil|drain|overflow|refill|shift|control|breather|pump|input shaft|front pump)|ATF|Input speed|Output speed|Neutral start)/.test(p.d.part), keep: /^(Automatic transmission|Transmission oil pan$|Radiator$|Transfer case \()/, veil: p => !/^(Engine ECU|Cylinder block|Shift lever)/.test(p.d.part),
-  tg: [0, .66, -.55], cm: [.95, .5, .35], mat: {hi: 0xc22b47, md: 0xe08a2c, lo: 0x2f86c9, rv: 0x8a5fb8, on: 0xc2913a, of: 0x8a969c, co: 0x5b83b0, oi: 0xb9b6ae}, H: 362, al: 'Power flow of the transmission',
+  tg: [0, .66, -.55-installMM.trans*.001], cm: [.95, .5, .35-installMM.trans*.001], mat: {hi: 0xc22b47, md: 0xe08a2c, lo: 0x2f86c9, rv: 0x8a5fb8, on: 0xc2913a, of: 0x8a969c, co: 0x5b83b0, oi: 0xb9b6ae}, H: 362, al: 'Power flow of the transmission',
   P: {e: 'M100 42H136', a: 'M172 60V80H76V92', b: 'M190 60V92', c: 'M208 60V80H344V92', d: 'M76 116V146', f: 'M190 116V146', g: 'M344 116V146', h: 'M190 128H300V146', o: 'M400 220H424V258'}, am: {a: .6, c: .6, h: .55, o: .7}, c0: {},
   S: TS,
   E: () => el('Torque converter', 'Torque converter', '<rect class="bx" data-on="SLU" x="8" y="20" width="92" height="44" rx="8"/>')+tx(54, 39, 'Torque', 'b')+tx(54, 54, 'converter', 'b')+el('Input shaft and clutch drum', 'Input shaft', '<rect class="bx" x="136" y="24" width="92" height="36" rx="6"/>')+tx(182, 47, 'Input shaft', 'b')+`<text id="tq_n" x="432" y="36" text-anchor="end" class="b"></text><text id="tq_r" x="432" y="54" text-anchor="end"></text>`+
